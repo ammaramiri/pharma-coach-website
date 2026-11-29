@@ -4,13 +4,13 @@ window.PCQmsChapters.ch06={
   "titel": {
     "de": "Botendienst, Heimversorgung & Stellen",
     "en": "Delivery, care homes & pill preparation",
-    "ar": "التوصيل ودور المسنين وتجهيز الجرعات"
+    "ar": "التوصيل، ودور المسنين، وتجهيز علب الأدوية"
   },
   "card": "assets/QMS/qms_card_ch06.webp",
   "einleitung": {
     "de": "Ein Jahr, in dem Arzneimittel die Apotheke verlassen – im Auto des Boten und in den Dosetten eines Pflegeheims. Was draußen passiert, muss drinnen geregelt sein.",
     "en": "A year in which medicines leave the pharmacy – in the courier's car and in a care home's pill organizers. What happens outside must be regulated inside.",
-    "ar": "سنة تخرج فيها الأدوية من الصيدلية: في سيارة السائق، وفي علب الجرعات لدار مسنين. ما يحدث في الخارج يجب أن يُنظَّم في الداخل."
+    "ar": "سنة تخرج فيها الأدوية من الصيدلية: في سيارة السائق، وفي علب الأدوية الأسبوعية لدار المسنين. وكل ما يحدث في الخارج يجب أن يكون منظماً من الداخل."
   },
   "ereignisse": [
     {
@@ -23,12 +23,12 @@ window.PCQmsChapters.ch06={
       "titel": {
         "de": "Die Botendienst-SOP",
         "en": "The delivery SOP",
-        "ar": "إجراء التوصيل"
+        "ar": "تعليمات العمل لخدمة التوصيل"
       },
       "text": {
         "de": "Februar. Seit dem Winter liefert die Apotheke täglich aus, auch Kühlware. Eine SOP gibt es nicht – der Bote macht es „wie immer“. Du baust sie.",
         "en": "February. Since winter the pharmacy delivers daily, including cold-chain goods. There is no SOP – the courier does it \"as always\". You build it.",
-        "ar": "فبراير. منذ الشتاء تورّد الصيدلية يومياً، والمبرّد أيضاً. لا إجراء مكتوب، والسائق يعمل «كالعادة». ستبني الإجراء."
+        "ar": "فبراير. منذ الشتاء توصل الصيدلية الأدوية كل يوم، ومنها الأدوية المبردة. ولا توجد تعليمات مكتوبة، والسائق يعمل «كما تعوّد». سأكتب التعليمات."
       },
       "karten": [
         {
@@ -38,12 +38,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Für jeden Empfänger getrennt verpacken, mit Name und Anschrift.",
             "en": "Pack separately for each recipient, with name and address.",
-            "ar": "تغليف منفصل لكل مستلم، مع الاسم والعنوان."
+            "ar": "أغلّف طلب كل مريض وحده، وأكتب عليه الاسم والعنوان."
           },
           "erkl": {
             "de": "Verwechslungen beginnen beim Packen.",
             "en": "Mix-ups start at packing.",
-            "ar": "الخلط يبدأ عند التغليف."
+            "ar": "الخلط بين الطلبات يبدأ عند التغليف."
           }
         },
         {
@@ -53,7 +53,7 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Kühlware in der Kühlbox mit Temperaturkontrolle transportieren.",
             "en": "Transport cold-chain goods in the cool box with temperature control.",
-            "ar": "نقل المبرّد في الصندوق المبرّد مع مراقبة الحرارة."
+            "ar": "تُنقل الأدوية المبردة في صندوق تبريد مع مراقبة الحرارة."
           },
           "erkl": {
             "de": "Die Kühlkette endet nicht an der Apothekentür.",
@@ -68,12 +68,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Beratung sicherstellen: vorher in der Apotheke oder durch pharmazeutisches Personal, z. B. telefonisch.",
             "en": "Ensure counselling: beforehand in the pharmacy or by pharmaceutical staff, e.g. by phone.",
-            "ar": "ضمان الاستشارة: مسبقاً في الصيدلية، أو من الطاقم الصيدلاني، هاتفياً مثلاً."
+            "ar": "أضمن أن المريض حصل على النصيحة: إما في الصيدلية قبل التوصيل، أو من موظف صيدلاني، بالهاتف مثلاً."
           },
           "erkl": {
             "de": "Die Lieferung ersetzt die Beratung nicht.",
             "en": "Delivery does not replace counselling.",
-            "ar": "التوصيل لا يُغني عن الاستشارة."
+            "ar": "التوصيل لا يعوّض عن النصيحة."
           }
         },
         {
@@ -83,12 +83,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Nur an den Patienten oder eine berechtigte Person übergeben – nicht abstellen.",
             "en": "Hand over only to the patient or an authorised person – never leave it.",
-            "ar": "التسليم للمريض أو لشخص مخوَّل فقط، وعدم ترك الدواء."
+            "ar": "أسلّم الدواء للمريض نفسه أو لشخص مخوّل فقط، ولا أتركه عند الباب."
           },
           "erkl": {
             "de": "Ein abgestellter Beutel ist keine Abgabe.",
             "en": "A bag left at the door is not dispensing.",
-            "ar": "كيس متروك عند الباب ليس صرفاً."
+            "ar": "الكيس المتروك عند الباب لا يعني أن الدواء صُرف."
           }
         },
         {
@@ -98,12 +98,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Nicht zustellbar: zurück in die Apotheke.",
             "en": "Undeliverable: back to the pharmacy.",
-            "ar": "تعذّر التسليم: العودة إلى الصيدلية."
+            "ar": "إذا لم أستطع التسليم: أعيد الدواء إلى الصيدلية."
           },
           "erkl": {
             "de": "Der sichere Ort für ein Arzneimittel ohne Empfänger ist die Apotheke.",
             "en": "The safe place for a medicine without a recipient is the pharmacy.",
-            "ar": "المكان الآمن لدواء بلا مستلم هو الصيدلية."
+            "ar": "المكان الآمن لدواء لم يستلمه أحد هو الصيدلية."
           }
         },
         {
@@ -113,12 +113,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Zustellung auf der Lieferliste dokumentieren.",
             "en": "Document the delivery on the delivery list.",
-            "ar": "توثيق التسليم في قائمة التوصيل."
+            "ar": "أوثق التسليم في قائمة التوصيل."
           },
           "erkl": {
             "de": "Ohne Liste kann niemand sagen, was wann bei wem ankam.",
             "en": "Without a list nobody can say what arrived where and when.",
-            "ar": "من دون قائمة لا يعرف أحد ما وصل ومتى وإلى من."
+            "ar": "دون قائمة لا يستطيع أحد أن يعرف ماذا وصل، ومتى، وإلى من."
           }
         },
         {
@@ -128,12 +128,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Der Bote berät zu Dosierung und Wechselwirkungen.",
             "en": "The courier counsels on dosage and interactions.",
-            "ar": "السائق يستشير المريض في الجرعة والتداخلات."
+            "ar": "السائق ينصح المريض بالجرعة والتداخلات الدوائية."
           },
           "erkl": {
             "de": "Falsch: Beratung ist Aufgabe des pharmazeutischen Personals.",
             "en": "Wrong: counselling is the job of pharmaceutical staff.",
-            "ar": "خطأ: الاستشارة مهمة الطاقم الصيدلاني."
+            "ar": "خطأ: النصيحة من عمل الموظفين الصيدلانيين."
           }
         },
         {
@@ -143,7 +143,7 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Bei Abwesenheit die Tüte an die Tür hängen oder beim Nachbarn abgeben.",
             "en": "If nobody is home, hang the bag on the door or leave it with a neighbour.",
-            "ar": "عند الغياب: تعليق الكيس على الباب أو تركه عند الجار."
+            "ar": "إذا لم يكن المريض في البيت: أعلّق الكيس على الباب، أو أتركه عند الجار."
           },
           "erkl": {
             "de": "Falsch: Das ist keine sichere Übergabe.",
@@ -158,12 +158,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Kühlware zusammen mit der übrigen Ware in die Papiertüte.",
             "en": "Cold-chain goods into the paper bag with the rest.",
-            "ar": "وضع المبرّد مع بقية الدواء في الكيس الورقي."
+            "ar": "أضع الدواء المبرد مع باقي الأدوية في الكيس الورقي."
           },
           "erkl": {
             "de": "Falsch: Die Papiertüte hält keine 2–8 °C.",
             "en": "Wrong: a paper bag does not keep 2–8 °C.",
-            "ar": "خطأ: الكيس الورقي لا يحفظ ٢ إلى ٨ درجات."
+            "ar": "خطأ: الكيس الورقي لا يحافظ على حرارة 2–8 °C."
           }
         },
         {
@@ -173,12 +173,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Die Tour wird nach Postleitzahl gefahren.",
             "en": "The route is driven by postcode.",
-            "ar": "تُقاد الجولة بحسب الرمز البريدي."
+            "ar": "يرتب السائق جولته حسب الرمز البريدي."
           },
           "erkl": {
             "de": "Logistik des Boten, kein Qualitätsverfahren.",
             "en": "The courier's logistics, not a quality procedure.",
-            "ar": "تنظيم السائق لجولته، لا إجراء جودة."
+            "ar": "هذا تنظيم لعمل السائق، وليس خطوة لضمان الجودة."
           }
         },
         {
@@ -188,12 +188,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Der Bote tritt freundlich auf.",
             "en": "The courier is friendly.",
-            "ar": "السائق لطيف في تعامله."
+            "ar": "السائق لطيف مع الناس."
           },
           "erkl": {
             "de": "Wünschenswert, aber nicht prüfbar.",
             "en": "Desirable, but not checkable.",
-            "ar": "مرغوب، لكنه غير قابل للفحص."
+            "ar": "هذا أمر جيد، لكن لا يمكن فحصه."
           }
         }
       ],
@@ -202,7 +202,7 @@ window.PCQmsChapters.ch06={
         "frage": {
           "de": "Wer gibt die SOP frei?",
           "en": "Who approves the SOP?",
-          "ar": "من يُفرج عن الإجراء؟"
+          "ar": "من يعتمد التعليمات؟"
         },
         "optionen": [
           {
@@ -211,12 +211,12 @@ window.PCQmsChapters.ch06={
             "text": {
               "de": "Die Apothekenleitung",
               "en": "The pharmacy manager",
-              "ar": "المدير"
+              "ar": "مدير الصيدلية"
             },
             "erkl": {
               "de": "Das QMS liegt in der Verantwortung der Leitung (§ 2a ApBetrO).",
               "en": "The QMS is the manager's responsibility (§ 2a ApBetrO).",
-              "ar": "نظام إدارة الجودة (QMS) مسؤولية المدير (المادة 2a)."
+              "ar": "نظام إدارة الجودة (QMS) مسؤولية مدير الصيدلية (§ 2a ApBetrO)."
             }
           },
           {
@@ -230,7 +230,7 @@ window.PCQmsChapters.ch06={
             "erkl": {
               "de": "Er führt einen Teil aus – freigeben kann er nicht.",
               "en": "He carries out part of it – he cannot approve it.",
-              "ar": "هو ينفّذ جزءاً منه، ولا يستطيع الإفراج عنه."
+              "ar": "هو ينفذ جزءاً من العمل، لكنه لا يعتمد التعليمات."
             }
           },
           {
@@ -244,7 +244,7 @@ window.PCQmsChapters.ch06={
             "erkl": {
               "de": "Das Heim ist Vertragspartner, nicht Verantwortlicher für die Verfahren der Apotheke.",
               "en": "The home is a contract partner, not responsible for the pharmacy's procedures.",
-              "ar": "الدار شريك في العقد، لا مسؤول عن إجراءات الصيدلية."
+              "ar": "الدار طرف في العقد، لكنها ليست مسؤولة عن طريقة العمل في الصيدلية."
             }
           }
         ]
@@ -252,12 +252,12 @@ window.PCQmsChapters.ch06={
       "wer": {
         "de": "Alle, die Botenlieferungen packen oder freigeben, und der Bote – mit Unterschrift",
         "en": "Everyone who packs or releases deliveries, and the courier – with signature",
-        "ar": "كل من يغلّف التوصيلات أو يُفرج عنها، والسائق، مع التوقيع"
+        "ar": "كل من يغلّف طلبات التوصيل أو يوافق عليها، والسائق، مع توقيعهم"
       },
       "lernpunkt": {
         "de": "Der Botendienst verlängert die Apotheke bis an die Haustür – mit allen ihren Pflichten.",
         "en": "Delivery extends the pharmacy to the front door – with all its duties.",
-        "ar": "التوصيل يمدّ الصيدلية إلى باب البيت، بكل واجباتها."
+        "ar": "خدمة التوصيل تمد الصيدلية حتى باب البيت، ومعها كل واجبات الصيدلية."
       },
       "vorfall": "v06_01"
     },
@@ -276,7 +276,7 @@ window.PCQmsChapters.ch06={
       "text": {
         "de": "April. Ein Patient ruft an: Sein Insulin kam in einer normalen Papiertüte. Die SOP schreibt die Kühlbox vor – aber auf der Lieferliste war nicht zu erkennen, welche Bestellung Kühlware enthielt. Der Bote bekam nur Tüten.",
         "en": "April. A patient calls: his insulin arrived in an ordinary paper bag. The SOP requires the cool box – but the delivery list did not show which order contained cold-chain goods. The courier only received bags.",
-        "ar": "أبريل. مريض يتصل: وصله الإنسولين في كيس ورقي عادي. الإجراء يفرض الصندوق المبرّد، لكن قائمة التوصيل لم تُظهر أي طلب فيه مبرّد، فاستلم السائق أكياساً فقط."
+        "ar": "أبريل. يتصل مريض ويقول: وصلني الإنسولين في كيس ورقي عادي. التعليمات تفرض صندوق التبريد، لكن قائمة التوصيل لم تكن تُظهر أي طلب فيه دواء مبرد. فاستلم السائق أكياساً عادية فقط."
       },
       "fragen": [
         {
@@ -284,7 +284,7 @@ window.PCQmsChapters.ch06={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ما الذي يتغيّر في الكتيّب؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
           },
           "optionen": [
             {
@@ -293,12 +293,12 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "SOP ergänzen: Kühlware wird auf der Lieferliste markiert und vom Packenden direkt in die Kühlbox übergeben.",
                 "en": "Amend the SOP: cold-chain goods are marked on the delivery list and handed straight into the cool box by the packer.",
-                "ar": "استكمال الإجراء: يُعلَّم المبرّد في قائمة التوصيل، ويضعه من يغلّف في الصندوق المبرّد مباشرة."
+                "ar": "أضيف إلى التعليمات: يُعلَّم الدواء المبرد على قائمة التوصيل، ومن يغلف الطلب يضعه بنفسه في صندوق التبريد ويسلمه للسائق."
               },
               "erkl": {
                 "de": "Die Regel stimmte, die Übergabe zwischen Packen und Bote nicht. Dort setzt die Änderung an.",
                 "en": "The rule was right, the hand-over between packing and courier was not. That is where the change applies.",
-                "ar": "القاعدة صحيحة، والخلل في التسليم بين من يغلّف والسائق. وهناك يقع التعديل."
+                "ar": "القاعدة كانت صحيحة، لكن المشكلة في انتقال الطلب من الموظف الذي يغلف إلى السائق. وهنا يجب التعديل."
               }
             },
             {
@@ -307,12 +307,12 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Das Insulin sofort ersetzen und sich beim Patienten entschuldigen.",
                 "en": "Replace the insulin at once and apologise to the patient.",
-                "ar": "استبدال الإنسولين فوراً والاعتذار للمريض."
+                "ar": "أرسل إنسولين جديداً فوراً، وأعتذر للمريض."
               },
               "erkl": {
                 "de": "Richtig für den Patienten – nächste Woche passiert es wieder.",
                 "en": "Right for the patient – it happens again next week.",
-                "ar": "صحيح للمريض، وسيتكرر في الأسبوع القادم."
+                "ar": "هذا صحيح لهذا المريض، لكن الخطأ نفسه سيتكرر في الأسبوع القادم."
               }
             },
             {
@@ -321,12 +321,12 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Kühlware nicht mehr ausliefern.",
                 "en": "Stop delivering cold-chain goods.",
-                "ar": "إيقاف توصيل المبرّد."
+                "ar": "نتوقف عن توصيل الأدوية المبردة."
               },
               "erkl": {
                 "de": "Kühlware darf ausgeliefert werden, wenn die Kühlkette gesichert ist.",
                 "en": "Cold-chain goods may be delivered if the cold chain is ensured.",
-                "ar": "يجوز توصيل المبرّد إذا ضُمنت سلسلة التبريد."
+                "ar": "يجوز توصيل الأدوية المبردة إذا كانت سلسلة التبريد مضمونة."
               }
             }
           ]
@@ -336,7 +336,7 @@ window.PCQmsChapters.ch06={
           "frage": {
             "de": "Wer muss die Änderung kennen und unterschreiben?",
             "en": "Who must know and sign the change?",
-            "ar": "من يجب أن يعرف التعديل ويوقّع عليه؟"
+            "ar": "من يجب أن يعرف بالتعديل ويوقّع عليه؟"
           },
           "optionen": [
             {
@@ -345,12 +345,12 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Alle, die Botenlieferungen packen – und der Bote.",
                 "en": "Everyone who packs deliveries – and the courier.",
-                "ar": "كل من يغلّف التوصيلات، والسائق."
+                "ar": "كل من يغلّف طلبات التوصيل، والسائق."
               },
               "erkl": {
                 "de": "Der Fehler entstand zwischen diesen beiden.",
                 "en": "The error happened between these two.",
-                "ar": "الخطأ وقع بين هذين الطرفين."
+                "ar": "الخطأ حدث بين هذين الطرفين."
               }
             },
             {
@@ -364,7 +364,7 @@ window.PCQmsChapters.ch06={
               "erkl": {
                 "de": "Der Bote konnte nicht wissen, was in der Tüte war.",
                 "en": "The courier could not know what was in the bag.",
-                "ar": "السائق لم يكن يستطيع أن يعرف ما في الكيس."
+                "ar": "السائق لم يكن يستطيع أن يعرف ماذا في الكيس."
               }
             },
             {
@@ -373,12 +373,12 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Das ganze Team.",
                 "en": "The whole team.",
-                "ar": "كل الفريق."
+                "ar": "الفريق كله."
               },
               "erkl": {
                 "de": "Wer nie packt, braucht die Unterweisung nicht.",
                 "en": "Those who never pack do not need the instruction.",
-                "ar": "من لا يغلّف لا يحتاج هذا التعليم."
+                "ar": "من لا يغلف الطلبات أبداً لا يحتاج إلى هذا التدريب."
               }
             }
           ]
@@ -387,7 +387,7 @@ window.PCQmsChapters.ch06={
       "lernpunkt": {
         "de": "Eine gute Regel scheitert an einer schlechten Übergabe.",
         "en": "A good rule fails at a bad hand-over.",
-        "ar": "القاعدة الجيدة تفشل عند تسليم سيئ."
+        "ar": "القاعدة الجيدة تفشل إذا لم يكن انتقال العمل بين الأشخاص واضحاً."
       },
       "vorfall": null
     },
@@ -406,7 +406,7 @@ window.PCQmsChapters.ch06={
       "text": {
         "de": "Juni. Der Bote kennt die SOP. Trotzdem hängt er die Tüte an die Türklinke: Der Patient hatte ihn darum gebeten – „das machen wir immer so“.",
         "en": "June. The courier knows the SOP. Still he hangs the bag on the door handle: the patient had asked him to – \"we always do it like this\".",
-        "ar": "يونيو. السائق يعرف الإجراء، ومع ذلك يعلّق الكيس على مقبض الباب، لأن المريض طلب ذلك: «هكذا نفعل دائماً»."
+        "ar": "يونيو. السائق يعرف التعليمات، ومع ذلك يعلّق الكيس على مقبض الباب، لأن المريض طلب منه ذلك وقال: «هكذا نفعل دائماً»."
       },
       "fragen": [
         {
@@ -414,7 +414,7 @@ window.PCQmsChapters.ch06={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ما الذي يتغيّر في الكتيّب؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
           },
           "optionen": [
             {
@@ -423,12 +423,12 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Nichts. Die SOP ist richtig. Mit dem Patienten wird eine sichere Alternative vereinbart (Lieferzeitfenster oder Abholung).",
                 "en": "Nothing. The SOP is right. A safe alternative is agreed with the patient (delivery window or pick-up).",
-                "ar": "لا شيء. الإجراء صحيح. يُتّفق مع المريض على بديل آمن (موعد توصيل محدد أو استلام من الصيدلية)."
+                "ar": "لا شيء. التعليمات صحيحة. نتفق مع المريض على حل آمن آخر (موعد توصيل محدد، أو أن يستلم الدواء من الصيدلية)."
               },
               "erkl": {
                 "de": "Ein Patientenwunsch ändert keine Sicherheitsregel. Er ändert nur, wie man sie erfüllt.",
                 "en": "A patient's wish does not change a safety rule. It only changes how it is met.",
-                "ar": "رغبة المريض لا تغيّر قاعدة أمان، بل طريقة تحقيقها فقط."
+                "ar": "رغبة المريض لا تغيّر قاعدة أمان، بل تغير فقط طريقة تطبيقها."
               }
             },
             {
@@ -437,12 +437,12 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Die SOP um eine Ausnahme ergänzen: Abstellen auf Wunsch des Patienten erlaubt.",
                 "en": "Add an exception to the SOP: leaving at the patient's request is allowed.",
-                "ar": "إضافة استثناء إلى الإجراء: يجوز ترك الدواء بطلب المريض."
+                "ar": "أضيف استثناءً إلى التعليمات: يجوز ترك الدواء عند الباب إذا طلب المريض ذلك."
               },
               "erkl": {
                 "de": "Damit wird die unsichere Übergabe zur Regel.",
                 "en": "This turns the unsafe hand-over into the rule.",
-                "ar": "هكذا يصير التسليم غير الآمن قاعدة."
+                "ar": "بهذا يصبح التسليم غير الآمن هو القاعدة."
               }
             },
             {
@@ -451,12 +451,12 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Diesen Patienten nicht mehr beliefern.",
                 "en": "Stop delivering to this patient.",
-                "ar": "التوقف عن التوصيل لهذا المريض."
+                "ar": "نتوقف عن التوصيل لهذا المريض."
               },
               "erkl": {
                 "de": "Strafe statt Lösung – und der Patient bleibt ohne Versorgung.",
                 "en": "Punishment instead of a solution – and the patient goes without supply.",
-                "ar": "عقاب بدل حل، والمريض يبقى بلا دواء."
+                "ar": "هذا عقاب لا حل، والمريض يبقى دون دوائه."
               }
             }
           ]
@@ -475,12 +475,12 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Ein kurzes Gespräch: Die SOP gilt auch, wenn der Patient etwas anderes wünscht. Keine neue Unterweisung.",
                 "en": "A short talk: the SOP applies even when the patient wants something else. No new instruction.",
-                "ar": "حديث قصير: الإجراء سارٍ حتى لو أراد المريض غير ذلك. دون تعليم جديد."
+                "ar": "حديثاً قصيراً: التعليمات تبقى سارية حتى لو طلب المريض شيئاً آخر. دون تدريب جديد."
               },
               "erkl": {
                 "de": "Er kennt die Regel. Ihm fehlte nur die Rückendeckung, Nein zu sagen.",
                 "en": "He knows the rule. He only lacked the backing to say no.",
-                "ar": "هو يعرف القاعدة، وكان ينقصه فقط سند يسمح له بالرفض."
+                "ar": "هو يعرف القاعدة. لكنه كان يحتاج إلى من يدعمه ليقول للمريض «لا»."
               }
             },
             {
@@ -489,12 +489,12 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Eine neue Unterweisung mit Unterschrift.",
                 "en": "A new signed instruction.",
-                "ar": "تعليم جديد مع التوقيع."
+                "ar": "تدريب جديد مع توقيع."
               },
               "erkl": {
                 "de": "Er wurde schon unterwiesen. Eine zweite Unterschrift ändert nichts.",
                 "en": "He has already been instructed. A second signature changes nothing.",
-                "ar": "لقد تلقّى التعليم، وتوقيع ثانٍ لا يغيّر شيئاً."
+                "ar": "هو تدرب من قبل، وتوقيع ثانٍ لن يغير شيئاً."
               }
             },
             {
@@ -508,7 +508,7 @@ window.PCQmsChapters.ch06={
               "erkl": {
                 "de": "Er wollte dem Patienten helfen. Erst klären, dann bewerten.",
                 "en": "He wanted to help the patient. Clarify first, then judge.",
-                "ar": "أراد مساعدة المريض. التوضيح أولاً، ثم الحكم."
+                "ar": "هو أراد أن يساعد المريض. أولاً أفهم ما حدث، ثم أحكم."
               }
             }
           ]
@@ -517,7 +517,7 @@ window.PCQmsChapters.ch06={
       "lernpunkt": {
         "de": "Wenn die Regel stimmt und jemand sie bricht, braucht es ein Gespräch – keine neue Regel.",
         "en": "When the rule is right and someone breaks it, a conversation is needed – not a new rule.",
-        "ar": "إذا كانت القاعدة صحيحة وخالفها أحد، فالمطلوب حديث، لا قاعدة جديدة."
+        "ar": "إذا كانت القاعدة صحيحة وخالفها أحد، فالمطلوب حديث معه، لا قاعدة جديدة."
       },
       "vorfall": null
     },
@@ -531,12 +531,12 @@ window.PCQmsChapters.ch06={
       "titel": {
         "de": "Die Stell-SOP für das Pflegeheim",
         "en": "The pill-preparation SOP for the care home",
-        "ar": "إجراء تجهيز الجرعات لدار المسنين"
+        "ar": "تعليمات تجهيز علب الأدوية لدار المسنين"
       },
       "text": {
         "de": "September. Ab Oktober versorgt die Apotheke ein Pflegeheim mit vierzig Bewohnern. Die Wochendosetten werden in der Apotheke von Hand gestellt. Du baust das Verfahren.",
         "en": "September. From October the pharmacy supplies a care home with forty residents. Weekly pill organizers are filled by hand in the pharmacy. You build the procedure.",
-        "ar": "سبتمبر. من أكتوبر تزوّد الصيدلية دار مسنين فيها أربعون مقيماً. علب الجرعات الأسبوعية تُجهَّز يدوياً في الصيدلية. ستبني الإجراء."
+        "ar": "سبتمبر. من أكتوبر ستزود الصيدلية دار مسنين يسكن فيها أربعون شخصاً. وعلب الأدوية الأسبوعية تُجهَّز في الصيدلية باليد. سأكتب طريقة العمل."
       },
       "karten": [
         {
@@ -546,12 +546,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Grundlage für jeden Bewohner: aktueller Medikationsplan nach ärztlicher Verordnung.",
             "en": "Basis for each resident: current medication plan as prescribed.",
-            "ar": "الأساس لكل مقيم: خطة دواء حديثة بحسب وصفة الطبيب."
+            "ar": "الأساس لكل مقيم: خطة أدوية حديثة (Medikationsplan) حسب وصفة الطبيب."
           },
           "erkl": {
             "de": "Ohne aktuellen Plan wird nach Gedächtnis gestellt.",
             "en": "Without a current plan, filling is done from memory.",
-            "ar": "من دون خطة حديثة يُجهَّز من الذاكرة."
+            "ar": "دون خطة حديثة، تُجهَّز العلب من الذاكرة."
           }
         },
         {
@@ -561,12 +561,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Prüfung durch den Apotheker vor dem Stellen: Dosierung, Doppelverordnung, Wechselwirkungen.",
             "en": "Check by the pharmacist before filling: dosage, duplicate prescriptions, interactions.",
-            "ar": "فحص الصيدلي قبل التجهيز: الجرعة، والوصفات المكررة، والتداخلات."
+            "ar": "قبل التجهيز يراجع الصيدلي: الجرعات، والأدوية المكررة، والتداخلات الدوائية."
           },
           "erkl": {
             "de": "Wer erst nach dem Stellen prüft, stellt im Zweifel alles zweimal.",
             "en": "Checking only after filling means filling everything twice if in doubt.",
-            "ar": "من يفحص بعد التجهيز يُجهّز كل شيء مرتين عند الشك."
+            "ar": "من يراجع بعد التجهيز، قد يضطر إلى تجهيز كل شيء من جديد إذا وجد خطأ."
           }
         },
         {
@@ -576,12 +576,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Stellen in einem ruhigen, abgetrennten Bereich, mit Handschuhen und Pinzette.",
             "en": "Fill in a quiet, separate area, with gloves and tweezers.",
-            "ar": "التجهيز في مكان هادئ ومنفصل، بقفازين وملقط."
+            "ar": "التجهيز في مكان هادئ ومنفصل، مع قفازات وملقط."
           },
           "erkl": {
             "de": "Unterbrechungen sind die häufigste Fehlerquelle beim Stellen.",
             "en": "Interruptions are the most common source of filling errors.",
-            "ar": "المقاطعة أكثر مصادر الخطأ في التجهيز."
+            "ar": "المقاطعة أثناء العمل هي أكثر سبب للأخطاء في تجهيز الأدوية."
           }
         },
         {
@@ -591,12 +591,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Jede Dosette kennzeichnen: Bewohner, Einnahmezeit, Arzneimittel, Charge und Verfall.",
             "en": "Label every organizer: resident, time of intake, medicine, batch and expiry.",
-            "ar": "وسم كل علبة: المقيم، ووقت التناول، والدواء، والتشغيلة، وتاريخ الانتهاء."
+            "ar": "أكتب على كل علبة: اسم المقيم، ووقت تناول الدواء، واسم الدواء، ورقم التشغيلة، وتاريخ انتهاء الصلاحية."
           },
           "erkl": {
             "de": "Ohne Kennzeichnung ist die Dosette im Heim nicht zuzuordnen.",
             "en": "Without a label the organizer cannot be traced in the home.",
-            "ar": "من دون وسم لا تُعرف العلبة لمن في الدار."
+            "ar": "دون هذه المعلومات، لا يعرف أحد في الدار لمن هذه العلبة."
           }
         },
         {
@@ -606,12 +606,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Kontrolle durch eine zweite Person, Freigabe durch den Apotheker.",
             "en": "Check by a second person, release by the pharmacist.",
-            "ar": "مراجعة من شخص ثانٍ، وإفراج من الصيدلي."
+            "ar": "شخص ثانٍ يراجع العلب، والصيدلي يوافق عليها."
           },
           "erkl": {
             "de": "Vier Augen sehen, was zwei nach einer Stunde Stellen übersehen.",
             "en": "Four eyes see what two miss after an hour of filling.",
-            "ar": "أربع عيون ترى ما تفوّته عينان بعد ساعة تجهيز."
+            "ar": "العين الثانية ترى ما لا تراه العين الأولى بعد ساعة من التجهيز."
           }
         },
         {
@@ -621,12 +621,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Dokumentieren: wer gestellt, wer kontrolliert, welche Chargen.",
             "en": "Document: who filled, who checked, which batches.",
-            "ar": "التوثيق: من جهّز، ومن راجع، وأي تشغيلات."
+            "ar": "أوثق: من جهّز، ومن راجع، وأي أرقام تشغيلات استُعملت."
           },
           "erkl": {
             "de": "Nur so lässt sich ein Rückruf bis zum Bewohner verfolgen.",
             "en": "Only then can a recall be traced to the resident.",
-            "ar": "بهذا فقط يُتتبَّع الاستدعاء حتى المقيم."
+            "ar": "بهذا فقط نستطيع إذا سُحب دواء من السوق أن نعرف أي مقيم أخذه."
           }
         },
         {
@@ -636,12 +636,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Zur Zeitersparnis Tabletten für mehrere Wochen vorab ausblistern und lose lagern.",
             "en": "To save time, unblister tablets for several weeks in advance and store them loose.",
-            "ar": "توفيراً للوقت: إخراج الأقراص من شرائطها لعدة أسابيع مسبقاً وتخزينها مفكوكة."
+            "ar": "لتوفير الوقت، أُخرج الأقراص من شرائطها لعدة أسابيع مقدماً، وأحفظها مفكوكة."
           },
           "erkl": {
             "de": "Falsch: Lose Tabletten verlieren Schutz und Identität.",
             "en": "Wrong: loose tablets lose protection and identity.",
-            "ar": "خطأ: الأقراص المفكوكة تفقد حمايتها وهويتها."
+            "ar": "خطأ: الأقراص المفكوكة تفقد حمايتها، ولا يعود ممكناً معرفة ما هي بالتأكيد."
           }
         },
         {
@@ -651,12 +651,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Dosisänderungen telefonisch von der Pflegekraft übernehmen und sofort stellen.",
             "en": "Take dose changes by phone from the nurse and fill them right away.",
-            "ar": "أخذ تعديلات الجرعة هاتفياً من الممرض وتجهيزها فوراً."
+            "ar": "أقبل تغيير الجرعة من الممرضة بالهاتف، وأجهزها فوراً."
           },
           "erkl": {
             "de": "Falsch: Änderungen brauchen die ärztliche Verordnung, nicht eine Zuruf-Kette.",
             "en": "Wrong: changes need the doctor's prescription, not a phone chain.",
-            "ar": "خطأ: التعديل يحتاج وصفة الطبيب، لا سلسلة مكالمات."
+            "ar": "خطأ: تغيير الجرعة يحتاج إلى وصفة من الطبيب، لا إلى رسالة تنتقل من شخص إلى آخر."
           }
         },
         {
@@ -666,12 +666,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Bei viel Arbeit stellt die PKA.",
             "en": "When it is busy, the PKA fills.",
-            "ar": "عند ضغط العمل يجهّز الـPKA."
+            "ar": "إذا كان العمل كثيراً، يجهز موظف PKA العلب."
           },
           "erkl": {
             "de": "Falsch: Stellen ist pharmazeutische Tätigkeit.",
             "en": "Wrong: filling is a pharmaceutical activity.",
-            "ar": "خطأ: التجهيز عمل صيدلاني."
+            "ar": "خطأ: تجهيز الأدوية عمل صيدلاني."
           }
         },
         {
@@ -681,12 +681,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Das Heim liegt fünf Minuten entfernt.",
             "en": "The home is five minutes away.",
-            "ar": "الدار على بُعد خمس دقائق."
+            "ar": "الدار على بعد خمس دقائق من الصيدلية."
           },
           "erkl": {
             "de": "Eine Tatsache, kein Verfahrensschritt.",
             "en": "A fact, not a procedural step.",
-            "ar": "حقيقة، لا خطوة في الإجراء."
+            "ar": "هذه معلومة، وليست خطوة في طريقة العمل."
           }
         },
         {
@@ -696,12 +696,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Wir arbeiten vertrauensvoll mit dem Heim zusammen.",
             "en": "We work trustfully with the home.",
-            "ar": "نتعاون مع الدار بثقة."
+            "ar": "نتعاون مع الدار بثقة متبادلة."
           },
           "erkl": {
             "de": "Leitbild, nicht SOP.",
             "en": "Mission statement, not SOP.",
-            "ar": "شعار، لا إجراء."
+            "ar": "هذا شعار، وليس تعليمات عمل."
           }
         }
       ],
@@ -714,7 +714,7 @@ window.PCQmsChapters.ch06={
         "frage": {
           "de": "Wer gibt die SOP frei?",
           "en": "Who approves the SOP?",
-          "ar": "من يُفرج عن الإجراء؟"
+          "ar": "من يعتمد التعليمات؟"
         },
         "optionen": [
           {
@@ -723,12 +723,12 @@ window.PCQmsChapters.ch06={
             "text": {
               "de": "Die Apothekenleitung",
               "en": "The pharmacy manager",
-              "ar": "المدير"
+              "ar": "مدير الصيدلية"
             },
             "erkl": {
               "de": "Das QMS liegt in der Verantwortung der Leitung (§ 2a ApBetrO).",
               "en": "The QMS is the manager's responsibility (§ 2a ApBetrO).",
-              "ar": "نظام إدارة الجودة (QMS) مسؤولية المدير (المادة 2a)."
+              "ar": "نظام إدارة الجودة (QMS) مسؤولية مدير الصيدلية (§ 2a ApBetrO)."
             }
           },
           {
@@ -742,7 +742,7 @@ window.PCQmsChapters.ch06={
             "erkl": {
               "de": "Er führt einen Teil aus – freigeben kann er nicht.",
               "en": "He carries out part of it – he cannot approve it.",
-              "ar": "هو ينفّذ جزءاً منه، ولا يستطيع الإفراج عنه."
+              "ar": "هو ينفذ جزءاً من العمل، لكنه لا يعتمد التعليمات."
             }
           },
           {
@@ -756,7 +756,7 @@ window.PCQmsChapters.ch06={
             "erkl": {
               "de": "Das Heim ist Vertragspartner, nicht Verantwortlicher für die Verfahren der Apotheke.",
               "en": "The home is a contract partner, not responsible for the pharmacy's procedures.",
-              "ar": "الدار شريك في العقد، لا مسؤول عن إجراءات الصيدلية."
+              "ar": "الدار طرف في العقد، لكنها ليست مسؤولة عن طريقة العمل في الصيدلية."
             }
           }
         ]
@@ -764,12 +764,12 @@ window.PCQmsChapters.ch06={
       "wer": {
         "de": "Alle, die für das Heim stellen oder kontrollieren – mit Unterschrift",
         "en": "Everyone who fills or checks for the home – with signature",
-        "ar": "كل من يجهّز للدار أو يراجع، مع التوقيع"
+        "ar": "كل من يجهز العلب للدار أو يراجعها، مع توقيعهم"
       },
       "lernpunkt": {
         "de": "Erst prüfen, dann stellen – und jede Dosette muss sagen, was in ihr ist.",
         "en": "Check first, then fill – and every organizer must say what is in it.",
-        "ar": "الفحص أولاً ثم التجهيز، وكل علبة يجب أن تقول ما فيها."
+        "ar": "المراجعة أولاً ثم التجهيز، وكل علبة يجب أن يكون مكتوباً عليها ما فيها."
       },
       "vorfall": "v06_02"
     },
@@ -788,7 +788,7 @@ window.PCQmsChapters.ch06={
       "text": {
         "de": "November. Für einen Bewohner fehlt der aktuelle Medikationsplan. Gestellt wurde trotzdem – „wie letzte Woche“. Die Dosetten sind nicht gekennzeichnet.",
         "en": "November. The current medication plan for one resident is missing. The organizers were filled anyway – \"same as last week\". They are not labelled.",
-        "ar": "نوفمبر. خطة الدواء الحديثة لأحد المقيمين غائبة، ومع ذلك جُهّزت علبه «كما في الأسبوع الماضي». والعلب بلا وسم."
+        "ar": "نوفمبر. أحد المقيمين ليست له خطة أدوية حديثة. ومع ذلك جُهزت علبه «كما في الأسبوع الماضي». ولم يُكتب على العلب شيء."
       },
       "fragen": [
         {
@@ -796,7 +796,7 @@ window.PCQmsChapters.ch06={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ما الذي يتغيّر في الكتيّب؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
           },
           "optionen": [
             {
@@ -805,12 +805,12 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Als Fehler dokumentieren, Ursache klären, und die SOP ergänzen: Ohne aktuellen Plan wird nicht gestellt, sondern beim Heim nachgefordert.",
                 "en": "Document it as an error, find the cause, and amend the SOP: without a current plan nothing is filled; the plan is requested from the home.",
-                "ar": "توثيقه خطأً، وتوضيح السبب، واستكمال الإجراء: من دون خطة حديثة لا تجهيز، بل تُطلب الخطة من الدار."
+                "ar": "أوثق ما حدث على أنه خطأ، وأبحث عن السبب، وأضيف إلى التعليمات: إذا لم تكن هناك خطة حديثة فلا نجهز العلب، بل نطلب الخطة من الدار."
               },
               "erkl": {
                 "de": "Ein Fehler ohne Ursachenanalyse wiederholt sich. Die SOP muss sagen, was passiert, wenn der Plan fehlt.",
                 "en": "An error without root-cause analysis repeats. The SOP must say what happens when the plan is missing.",
-                "ar": "الخطأ بلا تحليل لسببه يتكرر. والإجراء يجب أن يقول ماذا يحدث حين تغيب الخطة."
+                "ar": "الخطأ الذي لا نبحث عن سببه يتكرر. والتعليمات يجب أن تقول ماذا نفعل إذا لم تصل الخطة."
               }
             },
             {
@@ -819,12 +819,12 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Die Dosetten neu stellen und kennzeichnen.",
                 "en": "Refill and label the organizers.",
-                "ar": "إعادة تجهيز العلب ووسمها."
+                "ar": "أجهز العلب من جديد، وأكتب عليها المعلومات."
               },
               "erkl": {
                 "de": "Der Bewohner ist geschützt – der nächste fehlende Plan nicht.",
                 "en": "The resident is protected – the next missing plan is not.",
-                "ar": "المقيم صار محمياً، أما الخطة الغائبة القادمة فلا."
+                "ar": "هذا المقيم صار في أمان، لكن الخطة الناقصة القادمة ستسبب المشكلة نفسها."
               }
             },
             {
@@ -833,12 +833,12 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Dem Heim schreiben, es solle die Pläne pünktlicher schicken.",
                 "en": "Write to the home to send the plans on time.",
-                "ar": "مراسلة الدار لترسل الخطط في موعدها."
+                "ar": "أكتب إلى الدار أن ترسل الخطط في موعدها."
               },
               "erkl": {
                 "de": "Das Heim hat einen Teil der Ursache – gestellt hat aber die Apotheke.",
                 "en": "The home is part of the cause – but the pharmacy did the filling.",
-                "ar": "الدار جزء من السبب، لكن الصيدلية هي التي جهّزت."
+                "ar": "الدار تتحمل جزءاً من السبب، لكن الصيدلية هي التي جهزت العلب."
               }
             }
           ]
@@ -848,7 +848,7 @@ window.PCQmsChapters.ch06={
           "frage": {
             "de": "Wer muss die Änderung kennen und unterschreiben?",
             "en": "Who must know and sign the change?",
-            "ar": "من يجب أن يعرف التعديل ويوقّع عليه؟"
+            "ar": "من يجب أن يعرف بالتعديل ويوقّع عليه؟"
           },
           "optionen": [
             {
@@ -857,12 +857,12 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Alle, die für das Heim stellen oder kontrollieren.",
                 "en": "Everyone who fills or checks for the home.",
-                "ar": "كل من يجهّز للدار أو يراجع."
+                "ar": "كل من يجهز العلب للدار أو يراجعها."
               },
               "erkl": {
                 "de": "Jeder von ihnen kann am nächsten Montag vor einem fehlenden Plan stehen.",
                 "en": "Any of them may face a missing plan next Monday.",
-                "ar": "أيّ منهم قد يجد خطة غائبة يوم الاثنين القادم."
+                "ar": "أي واحد منهم قد يجد نفسه يوم الاثنين القادم أمام خطة ناقصة."
               }
             },
             {
@@ -871,12 +871,12 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Nur wer an diesem Tag gestellt hat.",
                 "en": "Only whoever filled that day.",
-                "ar": "فقط من جهّز ذلك اليوم."
+                "ar": "من جهّز العلب في ذلك اليوم فقط."
               },
               "erkl": {
                 "de": "Die Lücke ist im Verfahren, nicht in einer Person.",
                 "en": "The gap is in the procedure, not in one person.",
-                "ar": "الثغرة في الإجراء لا في شخص."
+                "ar": "المشكلة في طريقة العمل، لا في شخص واحد."
               }
             },
             {
@@ -890,7 +890,7 @@ window.PCQmsChapters.ch06={
               "erkl": {
                 "de": "Sie arbeiten nicht nach der SOP der Apotheke.",
                 "en": "They do not work by the pharmacy's SOP.",
-                "ar": "هم لا يعملون بإجراء الصيدلية."
+                "ar": "هم لا يعملون حسب تعليمات الصيدلية."
               }
             }
           ]
@@ -899,7 +899,7 @@ window.PCQmsChapters.ch06={
       "lernpunkt": {
         "de": "Ein Fehler wird erst dann nützlich, wenn er dokumentiert und seine Ursache behoben ist.",
         "en": "An error only becomes useful once it is documented and its cause removed.",
-        "ar": "الخطأ لا يصير مفيداً إلا حين يُوثَّق ويُزال سببه."
+        "ar": "الخطأ لا يصبح مفيداً إلا إذا وثقناه وعالجنا سببه."
       },
       "vorfall": null
     }
@@ -922,12 +922,12 @@ window.PCQmsChapters.ch06={
       "text": {
         "de": "Ein Patient bekommt ein neues Antikoagulans per Bote, zum ersten Mal, ohne Beratung. Er nimmt es morgens und abends statt einmal täglich. Nach einer Woche blutet sein Zahnfleisch.",
         "en": "A patient receives a new anticoagulant by courier, for the first time, without counselling. He takes it morning and evening instead of once a day. After a week his gums bleed.",
-        "ar": "مريض يستلم مميّع دم جديداً عبر السائق، لأول مرة، دون استشارة. يتناوله صباحاً ومساءً بدل مرة يومياً. وبعد أسبوع تنزف لثته."
+        "ar": "مريض يستلم مع السائق دواءً جديداً لتمييع الدم، لأول مرة، دون أن ينصحه أحد. فيأخذه صباحاً ومساءً بدل مرة واحدة في اليوم. وبعد أسبوع تبدأ لثته بالنزيف."
       },
       "text_ok": {
         "de": "Ein Patient bekommt ein neues Antikoagulans per Bote. Vorher ruft ihn die Apotheke an und erklärt: einmal täglich. Er nimmt es richtig.",
         "en": "A patient receives a new anticoagulant by courier. Beforehand the pharmacy calls him and explains: once a day. He takes it correctly.",
-        "ar": "مريض يستلم مميّع دم جديداً عبر السائق. قبلها تتصل به الصيدلية وتشرح: مرة واحدة يومياً. فيتناوله صحيحاً."
+        "ar": "مريض يستلم مع السائق دواءً جديداً لتمييع الدم. وقبل التوصيل تتصل به الصيدلية وتشرح له: مرة واحدة في اليوم. فيأخذه بشكل صحيح."
       }
     },
     {
@@ -947,12 +947,12 @@ window.PCQmsChapters.ch06={
       "text": {
         "de": "Zwei Ärzte haben einem Bewohner je ein müde machendes Mittel verordnet. Niemand hat vor dem Stellen geprüft. Nachts stürzt er auf dem Weg ins Bad.",
         "en": "Two doctors each prescribed a resident a sedating medicine. Nobody checked before filling. At night he falls on his way to the bathroom.",
-        "ar": "طبيبان وصف كل منهما لمقيم دواءً مُنعِساً. لم يفحص أحد قبل التجهيز. وفي الليل يسقط في طريقه إلى الحمّام."
+        "ar": "طبيبان مختلفان وصف كل منهما لأحد المقيمين دواءً يسبب النعاس. ولم يراجع أحد الأدوية قبل التجهيز. وفي الليل يسقط المقيم وهو في طريقه إلى الحمام."
       },
       "text_ok": {
         "de": "Zwei Ärzte haben einem Bewohner je ein müde machendes Mittel verordnet. Bei der Prüfung vor dem Stellen fällt es auf; ein Arzt setzt eines ab.",
         "en": "Two doctors each prescribed a resident a sedating medicine. The check before filling catches it; one doctor stops one of them.",
-        "ar": "طبيبان وصف كل منهما لمقيم دواءً مُنعِساً. الفحص قبل التجهيز يكشف ذلك، ويوقف أحد الطبيبين أحدهما."
+        "ar": "طبيبان مختلفان وصف كل منهما لأحد المقيمين دواءً يسبب النعاس. المراجعة قبل التجهيز تكشف ذلك، فيوقف أحد الطبيبين دواءه."
       }
     }
   ]

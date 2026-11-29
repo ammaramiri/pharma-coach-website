@@ -4,13 +4,13 @@ window.PCQmsChapters.ch04={
   "titel": {
     "de": "Abgabe & Beratung",
     "en": "Dispensing & counselling",
-    "ar": "الصرف والاستشارة"
+    "ar": "صرف الأدوية وتقديم النصيحة"
   },
   "card": "assets/QMS/qms_card_ch04.webp",
   "einleitung": {
     "de": "Ein Jahr am Verkaufstisch. Hier trifft das Handbuch jeden Tag auf einen Menschen, der wartet.",
     "en": "A year at the counter. Here the handbook meets, every day, a person who is waiting.",
-    "ar": "سنة عند طاولة البيع. هنا يلتقي الكتيّب كل يوم بإنسان ينتظر."
+    "ar": "سنة كاملة عند الكاونتر. هنا يلتقي دليل الجودة كل يوم بإنسان ينتظر دواءه."
   },
   "ereignisse": [
     {
@@ -23,12 +23,12 @@ window.PCQmsChapters.ch04={
       "titel": {
         "de": "Die SOP bei Lieferengpässen",
         "en": "The SOP for supply shortages",
-        "ar": "إجراء انقطاع التوريد"
+        "ar": "تعليمات العمل عند انقطاع الأدوية"
       },
       "text": {
         "de": "Februar. Seit Wochen fehlen mehrere Blutdruckmittel. Jeder im Team löst es anders: mal Rücksprache mit dem Arzt, mal Austausch, mal „kommen Sie morgen wieder“. Du baust das Verfahren.",
         "en": "February. For weeks several blood-pressure medicines have been unavailable. Everyone on the team handles it differently: sometimes calling the doctor, sometimes substituting, sometimes \"come back tomorrow\". You build the procedure.",
-        "ar": "فبراير. منذ أسابيع تغيب عدة أدوية ضغط. كل واحد في الفريق يتصرّف بطريقته: مرة اتصال بالطبيب، ومرة استبدال، ومرة «تعال غداً». ستبني الإجراء."
+        "ar": "فبراير. منذ أسابيع عدة أدوية ضغط غير متوفرة. وكل واحد في الفريق يتصرف بطريقته: مرة يتصل بالطبيب، ومرة يصرف بديلاً، ومرة يقول للمريض «تعال غداً». سأكتب طريقة عمل واحدة للجميع."
       },
       "karten": [
         {
@@ -38,12 +38,12 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Verfügbarkeit prüfen und die Nichtverfügbarkeit dokumentieren.",
             "en": "Check availability and document that it is unavailable.",
-            "ar": "التحقق من التوفّر، وتوثيق عدم التوفّر."
+            "ar": "أتأكد هل الدواء متوفر، وأوثق أنه غير متوفر."
           },
           "erkl": {
             "de": "Ohne Nachweis ist ein Austausch später nicht zu begründen.",
             "en": "Without proof, a substitution cannot be justified later.",
-            "ar": "من دون إثبات لا يمكن تبرير الاستبدال لاحقاً."
+            "ar": "دون دليل على عدم التوفر، لا أستطيع لاحقاً أن أبرر صرف البديل."
           }
         },
         {
@@ -53,12 +53,12 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Austausch nur im rechtlich zulässigen Rahmen – sonst Rücksprache mit dem Arzt.",
             "en": "Substitute only within the legal limits – otherwise consult the doctor.",
-            "ar": "الاستبدال ضمن الحدود القانونية فقط، وإلا فالتواصل مع الطبيب."
+            "ar": "لا أصرف بديلاً إلا ضمن ما يسمح به القانون، وإلا أتصل بالطبيب."
           },
           "erkl": {
             "de": "Was erlaubt ist, entscheidet nicht die Eile.",
             "en": "What is allowed is not decided by haste.",
-            "ar": "العجلة لا تحدّد المسموح."
+            "ar": "الاستعجال لا يحدد ما هو مسموح."
           }
         },
         {
@@ -68,12 +68,12 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Änderung auf dem Rezept vermerken und abzeichnen; Rücksprachen mit Datum und Gesprächspartner.",
             "en": "Note the change on the prescription and initial it; consultations with date and person spoken to.",
-            "ar": "تسجيل التغيير على الوصفة والتوقيع بالأحرف الأولى، وتسجيل الاتصالات بالتاريخ واسم المتحدَّث إليه."
+            "ar": "أكتب التغيير على الوصفة وأوقّع بجانبه بالأحرف الأولى، وأسجل كل اتصال بالطبيب مع التاريخ واسم من تكلمت معه."
           },
           "erkl": {
             "de": "Das Rezept muss erklären, warum etwas anderes abgegeben wurde.",
             "en": "The prescription must explain why something else was dispensed.",
-            "ar": "الوصفة يجب أن تشرح لماذا صُرف شيء آخر."
+            "ar": "الوصفة نفسها يجب أن توضح لماذا صُرف دواء آخر."
           }
         },
         {
@@ -83,12 +83,12 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Den Patienten aktiv hinweisen: anderes Aussehen, gleicher Wirkstoff, nicht zusätzlich einnehmen.",
             "en": "Actively tell the patient: different look, same active ingredient, do not take it in addition.",
-            "ar": "تنبيه المريض بمبادرة منا: شكل مختلف، والمادة الفعالة نفسها، ولا يُؤخذ مع القديم."
+            "ar": "أنبّه المريض بنفسي: شكل العلبة مختلف، لكن المادة الفعالة نفسها، فلا يأخذ الدواءين معاً."
           },
           "erkl": {
             "de": "Eine neue Packungsfarbe ist für viele Patienten ein neues Medikament.",
             "en": "For many patients a new pack colour is a new medicine.",
-            "ar": "لون علبة جديد يعني لكثير من المرضى دواءً جديداً."
+            "ar": "كثير من المرضى يظنون أن لون العلبة الجديد يعني دواءً جديداً."
           }
         },
         {
@@ -98,12 +98,12 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Medikationsplan des Patienten anpassen oder Hinweis zum Anpassen geben.",
             "en": "Update the patient's medication plan or advise him to have it updated.",
-            "ar": "تعديل خطة دواء المريض، أو تنبيهه إلى تعديلها."
+            "ar": "أعدّل خطة أدوية المريض (Medikationsplan)، أو أطلب منه أن يعدلها."
           },
           "erkl": {
             "de": "Sonst steht im Plan ein Präparat, das er nicht mehr hat.",
             "en": "Otherwise the plan lists a product he no longer has.",
-            "ar": "وإلا بقي في الخطة دواء لم يعد معه."
+            "ar": "وإلا ستبقى في خطته علبة لم تعد معه."
           }
         },
         {
@@ -113,12 +113,12 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Abgabe durch pharmazeutisches Personal.",
             "en": "Dispensing by pharmaceutical staff.",
-            "ar": "الصرف على يد الطاقم الصيدلاني."
+            "ar": "الصرف يقوم به موظف صيدلاني فقط."
           },
           "erkl": {
             "de": "Der Austausch ist Teil der Abgabe – und die ist pharmazeutische Tätigkeit.",
             "en": "Substitution is part of dispensing – which is a pharmaceutical activity.",
-            "ar": "الاستبدال جزء من الصرف، والصرف عمل صيدلاني."
+            "ar": "صرف البديل جزء من صرف الدواء، وصرف الدواء عمل صيدلاني."
           }
         },
         {
@@ -128,12 +128,12 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Wirkstoff gleich reicht – Stärke und Darreichungsform frei anpassen.",
             "en": "Same active ingredient is enough – adjust strength and dosage form freely.",
-            "ar": "المادة الفعالة نفسها تكفي، والعيار والشكل الدوائي يُعدَّلان بحرية."
+            "ar": "يكفي أن تكون المادة الفعالة نفسها، أما التركيز وشكل الدواء فأغيرهما كما أشاء."
           },
           "erkl": {
             "de": "Falsch: Was zulässig ist, ist eng geregelt – nicht frei.",
             "en": "Wrong: what is permitted is tightly regulated – not free.",
-            "ar": "خطأ: المسموح منظَّم بدقة، لا مفتوح."
+            "ar": "خطأ: ما يُسمح بتغييره محدد بدقة في القانون، وليس متروكاً للاختيار."
           }
         },
         {
@@ -143,12 +143,12 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Den Patienten nicht auf das andere Aussehen hinweisen, um ihn nicht zu verunsichern.",
             "en": "Do not mention the different look, so as not to unsettle the patient.",
-            "ar": "عدم ذكر الشكل المختلف حتى لا يرتبك المريض."
+            "ar": "لا أخبر المريض أن شكل الدواء مختلف، حتى لا يقلق."
           },
           "erkl": {
             "de": "Falsch: Verunsichert wird er erst recht, wenn er zu Hause zwei verschiedene Packungen findet.",
             "en": "Wrong: he gets truly confused when he finds two different packs at home.",
-            "ar": "خطأ: الارتباك الحقيقي حين يجد في البيت علبتين مختلفتين."
+            "ar": "خطأ: سيقلق أكثر حين يجد في بيته علبتين مختلفتين."
           }
         },
         {
@@ -158,12 +158,12 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Die PKA entscheidet über den Austausch, weil sie die Lieferlage kennt.",
             "en": "The PKA decides on substitution because she knows the supply situation.",
-            "ar": "الـPKA يقرّر الاستبدال لأنه يعرف حالة التوريد."
+            "ar": "موظف PKA يقرر صرف البديل، لأنه يعرف ما المتوفر عند المورد."
           },
           "erkl": {
             "de": "Falsch: Informationen ja, Entscheidung nein.",
             "en": "Wrong: information yes, decision no.",
-            "ar": "خطأ: المعلومة نعم، والقرار لا."
+            "ar": "خطأ: يعطينا المعلومات نعم، لكن القرار ليس له."
           }
         },
         {
@@ -173,12 +173,12 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Lieferengpässe nehmen seit Jahren zu.",
             "en": "Supply shortages have been increasing for years.",
-            "ar": "انقطاعات التوريد تتزايد منذ سنوات."
+            "ar": "انقطاع الأدوية يزداد منذ سنوات."
           },
           "erkl": {
             "de": "Wahr, aber eine Feststellung, kein Schritt.",
             "en": "True, but an observation, not a step.",
-            "ar": "صحيح، لكنه ملاحظة لا خطوة."
+            "ar": "صحيح، لكنها ملاحظة وليست خطوة عمل."
           }
         },
         {
@@ -188,12 +188,12 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Der Großhandel ist meistens bis 18 Uhr erreichbar.",
             "en": "The wholesaler is usually reachable until 6 pm.",
-            "ar": "تاجر الجملة متاح غالباً حتى السادسة مساءً."
+            "ar": "تاجر الجملة يمكن الاتصال به عادة حتى الساعة 18:00."
           },
           "erkl": {
             "de": "Uhrzeiten gehören nicht in eine SOP.",
             "en": "Times do not belong in an SOP.",
-            "ar": "المواعيد لا مكان لها في إجراء."
+            "ar": "المواعيد لا مكان لها في التعليمات."
           }
         }
       ],
@@ -205,7 +205,7 @@ window.PCQmsChapters.ch04={
         "frage": {
           "de": "Wer gibt die SOP frei?",
           "en": "Who approves the SOP?",
-          "ar": "من يُفرج عن الإجراء؟"
+          "ar": "من يعتمد التعليمات؟"
         },
         "optionen": [
           {
@@ -214,12 +214,12 @@ window.PCQmsChapters.ch04={
             "text": {
               "de": "Die Apothekenleitung",
               "en": "The pharmacy manager",
-              "ar": "المدير"
+              "ar": "مدير الصيدلية"
             },
             "erkl": {
               "de": "Das QMS liegt in der Verantwortung der Leitung (§ 2a ApBetrO).",
               "en": "The QMS is the manager's responsibility (§ 2a ApBetrO).",
-              "ar": "نظام إدارة الجودة (QMS) مسؤولية المدير (المادة 2a)."
+              "ar": "نظام إدارة الجودة (QMS) مسؤولية مدير الصيدلية (§ 2a ApBetrO)."
             }
           },
           {
@@ -228,12 +228,12 @@ window.PCQmsChapters.ch04={
             "text": {
               "de": "Die PKA, die die Verfügbarkeit abfragt",
               "en": "The PKA who checks availability",
-              "ar": "الـPKA الذي يستعلم عن التوفّر"
+              "ar": "موظف PKA الذي يسأل عن توفر الأدوية"
             },
             "erkl": {
               "de": "Sie liefert Informationen, keine Freigabe.",
               "en": "She provides information, not approval.",
-              "ar": "هو يقدّم المعلومة، لا الإفراج."
+              "ar": "هو يعطي معلومات، لكنه لا يعتمد التعليمات."
             }
           },
           {
@@ -247,7 +247,7 @@ window.PCQmsChapters.ch04={
             "erkl": {
               "de": "Sie setzt Regeln für die Abrechnung, nicht das Verfahren der Apotheke.",
               "en": "It sets billing rules, not the pharmacy's procedure.",
-              "ar": "هي تضع قواعد الفوترة، لا إجراء الصيدلية."
+              "ar": "هي تضع قواعد المحاسبة، لا طريقة العمل في الصيدلية."
             }
           }
         ]
@@ -255,12 +255,12 @@ window.PCQmsChapters.ch04={
       "wer": {
         "de": "Alle, die verschreibungspflichtige Arzneimittel abgeben – mit Unterschrift",
         "en": "Everyone who dispenses prescription medicines – with signature",
-        "ar": "كل من يصرف أدوية بوصفة، مع التوقيع"
+        "ar": "كل من يصرف أدوية بوصفة طبية، مع توقيعه"
       },
       "lernpunkt": {
         "de": "Ein Engpass ist kein Notfall, wenn das Verfahren steht.",
         "en": "A shortage is no emergency once the procedure is in place.",
-        "ar": "الانقطاع ليس طارئاً إذا كان الإجراء قائماً."
+        "ar": "انقطاع الدواء ليس حالة طارئة، إذا كانت طريقة العمل واضحة."
       },
       "vorfall": "v04_01"
     },
@@ -274,12 +274,12 @@ window.PCQmsChapters.ch04={
       "titel": {
         "de": "„Das Rezept kommt morgen“",
         "en": "\"The prescription comes tomorrow\"",
-        "ar": "«الوصفة تأتي غداً»"
+        "ar": "«الوصفة ستصل غداً»"
       },
       "text": {
         "de": "April. Eine PTA gibt ein Antibiotikum ohne Rezept ab – die Kundin sagt, ihr Arzt schicke es morgen. Mit dem Arzt hat niemand gesprochen. Die SOP sagt dazu nichts.",
         "en": "April. A PTA dispenses an antibiotic without a prescription – the customer says her doctor will send it tomorrow. Nobody spoke to the doctor. The SOP says nothing about this.",
-        "ar": "أبريل. PTA تصرف مضاداً حيوياً بلا وصفة، لأن الزبونة قالت إن طبيبها سيرسلها غداً. لم يتحدث أحد مع الطبيب. والإجراء لا يقول شيئاً عن ذلك."
+        "ar": "أبريل. موظفة PTA تصرف مضاداً حيوياً دون وصفة، لأن الزبونة قالت إن طبيبها سيرسل الوصفة غداً. ولم يتكلم أحد مع الطبيب. والتعليمات لا تذكر هذه الحالة أبداً."
       },
       "fragen": [
         {
@@ -287,7 +287,7 @@ window.PCQmsChapters.ch04={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ما الذي يتغيّر في الكتيّب؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
           },
           "optionen": [
             {
@@ -296,12 +296,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "SOP Abgabe ergänzen: Ohne Rezept nur im dringenden Fall nach direkter Mitteilung des Arztes, dokumentiert, Rezept wird nachgereicht.",
                 "en": "Amend the dispensing SOP: without a prescription only in an urgent case after direct notice from the doctor, documented, prescription follows.",
-                "ar": "استكمال إجراء الصرف: بلا وصفة فقط في الحالة العاجلة، بعد إبلاغ مباشر من الطبيب، مع التوثيق، والوصفة تُرسل لاحقاً."
+                "ar": "أضيف إلى تعليمات الصرف: دون وصفة يجوز الصرف فقط في الحالة المستعجلة، وبعد أن يبلغنا الطبيب بنفسه، مع التوثيق، على أن تصل الوصفة لاحقاً."
               },
               "erkl": {
                 "de": "Die Ausnahme gibt es – aber sie beginnt beim Arzt, nicht beim Kunden.",
                 "en": "The exception exists – but it starts with the doctor, not the customer.",
-                "ar": "الاستثناء موجود، لكنه يبدأ عند الطبيب لا عند الزبون."
+                "ar": "الاستثناء موجود، لكنه يبدأ عند الطبيب، لا عند الزبون."
               }
             },
             {
@@ -310,12 +310,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Die Kundin anrufen und das Rezept nachfordern.",
                 "en": "Call the customer and request the prescription.",
-                "ar": "الاتصال بالزبونة وطلب الوصفة."
+                "ar": "أتصل بالزبونة وأطلب منها الوصفة."
               },
               "erkl": {
                 "de": "Der Fall wird vielleicht geheilt – der nächste ist schon unterwegs.",
                 "en": "This case may be repaired – the next one is already on its way.",
-                "ar": "هذه الحالة قد تُصلَح، والتالية في الطريق."
+                "ar": "ربما تُحل هذه الحالة، لكن الحالة التالية في الطريق."
               }
             },
             {
@@ -324,12 +324,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Bei Stammkunden Ausnahmen grundsätzlich erlauben.",
                 "en": "Allow exceptions for regular customers in principle.",
-                "ar": "السماح بالاستثناء للزبائن الدائمين من حيث المبدأ."
+                "ar": "أسمح بالاستثناء للزبائن الدائمين دائماً."
               },
               "erkl": {
                 "de": "Die Verschreibungspflicht kennt keine Stammkunden.",
                 "en": "The prescription requirement knows no regulars.",
-                "ar": "إلزامية الوصفة لا تعرف زبوناً دائماً."
+                "ar": "إلزامية الوصفة لا تفرق بين زبون دائم وزبون جديد."
               }
             }
           ]
@@ -339,7 +339,7 @@ window.PCQmsChapters.ch04={
           "frage": {
             "de": "Wer muss die Änderung kennen und unterschreiben?",
             "en": "Who must know and sign the change?",
-            "ar": "من يجب أن يعرف التعديل ويوقّع عليه؟"
+            "ar": "من يجب أن يعرف بالتعديل ويوقّع عليه؟"
           },
           "optionen": [
             {
@@ -348,12 +348,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Alle, die abgeben – auch Aushilfen und Notdienst.",
                 "en": "Everyone who dispenses – including temps and night duty.",
-                "ar": "كل من يصرف، بما في ذلك المؤقتون والمناوبة."
+                "ar": "كل من يصرف الأدوية، بمن فيهم الموظفون المؤقتون ومن يعمل في المناوبة."
               },
               "erkl": {
                 "de": "Der Druck an der Kasse trifft jeden.",
                 "en": "Pressure at the counter hits everyone.",
-                "ar": "الضغط عند الصندوق يصيب الجميع."
+                "ar": "ضغط الزبائن عند الكاونتر يقع على الجميع."
               }
             },
             {
@@ -362,12 +362,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Nur die PTA, die abgegeben hat.",
                 "en": "Only the PTA who dispensed.",
-                "ar": "الـPTA التي صرفت فقط."
+                "ar": "موظفة الـPTA التي صرفت الدواء فقط."
               },
               "erkl": {
                 "de": "Die Lücke ist im Handbuch, nicht in ihr.",
                 "en": "The gap is in the handbook, not in her.",
-                "ar": "الثغرة في الكتيّب لا فيها."
+                "ar": "المشكلة في دليل الجودة، لا فيها."
               }
             },
             {
@@ -381,7 +381,7 @@ window.PCQmsChapters.ch04={
               "erkl": {
                 "de": "Abgeben dürfen auch PTA – also müssen sie es wissen.",
                 "en": "PTAs may also dispense – so they must know.",
-                "ar": "الـPTA يصرفون أيضاً، فيجب أن يعرفوا."
+                "ar": "موظفو الـPTA يصرفون الأدوية أيضاً، فيجب أن يعرفوا."
               }
             }
           ]
@@ -390,7 +390,7 @@ window.PCQmsChapters.ch04={
       "lernpunkt": {
         "de": "Eine Ausnahme braucht eine Regel – sonst wird sie zur Gewohnheit.",
         "en": "An exception needs a rule – otherwise it becomes a habit.",
-        "ar": "الاستثناء يحتاج قاعدة، وإلا صار عادة."
+        "ar": "الاستثناء يحتاج إلى قاعدة، وإلا أصبح عادة."
       },
       "vorfall": null
     },
@@ -404,12 +404,12 @@ window.PCQmsChapters.ch04={
       "titel": {
         "de": "Die stummgeschalteten Warnungen",
         "en": "The muted warnings",
-        "ar": "التحذيرات المكتومة"
+        "ar": "التحذيرات التي أُطفئت"
       },
       "text": {
         "de": "Juni. Ein Kollege hat die Interaktionswarnungen in der Kassensoftware abgeschaltet – „zu viele Meldungen, die keiner liest“. Seitdem erscheint gar nichts mehr.",
         "en": "June. A colleague has switched off interaction warnings in the till software – \"too many messages nobody reads\". Since then nothing appears at all.",
-        "ar": "يونيو. زميل أطفأ تحذيرات التداخلات في برنامج الصندوق: «رسائل كثيرة لا يقرؤها أحد». ومنذ ذلك الحين لا يظهر شيء أبداً."
+        "ar": "يونيو. زميل أطفأ تحذيرات التداخلات الدوائية في برنامج الكاونتر، وقال: «رسائل كثيرة لا يقرؤها أحد». ومنذ ذلك اليوم لا يظهر أي تحذير أبداً."
       },
       "fragen": [
         {
@@ -417,7 +417,7 @@ window.PCQmsChapters.ch04={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ما الذي يتغيّر في الكتيّب؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
           },
           "optionen": [
             {
@@ -426,12 +426,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Warnstufen sinnvoll festlegen (schwerwiegende immer anzeigen) und in der SOP regeln, wie mit einer Warnung umgegangen und was dokumentiert wird.",
                 "en": "Set warning levels sensibly (always show severe ones) and regulate in the SOP how a warning is handled and what is documented.",
-                "ar": "تحديد مستويات التحذير بعقل (الخطيرة تظهر دائماً)، وتنظيم التعامل مع التحذير وما يُوثَّق في الإجراء."
+                "ar": "أضبط مستويات التحذير بشكل معقول (التداخلات الخطيرة تظهر دائماً)، وأكتب في التعليمات كيف نتعامل مع التحذير وماذا نوثق."
               },
               "erkl": {
                 "de": "Das Problem war echt: zu viele Warnungen. Die Lösung ist eine Regel, nicht Stille.",
                 "en": "The problem was real: too many warnings. The solution is a rule, not silence.",
-                "ar": "المشكلة حقيقية: تحذيرات كثيرة. والحل قاعدة، لا صمت."
+                "ar": "المشكلة كانت حقيقية: التحذيرات كثيرة جداً. لكن الحل قاعدة واضحة، لا إطفاء كل شيء."
               }
             },
             {
@@ -440,12 +440,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Alle Warnungen wieder einschalten.",
                 "en": "Switch all warnings back on.",
-                "ar": "إعادة تشغيل كل التحذيرات."
+                "ar": "أعيد تشغيل كل التحذيرات."
               },
               "erkl": {
                 "de": "Sicherer als nichts – in vier Wochen sind sie wieder aus.",
                 "en": "Safer than nothing – in four weeks they are off again.",
-                "ar": "أكثر أماناً من لا شيء، وبعد أربعة أسابيع ستُطفأ مجدداً."
+                "ar": "هذا أفضل من لا شيء، لكن بعد أربعة أسابيع سيطفئها أحد مرة أخرى."
               }
             },
             {
@@ -454,12 +454,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "So lassen – erfahrene Kollegen kennen die Interaktionen.",
                 "en": "Leave it – experienced colleagues know the interactions.",
-                "ar": "تركها كما هي، فالزملاء ذوو الخبرة يعرفون التداخلات."
+                "ar": "أتركها مطفأة، فالزملاء أصحاب الخبرة يعرفون التداخلات."
               },
               "erkl": {
                 "de": "Erfahrung sieht nicht in die Kundendatei.",
                 "en": "Experience does not look into the customer record.",
-                "ar": "الخبرة لا ترى سجل الزبون."
+                "ar": "الخبرة لا ترى ملف أدوية الزبون."
               }
             }
           ]
@@ -469,7 +469,7 @@ window.PCQmsChapters.ch04={
           "frage": {
             "de": "Wer muss handeln?",
             "en": "Who needs to act?",
-            "ar": "من يجب أن يتصرّف؟"
+            "ar": "من يجب أن يتصرف؟"
           },
           "optionen": [
             {
@@ -478,12 +478,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Die für die Software zuständige Person stellt ein; alle, die abgeben, werden zum Umgang mit Warnungen unterwiesen.",
                 "en": "The person responsible for the software sets it up; everyone who dispenses is instructed on handling warnings.",
-                "ar": "المسؤول عن البرنامج يضبط الإعدادات، وكل من يصرف يُعلَّم كيف يتعامل مع التحذيرات."
+                "ar": "الشخص المسؤول عن البرنامج يضبط الإعدادات، وكل من يصرف الأدوية يتدرب على التعامل مع التحذيرات."
               },
               "erkl": {
                 "de": "Einstellung und Umgang sind zwei Aufgaben für verschiedene Personen.",
                 "en": "Setting and handling are two tasks for different people.",
-                "ar": "الضبط والتعامل مهمتان لأشخاص مختلفين."
+                "ar": "ضبط البرنامج والتعامل مع التحذيرات عملان مختلفان لشخصين مختلفين."
               }
             },
             {
@@ -492,12 +492,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Nur der Kollege, der abgeschaltet hat.",
                 "en": "Only the colleague who switched them off.",
-                "ar": "فقط الزميل الذي أطفأها."
+                "ar": "الزميل الذي أطفأها فقط."
               },
               "erkl": {
                 "de": "Er hat ein echtes Problem gelöst – nur falsch.",
                 "en": "He solved a real problem – just wrongly.",
-                "ar": "هو حلّ مشكلة حقيقية، لكن بطريقة خاطئة."
+                "ar": "هو حاول أن يحل مشكلة حقيقية، لكن بطريقة خاطئة."
               }
             },
             {
@@ -506,12 +506,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Der Softwarehersteller.",
                 "en": "The software vendor.",
-                "ar": "شركة البرنامج."
+                "ar": "الشركة التي صنعت البرنامج."
               },
               "erkl": {
                 "de": "Er liefert die Funktion, nicht unseren Umgang damit.",
                 "en": "He supplies the feature, not how we use it.",
-                "ar": "هي تقدّم الوظيفة، لا طريقة تعاملنا معها."
+                "ar": "الشركة تقدم الخاصية، لكنها لا تحدد كيف نتعامل معها."
               }
             }
           ]
@@ -520,7 +520,7 @@ window.PCQmsChapters.ch04={
       "lernpunkt": {
         "de": "Zu viele Warnungen sind ein Problem. Keine Warnungen sind ein größeres.",
         "en": "Too many warnings are a problem. No warnings are a bigger one.",
-        "ar": "التحذيرات الكثيرة مشكلة، وغيابها مشكلة أكبر."
+        "ar": "التحذيرات الكثيرة مشكلة. أما غياب التحذيرات فمشكلة أكبر."
       },
       "vorfall": "v04_02"
     },
@@ -534,12 +534,12 @@ window.PCQmsChapters.ch04={
       "titel": {
         "de": "Ein neuer Rabattvertrag",
         "en": "A new discount contract",
-        "ar": "عقد خصم جديد"
+        "ar": "عقد تخفيض جديد"
       },
       "text": {
         "de": "September. Eine große Krankenkasse wechselt ihre Rabattverträge. Viele Dauerpatienten bekommen ab Oktober Präparate anderer Hersteller.",
         "en": "September. A large health insurer changes its discount contracts. From October many long-term patients will get products from other manufacturers.",
-        "ar": "سبتمبر. شركة تأمين كبيرة تغيّر عقود الخصم. ومن أكتوبر يستلم كثير من المرضى الدائمين أدوية من شركات أخرى."
+        "ar": "سبتمبر. شركة تأمين كبيرة تغير عقود التخفيض (Rabattverträge). ومن أكتوبر سيستلم كثير من المرضى الدائمين أدويتهم من شركات أخرى."
       },
       "fragen": [
         {
@@ -547,7 +547,7 @@ window.PCQmsChapters.ch04={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ما الذي يتغيّر في الكتيّب؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
           },
           "optionen": [
             {
@@ -556,12 +556,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Nichts. Rabattverträge gehören zum Alltag; die bestehende SOP zum Hinweis auf anderes Aussehen greift.",
                 "en": "Nothing. Discount contracts are routine; the existing SOP on pointing out a different look applies.",
-                "ar": "لا شيء. عقود الخصم عمل يومي، والإجراء القائم للتنبيه إلى اختلاف الشكل يكفي."
+                "ar": "لا شيء. عقود التخفيض جزء من العمل اليومي، والتعليمات الحالية عن تنبيه المريض إلى شكل العلبة المختلف تكفي."
               },
               "erkl": {
                 "de": "Ein Handbuch, das bei jeder Kassenentscheidung geändert wird, liest niemand.",
                 "en": "A handbook changed at every insurer decision is read by nobody.",
-                "ar": "كتيّب يُعدَّل عند كل قرار تأمين لا يقرؤه أحد."
+                "ar": "الدليل الذي يتغير مع كل قرار من شركة تأمين لا يقرؤه أحد."
               }
             },
             {
@@ -570,12 +570,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Für jede Krankenkasse eine eigene SOP schreiben.",
                 "en": "Write a separate SOP for each insurer.",
-                "ar": "كتابة إجراء خاص لكل شركة تأمين."
+                "ar": "أكتب تعليمات عمل خاصة لكل شركة تأمين."
               },
               "erkl": {
                 "de": "Das Verfahren ist für alle gleich; nur die Präparate wechseln.",
                 "en": "The procedure is the same for all; only the products change.",
-                "ar": "الإجراء واحد للجميع، والذي يتغيّر الأدوية فقط."
+                "ar": "طريقة العمل واحدة للجميع، والذي يتغير هو الأدوية فقط."
               }
             },
             {
@@ -584,12 +584,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Die Jahresbewertung vorziehen.",
                 "en": "Bring the annual review forward.",
-                "ar": "تقديم المراجعة السنوية."
+                "ar": "أقدّم موعد المراجعة السنوية."
               },
               "erkl": {
                 "de": "Kein Anlass: Am System ändert sich nichts.",
                 "en": "No reason: nothing in the system changes.",
-                "ar": "لا سبب: لا شيء يتغيّر في النظام."
+                "ar": "لا داعي لذلك: لا شيء يتغير في النظام."
               }
             }
           ]
@@ -608,12 +608,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Eine kurze Information: Im Oktober werden viele Patienten nach der neuen Packung fragen.",
                 "en": "A short notice: in October many patients will ask about the new pack.",
-                "ar": "إعلام قصير: في أكتوبر سيسأل كثير من المرضى عن العلبة الجديدة."
+                "ar": "إبلاغاً قصيراً: في أكتوبر سيسأل كثير من المرضى عن العلبة الجديدة."
               },
               "erkl": {
                 "de": "Vorbereitet sein, ohne Unterschrift.",
                 "en": "Be prepared, without a signature.",
-                "ar": "الاستعداد، دون توقيع."
+                "ar": "أن يكون الفريق مستعداً، دون توقيع."
               }
             },
             {
@@ -622,12 +622,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Eine Unterweisung aller mit Unterschrift.",
                 "en": "A signed instruction for everyone.",
-                "ar": "تعليم الجميع مع التوقيع."
+                "ar": "تدريب الجميع مع توقيعهم."
               },
               "erkl": {
                 "de": "Die Regel kennen alle schon.",
                 "en": "Everyone already knows the rule.",
-                "ar": "الجميع يعرف القاعدة أصلاً."
+                "ar": "الجميع يعرفون القاعدة من قبل."
               }
             },
             {
@@ -641,7 +641,7 @@ window.PCQmsChapters.ch04={
               "erkl": {
                 "de": "Dann trifft die Fragewelle im Oktober ein unvorbereitetes Team.",
                 "en": "Then the October wave of questions hits an unprepared team.",
-                "ar": "حينها تصيب موجة الأسئلة في أكتوبر فريقاً غير مستعد."
+                "ar": "وعندها ستأتي أسئلة المرضى الكثيرة في أكتوبر، والفريق غير مستعد."
               }
             }
           ]
@@ -650,7 +650,7 @@ window.PCQmsChapters.ch04={
       "lernpunkt": {
         "de": "Alltag gehört nicht ins Handbuch – aber das Team sollte ihn kommen sehen.",
         "en": "Routine does not belong in the handbook – but the team should see it coming.",
-        "ar": "العمل اليومي لا مكان له في الكتيّب، لكن على الفريق أن يراه قادماً."
+        "ar": "العمل اليومي لا مكان له في دليل الجودة، لكن الفريق يجب أن يعرف ما سيأتي."
       },
       "vorfall": null
     },
@@ -669,7 +669,7 @@ window.PCQmsChapters.ch04={
       "text": {
         "de": "November. Ein Kunde kauft seit Wochen jede Woche mehrere Packungen abschwellendes Nasenspray. Jedes Mal hat ihn jemand anderes bedient; aufgefallen ist es erst jetzt beim Gespräch im Team.",
         "en": "November. For weeks a customer has bought several packs of decongestant nasal spray every week. Each time someone else served him; it was only noticed now during a team chat.",
-        "ar": "نوفمبر. زبون يشتري منذ أسابيع عدة علب من بخاخ الأنف المزيل للاحتقان كل أسبوع. وكل مرة خدمه شخص مختلف، ولم يُلاحَظ الأمر إلا الآن في حديث بين الفريق."
+        "ar": "نوفمبر. زبون يشتري منذ أسابيع عدة علب من بخاخ الأنف المزيل للاحتقان كل أسبوع. وكل مرة خدمه موظف مختلف، ولم ينتبه أحد إلا الآن، حين تكلم الفريق مع بعضه."
       },
       "fragen": [
         {
@@ -677,7 +677,7 @@ window.PCQmsChapters.ch04={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ما الذي يتغيّر في الكتيّب؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
           },
           "optionen": [
             {
@@ -686,12 +686,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "SOP zum Verdacht auf Fehlgebrauch ergänzen: Beobachtung im Team teilen und notieren, den Kunden ansprechen und beraten, bei begründetem Verdacht die Abgabe verweigern.",
                 "en": "Amend the SOP on suspected misuse: share and note the observation in the team, speak to and counsel the customer, refuse dispensing if suspicion is justified.",
-                "ar": "استكمال الإجراء الخاص باشتباه سوء الاستعمال: مشاركة الملاحظة في الفريق وتسجيلها، ومحادثة الزبون واستشارته، ورفض الصرف عند الاشتباه المبرَّر."
+                "ar": "أضيف إلى التعليمات طريقة التصرف عند الشك في سوء الاستعمال: من يلاحظ شيئاً يخبر الفريق ويسجله، ونتكلم مع الزبون وننصحه، وإذا كان الشك له أسباب واضحة نرفض بيعه."
               },
               "erkl": {
                 "de": "Das Muster war nur für das Team sichtbar, nicht für den Einzelnen. Die SOP muss das Team verbinden.",
                 "en": "The pattern was only visible to the team, not to individuals. The SOP must connect the team.",
-                "ar": "النمط لم يكن مرئياً إلا للفريق مجتمعاً لا للفرد. والإجراء يجب أن يربط الفريق."
+                "ar": "لا يمكن ملاحظة هذا التكرار إلا إذا جمع الفريق ما رآه كل واحد. والتعليمات يجب أن تجمع الفريق."
               }
             },
             {
@@ -700,12 +700,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Ihm beim nächsten Mal nichts verkaufen.",
                 "en": "Don't sell to him next time.",
-                "ar": "عدم البيع له في المرة القادمة."
+                "ar": "لا أبيعه شيئاً في المرة القادمة."
               },
               "erkl": {
                 "de": "Ohne Gespräch bleibt er ohne Hilfe – und geht zur nächsten Apotheke.",
                 "en": "Without a conversation he gets no help – and goes to the next pharmacy.",
-                "ar": "من دون حديث يبقى بلا مساعدة، ويذهب إلى صيدلية أخرى."
+                "ar": "دون حديث معه يبقى دون مساعدة، ويذهب إلى صيدلية أخرى."
               }
             },
             {
@@ -714,12 +714,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Weiter verkaufen – es ist ja rezeptfrei.",
                 "en": "Keep selling – it's over the counter.",
-                "ar": "الاستمرار في البيع، فهو بلا وصفة."
+                "ar": "أستمر في البيع، فالبخاخ لا يحتاج إلى وصفة."
               },
               "erkl": {
                 "de": "Rezeptfrei heißt nicht pflichtfrei.",
                 "en": "Over the counter does not mean free of duty.",
-                "ar": "بلا وصفة لا يعني بلا مسؤولية."
+                "ar": "الدواء الذي لا يحتاج وصفة لا يعني أننا غير مسؤولين."
               }
             }
           ]
@@ -729,7 +729,7 @@ window.PCQmsChapters.ch04={
           "frage": {
             "de": "Wer muss die Änderung kennen und unterschreiben?",
             "en": "Who must know and sign the change?",
-            "ar": "من يجب أن يعرف التعديل ويوقّع عليه؟"
+            "ar": "من يجب أن يعرف بالتعديل ويوقّع عليه؟"
           },
           "optionen": [
             {
@@ -738,12 +738,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Alle, die am Verkaufstisch stehen.",
                 "en": "Everyone who works at the counter.",
-                "ar": "كل من يقف عند طاولة البيع."
+                "ar": "كل من يعمل عند الكاونتر."
               },
               "erkl": {
                 "de": "Das Muster entsteht genau dadurch, dass jeder nur einen Teil sieht.",
                 "en": "The pattern arises precisely because each sees only a part.",
-                "ar": "النمط ينشأ بالضبط لأن كل واحد يرى جزءاً فقط."
+                "ar": "المشكلة لم تُلاحظ أصلاً لأن كل واحد رأى جزءاً منها فقط."
               }
             },
             {
@@ -757,7 +757,7 @@ window.PCQmsChapters.ch04={
               "erkl": {
                 "de": "Den Kunden haben auch PTA bedient.",
                 "en": "PTAs also served the customer.",
-                "ar": "الـPTA خدموا الزبون أيضاً."
+                "ar": "موظفو الـPTA خدموا هذا الزبون أيضاً."
               }
             },
             {
@@ -771,7 +771,7 @@ window.PCQmsChapters.ch04={
               "erkl": {
                 "de": "Der Letzte sieht das Muster am wenigsten.",
                 "en": "The last one sees the pattern least.",
-                "ar": "الأخير أقل من يرى النمط."
+                "ar": "آخر من خدمه هو أقل من يرى الصورة الكاملة."
               }
             }
           ]
@@ -780,7 +780,7 @@ window.PCQmsChapters.ch04={
       "lernpunkt": {
         "de": "Manche Muster sieht nur ein Team, das miteinander redet.",
         "en": "Some patterns are only seen by a team that talks to each other.",
-        "ar": "بعض الأنماط لا يراها إلا فريق يتحدث أعضاؤه معاً."
+        "ar": "بعض المشكلات لا يراها إلا فريق يتكلم أفراده مع بعضهم."
       },
       "vorfall": null
     }
@@ -798,17 +798,17 @@ window.PCQmsChapters.ch04={
       "titel": {
         "de": "März: zwei Packungen, ein Wirkstoff",
         "en": "March: two packs, one active ingredient",
-        "ar": "مارس: علبتان ومادة واحدة"
+        "ar": "مارس: علبتان ومادة فعالة واحدة"
       },
       "text": {
         "de": "Ein Patient bekommt wegen eines Engpasses sein Blutdruckmittel von einem anderen Hersteller – ohne Hinweis. Zu Hause nimmt er die alte und die neue Packung. Nach drei Tagen wird ihm beim Aufstehen schwarz vor Augen.",
         "en": "Because of a shortage, a patient gets his blood-pressure medicine from another manufacturer – without being told. At home he takes the old and the new pack. After three days he blacks out when standing up.",
-        "ar": "بسبب انقطاع يستلم مريض دواء الضغط من شركة أخرى، دون أي تنبيه. في البيت يتناول العلبة القديمة والجديدة معاً. وبعد ثلاثة أيام يسودّ بصره عند الوقوف."
+        "ar": "بسبب انقطاع الدواء يستلم مريض دواء الضغط من شركة أخرى، دون أن ينبهه أحد. في البيت يأخذ من العلبة القديمة ومن الجديدة معاً. وبعد ثلاثة أيام يشعر بدوخة شديدة كلما وقف."
       },
       "text_ok": {
         "de": "Ein Patient bekommt wegen eines Engpasses ein anderes Präparat. Die PTA zeigt ihm beide Packungen: gleicher Wirkstoff, nur eine davon. Er legt die alte zur Seite.",
         "en": "Because of a shortage a patient gets a different product. The PTA shows him both packs: same active ingredient, only one of them. He puts the old one aside.",
-        "ar": "بسبب انقطاع يستلم مريض دواءً آخر. الـPTA تريه العلبتين: المادة نفسها، وواحدة فقط منهما. فيضع القديمة جانباً."
+        "ar": "بسبب انقطاع الدواء يستلم مريض دواءً من شركة أخرى. موظفة الـPTA تريه العلبتين وتقول: المادة نفسها، فخذ من علبة واحدة فقط. فيضع العلبة القديمة جانباً."
       }
     },
     {
@@ -822,17 +822,17 @@ window.PCQmsChapters.ch04={
       "titel": {
         "de": "August: Muskelschmerzen",
         "en": "August: muscle pain",
-        "ar": "أغسطس: آلام العضلات"
+        "ar": "أغسطس: آلام في العضلات"
       },
       "text": {
         "de": "Ein Patient, der ein Statin nimmt, bekommt ein Antibiotikum, das mit dem Statin schwer wechselwirkt. Keine Warnung erscheint. Eine Woche später hat er starke Muskelschmerzen und muss ins Krankenhaus.",
         "en": "A patient taking a statin gets an antibiotic that interacts severely with it. No warning appears. A week later he has severe muscle pain and must go to hospital.",
-        "ar": "مريض يتناول دواءً من مجموعة الستاتين يستلم مضاداً حيوياً يتداخل معه تداخلاً خطيراً. لا يظهر أي تحذير. وبعد أسبوع تصيبه آلام عضلية شديدة، ويُنقل إلى المستشفى."
+        "ar": "مريض يأخذ دواءً للكوليسترول من نوع Statin، ويستلم مضاداً حيوياً يتداخل معه تداخلاً خطيراً. ولا يظهر أي تحذير. وبعد أسبوع تصيبه آلام شديدة في العضلات، ويُنقل إلى المستشفى."
       },
       "text_ok": {
         "de": "Beim Scannen des Antibiotikums erscheint die Warnung: schwerwiegende Wechselwirkung mit dem Statin. Nach Rücksprache verordnet der Arzt ein anderes Antibiotikum.",
         "en": "On scanning the antibiotic the warning appears: severe interaction with the statin. After consultation the doctor prescribes a different antibiotic.",
-        "ar": "عند مسح المضاد الحيوي يظهر التحذير: تداخل خطير مع الستاتين. وبعد التواصل يصف الطبيب مضاداً حيوياً آخر."
+        "ar": "عند مسح المضاد الحيوي يظهر التحذير: تداخل خطير مع الـStatin. وبعد الاتصال بالطبيب يكتب مضاداً حيوياً آخر."
       }
     }
   ]

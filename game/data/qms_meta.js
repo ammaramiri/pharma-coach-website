@@ -21,7 +21,7 @@ window.PCQmsMeta={
       "titel": {
         "de": "System & Verantwortung",
         "en": "System & responsibility",
-        "ar": "النظام والمسؤوليات"
+        "ar": "النظام وتوزيع المسؤوليات"
       },
       "card": "assets/QMS/qms_card_ch01.webp"
     },
@@ -29,7 +29,7 @@ window.PCQmsMeta={
       "titel": {
         "de": "Beschaffung & Lagerung",
         "en": "Procurement & storage",
-        "ar": "الشراء والتخزين"
+        "ar": "شراء الأدوية وتخزينها"
       },
       "card": "assets/QMS/qms_card_ch02.webp"
     },
@@ -45,7 +45,7 @@ window.PCQmsMeta={
       "titel": {
         "de": "Abgabe & Beratung",
         "en": "Dispensing & counselling",
-        "ar": "الصرف والاستشارة"
+        "ar": "صرف الأدوية وتقديم النصيحة"
       },
       "card": "assets/QMS/qms_card_ch04.webp"
     },
@@ -61,7 +61,7 @@ window.PCQmsMeta={
       "titel": {
         "de": "Botendienst, Heimversorgung & Stellen",
         "en": "Delivery, care homes & pill preparation",
-        "ar": "التوصيل ودور المسنين وتجهيز الجرعات"
+        "ar": "التوصيل، ودور المسنين، وتجهيز علب الأدوية"
       },
       "card": "assets/QMS/qms_card_ch06.webp"
     },
@@ -69,7 +69,7 @@ window.PCQmsMeta={
       "titel": {
         "de": "Arzneimittelrisiken, Fehler & Beschwerden",
         "en": "Medicine risks, errors & complaints",
-        "ar": "مخاطر الأدوية والأخطاء والشكاوى"
+        "ar": "مخاطر الأدوية، والأخطاء، والشكاوى"
       },
       "card": "assets/QMS/qms_card_ch07.webp"
     },
@@ -77,7 +77,7 @@ window.PCQmsMeta={
       "titel": {
         "de": "Hygiene & Arbeitsschutz",
         "en": "Hygiene & occupational safety",
-        "ar": "النظافة والسلامة المهنية"
+        "ar": "النظافة وسلامة العاملين"
       },
       "card": "assets/QMS/qms_card_ch08.webp"
     }
@@ -87,7 +87,7 @@ window.PCQmsMeta={
       "name": {
         "de": "Apothekenleitung",
         "en": "Pharmacy manager",
-        "ar": "المدير"
+        "ar": "مدير الصيدلية"
       },
       "img": "assets/QMS/qms_rolle_leitung.webp"
     },
@@ -138,7 +138,7 @@ window.PCQmsMeta={
       "text": {
         "de": "Ein Jahr, acht Bereiche. Jeden Monat passiert etwas in deiner Apotheke. Du entscheidest, was sich im Qualitätshandbuch ändern muss – und wer es wissen muss. Im Dezember prüft das Jahr dein Handbuch.",
         "en": "One year, eight areas. Every month something happens in your pharmacy. You decide what must change in the quality handbook – and who needs to know. In December the year tests your handbook.",
-        "ar": "أنت مسؤول كتيّب الجودة في صيدليتك لمدة سنة كاملة. الكتيّب هو مجموعة الإجراءات المكتوبة التي تقول: كيف نعمل هنا، ومن يفعل ماذا. السنة ثمانية مجالات، وفي كل شهر يقع حدث في مجال منها. مهمتك في كل حدث أن تقرّر أمرين: ما الذي يجب أن يتغيّر في الكتيّب، ومن يجب أن يعرف بالتغيير أو يوقّع عليه. وفي ديسمبر تأتي المراجعة السنوية فتختبر الواقعُ ما كتبته."
+        "ar": "أنا المسؤول عن دليل الجودة في صيدليتي لمدة سنة كاملة. دليل الجودة هو مجموعة التعليمات المكتوبة التي تقول: كيف نعمل هنا، ومن يقوم بكل عمل. السنة مقسمة إلى ثمانية مجالات، وفي كل شهر يحدث شيء في أحدها. وفي كل حدث أقرر أمرين: ماذا يجب أن يتغير في دليل الجودة، ومن يجب أن يعرف بهذا التغيير أو يوقّع عليه. وفي ديسمبر تأتي المراجعة السنوية، فتُظهر هل نجح ما كتبته في الواقع."
       }
     },
     {
@@ -146,7 +146,7 @@ window.PCQmsMeta={
       "text": {
         "de": "Zwei Arten von Aufgaben: Bei einem Ereignis triffst du zwei Entscheidungen. Beim Bauen stellst du eine SOP aus Karten zusammen – aber Vorsicht: Nicht jede Karte gehört hinein. Eine Sofortmaßnahme ist gut, ändert aber noch kein System.",
         "en": "Two kinds of tasks: in an event you make two decisions. In a build you assemble an SOP from cards – but careful: not every card belongs in it. An immediate action is good, but it does not yet change the system.",
-        "ar": "ستلتقي بثلاثة أنواع من المهام. الحدث: تقرأ الموقف ثم تجيب عن سؤالين، وتظهر لك النتيجة والشرح بعد السؤالين معاً. والبناء: تركّب إجراءً مكتوباً من بطاقات، تختار منها ما ينتمي إليه وترتّبها، وانتبه فبين البطاقات فخاخ وحشو لا مكان لها. وتوزيع المسؤوليات: تحدّد من يجوز له أداء مهمة ومن لا يجوز. وتذكّر القاعدة التي تقوم عليها المرحلة كلها: الإجراء الفوري الصحيح يحلّ مشكلة اليوم، لكنه لا يغيّر النظام، والتغيير لا يكون إلا في الكتيّب."
+        "ar": "في المرحلة ثلاثة أنواع من المهام. الحدث: أقرأ ما حدث، ثم أجيب عن سؤالين، وبعدهما تظهر النتيجة والشرح. والبناء: أكتب تعليمات عمل من بطاقات، أختار منها ما يجب أن يكون فيها وأرتبه. وانتبه: بين البطاقات فخاخ، وجمل لا فائدة منها. وتوزيع المسؤوليات: أحدد من يجوز له القيام بكل مهمة، ومن لا يجوز له. والقاعدة الأساسية في المرحلة كلها: الإجراء السريع الصحيح يحل مشكلة اليوم، لكنه لا يغير النظام. والنظام لا يتغير إلا بتغيير دليل الجودة."
       }
     }
   ],
@@ -155,7 +155,7 @@ window.PCQmsMeta={
     "text": {
       "de": "Dezember. Zeit für die Jahresbewertung. Drei Situationen aus dem Jahr zeigen, ob dein Handbuch hält.",
       "en": "December. Time for the annual review. Three situations from the year show whether your handbook holds.",
-      "ar": "ديسمبر، وموعد المراجعة السنوية. ثلاثة مواقف وقعت خلال السنة تُظهر لك هل صمد كتيّبك: ما أحسنت كتابته منع المشكلة، وما أهملته وقع فعلاً."
+      "ar": "ديسمبر، وحان وقت المراجعة السنوية. ثلاثة مواقف حدثت خلال السنة تُظهر هل نجح دليل الجودة الذي كتبته: ما كتبته جيداً منع المشكلة، وما أهملته حدث فعلاً."
     }
   },
   "result": {
@@ -163,7 +163,7 @@ window.PCQmsMeta={
     "text": {
       "de": "Das Jahr ist vorbei, das Handbuch steht wieder im Regal. Ein QMS endet nie – es beginnt jedes Jahr neu.",
       "en": "The year is over, the handbook is back on the shelf. A QMS never ends – it starts again every year.",
-      "ar": "انتهت السنة وعاد الكتيّب إلى الرف. هذه نتيجتك في كل مجال، ومعها الدروس التي فاتتك. ونظام إدارة الجودة (QMS) لا ينتهي أبداً: كل سنة يبدأ من جديد."
+      "ar": "انتهت السنة، وعاد دليل الجودة إلى الرف. هذه نتيجتي في كل مجال، ومعها الدروس التي فاتتني. ونظام إدارة الجودة (QMS) لا ينتهي أبداً: كل سنة يبدأ من جديد."
     }
   },
   "bewertung": {

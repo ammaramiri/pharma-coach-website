@@ -10,7 +10,7 @@ window.PCQmsChapters.ch05={
   "einleitung": {
     "de": "Ein Jahr, in dem die Apotheke misst, berät und impft. Wer eine Dienstleistung anbietet, muss sie jedes Mal gleich gut erbringen.",
     "en": "A year in which the pharmacy measures, advises and vaccinates. Whoever offers a service must deliver it equally well every time.",
-    "ar": "سنة تقيس فيها الصيدلية وتستشير وتطعّم. من يقدّم خدمة يجب أن يقدّمها بالجودة نفسها كل مرة."
+    "ar": "سنة تقيس فيها الصيدلية ضغط الدم، وتقدم النصيحة، وتعطي اللقاحات. ومن يقدم خدمة يجب أن يقدمها بالجودة نفسها في كل مرة."
   },
   "ereignisse": [
     {
@@ -23,12 +23,12 @@ window.PCQmsChapters.ch05={
       "titel": {
         "de": "Die SOP zur Blutdruck-Dienstleistung",
         "en": "The blood-pressure service SOP",
-        "ar": "إجراء خدمة قياس الضغط"
+        "ar": "تعليمات العمل لخدمة قياس الضغط"
       },
       "text": {
         "de": "Januar. Die Apotheke bietet ab Februar die standardisierte Risikoerfassung bei hohem Blutdruck an. Jeder misst bisher, wie er es gelernt hat. Du baust das Verfahren.",
         "en": "January. From February the pharmacy offers the standardised risk assessment for high blood pressure. So far everyone measures the way they learned it. You build the procedure.",
-        "ar": "يناير. من فبراير تقدّم الصيدلية خدمة تقييم خطر ارتفاع الضغط المعيارية. حتى الآن يقيس كل واحد كما تعلّم. ستبني الإجراء."
+        "ar": "يناير. من فبراير ستقدم الصيدلية خدمة تقييم خطر ارتفاع الضغط حسب البروتوكول الرسمي (pDL). وحتى الآن، كل واحد يقيس الضغط بالطريقة التي تعلمها. سأكتب طريقة عمل واحدة."
       },
       "karten": [
         {
@@ -38,12 +38,12 @@ window.PCQmsChapters.ch05={
           "text": {
             "de": "Validiertes Oberarm-Messgerät mit gültiger messtechnischer Kontrolle verwenden.",
             "en": "Use a validated upper-arm device with a valid metrological check.",
-            "ar": "استعمال جهاز عضدي معتمَد، فحصه المترولوجي ساري المفعول."
+            "ar": "نستعمل جهاز قياس على الذراع، معتمداً، وفحص دقته الرسمي (messtechnische Kontrolle) ما زال سارياً."
           },
           "erkl": {
             "de": "Ein ungenaues Gerät macht jede weitere Sorgfalt wertlos.",
             "en": "An inaccurate device makes all further care worthless.",
-            "ar": "جهاز غير دقيق يجعل كل عناية بعده بلا قيمة."
+            "ar": "الجهاز غير الدقيق يجعل كل اهتمام بعده بلا فائدة."
           }
         },
         {
@@ -53,12 +53,12 @@ window.PCQmsChapters.ch05={
           "text": {
             "de": "Vor der Messung fünf Minuten Ruhe im Sitzen; Arm auf Herzhöhe, passende Manschette.",
             "en": "Five minutes' rest sitting before measuring; arm at heart level, correct cuff size.",
-            "ar": "خمس دقائق راحة جلوساً قبل القياس، والذراع بمستوى القلب، والكُم بالمقاس المناسب."
+            "ar": "قبل القياس يجلس المريض خمس دقائق ليرتاح، وتكون ذراعه بمستوى القلب، وكُمّ الجهاز بالمقاس المناسب."
           },
           "erkl": {
             "de": "Wer direkt nach dem Treppensteigen misst, misst die Treppe.",
             "en": "Measuring straight after the stairs measures the stairs.",
-            "ar": "من يقيس بعد صعود الدرج مباشرة يقيس الدرج."
+            "ar": "من يقيس الضغط مباشرة بعد صعود الدرج، فهو يقيس تأثير الدرج لا الضغط الحقيقي."
           }
         },
         {
@@ -68,12 +68,12 @@ window.PCQmsChapters.ch05={
           "text": {
             "de": "Mehrere Messungen im Abstand; Auswertung nach festem Schema.",
             "en": "Several measurements at intervals; evaluation by a fixed scheme.",
-            "ar": "عدة قياسات بفاصل زمني، والتقييم بحسب مخطط ثابت."
+            "ar": "نقيس عدة مرات مع فاصل بين كل قياس، ونقيّم النتيجة حسب جدول ثابت."
           },
           "erkl": {
             "de": "Ein Einzelwert ist eine Momentaufnahme, kein Befund.",
             "en": "A single value is a snapshot, not a finding.",
-            "ar": "القيمة الواحدة لقطة لحظية لا نتيجة."
+            "ar": "القياس الواحد صورة للحظة واحدة، وليس نتيجة يُعتمد عليها."
           }
         },
         {
@@ -83,12 +83,12 @@ window.PCQmsChapters.ch05={
           "text": {
             "de": "Ergebnis einordnen, schriftlich mitgeben; bei auffälligen Werten Arztbesuch empfehlen.",
             "en": "Classify the result, give it in writing; recommend a doctor's visit for abnormal values.",
-            "ar": "تصنيف النتيجة وتسليمها مكتوبة، والتوصية بزيارة الطبيب عند القيم غير الطبيعية."
+            "ar": "نشرح النتيجة للمريض ونعطيه إياها مكتوبة، وإذا كانت القيم غير طبيعية ننصحه بزيارة الطبيب."
           },
           "erkl": {
             "de": "Die Apotheke erfasst das Risiko – die Diagnose stellt der Arzt.",
             "en": "The pharmacy assesses the risk – the doctor makes the diagnosis.",
-            "ar": "الصيدلية تقيّم الخطر، والتشخيص للطبيب."
+            "ar": "الصيدلية تقيّم الخطر فقط، أما التشخيص فللطبيب."
           }
         },
         {
@@ -98,12 +98,12 @@ window.PCQmsChapters.ch05={
           "text": {
             "de": "Nur Personal mit nachgewiesener Schulung führt die Dienstleistung durch.",
             "en": "Only staff with documented training perform the service.",
-            "ar": "لا يقدّم الخدمة إلا من لديه تدريب موثَّق."
+            "ar": "لا يقدم هذه الخدمة إلا موظف عنده شهادة تدريب عليها."
           },
           "erkl": {
             "de": "Die Qualifikation ist Teil der Dienstleistung, nicht eine Formalität.",
             "en": "Qualification is part of the service, not a formality.",
-            "ar": "التأهيل جزء من الخدمة لا شكليّة."
+            "ar": "التدريب جزء من الخدمة نفسها، وليس مجرد إجراء شكلي."
           }
         },
         {
@@ -113,12 +113,12 @@ window.PCQmsChapters.ch05={
           "text": {
             "de": "Dokumentieren: Werte, Datum, durchführende Person.",
             "en": "Document: values, date, person performing it.",
-            "ar": "التوثيق: القيم، والتاريخ، ومن قدّم الخدمة."
+            "ar": "التوثيق: القيم، والتاريخ، واسم من قام بالقياس."
           },
           "erkl": {
             "de": "Ohne Dokumentation keine Nachvollziehbarkeit – und keine Abrechnung.",
             "en": "Without documentation no traceability – and no billing.",
-            "ar": "من دون توثيق لا تتبّع، ولا فوترة."
+            "ar": "دون توثيق لا يمكن التحقق مما حدث، ولا يمكن طلب ثمن الخدمة من شركة التأمين."
           }
         },
         {
@@ -133,7 +133,7 @@ window.PCQmsChapters.ch05={
           "erkl": {
             "de": "Falsch: Das Schema gilt unabhängig vom ersten Wert.",
             "en": "Wrong: the scheme applies regardless of the first value.",
-            "ar": "خطأ: المخطط يسري مهما كانت القيمة الأولى."
+            "ar": "خطأ: الجدول ينطبق دائماً، مهما كانت القيمة الأولى."
           }
         },
         {
@@ -143,12 +143,12 @@ window.PCQmsChapters.ch05={
           "text": {
             "de": "Bei hohen Werten empfehlen, die eigene Blutdrucktablette höher zu dosieren.",
             "en": "For high values, recommend raising the dose of one's own blood-pressure tablet.",
-            "ar": "عند القيم المرتفعة: التوصية برفع جرعة دواء الضغط."
+            "ar": "إذا كانت القيم مرتفعة، أنصح المريض أن يزيد جرعة دواء الضغط."
           },
           "erkl": {
             "de": "Falsch: Dosisänderungen sind Sache des Arztes.",
             "en": "Wrong: dose changes are the doctor's matter.",
-            "ar": "خطأ: تعديل الجرعة شأن الطبيب."
+            "ar": "خطأ: تغيير الجرعة قرار الطبيب."
           }
         },
         {
@@ -158,12 +158,12 @@ window.PCQmsChapters.ch05={
           "text": {
             "de": "Ein Handgelenkgerät ist genauso geeignet.",
             "en": "A wrist device is just as suitable.",
-            "ar": "جهاز المعصم مناسب بالقدر نفسه."
+            "ar": "جهاز القياس على المعصم مناسب بالقدر نفسه."
           },
           "erkl": {
             "de": "Falsch: Für die standardisierte Dienstleistung ist ein validiertes Oberarmgerät vorgesehen.",
             "en": "Wrong: the standardised service requires a validated upper-arm device.",
-            "ar": "خطأ: الخدمة المعيارية تشترط جهازاً عضدياً معتمَداً."
+            "ar": "خطأ: الخدمة الرسمية تشترط جهاز قياس على الذراع، معتمداً."
           }
         },
         {
@@ -173,12 +173,12 @@ window.PCQmsChapters.ch05={
           "text": {
             "de": "Die Dienstleistung wird im Schaufenster beworben.",
             "en": "The service is advertised in the shop window.",
-            "ar": "يُعلَن عن الخدمة في واجهة الصيدلية."
+            "ar": "نعلن عن الخدمة في واجهة الصيدلية."
           },
           "erkl": {
             "de": "Werbung, kein Qualitätsschritt.",
             "en": "Advertising, not a quality step.",
-            "ar": "إعلان، لا خطوة جودة."
+            "ar": "هذا إعلان، وليس خطوة لضمان الجودة."
           }
         },
         {
@@ -188,12 +188,12 @@ window.PCQmsChapters.ch05={
           "text": {
             "de": "Die Kunden schätzen diesen Service sehr.",
             "en": "Customers greatly appreciate this service.",
-            "ar": "الزبائن يقدّرون هذه الخدمة كثيراً."
+            "ar": "الزبائن يحبون هذه الخدمة كثيراً."
           },
           "erkl": {
             "de": "Schön zu hören – regelt aber nichts.",
             "en": "Nice to hear – but regulates nothing.",
-            "ar": "جميل أن يُقال، لكنه لا ينظّم شيئاً."
+            "ar": "جميل أن نسمع ذلك، لكنه لا ينظم شيئاً."
           }
         }
       ],
@@ -205,7 +205,7 @@ window.PCQmsChapters.ch05={
         "frage": {
           "de": "Wer gibt die SOP frei?",
           "en": "Who approves the SOP?",
-          "ar": "من يُفرج عن الإجراء؟"
+          "ar": "من يعتمد التعليمات؟"
         },
         "optionen": [
           {
@@ -214,12 +214,12 @@ window.PCQmsChapters.ch05={
             "text": {
               "de": "Die Apothekenleitung",
               "en": "The pharmacy manager",
-              "ar": "المدير"
+              "ar": "مدير الصيدلية"
             },
             "erkl": {
               "de": "Das QMS liegt in der Verantwortung der Leitung (§ 2a ApBetrO).",
               "en": "The QMS is the manager's responsibility (§ 2a ApBetrO).",
-              "ar": "نظام إدارة الجودة (QMS) مسؤولية المدير (المادة 2a)."
+              "ar": "نظام إدارة الجودة (QMS) مسؤولية مدير الصيدلية (§ 2a ApBetrO)."
             }
           },
           {
@@ -228,12 +228,12 @@ window.PCQmsChapters.ch05={
             "text": {
               "de": "Die PTA, die am meisten misst",
               "en": "The PTA who measures most",
-              "ar": "الـPTA الأكثر قياساً"
+              "ar": "موظفة الـPTA التي تقيس الضغط أكثر من غيرها"
             },
             "erkl": {
               "de": "Erfahrung macht sie zur besten Mitautorin – nicht zur Freigebenden.",
               "en": "Experience makes her the best co-author – not the approver.",
-              "ar": "الخبرة تجعلها أفضل مشاركة في الكتابة، لا صاحبة الإفراج."
+              "ar": "خبرتها تجعلها أفضل من يساعد في كتابة التعليمات، لكنها لا تعتمدها."
             }
           },
           {
@@ -242,12 +242,12 @@ window.PCQmsChapters.ch05={
             "text": {
               "de": "Der Hersteller des Messgeräts",
               "en": "The device manufacturer",
-              "ar": "الشركة المصنّعة للجهاز"
+              "ar": "الشركة التي صنعت جهاز القياس"
             },
             "erkl": {
               "de": "Er beschreibt sein Gerät, nicht die Dienstleistung der Apotheke.",
               "en": "He describes his device, not the pharmacy's service.",
-              "ar": "هي تصف جهازها، لا خدمة الصيدلية."
+              "ar": "الشركة تشرح كيف يعمل جهازها، لا كيف تقدم الصيدلية خدمتها."
             }
           }
         ]
@@ -255,12 +255,12 @@ window.PCQmsChapters.ch05={
       "wer": {
         "de": "Alle, die die Blutdruck-Dienstleistung durchführen – mit Unterschrift",
         "en": "Everyone who performs the blood-pressure service – with signature",
-        "ar": "كل من يقدّم خدمة قياس الضغط، مع التوقيع"
+        "ar": "كل من يقدم خدمة قياس الضغط، مع توقيعه"
       },
       "lernpunkt": {
         "de": "Eine Dienstleistung ist erst dann eine, wenn jeder sie gleich erbringt.",
         "en": "A service only becomes one when everyone delivers it the same way.",
-        "ar": "الخدمة لا تكون خدمة إلا حين يقدّمها الجميع بالطريقة نفسها."
+        "ar": "الخدمة لا تكون خدمة حقيقية إلا إذا قدمها الجميع بالطريقة نفسها."
       },
       "vorfall": "v05_01"
     },
@@ -279,7 +279,7 @@ window.PCQmsChapters.ch05={
       "text": {
         "de": "März. Nach einer Blutzuckermessung liegt die gebrauchte Lanzette offen auf dem Tisch. Am Messplatz gibt es weder Abwurfbehälter noch Händedesinfektion.",
         "en": "March. After a blood-glucose test the used lancet lies open on the table. At the testing station there is neither a sharps container nor hand disinfectant.",
-        "ar": "مارس. بعد قياس السكر تبقى إبرة الوخز المستعملة مكشوفة على الطاولة. وفي مكان القياس لا حاوية للأدوات الحادّة ولا مطهّر يدين."
+        "ar": "مارس. بعد قياس السكر في الدم بقيت إبرة الوخز المستعملة مكشوفة على الطاولة. وفي مكان القياس لا يوجد صندوق للأدوات الحادة، ولا مطهر لليدين."
       },
       "fragen": [
         {
@@ -287,7 +287,7 @@ window.PCQmsChapters.ch05={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ما الذي يتغيّر في الكتيّب؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
           },
           "optionen": [
             {
@@ -296,12 +296,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "SOP zu den Blutuntersuchungen ergänzen: Abwurfbehälter und Desinfektion fest am Messplatz, Entsorgung, Vorgehen nach Nadelstich.",
                 "en": "Amend the blood-test SOP: sharps container and disinfection permanently at the station, disposal, procedure after a needlestick.",
-                "ar": "استكمال إجراء فحوص الدم: حاوية الأدوات الحادّة والمطهّر ثابتان في مكان القياس، والتخلص منها، وما يُفعل بعد وخز الإبرة."
+                "ar": "أضيف إلى تعليمات فحوص الدم: صندوق الأدوات الحادة والمطهر موجودان دائماً في مكان القياس، وطريقة التخلص من الإبر، وماذا نفعل إذا وخزت الإبرة أحداً."
               },
               "erkl": {
                 "de": "Der Messplatz selbst war unsicher – nicht nur der eine Moment.",
                 "en": "The station itself was unsafe – not just that one moment.",
-                "ar": "مكان القياس نفسه لم يكن آمناً، لا تلك اللحظة فقط."
+                "ar": "المشكلة لم تكن في تلك اللحظة فقط، بل في مكان القياس نفسه."
               }
             },
             {
@@ -310,12 +310,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Die Lanzette vorsichtig wegwerfen.",
                 "en": "Carefully throw the lancet away.",
-                "ar": "رمي الإبرة بحذر."
+                "ar": "أرمي الإبرة بحذر."
               },
               "erkl": {
                 "de": "Diese Gefahr ist weg, die nächste Lanzette liegt morgen wieder da.",
                 "en": "This hazard is gone, the next lancet lies there again tomorrow.",
-                "ar": "هذا الخطر زال، والإبرة التالية ستكون هناك غداً."
+                "ar": "هذا الخطر انتهى، لكن غداً ستكون هناك إبرة أخرى على الطاولة."
               }
             },
             {
@@ -324,12 +324,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Keine Blutzuckermessungen mehr anbieten.",
                 "en": "Stop offering blood-glucose tests.",
-                "ar": "إيقاف قياس السكر."
+                "ar": "نتوقف عن قياس السكر."
               },
               "erkl": {
                 "de": "Die Gefahr lässt sich regeln – Verzicht ist keine Qualitätsmaßnahme.",
                 "en": "The hazard can be managed – giving up is not a quality measure.",
-                "ar": "الخطر يمكن تنظيمه، والتخلي ليس إجراء جودة."
+                "ar": "يمكن تنظيم هذا الخطر، أما إلغاء الخدمة فليس حلاً لتحسين الجودة."
               }
             }
           ]
@@ -339,7 +339,7 @@ window.PCQmsChapters.ch05={
           "frage": {
             "de": "Wer muss die Änderung kennen und unterschreiben?",
             "en": "Who must know and sign the change?",
-            "ar": "من يجب أن يعرف التعديل ويوقّع عليه؟"
+            "ar": "من يجب أن يعرف بالتعديل ويوقّع عليه؟"
           },
           "optionen": [
             {
@@ -348,12 +348,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Alle, die am Messplatz messen – und die Reinigungskraft wird über die Entsorgung informiert.",
                 "en": "Everyone who tests at the station – and the cleaner is informed about disposal.",
-                "ar": "كل من يقيس في مكان القياس، مع إعلام عاملة التنظيف بطريقة التخلص."
+                "ar": "كل من يقيس في مكان القياس، ونُخبر عاملة التنظيف بطريقة التخلص من الإبر."
               },
               "erkl": {
                 "de": "Wer misst, muss die Regel kennen; wer den Müll leert, muss wissen, was darin sein kann.",
                 "en": "Whoever tests must know the rule; whoever empties the bin must know what can be in it.",
-                "ar": "من يقيس يجب أن يعرف القاعدة، ومن يفرغ القمامة يجب أن يعرف ما قد يكون فيها."
+                "ar": "من يقيس يجب أن يعرف القاعدة، ومن يفرغ سلة القمامة يجب أن يعرف ماذا قد يكون فيها."
               }
             },
             {
@@ -362,12 +362,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Nur wer heute gemessen hat.",
                 "en": "Only whoever tested today.",
-                "ar": "فقط من قاس اليوم."
+                "ar": "من قاس اليوم فقط."
               },
               "erkl": {
                 "de": "Morgen misst jemand anderes.",
                 "en": "Tomorrow someone else tests.",
-                "ar": "غداً يقيس غيره."
+                "ar": "غداً سيقيس شخص آخر."
               }
             },
             {
@@ -376,12 +376,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Die Kunden, per Aushang.",
                 "en": "The customers, by a notice.",
-                "ar": "الزبائن، بإعلان معلّق."
+                "ar": "الزبائن، بورقة معلقة."
               },
               "erkl": {
                 "de": "Die Sicherheit am Messplatz ist Aufgabe des Personals.",
                 "en": "Safety at the station is the staff's job.",
-                "ar": "الأمان في مكان القياس مهمة الطاقم."
+                "ar": "الأمان في مكان القياس مسؤولية الموظفين، لا الزبائن."
               }
             }
           ]
@@ -390,7 +390,7 @@ window.PCQmsChapters.ch05={
       "lernpunkt": {
         "de": "Ein sicherer Arbeitsplatz ist einer, an dem das Richtige griffbereit liegt.",
         "en": "A safe workplace is one where the right thing is within reach.",
-        "ar": "مكان العمل الآمن هو الذي يكون فيه الصحيح في متناول اليد."
+        "ar": "مكان العمل الآمن هو الذي تجد فيه كل ما تحتاجه في متناول يدك."
       },
       "vorfall": null
     },
@@ -409,7 +409,7 @@ window.PCQmsChapters.ch05={
       "text": {
         "de": "Mai. Beim Aufräumen fällt auf: Die messtechnische Kontrolle des Blutdruckgeräts ist seit drei Monaten überfällig. Es wurde weiter gemessen. Eine Geräteliste mit Fristen gibt es nicht.",
         "en": "May. While tidying someone notices: the blood-pressure device's metrological check has been overdue for three months. Measurements continued. There is no device list with deadlines.",
-        "ar": "مايو. عند الترتيب يُلاحَظ: الفحص المترولوجي لجهاز الضغط متأخر ثلاثة أشهر، والقياس استمر. ولا قائمة أجهزة بمواعيد فحصها."
+        "ar": "مايو. أثناء الترتيب ننتبه إلى أن موعد فحص دقة جهاز الضغط قد فات منذ ثلاثة أشهر، ومع ذلك استمر القياس به. ولا توجد قائمة بالأجهزة ومواعيد فحصها."
       },
       "fragen": [
         {
@@ -417,7 +417,7 @@ window.PCQmsChapters.ch05={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ما الذي يتغيّر في الكتيّب؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
           },
           "optionen": [
             {
@@ -426,12 +426,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Gerät bis zur Kontrolle sperren; eine Geräteliste mit Prüffristen und Zuständigem ins Handbuch aufnehmen.",
                 "en": "Lock the device until checked; add a device list with test deadlines and a responsible person to the handbook.",
-                "ar": "إيقاف الجهاز حتى فحصه، وإضافة قائمة أجهزة بمواعيد الفحص والمسؤول إلى الكتيّب."
+                "ar": "نوقف استعمال الجهاز حتى يُفحص، ونضيف إلى دليل الجودة قائمة بالأجهزة، ومواعيد فحصها، والشخص المسؤول عنها."
               },
               "erkl": {
                 "de": "Die Frist ist nicht vergessen worden – sie war nirgends aufgeschrieben.",
                 "en": "The deadline was not forgotten – it was never written down anywhere.",
-                "ar": "الموعد لم يُنسَ، بل لم يُكتب في أي مكان أصلاً."
+                "ar": "الموعد لم يُنسَ، بل لم يكن مكتوباً في أي مكان أصلاً."
               }
             },
             {
@@ -440,12 +440,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Die Kontrolle beauftragen.",
                 "en": "Book the check.",
-                "ar": "طلب الفحص."
+                "ar": "أطلب فحص الجهاز."
               },
               "erkl": {
                 "de": "Dieses Gerät ist bald wieder in Ordnung – das nächste Fristende kommt unbemerkt.",
                 "en": "This device will soon be fine again – the next deadline passes unnoticed.",
-                "ar": "هذا الجهاز سيُصلَح قريباً، وموعد الفحص التالي سيمرّ دون أن يلاحظه أحد."
+                "ar": "هذا الجهاز سيصبح جاهزاً قريباً، لكن الموعد القادم سيمر أيضاً دون أن ينتبه أحد."
               }
             },
             {
@@ -454,12 +454,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Weiter messen – die Werte wirkten ja plausibel.",
                 "en": "Keep measuring – the values seemed plausible.",
-                "ar": "الاستمرار في القياس، فالقيم بدت معقولة."
+                "ar": "نستمر في القياس، فالقيم كانت تبدو معقولة."
               },
               "erkl": {
                 "de": "Plausibel ist kein Ersatz für geprüft.",
                 "en": "Plausible is no substitute for checked.",
-                "ar": "«معقول» لا يغني عن «مفحوص»."
+                "ar": "القيمة التي تبدو معقولة لا تعني أن الجهاز مفحوص."
               }
             }
           ]
@@ -478,12 +478,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Die für die Geräteliste zuständige Person – das Team erfährt nur, dass das Gerät gesperrt ist.",
                 "en": "The person responsible for the device list – the team only learns that the device is locked.",
-                "ar": "المسؤول عن قائمة الأجهزة، والفريق يُعلَم فقط بأن الجهاز موقوف."
+                "ar": "الشخص المسؤول عن قائمة الأجهزة. أما الفريق فيكفي أن يعرف أن الجهاز موقوف."
               },
               "erkl": {
                 "de": "Die Frist trägt eine Person. Alle anderen müssen nur wissen: heute nicht messen.",
                 "en": "One person owns the deadline. Everyone else only needs to know: no measuring today.",
-                "ar": "الموعد يحمله شخص واحد، والبقية يكفي أن يعرفوا: لا قياس اليوم."
+                "ar": "مواعيد الفحص مسؤولية شخص واحد. والباقون يكفيهم أن يعرفوا: لا نقيس اليوم."
               }
             },
             {
@@ -492,12 +492,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Unterweisung aller zur Geräteliste.",
                 "en": "Instruction for everyone on the device list.",
-                "ar": "تعليم الجميع على قائمة الأجهزة."
+                "ar": "تدريب الجميع على قائمة الأجهزة."
               },
               "erkl": {
                 "de": "Die Liste pflegt eine Person, nicht das Team.",
                 "en": "One person maintains the list, not the team.",
-                "ar": "القائمة يديرها شخص واحد لا الفريق."
+                "ar": "القائمة يديرها شخص واحد، لا الفريق كله."
               }
             },
             {
@@ -506,12 +506,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Niemand – die Kontrolle ist ja beauftragt.",
                 "en": "Nobody – the check has been booked.",
-                "ar": "لا أحد، فالفحص طُلب."
+                "ar": "لا أحد، فقد طلبنا الفحص."
               },
               "erkl": {
                 "de": "Bis dahin misst sonst jemand mit dem gesperrten Gerät.",
                 "en": "Until then someone would measure with the locked device.",
-                "ar": "حتى ذلك الحين قد يقيس أحدهم بالجهاز الموقوف."
+                "ar": "وإلى أن يُفحص، قد يقيس أحد بالجهاز الموقوف."
               }
             }
           ]
@@ -520,7 +520,7 @@ window.PCQmsChapters.ch05={
       "lernpunkt": {
         "de": "Was keinen Termin im Handbuch hat, hat keinen Termin.",
         "en": "What has no date in the handbook has no date.",
-        "ar": "ما لا موعد له في الكتيّب لا موعد له."
+        "ar": "ما ليس له موعد مكتوب في دليل الجودة، لن يتذكره أحد."
       },
       "vorfall": null
     },
@@ -534,12 +534,12 @@ window.PCQmsChapters.ch05={
       "titel": {
         "de": "Die neue Kollegin will impfen",
         "en": "The new colleague wants to vaccinate",
-        "ar": "الزميلة الجديدة تريد التطعيم"
+        "ar": "الزميلة الجديدة تريد أن تعطي اللقاحات"
       },
       "text": {
         "de": "September. Die Grippeimpfsaison beginnt. Eine neue Apothekerin ist hochmotiviert und möchte sofort impfen – die vorgeschriebene ärztliche Schulung hat sie aber noch nicht.",
         "en": "September. The flu vaccination season begins. A new pharmacist is highly motivated and wants to vaccinate right away – but she has not yet done the required medical training.",
-        "ar": "سبتمبر. يبدأ موسم تطعيم الإنفلونزا. صيدلانية جديدة متحمسة وتريد التطعيم فوراً، لكنها لم تتلقَّ بعد التدريب الطبي المطلوب."
+        "ar": "سبتمبر. يبدأ موسم لقاح الإنفلونزا. صيدلانية جديدة متحمسة جداً، وتريد أن تبدأ التطعيم فوراً، لكنها لم تحصل بعد على التدريب الطبي الإلزامي."
       },
       "fragen": [
         {
@@ -547,7 +547,7 @@ window.PCQmsChapters.ch05={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ما الذي يتغيّر في الكتيّب؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
           },
           "optionen": [
             {
@@ -556,12 +556,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Nichts. Die SOP verlangt die Schulung. Sie impft erst danach; bis dahin plant der Dienstplan immer eine geschulte Person für Impftermine.",
                 "en": "Nothing. The SOP requires the training. She vaccinates only afterwards; until then the rota always schedules a trained person for vaccination slots.",
-                "ar": "لا شيء. الإجراء يشترط التدريب، فلا تطعّم إلا بعده. وحتى ذلك الحين يضع جدول الدوام شخصاً مدرَّباً لمواعيد التطعيم دائماً."
+                "ar": "لا شيء. التعليمات تشترط التدريب، فلا تعطي اللقاح إلا بعده. وإلى ذلك الحين، يضع جدول الدوام في كل موعد تطعيم شخصاً مدرباً."
               },
               "erkl": {
                 "de": "Die Regel ist richtig. Es geht nur darum, sie einzuhalten, ohne die Saison zu gefährden.",
                 "en": "The rule is right. It is only about keeping it without risking the season.",
-                "ar": "القاعدة صحيحة، والمطلوب الالتزام بها دون الإضرار بالموسم."
+                "ar": "القاعدة صحيحة. المطلوب فقط أن نلتزم بها دون أن نخسر موسم التطعيم."
               }
             },
             {
@@ -570,12 +570,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Sie darf unter Aufsicht einer geschulten Kollegin impfen.",
                 "en": "She may vaccinate under supervision of a trained colleague.",
-                "ar": "يجوز لها التطعيم تحت إشراف زميلة مدرَّبة."
+                "ar": "يجوز لها أن تعطي اللقاح تحت إشراف زميلة مدربة."
               },
               "erkl": {
                 "de": "Die Schulung ist persönliche Voraussetzung – Aufsicht ersetzt sie nicht.",
                 "en": "The training is a personal prerequisite – supervision does not replace it.",
-                "ar": "التدريب شرط شخصي، والإشراف لا يغني عنه."
+                "ar": "التدريب شرط شخصي لكل من يعطي اللقاح، والإشراف لا يعوّض عنه."
               }
             },
             {
@@ -584,12 +584,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Die SOP lockern, damit mehr Personen impfen können.",
                 "en": "Loosen the SOP so more people can vaccinate.",
-                "ar": "تخفيف الإجراء ليتمكن عدد أكبر من التطعيم."
+                "ar": "أخفف التعليمات حتى يستطيع عدد أكبر من الموظفين إعطاء اللقاح."
               },
               "erkl": {
                 "de": "Die Voraussetzung steht im Gesetz, nicht nur in der SOP.",
                 "en": "The prerequisite is in the law, not only in the SOP.",
-                "ar": "الشرط في القانون، لا في الإجراء فقط."
+                "ar": "شرط التدريب موجود في القانون، لا في التعليمات فقط."
               }
             }
           ]
@@ -599,7 +599,7 @@ window.PCQmsChapters.ch05={
           "frage": {
             "de": "Wer muss handeln?",
             "en": "Who needs to act?",
-            "ar": "من يجب أن يتصرّف؟"
+            "ar": "من يجب أن يتصرف؟"
           },
           "optionen": [
             {
@@ -608,12 +608,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Die neue Kollegin (Schulung buchen) und wer den Dienstplan macht.",
                 "en": "The new colleague (book the training) and whoever makes the rota.",
-                "ar": "الزميلة الجديدة (حجز التدريب)، ومن يضع جدول الدوام."
+                "ar": "الزميلة الجديدة (تحجز مكاناً في التدريب)، ومن يضع جدول الدوام."
               },
               "erkl": {
                 "de": "Zwei Personen, zwei Aufgaben – das ganze Team betrifft es nicht.",
                 "en": "Two people, two tasks – it does not concern the whole team.",
-                "ar": "شخصان ومهمتان، ولا يخصّ الفريق كله."
+                "ar": "شخصان ومهمتان، ولا علاقة لبقية الفريق بالأمر."
               }
             },
             {
@@ -622,12 +622,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Das ganze Team, mit Unterschrift.",
                 "en": "The whole team, with signature.",
-                "ar": "كل الفريق، مع التوقيع."
+                "ar": "الفريق كله، مع التوقيع."
               },
               "erkl": {
                 "de": "Für die anderen ändert sich nichts.",
                 "en": "Nothing changes for the others.",
-                "ar": "لا يتغيّر شيء بالنسبة للآخرين."
+                "ar": "لا شيء يتغير بالنسبة للآخرين."
               }
             },
             {
@@ -636,12 +636,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Niemand – sie weiß ja Bescheid.",
                 "en": "Nobody – she knows anyway.",
-                "ar": "لا أحد، فهي تعرف."
+                "ar": "لا أحد، فهي تعرف الموضوع."
               },
               "erkl": {
                 "de": "Wissen bucht keine Schulung und plant keinen Dienst.",
                 "en": "Knowing does not book training or plan a shift.",
-                "ar": "المعرفة لا تحجز تدريباً ولا تخطط دواماً."
+                "ar": "المعرفة وحدها لا تحجز تدريباً، ولا ترتب جدول الدوام."
               }
             }
           ]
@@ -650,7 +650,7 @@ window.PCQmsChapters.ch05={
       "lernpunkt": {
         "de": "Motivation ersetzt keine Qualifikation.",
         "en": "Motivation does not replace qualification.",
-        "ar": "الحماس لا يغني عن التأهيل."
+        "ar": "الحماس لا يغني عن التدريب."
       },
       "vorfall": null
     },
@@ -664,12 +664,12 @@ window.PCQmsChapters.ch05={
       "titel": {
         "de": "Der abgelaufene Pen",
         "en": "The expired pen",
-        "ar": "القلم المنتهي"
+        "ar": "قلم الأدرينالين المنتهي"
       },
       "text": {
         "de": "November. Nach einer Impfung wird einer Patientin schwindelig; es geht ihr schnell wieder gut. Beim Griff zum Notfallset zeigt sich: Der Adrenalin-Pen ist seit zwei Monaten abgelaufen.",
         "en": "November. After a vaccination a patient feels dizzy; she quickly recovers. Reaching for the emergency kit shows: the adrenaline pen expired two months ago.",
-        "ar": "نوفمبر. بعد التطعيم تشعر مريضة بالدوار، ثم تتحسن سريعاً. وعند فتح حقيبة الطوارئ يتبيّن أن قلم الأدرينالين منتهي الصلاحية منذ شهرين."
+        "ar": "نوفمبر. بعد اللقاح شعرت مريضة بدوخة، ثم تحسنت بسرعة. لكن عندما فتحنا حقيبة الطوارئ تبين أن قلم الأدرينالين انتهت صلاحيته منذ شهرين."
       },
       "fragen": [
         {
@@ -677,7 +677,7 @@ window.PCQmsChapters.ch05={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ما الذي يتغيّر في الكتيّب؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
           },
           "optionen": [
             {
@@ -686,12 +686,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Pen sofort ersetzen; SOP Impfen ergänzen: Notfallset monatlich nach Checkliste prüfen, mit Zuständigem und Nachweis.",
                 "en": "Replace the pen at once; amend the vaccination SOP: check the emergency kit monthly against a checklist, with an owner and a record.",
-                "ar": "استبدال القلم فوراً، واستكمال إجراء التطعيم: فحص حقيبة الطوارئ شهرياً بقائمة تحقق، مع مسؤول وإثبات."
+                "ar": "نستبدل القلم فوراً، ونضيف إلى تعليمات التطعيم: تُفحص حقيبة الطوارئ كل شهر حسب قائمة تحقق، مع شخص مسؤول وتوثيق."
               },
               "erkl": {
                 "de": "Das Set war vorhanden – aber niemand war für seinen Zustand verantwortlich.",
                 "en": "The kit existed – but nobody was responsible for its condition.",
-                "ar": "الحقيبة موجودة، لكن أحداً لم يكن مسؤولاً عن حالتها."
+                "ar": "الحقيبة كانت موجودة، لكن لم يكن أحد مسؤولاً عن التأكد من صلاحيتها."
               }
             },
             {
@@ -700,12 +700,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Einen neuen Pen bestellen.",
                 "en": "Order a new pen.",
-                "ar": "طلب قلم جديد."
+                "ar": "أطلب قلماً جديداً."
               },
               "erkl": {
                 "de": "Heute ist das Set vollständig – in einem Jahr läuft der nächste Pen ab.",
                 "en": "Today the kit is complete – in a year the next pen expires.",
-                "ar": "اليوم الحقيبة كاملة، وبعد سنة ينتهي القلم التالي."
+                "ar": "اليوم صارت الحقيبة كاملة، لكن بعد سنة ستنتهي صلاحية القلم الجديد أيضاً."
               }
             },
             {
@@ -714,12 +714,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Nichts – es ist ja gut gegangen.",
                 "en": "Nothing – it turned out fine.",
-                "ar": "لا شيء، فقد مرّ الأمر بسلام."
+                "ar": "لا شيء، فقد مر الأمر بسلام."
               },
               "erkl": {
                 "de": "Gut gegangen ist Glück, kein Verfahren.",
                 "en": "Turning out fine is luck, not a procedure.",
-                "ar": "مرور الأمر بسلام حظ، لا إجراء."
+                "ar": "مرور الأمر بسلام كان حظاً، لا طريقة عمل."
               }
             }
           ]
@@ -729,7 +729,7 @@ window.PCQmsChapters.ch05={
           "frage": {
             "de": "Wer muss die Änderung kennen und unterschreiben?",
             "en": "Who must know and sign the change?",
-            "ar": "من يجب أن يعرف التعديل ويوقّع عليه؟"
+            "ar": "من يجب أن يعرف بالتعديل ويوقّع عليه؟"
           },
           "optionen": [
             {
@@ -738,12 +738,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Alle, die impfen – und die für das Notfallset zuständige Person.",
                 "en": "Everyone who vaccinates – and the person responsible for the emergency kit.",
-                "ar": "كل من يطعّم، والمسؤول عن حقيبة الطوارئ."
+                "ar": "كل من يعطي اللقاحات، والشخص المسؤول عن حقيبة الطوارئ."
               },
               "erkl": {
                 "de": "Im Notfall greifen alle Impfenden zum Set; geprüft wird es von einer Person.",
                 "en": "In an emergency all vaccinators reach for the kit; one person checks it.",
-                "ar": "في الطوارئ يمدّ كل من يطعّم يده إلى الحقيبة، ويفحصها شخص واحد."
+                "ar": "في الحالة الطارئة قد يحتاج أي شخص يعطي اللقاح إلى الحقيبة، أما فحصها فمسؤولية شخص واحد."
               }
             },
             {
@@ -752,12 +752,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Nur wer an diesem Tag geimpft hat.",
                 "en": "Only whoever vaccinated that day.",
-                "ar": "فقط من طعّم ذلك اليوم."
+                "ar": "من أعطى اللقاح في ذلك اليوم فقط."
               },
               "erkl": {
                 "de": "Das Set gehört allen Impfenden.",
                 "en": "The kit belongs to all vaccinators.",
-                "ar": "الحقيبة لكل من يطعّم."
+                "ar": "الحقيبة يستعملها كل من يعطي اللقاحات."
               }
             },
             {
@@ -766,12 +766,12 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Die PKA, weil sie bestellt.",
                 "en": "The PKA, because she orders.",
-                "ar": "الـPKA لأنه يطلب."
+                "ar": "موظف PKA، لأنه يطلب الأدوية."
               },
               "erkl": {
                 "de": "Bestellen ist nicht prüfen.",
                 "en": "Ordering is not checking.",
-                "ar": "الطلب ليس فحصاً."
+                "ar": "طلب الدواء ليس فحصاً للحقيبة."
               }
             }
           ]
@@ -780,7 +780,7 @@ window.PCQmsChapters.ch05={
       "lernpunkt": {
         "de": "Notfallausrüstung ist nur so gut wie ihre letzte Prüfung.",
         "en": "Emergency equipment is only as good as its last check.",
-        "ar": "معدات الطوارئ جيدة بقدر آخر فحص لها."
+        "ar": "معدات الطوارئ لا تكون جاهزة إلا إذا فُحصت بانتظام."
       },
       "vorfall": "v05_02"
     }
@@ -798,17 +798,17 @@ window.PCQmsChapters.ch05={
       "titel": {
         "de": "April: der falsche Alarm",
         "en": "April: the false alarm",
-        "ar": "أبريل: الإنذار الكاذب"
+        "ar": "أبريل: إنذار كاذب"
       },
       "text": {
         "de": "Ein Patient kommt gehetzt herein und wird sofort, nur einmal, gemessen: 168 zu 102. Er wird zum Arzt geschickt. Dort ist sein Blutdruck normal. Er kommt nicht wieder.",
         "en": "A patient rushes in and is measured immediately, once only: 168 over 102. He is sent to the doctor. There his blood pressure is normal. He does not come back.",
-        "ar": "مريض يدخل مستعجلاً ويُقاس فوراً مرة واحدة: ١٦٨ على ١٠٢. يُرسَل إلى الطبيب، وهناك ضغطه طبيعي. ولا يعود إلى الصيدلية."
+        "ar": "يدخل مريض مستعجلاً ولاهثاً، ويُقاس ضغطه فوراً، مرة واحدة فقط: 168 على 102. فنرسله إلى الطبيب، وهناك يكون ضغطه طبيعياً. ولا يعود إلى صيدليتنا بعدها."
       },
       "text_ok": {
         "de": "Ein Patient kommt gehetzt herein. Er setzt sich fünf Minuten, dann wird mehrfach gemessen: Der Mittelwert ist normal. Er bekommt sein Ergebnis schriftlich.",
         "en": "A patient rushes in. He sits for five minutes, then several measurements are taken: the average is normal. He gets his result in writing.",
-        "ar": "مريض يدخل مستعجلاً. يجلس خمس دقائق، ثم يُقاس عدة مرات: المتوسط طبيعي، ويستلم نتيجته مكتوبة."
+        "ar": "يدخل مريض مستعجلاً ولاهثاً. يجلس خمس دقائق، ثم نقيس ضغطه عدة مرات: المتوسط طبيعي. ويستلم نتيجته مكتوبة."
       }
     },
     {
@@ -822,17 +822,17 @@ window.PCQmsChapters.ch05={
       "titel": {
         "de": "Februar: das leere Fach",
         "en": "February: the empty slot",
-        "ar": "فبراير: الخانة الفارغة"
+        "ar": "فبراير: المكان الفارغ في الحقيبة"
       },
       "text": {
         "de": "Wieder eine Kreislaufreaktion nach einer Impfung. Im Notfallset ist das Fach für den Adrenalin-Pen leer – er wurde im Herbst entnommen und nie ersetzt. Der Rettungsdienst ist zum Glück schnell.",
         "en": "Another circulatory reaction after a vaccination. In the emergency kit the slot for the adrenaline pen is empty – it was taken out in autumn and never replaced. Luckily the ambulance is quick.",
-        "ar": "رد فعل دوري آخر بعد تطعيم. في حقيبة الطوارئ خانة قلم الأدرينالين فارغة: أُخذ في الخريف ولم يُستبدل. ولحسن الحظ يصل الإسعاف بسرعة."
+        "ar": "مرة أخرى يشعر مريض بهبوط في الدورة الدموية بعد اللقاح. وفي حقيبة الطوارئ مكان قلم الأدرينالين فارغ: أُخذ منه في الخريف ولم يضع أحد قلماً جديداً. ولحسن الحظ يصل الإسعاف بسرعة."
       },
       "text_ok": {
         "de": "Wieder eine Kreislaufreaktion nach einer Impfung. Das Notfallset ist vollständig und geprüft; der Pen ist sofort griffbereit.",
         "en": "Another circulatory reaction after a vaccination. The emergency kit is complete and checked; the pen is immediately at hand.",
-        "ar": "رد فعل دوري آخر بعد تطعيم. حقيبة الطوارئ كاملة ومفحوصة، والقلم في متناول اليد فوراً."
+        "ar": "مرة أخرى يشعر مريض بهبوط في الدورة الدموية بعد اللقاح. حقيبة الطوارئ كاملة ومفحوصة، والقلم جاهز في متناول اليد فوراً."
       }
     }
   ]

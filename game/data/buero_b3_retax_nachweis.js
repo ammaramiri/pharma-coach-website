@@ -202,7 +202,7 @@ TOPICS.retax_nachweis = {
    {t:"Auf der Beglaubigung der Kammer",p:0,tr:0,h:"Keine Beglaubigung",
     x:"Keine Kammer beglaubigt es. Die Software erzeugt es technisch."}],
   okH:"Unveränderbar", badH:"Nicht die Quelle der Beweiskraft", /* TECHNIK */
-  expl:"Der Text auf dem Protokoll selbst: <b>…gemäß den in der Apothekensoftware protokollierten Abfragezeitpunkten technisch durch die Software ADG erstellt. Änderungen daran sind ausgeschlossen.</b> Die Beweiskraft beruht auf der Unveränderbarkeit, nicht auf einer Unterschrift und nicht auf einer Beglaubigung. Deshalb lässt es sich rückwirkend abrufen: In einem dokumentierten Fall wurde am 07.02.2024 um 09:38:07 abgefragt und das Protokoll am 29.01.2025 gedruckt, fast ein Jahr später, für einen späteren Einspruch. Die Daten liegen in der Software, nicht auf dem Papier; der Druck ist nur ein Auszug. Enthalten sind: Apotheke und Inhaber, PZN, Artikelname, Packungsgröße, Hersteller, Lieferant mit IK-Nummer, Abfragezeitpunkt auf die Sekunde und Druckzeitpunkt. Antwort C führt in die Irre: Das Protokoll nennt den Patienten nicht und braucht ihn auch nicht. Streitig ist die Verfügbarkeit im Markt, nicht die Identität des Empfängers."}},
+  expl:"Der Text auf dem Protokoll selbst: <b>…gemäß den in der Apothekensoftware protokollierten Abfragezeitpunkten technisch durch die Software ADG erstellt. Änderungen daran sind ausgeschlossen.</b> Die Beweiskraft beruht auf der Unveränderbarkeit, nicht auf einer Unterschrift und nicht auf einer Beglaubigung. Deshalb lässt es sich rückwirkend abrufen: In einem dokumentierten Fall wurde am 07.02.2024 um 09:38:07 abgefragt und das Protokoll am 29.01.2025 gedruckt, fast ein Jahr später, für einen späteren Einspruch. Die Daten liegen in der Software, nicht auf dem Papier; der Druck ist nur ein Auszug. Enthalten sind: Apotheke und Inhaber, PZN, Artikelname, Packungsgröße, Hersteller, Lieferant mit IK-Nummer, Abfragezeitpunkt auf die Sekunde und Druckzeitpunkt. Die Antwort mit dem Patienten führt in die Irre: Das Protokoll nennt den Patienten nicht und braucht ihn auch nicht. Streitig ist die Verfügbarkeit im Markt, nicht die Identität des Empfängers."}},
 
  {mech:"rezept",data:{kicker:"EDV · Abgabedatensatz",
   title:"Die Abgabe läuft. Tippe im Abgabedatensatz das Feld an, dessen Fehlen die Mehrkosten an der Apotheke hängen lässt.",
@@ -231,7 +231,7 @@ TOPICS.retax_nachweis = {
    {t:"Der Betrag war zu klein zum Prüfen",flag:false},
    {t:"Die Kasse prüft Mehrkosten grundsätzlich nicht",flag:false}],
   okH:"Die Lücken erkannt", badH:"Ursachen verwechselt", /* TECHNIK */
-  expl:"Der häufigste Ablehnungsgrund ist nicht das Fehlen des Nachweises, sondern seine Lücke. Alle drei plausiblen Ursachen sind Lücken: ein Protokoll, das einen Rabattpartner abdeckt, während die Kasse drei hat; ein Datum, das den Abgabetag nicht trifft; eine Abfrage bei einem Lieferanten, während die Apotheke mit zweien arbeitet. Karte 4 ist trotz ihrer Verlockung ausgeschlossen: Die Prüfung läuft maschinell, der Betrag beeinflusst sie nicht. Karte 5 ebenfalls: Die Kasse prüft, sie verlangt nur einen Nachweis. Beachtenswert ist die Verschärfung der Begründung: <b>951 Mehrkosten nur erstattungsfähig bei Nichtlieferfähigkeit rabattierter Arzneimittel</b> spricht von Nichtlieferfähigkeit statt Nichtverfügbarkeit und lässt die Wendung <b>ggf. nachreichen</b> weg. Die Kasse lädt also nicht mehr zum Nachreichen ein, sie hat entschieden. Daraus folgt die praktische Regel: Bei Nichtverfügbarkeit werden alle Rabattpartner dieser Kasse abgefragt, nicht nur der erste, und bei mehreren Lieferanten alle."}},
+  expl:"Der häufigste Ablehnungsgrund ist nicht das Fehlen des Nachweises, sondern seine Lücke. Alle drei plausiblen Ursachen sind Lücken: ein Protokoll, das einen Rabattpartner abdeckt, während die Kasse drei hat; ein Datum, das den Abgabetag nicht trifft; eine Abfrage bei einem Lieferanten, während die Apotheke mit zweien arbeitet. Die Karte zum zu kleinen Betrag ist trotz ihrer Verlockung ausgeschlossen: Die Prüfung läuft maschinell, der Betrag beeinflusst sie nicht. Die Karte, die Kasse prüfe Mehrkosten nicht, ebenfalls: Die Kasse prüft, sie verlangt nur einen Nachweis. Beachtenswert ist die Verschärfung der Begründung: <b>951 Mehrkosten nur erstattungsfähig bei Nichtlieferfähigkeit rabattierter Arzneimittel</b> spricht von Nichtlieferfähigkeit statt Nichtverfügbarkeit und lässt die Wendung <b>ggf. nachreichen</b> weg. Die Kasse lädt also nicht mehr zum Nachreichen ein, sie hat entschieden. Daraus folgt die praktische Regel: Bei Nichtverfügbarkeit werden alle Rabattpartner dieser Kasse abgefragt, nicht nur der erste, und bei mehreren Lieferanten alle."}},
 
  {mech:"euro",data:{kicker:"Bilanz · Was zurückkommt",
   title:"Drei Positionen: 5,24 € · 15,49 € · 8,12 €. Protokolle nur für die ersten zwei. Ergebnis?",
@@ -304,7 +304,7 @@ TOPICS.retax_nachweis = {
    {t:"On certification by the chamber",p:0,tr:0,h:"No certification",
     x:"No chamber certifies it. The software generates it technically."}],
   okH:"Unalterable", badH:"Not the source of its force", /* TECHNIK */
-  expl:"The text on the protocol itself: it is generated technically by the ADG software from the query times logged in the pharmacy system, and alterations to it are excluded. The evidential force rests on unalterability, not on a signature and not on certification. That is why it can be retrieved retrospectively: in a documented case the query was made on 07.02.2024 at 09:38:07 and the protocol printed on 29.01.2025, almost a year later, for a subsequent appeal. The data sit in the software, not on the paper; the printout is only an extract. It contains: pharmacy and proprietor, PZN, article name, pack size, manufacturer, wholesaler with IK number, query time to the second, and print time. Answer C misleads: the protocol does not name the patient and does not need to. What is disputed is availability in the market, not the identity of the recipient."}},
+  expl:"The text on the protocol itself: it is generated technically by the ADG software from the query times logged in the pharmacy system, and alterations to it are excluded. The evidential force rests on unalterability, not on a signature and not on certification. That is why it can be retrieved retrospectively: in a documented case the query was made on 07.02.2024 at 09:38:07 and the protocol printed on 29.01.2025, almost a year later, for a subsequent appeal. The data sit in the software, not on the paper; the printout is only an extract. It contains: pharmacy and proprietor, PZN, article name, pack size, manufacturer, wholesaler with IK number, query time to the second, and print time. The answer about the patient misleads: the protocol does not name the patient and does not need to. What is disputed is availability in the market, not the identity of the recipient."}},
 
  {mech:"rezept",data:{kicker:"Pharmacy system · Dispensing record",
   title:"The dispensing is in progress. In the record, tap the field whose absence leaves the extra cost with the pharmacy.",
@@ -333,7 +333,7 @@ TOPICS.retax_nachweis = {
    {t:"The amount was too small to review",flag:false},
    {t:"The insurer never reviews extra costs",flag:false}],
   okH:"The gaps spotted", badH:"Causes mixed up", /* TECHNIK */
-  expl:"The commonest ground for refusal is not the absence of evidence but its gap. All three plausible causes are gaps: a protocol covering one rebate partner while the insurer has three; a date that does not match the day of dispensing; a query at one wholesaler while the pharmacy works with two. Card 4 is ruled out despite its appeal: the review runs automatically and the amount does not affect it. Card 5 likewise: the insurer does review, it simply demands evidence. Note the sharpening of the reason: <b>951</b> speaks of inability to supply rather than unavailability and drops the invitation to submit evidence later. The insurer is no longer inviting completion; it has decided. From this follows the practical rule: on unavailability, query all rebate partners of that insurer, not only the first, and all wholesalers where there are several."}},
+  expl:"The commonest ground for refusal is not the absence of evidence but its gap. All three plausible causes are gaps: a protocol covering one rebate partner while the insurer has three; a date that does not match the day of dispensing; a query at one wholesaler while the pharmacy works with two. The card about the amount being too small is ruled out despite its appeal: the review runs automatically and the amount does not affect it. The card claiming the insurer never reviews extra costs likewise: the insurer does review, it simply demands evidence. Note the sharpening of the reason: <b>951</b> speaks of inability to supply rather than unavailability and drops the invitation to submit evidence later. The insurer is no longer inviting completion; it has decided. From this follows the practical rule: on unavailability, query all rebate partners of that insurer, not only the first, and all wholesalers where there are several."}},
 
  {mech:"euro",data:{kicker:"Balance · What comes back",
   title:"Three positions: 5.24 € · 15.49 € · 8.12 €. Protocols for the first two only. Outcome?",
@@ -360,28 +360,28 @@ TOPICS.retax_nachweis = {
    {who:"المكتب",txt:"تحت سبب الخصم سطر مطبوع، معناه: أرسلوا عند الحاجة ما يثبت أن الدواء لم يكن متوفراً.<br><b dir=\"ltr\">ggf. Nichtverfügbarkeitsnachweise nachreichen</b>"},
    {who:"المكتب",txt:"وفي يدي رسالة من اتحاد الصيادلة فيها ثمانية أرقام PZN، يسألني فيها عن خصومات لم يُعترض عليها بعد."}]}},
 
- {mech:"mcq",data:{kicker:"قرار · ماذا تريد الكاسة؟",
-  title:"الكاسة خصمت فرق السعر. ماذا تطلب مني لتعيده؟",
+ {mech:"mcq",data:{kicker:"قرار · ماذا تريد شركة التأمين؟",
+  title:"شركة التأمين خصمت فرق السعر. ماذا تطلب مني حتى تعيده؟",
   visual:r2Bescheid(),
   options:[
    {t:"حجة قانونية",p:0,tr:0,h:"القانون ليس موضع الخلاف",
     x:"القاعدة يعرفها الطرفان. الخلاف على ما حدث فعلاً."},
    {t:"إثباتاً أن الدواء لم يكن متوفراً",p:25,tr:0,ok:true,h:"تريد إثباتاً",
-    x:"الكاسة كتبتها في الإشعار نفسه: أرسلوا إثبات عدم التوفر."},
+    x:"شركة التأمين كتبتها في الإشعار نفسه: أرسلوا إثبات عدم التوفر."},
    {t:"تصحيح السعر في بيانات الصرف",p:0,tr:0,h:"السعر ليس خطأ",
     x:"الخصم ليس بسبب خطأ في الحساب، بل لأن الإثبات غائب."},
-   {t:"موافقة لاحقة من الكاسة",p:0,tr:0,h:"لا توجد موافقة لاحقة",
-    x:"الكاسة لا توافق بعد الصرف. هي تطلب ورقة تثبت."}],
-  okH:"المطلوب إثبات",badH:"ليس هذا ما تطلبه الكاسة",
-  expl:"سبب الخصم في الإشعار: الكاسة تدفع فرق السعر (Mehrkosten) فقط إذا لم يكن دواء الشركة المتعاقدة معها (Rabattpartner) متوفراً، ولم يكن هناك بديل بسعر لا يتجاوز السعر الثابت (Festbetrag). ثم تضيف بنفسها: أرسلوا ما يثبت عدم التوفر.<br><br>القانون إذن واضح للطرفين، والسؤال الوحيد: هل كان الدواء متوفراً يوم الصرف أم لا؟ وهذا لا يحسمه كلام، تحسمه ورقة.<br><br>في الواقع: اعتراض طويل بلغة قانونية بلا مرفق يُرفض، واعتراض من سطر واحد ومعه سجلّ الاستعلام الصحيح يُقبل."}},
+   {t:"موافقة لاحقة من شركة التأمين",p:0,tr:0,h:"لا توجد موافقة لاحقة",
+    x:"شركة التأمين لا توافق بعد الصرف. هي تطلب ورقة تثبت ما حدث."}],
+  okH:"المطلوب إثبات",badH:"ليس هذا ما تطلبه شركة التأمين",
+  expl:"سبب الخصم في الإشعار: شركة التأمين تدفع فرق السعر (Mehrkosten) فقط إذا لم يكن دواء الشركة المتعاقدة معها (Rabattpartner) متوفراً، ولم يكن هناك بديل بسعر لا يتجاوز السعر الثابت (Festbetrag). ثم تضيف بنفسها: أرسلوا ما يثبت عدم التوفر.<br><br>القانون إذن واضح للطرفين، والسؤال الوحيد: هل كان الدواء متوفراً يوم الصرف أم لا؟ وهذا لا يحسمه كلام، تحسمه ورقة.<br><br>في الواقع: اعتراض طويل بلغة قانونية بلا مرفق يُرفض، واعتراض من سطر واحد ومعه سجلّ الاستعلام الصحيح يُقبل."}},
 
  {mech:"truefalse",data:{kicker:"صح أم خطأ · دواء بلا عقود خصم", title:"صح أم خطأ؟",
   visual:r2Schachteln(),
   trueLabel:"صح", falseLabel:"خطأ", maxWrong:0,
-  items:[{t:"إذا لم يكن للمادة الفعالة أي عقد خصم مع الكاسة، تدفع الكاسة فرق السعر.",
-    ok:false, p:25, why:"بلا عقد خصم لا تدفع الكاسة الفرق. يدفعه المريض."}],
+  items:[{t:"إذا لم يكن للمادة الفعالة أي عقد خصم مع شركة التأمين، تدفع شركة التأمين فرق السعر.",
+    ok:false, p:25, why:"بلا عقد خصم لا تدفع شركة التأمين الفرق. يدفعه المريض."}],
   okH:"صحيح، رغم أنه يبدو غريباً", badH:"هذا ما يظنه أغلب الناس",
-  expl:"العكس هو الصحيح. الكاسة تتحمّل فرق السعر فقط حين يكون السبب أن دواء الشركة المتعاقدة غير متوفر (§ 11 Abs. 3 Rahmenvertrag). فإن لم يوجد عقد خصم أصلاً، لا تتحمّل الكاسة الفرق أبداً.<br><br>مثال حقيقي: Phenytoin AWD عبوة 200 غير متوفرة، فصُرفت عبوة 100 من الشركة نفسها. المادة لا يجوز استبدالها، ولا عقد خصم عليها. السعر 18,91 € والسعر الثابت 15,57 €، فخصمت الكاسة 3,34 €.<br><br>الصحيح: آخذ الفرق من المريض نفسه، وأقول له إنه يستطيع تقديم الإيصال لكاسته ليطلب استرداده. هناك تعميم من Bundesamt für Soziale Sicherung بتاريخ 19.01.2022 يرى أن الكاسة يجب أن تتحمّل هذا الفرق عند نقص التوريد، لكنه لم يدخل العقد الإطاري حتى اليوم.<br><br>والفرق يدفعه حتى المعفى من المساهمة: من بلغ حدّ الإعفاء (§ 62 SGB V)، والأطفال حتى 18 سنة. وهذا من أصعب الأحاديث على الكاونتر."}},
+  expl:"العكس هو الصحيح. شركة التأمين تتحمّل فرق السعر فقط حين يكون السبب أن دواء الشركة المتعاقدة غير متوفر (§ 11 Abs. 3 Rahmenvertrag). فإن لم يوجد عقد خصم أصلاً، لا تتحمّل شركة التأمين الفرق أبداً.<br><br>مثال حقيقي: Phenytoin AWD عبوة 200 غير متوفرة، فصُرفت عبوة 100 من الشركة نفسها. المادة لا يجوز استبدالها، ولا عقد خصم عليها. السعر 18,91 € والسعر الثابت 15,57 €، فخصمت شركة التأمين 3,34 €.<br><br>الصحيح: آخذ الفرق من المريض نفسه، وأقول له إنه يستطيع تقديم الإيصال لشركة تأمينه ليطلب استرداده. هناك تعميم من Bundesamt für Soziale Sicherung بتاريخ 19.01.2022 يرى أن شركة التأمين يجب أن تتحمّل هذا الفرق عند نقص التوريد، لكنه لم يدخل العقد الإطاري حتى اليوم.<br><br>والفرق يدفعه حتى المعفى من المساهمة: من بلغ حدّ الإعفاء (§ 62 SGB V)، والأطفال حتى 18 سنة. وهذا من أصعب الأحاديث على الكاونتر."}},
 
  {mech:"hunt",data:{kicker:"بحث · أربعة سجلّات",
   title:"أريد الاعتراض على خصم Celecoxib. الصرف كان يوم 23.01.2025. أيّ سجلّ استعلام يثبت ذلك؟",
@@ -397,7 +397,7 @@ TOPICS.retax_nachweis = {
   expl:"أبحث بشرطين لا بشرط واحد: رقم PZN والتاريخ.<br><br>السجلّ 3 رقمه صحيح لكن تاريخه بعد الصرف بشهر ونصف. هذا هو الفخ: العين تلتقط اسم الدواء وتنسى التاريخ. عدم التوفر حالة في يوم معيّن، فسجلّ من آذار لا يثبت شيئاً عن كانون الثاني.<br><br>السجلّ 1 صحيح لكنه لدواء آخر، والسجلّ 4 لخصم Rizatriptan في إشعار آخر.<br><br>والأهم قبل كل شيء: يجب أن يكون هناك سجلّ أصلاً. إن لم أستعلم وأوثّق يوم الصرف، فلن أجد شيئاً أبحث عنه بعد سنة."}},
 
  {mech:"mcq",data:{kicker:"قرار · لماذا يُصدَّق السجلّ؟",
-  title:"لماذا تقبل الكاسة سجلّ الاستعلام دليلاً؟",
+  title:"لماذا تقبل شركة التأمين سجلّ الاستعلام دليلاً؟",
   visual:r2Streifen(),
   options:[
    {t:"لأنه على ورق الصيدلية وموقّع",p:0,tr:0,h:"لا يحتاج توقيعاً",
@@ -406,8 +406,8 @@ TOPICS.retax_nachweis = {
     x:"مكتوب عليه نفسه: لا يمكن تغيير محتواه."},
    {t:"لأنه مرتبط باسم المريض",p:0,tr:0,h:"المريض ليس له دور هنا",
     x:"السجلّ لا يذكر المريض. السؤال عن توفر الدواء في السوق."},
-   {t:"لأن غرفة الصيادلة تصدّقه",p:0,tr:0,h:"لا أحد يصدّقه",
-    x:"لا جهة تصدّقه. البرنامج يصنعه آلياً."}],
+   {t:"لأن نقابة الصيادلة (Kammer) تصدّق عليه",p:0,tr:0,h:"لا أحد يصدّق عليه",
+    x:"لا توجد جهة تصدّق عليه. برنامج الصيدلية ينشئه آلياً."}],
   okH:"لا يمكن تعديله", badH:"ليس هذا سبب قوته",
   expl:"مكتوب على السجلّ نفسه أن برنامج ADG أنشأه آلياً من أوقات الاستعلام المحفوظة، وأن تعديله غير ممكن. فقوّته من أنه لا يُعدَّل، لا من توقيع ولا من ختم.<br><br>لهذا يمكن طباعته بعد وقت طويل: في حالة حقيقية كان الاستعلام يوم 07.02.2024 الساعة 09:38:07، وطُبع السجلّ يوم 29.01.2025، بعد سنة تقريباً، من أجل اعتراض. المعلومات محفوظة في البرنامج، والورقة مجرد نسخة منها.<br><br>فيه: الصيدلية وصاحبها، رقم PZN، اسم الدواء وحجم العبوة والشركة، المورّد، ووقت الاستعلام بالثانية، ووقت الطباعة. ولا يذكر المريض، لأن السؤال عن توفر الدواء في السوق، لا عن من أخذه."}},
 
@@ -423,22 +423,22 @@ TOPICS.retax_nachweis = {
    sond:"الرمز الخاص (Sonder-PZN) موجود. هو يقول لماذا صُرف غير المتعاقد، لا من يدفع الفرق.",
    char:"رقم التشغيلة للتوثيق، لا علاقة له بالفرق.",
    zuz: "المساهمة صحيحة، وهي شيء آخر.",
-   fakt:"العامل موجود."},
-  expl:"الرمز الخاص (Sonder-PZN) موجود، وهو يشرح أن الدواء المتعاقد لم يكن متوفراً. لكن حقل «تحمّل فرق السعر» (Mehrkostenübernahme) فارغ، فلم أطلب من الكاسة أن تدفع الفرق.<br><br>الحقلان يعملان معاً: الأول يقول لماذا، والثاني يقول من يدفع. إن نسيت الثاني أتحمّل الفرق دون أن أنتبه، وبعد أشهر يظهر في الإشعار كأنه خطأ في الصرف.<br><br>والتوثيق يكون بالحقول المخصّصة في البرنامج. ملاحظة مكتوبة بيدي مثل «الدواء غير متوفر» لا يقرؤها نظام الكاسة ولا تفيد.<br><br>والسجلّ نفسه لا يُرسل مع الفاتورة، أطبعه فقط حين يصل الإشعار. لكنه لا يوجد إلا إذا استعلمت يومها. فالترتيب: أستعلم وقت الصرف، ثم أعبّئ الحقلين، ثم أطبع السجلّ عند الاعتراض."}},
+   fakt:"حقل المعامل (Faktor) معبأ."},
+  expl:"الرمز الخاص (Sonder-PZN) موجود، وهو يشرح أن الدواء المتعاقد لم يكن متوفراً. لكن حقل «تحمّل فرق السعر» (Mehrkostenübernahme) فارغ، فلم أطلب من شركة التأمين أن تدفع الفرق.<br><br>الحقلان يعملان معاً: الأول يقول لماذا، والثاني يقول من يدفع. إن نسيت الثاني أتحمّل الفرق دون أن أنتبه، وبعد أشهر يظهر في الإشعار كأنه خطأ في الصرف.<br><br>والتوثيق يكون بالحقول المخصّصة في البرنامج. ملاحظة مكتوبة بيدي مثل «الدواء غير متوفر» لا يقرؤها نظام شركة التأمين ولا تفيد.<br><br>والسجلّ نفسه لا يُرسل مع الفاتورة، أطبعه فقط حين يصل الإشعار. لكنه لا يوجد إلا إذا استعلمت يومها. فالترتيب: أستعلم وقت الصرف، ثم أعبّئ الحقلين، ثم أطبع السجلّ عند الاعتراض."}},
 
  {mech:"sort",data:{kicker:"فرز · خمسة أسباب",
   title:"رُفض اعتراضي على خصم فرق السعر. ما الأسباب الممكنة؟",
   visual:r2Karten(),
-  hint:"خمس بطاقات ودُرجان.", pts:25,
+  hint:"خمس بطاقات وخانتان.", pts:25,
   flagLabel:"سبب ممكن", safeLabel:"ليس سبباً",
   cards:[
    {t:"السجلّ يغطي شركة متعاقدة واحدة فقط",flag:true},
    {t:"تاريخ الاستعلام غير يوم الصرف",flag:true},
    {t:"استعلمتُ عند مورّد واحد من اثنين",flag:true},
    {t:"المبلغ صغير فلم يفحصوه",flag:false},
-   {t:"الكاسة لا تفحص فرق السعر أبداً",flag:false}],
+   {t:"شركة التأمين لا تفحص فرق السعر أبداً",flag:false}],
   okH:"عرفتُ أين النقص", badH:"خلطتُ الأسباب",
-  expl:"أغلب الاعتراضات لا تُرفض لأن الإثبات غائب، بل لأنه ناقص. والأسباب الثلاثة الممكنة كلها نقص:<br>• السجلّ يغطي شركة متعاقدة واحدة، والكاسة متعاقدة مع ثلاث.<br>• تاريخ الاستعلام ليس يوم الصرف.<br>• استعلمتُ عند مورّد واحد، والصيدلية تتعامل مع اثنين.<br><br>البطاقة 4 ليست سبباً: الفحص آلي ولا يهمه حجم المبلغ. والبطاقة 5 كذلك: الكاسة تفحص، لكنها تطلب إثباتاً.<br><br>وفي إشعار الرفض تتغيّر لغة الكاسة: الرمز <b dir=\"ltr\">951</b> يتكلم عن عدم قدرة الشركة على التوريد، ولا يقول «أرسلوا إثباتاً». أي أنها لم تعد تنتظر شيئاً، بل قرّرت.<br><br>القاعدة العملية: إذا لم يتوفر الدواء أستعلم عند كل الشركات المتعاقدة مع تلك الكاسة، لا الأولى فقط، وعند كل المورّدين."}},
+  expl:"أغلب الاعتراضات لا تُرفض لأن الإثبات غائب، بل لأنه ناقص. والأسباب الثلاثة الممكنة كلها نقص:<br>• السجلّ يغطي شركة متعاقدة واحدة، وشركة التأمين متعاقدة مع ثلاث.<br>• تاريخ الاستعلام ليس يوم الصرف.<br>• استعلمتُ عند مورّد واحد، والصيدلية تتعامل مع اثنين.<br><br>أما «المبلغ صغير فلم يفحصوه» فليس سبباً: الفحص آلي، ولا يهمه حجم المبلغ. وكذلك «لا تفحص فرق السعر أبداً»: شركة التأمين تفحص، لكنها تطلب إثباتاً.<br><br>وفي إشعار الرفض تتغيّر لغة شركة التأمين: الرمز <b dir=\"ltr\">951</b> يتكلم عن عدم قدرة الشركة على التوريد، ولا يقول «أرسلوا إثباتاً». أي أنها لم تعد تنتظر شيئاً، بل قرّرت.<br><br>القاعدة العملية: إذا لم يتوفر الدواء أستعلم عند كل الشركات المتعاقدة مع تلك شركة التأمين، لا الأولى فقط، وعند كل المورّدين."}},
 
  {mech:"euro",data:{kicker:"الحساب · كم يعود إليّ؟",
   title:"ثلاثة خصومات: 5,24 € و15,49 € و8,12 €. عندي سجلّ للأول والثاني فقط. كم يعود؟",
@@ -450,6 +450,6 @@ TOPICS.retax_nachweis = {
    {l:"Salbutamol · لا سجلّ",        v:"8,12 €",  cls:"minus"},
    {l:"يعود إليّ",                   v:"20,73 €", cls:"big plus"}],
   okH:"حساب صحيح", badH:"الحساب غير ذلك",
-  expl:"5,24 + 15,49 = 20,73 €. أما Salbutamol فيبقى مخصوماً، وهذا ما حدث فعلاً في الحالة الحقيقية.<br><br>ثلاث ملاحظات:<br>• كل خصم وحده صغير، لكن الثلاثة معاً قرابة 29 يورو، وهذا يستحق الاعتراض. وأجمع الاعتراضات في رسالة واحدة لأوفّر الوقت.<br>• الفرق بين 20,73 و28,85 ليس حظاً، بل استعلام لم أوثّقه. ثمانية يوروات ضاعت، وكان الاستعلام سيأخذ أقل من عشر ثوانٍ.<br>• اتحاد الصيادلة قد يكون الوسيط بيني وبين الكاسة. في الحالة الحقيقية طلب الإثباتات بالفاكس مع رقم المعاملة، ثم يرفع الاعتراض. وقد لا يرفعه أصلاً، فلا أعرف إلا من الرسالة التالية. لذلك موعد الاتحاد أقصر من موعد الكاسة، وألتزم به."}}
+  expl:"5,24 + 15,49 = 20,73 €. أما Salbutamol فيبقى مخصوماً، وهذا ما حدث فعلاً في الحالة الحقيقية.<br><br>ثلاث ملاحظات:<br>• كل خصم وحده صغير، لكن الثلاثة معاً قرابة 29 يورو، وهذا يستحق الاعتراض. وأجمع الاعتراضات في رسالة واحدة لأوفّر الوقت.<br>• الفرق بين 20,73 و28,85 ليس حظاً، بل استعلام لم أوثّقه. ثمانية يوروات ضاعت، وكان الاستعلام سيأخذ أقل من عشر ثوانٍ.<br>• اتحاد الصيادلة قد يكون الوسيط بيني وبين شركة التأمين. في الحالة الحقيقية طلب الإثباتات بالفاكس مع رقم المعاملة، ثم يرفع الاعتراض. وقد لا يرفعه أصلاً، فلا أعرف إلا من الرسالة التالية. لذلك موعد الاتحاد أقصر من موعد شركة التأمين، وألتزم به."}}
 ]
 };

@@ -50,17 +50,17 @@ var UI={
       typOk:'Type recognised', typNo:'Type missed',
       verweigert:'refused', abgegeben:'dispensed', fehlt:'—', ja:'yes', nein:'no',
       bilanzOk:'Both decisions right', bilanzNo:'Not both right'},
-  ar:{papier:'الورقة', kunde:'الزبون', praxis:'العيادة',
-      offen:'مفتوح', geprueft:'فحصتُه', anrufen:'أتصل بالعيادة',
-      genug:'اكتفيتُ', fragenRest:'بقي لي {n} من 3 أسئلة',
-      fragenAus:'لم يبقَ لي أسئلة', nichts:'لا شيء يُفحص هنا.',
-      kl:{hinweis:'دليل موضوعي', sauber:'نظيف', neutral:'محايد', verhalten:'سلوكي', anklage:'سؤال متّهم · −10'},
-      fertigH:'انتهى الفحص', gesammelt:'ما جمعتُه', keine:'لم أفحص شيئاً.',
-      abgeben:'أصرف', verweigern:'أرفض',
-      typFrage:'أيّ نمط من الزبائن يقف أمامي؟', antwortFrage:'ماذا أقول؟',
-      typOk:'عرفتُ النمط', typNo:'أخطأتُ النمط',
+  ar:{papier:'الوصفة', kunde:'الزبون', praxis:'العيادة',
+      offen:'لم أفحصه', geprueft:'فحصتُه', anrufen:'اتصل بالعيادة',
+      genug:'هذا يكفيني', fragenRest:'بقي لك {n} من 3 أسئلة',
+      fragenAus:'انتهت أسئلتك', nichts:'لا يوجد هنا ما يُفحص.',
+      kl:{hinweis:'دليل ثابت', sauber:'سليم', neutral:'لا يفيد', verhalten:'تصرف شخصي', anklage:'سؤال فيه اتهام · −10'},
+      fertigH:'انتهى الفحص', gesammelt:'ما وجدتُه', keine:'لم أفحص شيئاً.',
+      abgeben:'أصرف الدواء', verweigern:'أرفض الصرف',
+      typFrage:'أي نوع من الزبائن يقف أمامي؟', antwortFrage:'ماذا أقول له؟',
+      typOk:'عرفتُ نوعه', typNo:'لم أعرف نوعه',
       verweigert:'رفضتُ', abgegeben:'صرفتُ', fehlt:'—', ja:'نعم', nein:'لا',
-      bilanzOk:'القراران صحيحان', bilanzNo:'ليس القراران صحيحين'}
+      bilanzOk:'القراران صحيحان', bilanzNo:'أحد القرارين خاطئ'}
 };
 function U(k){ var L=UI[state.lang]||UI.de; return L[k]!=null?L[k]:UI.de[k]; }
 function KL(k){ return (U('kl')||{})[k]||k; }

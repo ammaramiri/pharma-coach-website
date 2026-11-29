@@ -14,7 +14,12 @@ window.REZ_META = {
   faelle: [
     { id:"01", level:"R1", src:"data/rez_01.js",
       karte:"assets/rezeptur/PCG_REZ01_CARD_v002.webp",
-      titel:{ de:"Erythromycin-Creme 1 %", en:"Erythromycin cream 1%", ar:"كريم الإريثرومايسين 1%" } }
+      titel:{ de:"Erythromycin-Creme 1 %", en:"Erythromycin cream 1%", ar:"كريم Erythromycin 1 %" } },
+    /* REZ_02 (29.11.2026): Elektrisches Ruehrsystem. Noch keine eigene
+       Karte: die Einstiegsszene, beschnitten wie eine Karte. */
+    { id:"02", level:"R2", src:"data/rez_02.js",
+      karte:"assets/rezeptur/PCG_REZ02_SCENE_INTRO_v001.webp",
+      titel:{ de:"Clotrimazol + Triamcinolonacetonid in Emulgierender Salbe", en:"Clotrimazole + triamcinolone acetonide in emulsifying ointment", ar:"Clotrimazol مع Triamcinolonacetonid في مرهم مستحلب (Emulgierende Salbe)" } }
   ],
 
   /* Sterne wie bei allen Faellen (finishLevel in index.html). */
