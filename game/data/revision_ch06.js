@@ -220,7 +220,7 @@ window.PCRevisionChapters.ch06=[
     },
     "inspektor": {
       "de": "Ihr Frühstück neben dem Impfstoff? Und wenn es ausläuft – wer reinigt das Insulin?",
-      "en": "Your lunch next to the vaccine? And if it leaks – who cleans the insulin?",
+      "en": "Your breakfast next to the vaccine? And if it leaks – who cleans the insulin?",
       "ar": "طعام بجانب لقاح؟ وإن انسكب، من ينظّف الأنسولين؟"
     }
   },

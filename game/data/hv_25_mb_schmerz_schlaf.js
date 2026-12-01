@@ -119,7 +119,7 @@ TOPICS.mb_schmerz_schlaf = {
     h:"Etikett",x:"Eine Diagnose am Tresen stellt ihn bloß und beendet das Gespräch."},
    {t:"„Die Schlaftabletten sind gerade nicht lieferbar.“",p:0,tr:-4,img:PC25_IMG.upset,
     a:"„Dann hol ich sie woanders.“",
-    h:"Ausrede",x:"Eine Lüge ist keine geeignete Weise. Sie verschiebt das Problem in die nächste Apotheke."},
+    h:"Ausrede",x:"Eine Lüge ist keine Lösung. Sie verschiebt das Problem in die nächste Apotheke."},
    {t:"Ich halte ihm einen Vortrag über Sucht und Leberschäden.",p:5,tr:-6,img:PC25_IMG.upset,
     a:"„Ich hab in zwanzig Minuten eine Konferenz.“",
     h:"Vortrag",x:"Zu lang, zu allgemein. Kurz und mit seinen eigenen Zahlen erreicht ihn mehr."}],
@@ -249,7 +249,7 @@ TOPICS.mb_schmerz_schlaf = {
    {t:"He needs a stronger painkiller, this one isn't enough anymore.",p:0,tr:-6,h:"More of the problem",
     x:"A stronger drug makes the overuse worse. The problem is frequency, not strength."},
    {t:"It's just stress. The tablets have nothing to do with it.",p:5,tr:-2,h:"Half right",
-    x:"Stress can trigger headaches. But daily intake keeps them alive."},
+    x:"Stress can trigger headaches. But daily intake keeps them going."},
    {t:"Aspirin and doxylamine increase each other's bleeding risk.",p:0,tr:-4,h:"Wrong track",
     x:"That interaction isn't the issue. The issue is the amount."}]}},
 
@@ -265,10 +265,10 @@ TOPICS.mb_schmerz_schlaf = {
     h:"Label",x:"A diagnosis at the counter exposes him and ends the conversation."},
    {t:"“The sleeping tablets are out of stock right now.”",p:0,tr:-4,img:PC25_IMG.upset,
     a:"“Then I'll get them elsewhere.”",
-    h:"Excuse",x:"A lie isn't a suitable way. It just moves the problem to the next pharmacy."},
+    h:"Excuse",x:"A lie is no solution. It just moves the problem to the next pharmacy."},
    {t:"I give him a lecture on addiction and liver damage.",p:5,tr:-6,img:PC25_IMG.upset,
     a:"“I have a conference in twenty minutes.”",
-    h:"Lecture",x:"Too long, too general. Short, with his own numbers, reaches him better."}],
+    h:"Lecture",x:"Too long, too general. Keeping it short and using his own numbers reaches him better."}],
   expl:"For suspected misuse, the Federal Chamber of Pharmacists recommends a calm, non-judgemental conversation, as discreet as possible. His own numbers and the concrete consequence work best."}},
 
  {mech:"mcq",data:{kicker:"Scene 7 · “I have to function.”",
@@ -280,7 +280,7 @@ TOPICS.mb_schmerz_schlaf = {
     x:"The overuse is evident, so I don't dispense the next big pack. But I don't leave him standing: the doctor clarifies the headaches and supervises the break, the diary shows the days, and for sleep there's a gradual path instead of a hard stop."},
    {t:"I give him the small pack so he doesn't have as much at once.",p:10,tr:0,h:"Smaller pack, same problem",
     x:"It's not about pack size, it's about the number of days."},
-   {t:"Ibuprofen instead of the combination, it doesn't cause overuse headache.",p:5,tr:-4,h:"False safety",
+   {t:"Ibuprofen instead of the combination, it doesn't cause overuse headache.",p:5,tr:-4,h:"False reassurance",
     x:"Any painkiller can cause it; for simple painkillers the limit is 15 days a month. He's above that."},
    {t:"I dispense both. He's an adult and knows what he's doing.",p:0,tr:-6,h:"Suspicion ignored",
     x:"Non-prescription doesn't mean without responsibility. The regulations require me to counter recognisable misuse."}]}},
@@ -322,7 +322,7 @@ TOPICS.mb_schmerz_schlaf = {
   items:[
    {t:"Decongestant nasal sprays such as xylometazoline.",ok:true,why:"Used for longer than about a week, they can lead to habituation with permanent congestion."},
    {t:"Travel tablets with dimenhydrinate.",ok:true,why:"They're misused to get high, mostly by teenagers and young adults."},
-   {t:"Loperamide at very high doses.",ok:true,why:"An opioid misused as a substitute; at very high doses heart rhythm disorders threaten."},
+   {t:"Loperamide at very high doses.",ok:true,why:"An opioid misused as a substitute; at very high doses there is a risk of heart rhythm disorders."},
    {t:"Simple painkillers such as ibuprofen.",ok:true,why:"From 15 days a month they too can sustain headaches."},
    {t:"Valerian.",ok:false,why:"No relevant misuse potential. That's why it was the alternative."}],
   expl:"The ABDA lists, among others, non-prescription painkillers, nasal drops and sprays, and non-prescription sleep aids with doxylamine or diphenhydramine.<br><br><i>Two weeks later he puts the completed diary on the counter. “The doctor says you were right.”</i>"}}

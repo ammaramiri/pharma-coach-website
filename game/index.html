@@ -622,6 +622,17 @@ body.rtl .doc{direction:ltr;text-align:left}
 
 /* --- Zustand correct: der rote Kreis liegt ueber dem Feld --- */
 .m16-f.hit{border-color:var(--teal-dark);background:#EAF4F1}
+.m16rb{margin:6px 0 10px}
+.m16rb .m16b-f{position:relative;cursor:pointer}
+.m16rb .m16r .sig{position:relative;cursor:pointer}
+.m16rb .m16r .rx .vl.m16b-f{min-height:2.8cqw}
+.m16rb .m16b-f.miss{outline:.35cqw solid #D89A2C;background:rgba(216,154,44,.22)}
+.m16rb .m16b-f.hit{outline:.35cqw solid #1f7a5a;background:rgba(31,122,90,.16)}
+.m16rb.teach .m16b-f:not(.lit){opacity:.45;transition:opacity .25s}
+.m16rb .m16b-f.lit{outline:.4cqw solid #1f7a5a;background:rgba(31,122,90,.16)}
+.m16rb .m16b-f.hint{animation:m16bAtem 1.6s ease-in-out infinite}
+@keyframes m16bAtem{50%{background:rgba(22,184,166,.22)}}
+.m16b-sig{font-family:"Segoe Script","Bradley Hand","Snell Roundhand","Comic Sans MS",cursive;color:#1d3b8f;font-size:2.4cqw;line-height:1;transform:rotate(-4deg);padding:0 1cqw;min-height:2.4cqw}
 .m16-ring{position:absolute;inset:-10px;pointer-events:none;z-index:3;
   background-repeat:no-repeat;background-position:center;background-size:contain}
 
@@ -1687,7 +1698,7 @@ var I18N = {
     about:"Über Pharma-Coach", course:"Zum OTC-Kurs (ab Anfang 2027)", chooseCase:"Wähle deinen Fall",
     mapSub:"Jeder Kunde ist anders. Jede Beratung zählt.", pts:"Punkte", trust:"Vertrauen",
     back:"Fälle", locked:"Gesperrt", nextRank:"bis", weiter:"Weiter", result:"Beratung abgeschlossen",
-    playAgain:"Nochmal", toMap:"Weitere Fälle", deepen:"Dieses Thema vertiefen?", courseHint:"Im OTC-Kurs vertiefen (ab Anfang 2027) →",
+    playAgain:"Noch einmal", toMap:"Weitere Fälle", deepen:"Dieses Thema vertiefen?", courseHint:"Im OTC-Kurs vertiefen (ab Anfang 2027) →",
     emT:"Fortschritt sichern", emD:"Stark gemeistert! Sichere deinen Fortschritt und erhalte dein Zertifikat.",
     emName:"Dein Name", emMail:"Deine E-Mail", emSave:"Speichern", emSkip:"Später",
     emNote:"Wir nutzen deine E-Mail nur für Fortschritt & Zertifikat. Kein Spam.",
@@ -1697,7 +1708,7 @@ var I18N = {
     ruKick:"Beförderung", welcomeBack:"Willkommen zurück",
     guide:"Spielanleitung", guideBtn:"Anleitung", projectBtn:"Projekt",
     secCounter:"HV-Tisch \u00b7 Beratung", secOffice:"B\u00fcro \u00b7 Retax und Rezeptpr\u00fcfung",
-    fileLabel:"Akte", officeDone:"Der Vorgang ist bearbeitet. Der Bescheid liegt entschieden auf dem Tisch.",
+    fileLabel:"Akte", officeDone:"Der Vorgang ist bearbeitet und entschieden.",
     review:"Beratung durchsehen", reviewNote:"Nur Ansicht · Antworten lassen sich hier nicht ändern.",
     step:"Schritt", closeBtn:"Schließen", lockedPrev:"Erst den vorherigen Fall abschließen",
     roomSwitch:"Raum wechseln", roomSwitchHint:"Direkt hinübergehen, ohne zu laufen.",
@@ -1712,8 +1723,8 @@ var I18N = {
     accOffP:"Mit einer E-Mail hast du deinen Stand auf jedem Gerät – und später deine Urkunde. Kein Passwort nötig.",
     accNamePh:"Dein Name (optional)",
     accMailPh:"Deine E-Mail", accSend:"Link senden",
-    accNote:"Gespeichert werden nur E-Mail, dein Name und dein Spielstand. Kein Passwort, keine Auswertung.",
-    accSending:"Wird gesendet…", accSent:"Schau in dein Postfach. Der Link meldet dich an. Nichts da nach einer Minute? Dann im Junk Mail-Ordner nachsehen.",
+    accNote:"Gespeichert werden nur deine E-Mail-Adresse, dein Name und dein Spielstand. Kein Passwort, keine Auswertung.",
+    accSending:"Wird gesendet…", accSent:"Schau in dein Postfach. Der Link meldet dich an. Nach einer Minute noch nichts da? Dann sieh im Spam-Ordner nach.",
     accLinkAlt:"Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere einfach einen neuen an.",
     accOder:"oder", accGoogle:"Mit Google anmelden", accGFail:"Anmeldung mit Google fehlgeschlagen.",
     accFail:"Das hat nicht geklappt. Später noch einmal versuchen.",
@@ -1722,7 +1733,7 @@ var I18N = {
     accOut:"Abmelden", accDel:"Konto löschen",
     accDelAsk:"Konto und Spielstand endgültig löschen? Das lässt sich nicht rückgängig machen.",
     accDelDone:"Gelöscht. Auf diesem Gerät kannst du weiterspielen.",
-    accDelFail:"Zum Löschen bitte neu anmelden und es gleich danach erneut versuchen.",
+    accDelFail:"Zum Löschen bitte neu anmelden und es direkt danach noch einmal versuchen.",
     accDelNeu:"Aus Sicherheitsgründen ist eine neue Anmeldung nötig. Wir haben dir gerade einen Link geschickt: öffne ihn und lösche danach erneut.",
     skipLink:"Diesen Schritt überspringen",
     skipTitel:"Schritt überspringen?",
@@ -1749,72 +1760,72 @@ var I18N = {
     yes:"Ja, abbrechen", cancel:"Weiter spielen", resetConfirm:"Gesamten Fortschritt wirklich zurücksetzen?",
     leftTitle:"Der Kunde hat die Apotheke verlassen", leftText:"Das Vertrauen ist auf 0 gefallen. Beratung ist mehr als Fachwissen – Ton und Vertrauen entscheiden mit.",
     trustHigh:"Der Kunde verlässt die Apotheke mit vollem Vertrauen – er kommt wieder.", trustMid:"Der Kunde geht – ganz überzeugt wirkte er nicht.", trustLow:"Das Vertrauen hat gelitten. Fast hätte er die Apotheke gewechselt." },
-  en:{ play:"Start Consultation", sub:"The whole pharmacy, not just the counter. Advise at the front, check prescriptions in the office, work in the compounding room. Rise from Trainee to Pharmacy Legend.",
+  en:{ play:"Start Consultation", sub:"The whole pharmacy, not just the counter. Advise customers at the counter, check prescriptions in the office, work in the compounding room. Rise from Trainee to Pharmacy Legend.",
     about:"About Pharma-Coach", course:"To the OTC Course (from early 2027)", chooseCase:"Choose your case",
     mapSub:"Every customer is different. Every consultation counts.", pts:"Points", trust:"Trust",
     back:"Cases", locked:"Locked", nextRank:"to", weiter:"Continue", result:"Consultation complete",
     playAgain:"Replay", toMap:"More cases", deepen:"Want to go deeper?", courseHint:"Go deeper in the OTC course (from early 2027) →",
     emT:"Save your progress", emD:"Well done! Save your progress and get your certificate.",
     emName:"Your name", emMail:"Your e-mail", emSave:"Save", emSkip:"Later",
-    emNote:"We use your e-mail only for progress & certificate. No spam.",
+    emNote:"We only use your e-mail for your progress and certificate. No spam.",
     emConsent:"I would like to receive my certificate and consent to my name and e-mail address being stored for this purpose.",
     emPrivacy:"Privacy policy", emSending:"Sending …", emOk:"Saved. Thank you!",
     emErrMail:"Please enter a valid e-mail address.", emErr:"Sending failed – your progress stays saved locally.",
     ruKick:"Promotion", welcomeBack:"Welcome back",
     guide:"How to play", guideBtn:"Guide", projectBtn:"Project",
     secCounter:"Counter \u00b7 Consultation", secOffice:"Office \u00b7 Claw-backs and prescription checks",
-    fileLabel:"File", officeDone:"The case is processed. The notice lies decided on the desk.",
+    fileLabel:"File", officeDone:"The case has been processed and decided.",
     review:"Review consultation", reviewNote:"View only · answers cannot be changed here.",
     step:"Step", closeBtn:"Close", lockedPrev:"Finish the previous case first",
     roomSwitch:"Change room", roomSwitchHint:"Go straight over, without walking.",
     serveNow:"Advise", backShop:"Back to the counter", backTo:"Back · {r}",
-    custHere:"Someone is at the counter", custHint:"The case shows itself in the conversation.",
-    custMad:"I was here before him.", custMadTime:"I am not waiting this long.",
-    workTitle:"What are you working on?", workOpen:"Choose the work",
-    catDone:"This work is done",
+    custHere:"Someone is at the counter", custHint:"The case unfolds in conversation.",
+    custMad:"I was here before him.", custMadTime:"I'm not waiting this long.",
+    workTitle:"What are you working on?", workOpen:"Choose a task",
+    catDone:"All done here",
     catDoneText:"Nothing new is waiting here. New cases arrive with the next update.",
     catRepeat:"Repeat the last case",
     accOffH:"Save your progress",
-    accOffP:"With an e-mail your progress follows you to every device – and later your certificate. No password needed.",
+    accOffP:"With an e-mail address, your progress follows you to every device – and later you receive your certificate. No password needed.",
     accNamePh:"Your name (optional)",
     accMailPh:"Your e-mail", accSend:"Send link",
-    accNote:"Stored are only your e-mail, your name and your progress. No password, no analytics.",
-    accSending:"Sending…", accSent:"Check your inbox. The link signs you in. Nothing after a minute? Look in your Junk Mail folder.",
-    accLinkAlt:"This link has expired or was already used. Just request a new one.",
+    accNote:"We only store your e-mail address, your name and your progress. No password, no tracking.",
+    accSending:"Sending…", accSent:"Check your inbox. The link signs you in. Nothing after a minute? Check your spam folder.",
+    accLinkAlt:"This link has expired or has already been used. Just request a new one.",
     accOder:"or", accGoogle:"Sign in with Google", accGFail:"Google sign-in failed.",
     accFail:"That did not work. Please try again later.",
     accAskMail:"Which e-mail did you request the link with?",
     accOnH:"Signed in", accOnP:"Your progress is saved to {m}.",
     accOut:"Sign out", accDel:"Delete account",
-    accDelAsk:"Delete account and progress for good? This cannot be undone.",
+    accDelAsk:"Permanently delete your account and progress? This cannot be undone.",
     accDelDone:"Deleted. You can keep playing on this device.",
-    accDelFail:"To delete, please sign in again and retry right away.",
-    accDelNeu:"For security a fresh sign-in is required. We just sent you a link: open it, then delete again.",
+    accDelFail:"To delete your account, please sign in again and then try again straight away.",
+    accDelNeu:"For security reasons, you need to sign in again. We have just sent you a link: open it, then delete again.",
     skipLink:"Skip this step",
     skipTitel:"Skip this step?",
-    skipText:"You lose {p} points, and they will not be credited on a repeat either. You will still see the solution.",
+    skipText:"You lose {p} points, and you will not get them back on a replay either. You will still see the solution.",
     skipJa:"Skip", skipNein:"Keep trying",
     skipDoneH:"Skipped · 0 points",
     skipResult:"{n} of {g} steps skipped.",
     archivBack:"\u2190 All groups", archivCount:"{a} of {b} completed",
-    archiv:"Archive", archivEmpty:"Nothing archived yet. What you finish collects here.", correctIs:"The right answer:", startGame:"Enter the pharmacy",
+    archiv:"Archive", archivEmpty:"Nothing archived yet. Everything you complete is collected here.", correctIs:"The correct answer would be:", startGame:"Enter the pharmacy",
     nmTitle:"What should your colleagues call you?",
     nmDesc:"A first name is enough. It appears later in the team conversations and on your certificate.",
-    nmNote:"Stays on this device. Sent to no server.",
+    nmNote:"Stays on this device. It is not sent to any server.",
     nmSave:"Continue", nmSkip:"Skip ({n})", nmDefault:"Colleague",
     kraftMuede:"I need a coffee. A quick stop in the kitchen, then on we go.",
     kraftLeer:"This is how mistakes happen. A break first, then the next customer.",
-    kraftAbzug:"Advising while tired: {p} points less. A break in the team kitchen would have saved that.",
+    kraftAbzug:"Advising while tired: minus {p} points. A break in the team kitchen would have prevented that.",
     pauseKaffee:"Have a coffee", pauseSofa:"Sit down a moment",
-    sofaText:"Ten minutes sitting, leaning back, thinking of nothing.",
-    kraftPlus:"That helps: +{k} strength.", replayNote:"A replay for reading up. Points are given only the first time.",
+    sofaText:"Ten minutes to sit, lean back and think of nothing.",
+    kraftPlus:"That helps: +{k} strength.", replayNote:"Replay for review. Points are only awarded the first time.",
     quitConfirm:"Really quit this consultation? Progress in this case will be lost.",
     disclaimer:"All content is intended solely for pharmaceutical training and does not replace medical or pharmaceutical advice in individual cases.",
-    correctIs:"The correct value would be:",
+    correctIs:"The correct answer would be:",
     copyright:"© 2026 Pharma-Coach · Ammar Amiri",
     yes:"Yes, quit", cancel:"Keep playing", resetConfirm:"Really reset all progress?",
-    leftTitle:"The customer has left the pharmacy", leftText:"Trust dropped to 0. Consultation is more than knowledge – tone and trust decide too.",
-    trustHigh:"The customer leaves with full trust – he will come back.", trustMid:"The customer leaves – not fully convinced.", trustLow:"Trust was damaged. He almost switched pharmacies." },
+    leftTitle:"The customer has left the pharmacy", leftText:"Trust dropped to 0. Counselling is more than expertise – tone and trust matter too.",
+    trustHigh:"The customer leaves with full trust – he will come back.", trustMid:"The customer leaves – not fully convinced.", trustLow:"Trust has suffered. He almost switched pharmacies." },
   ar:{ play:"ابدأ الاستشارة", sub:"الصيدلية كلها، لا الكاونتر وحده: انصح الزبائن عند الكاونتر، وافحص الوصفات في المكتب، وحضّر الأدوية في مكان التحضير. وتقدّم من متدرب إلى خبير.",
     about:"عن Pharma-Coach", course:"إلى دورة OTC (تبدأ مطلع 2027)", chooseCase:"اختر الحالة",
     mapSub:"كل زبون مختلف، وكل استشارة مهمة.", pts:"نقاط", trust:"الثقة",
@@ -1906,7 +1917,7 @@ try{ console.log('Pharma-Coach Build: '+PC_BUILD); }catch(e){}
 var GUIDE = {
   de:'<h4>Ziel</h4><p>Du stehst hinter dem HV-Tisch. Jede Beratung ist ein Fall aus acht Schritten. Aus dem Praktikanten wird die Apotheken-Legende.</p>'+
      '<h4>Die Apotheke</h4><p>Das Haus hat f\u00fcnf R\u00e4ume. In der <b>Offizin</b> stehen HV-Tisch, Sichtwahl, Freiwahl, Kommissionierer und die Wartezone: hier laufen die Gespr\u00e4che am Kunden. Das <b>B\u00fcro</b> ist der Ort f\u00fcr Rezeptpr\u00fcfung, Retax, Dokumentation, BtM-Schrank und K\u00fchlschrank. In der <b>Rezeptur</b> stehen Waage, Salbenmischer, Kapselmaschine und der Rechner f\u00fcr die Plausibilit\u00e4t. Die <b>Teamk\u00fcche</b> ist die Pause. Der <b>Beratungsraum</b> ist das geschlossene Gespr\u00e4ch: Blutdruck, Pille danach, Medikationsanalyse.</p>'+
-     '<h4>Die F\u00e4lle</h4><p>Am HV-Tisch liegen achtzehn Beratungen aus dem Selbstmedikationsalltag: Schmerz, Erk\u00e4ltung, Magen, Haut, Auge, Allergie und mehr. Im B\u00fcro beginnt die Retax-Reihe: ein Bescheid der Kasse, vier Positionen, je Position eine eigene Entscheidung. Weitere Reihen kommen Raum f\u00fcr Raum dazu. Jede Kategorie hat ihren eigenen Abschnitt in der Fallliste.</p>'+
+     '<h4>Die F\u00e4lle</h4><p>Am HV-Tisch warten Beratungen aus dem Selbstmedikationsalltag: Schmerz, Erk\u00e4ltung, Magen, Haut, Auge, Allergie und mehr. Im B\u00fcro beginnt die Retax-Reihe: ein Bescheid der Kasse, vier Positionen, je Position eine eigene Entscheidung. Weitere Reihen kommen Raum f\u00fcr Raum dazu. Jede Kategorie hat ihren eigenen Abschnitt in der Fallliste.</p>'+
      '<h4>Wo die F\u00e4lle liegen</h4><p>Nicht alles wartet am HV-Tisch. Am <b>Schreibtisch</b> im B\u00fcro liegen die Retax-Bescheide, am <b>Aktenschrank</b> die Dokumentation, am <b>BtM-Schrank</b> die Bet\u00e4ubungsmittel und am <b>K\u00fchlschrank</b> die K\u00fchlkette. In der Rezeptur f\u00fchrt der <b>Rezepturtisch</b> zu eigenen F\u00e4llen. Ein Punkt, der F\u00e4lle \u00f6ffnet, tr\u00e4gt immer ein weisses Schild mit Namen. Die stillen Punkte erz\u00e4hlen nur etwas \u00fcber den Ort.</p>'+
      '<h4>Bewegung</h4><p>Auf den Boden tippen, um zu gehen. An einen Marker treten, um ihn zu \u00f6ffnen. Der HV-Tisch f\u00fchrt zur Fallliste.</p>'+
      '<h4>Punkte</h4><p>Jeder Schritt bringt Punkte. Fehler k\u00f6nnen Punkte kosten, der Stand darf negativ werden. Ein einmal erreichter Rang geht nie wieder verloren.</p>'+
@@ -1917,22 +1928,22 @@ var GUIDE = {
      '<h4>Fortschritt</h4><p>Dein Fortschritt liegt in diesem Browser. Mit einer Anmeldung (E-Mail-Link oder Google) folgt er dir auf jedes Ger\u00e4t. Ohne Anmeldung bleibt alles auf diesem Ger\u00e4t.</p>'+
      '<h4>Krankenkassen im Spiel</h4><p>Alle Kassennamen und Logos im Spiel sind erfunden. Echte Kassen werden nur in den Erkl\u00e4rungen nach einer Antwort genannt, als Marktinformation.</p>'+
      '<h4>Hinweis</h4><p>Alle Inhalte dienen ausschlie\u00dflich der pharmazeutischen Fortbildung.</p>',
-  en:'<h4>Goal</h4><p>You stand behind the counter. Every consultation is one case of eight steps. The trainee becomes the pharmacy legend.</p>'+
-     '<h4>The pharmacy</h4><p>The house has five rooms. The <b>sales floor</b> holds the counter, the front shelf, the free-choice shelves, the commissioner and the waiting area: this is where the conversations with customers happen. The <b>office</b> is the place for prescription checks, claw-backs, documentation, and the narcotics cabinet. The <b>compounding room</b> holds the balance, the ointment mixer, the capsule machine and the plausibility computer. The <b>team kitchen</b> is the break. The <b>consultation room</b> is the closed conversation: blood pressure, emergency contraception, medication review.</p>'+
-     '<h4>The cases</h4><p>Eighteen consultations wait at the counter, drawn from everyday self medication: pain, colds, stomach, skin, eye, allergy and more. In the office the claw-back series begins: one notice from the insurer, four positions, one decision per position. More series follow room by room. Every category has its own section in the case list.</p>'+
-     '<h4>Where the cases are</h4><p>Not everything waits at the counter. The <b>desk</b> in the office holds the claw-back notices, the <b>file cabinet</b> the documentation, and the <b>narcotics cabinet</b> the controlled drugs. In the compounding room the <b>bench</b> leads to cases of its own. A point that opens cases always carries a white sign with its name. The quiet points only tell you something about the place.</p>'+
-     '<h4>Moving</h4><p>Tap the floor to walk. Step onto a marker to open it. The counter leads to the case list.</p>'+
-     '<h4>Points</h4><p>Every step earns points. Mistakes can cost points and the total may go negative. A rank you have reached is never lost again.</p>'+
+  en:'<h4>Goal</h4><p>You stand behind the counter. Every consultation is one case of eight steps. You start as a trainee and work your way up to pharmacy legend.</p>'+
+     '<h4>The pharmacy</h4><p>The house has five rooms. The <b>sales floor</b> holds the counter, the display shelves behind it, the self-service shelves, the dispensing robot and the waiting area: this is where conversations with customers take place. The <b>office</b> is the place for prescription checks, claw-backs, documentation, the narcotics cabinet and the fridge. The <b>compounding room</b> holds the balance, the ointment mixer, the capsule machine and the computer for plausibility checks. The <b>team kitchen</b> is for breaks. The <b>consultation room</b> is for private conversations: blood pressure, emergency contraception, medication review.</p>'+
+     '<h4>The cases</h4><p>Consultations from everyday self-medication wait at the counter: pain, colds, stomach, skin, eyes, allergies and more. In the office the claw-back series begins: one notice from the insurer, four positions, one decision per position. More series follow room by room. Every category has its own section in the case list.</p>'+
+     '<h4>Where the cases are</h4><p>Not everything waits at the counter. The <b>desk</b> in the office holds the claw-back notices, the <b>file cabinet</b> the documentation, the <b>narcotics cabinet</b> the controlled drugs and the <b>fridge</b> the cold chain. In the compounding room the <b>workbench</b> leads to cases of its own. A point that opens cases always has a white sign with its name. The other points only tell you something about the place.</p>'+
+     '<h4>Moving around</h4><p>Tap the floor to walk. Step onto a marker to open it. The counter leads to the case list.</p>'+
+     '<h4>Points</h4><p>Every step earns points. Mistakes can cost points, and the total can go negative. A rank you have reached is never lost.</p>'+
      '<h4>Ranks</h4><p>Points lead through eight ranks, from trainee through pre-reg pharmacist, junior pharmacist, counter pro, consultation pro, red-flag hunter and branch manager up to pharmacy legend. A rank is a title, not a key: every case is open from the start.</p>'+
-     '<h4>Trust</h4><p>The bar at the top shows the trust of the customer. Tone and order matter as much as knowledge. At zero the customer leaves the pharmacy.</p>'+
-     '<h4>Order of cases</h4><p>Customers take turns. Every case is open from the start, and none comes back before all have come once. Finished cases can be replayed at any time and the best score is kept.</p>'+
-     '<h4>Review</h4><p>After every consultation you can look through all steps again: your answer, the correct solution and the reasoning. View only, nothing can be changed there.</p>'+
-     '<h4>Progress</h4><p>Your progress lives in this browser. Sign in (e-mail link or Google) and it follows you to every device. Without signing in, everything stays on this device.</p>'+
+     '<h4>Trust</h4><p>The bar at the top shows the customer\u2019s trust. Tone and order matter as much as expertise. At zero, the customer leaves the pharmacy.</p>'+
+     '<h4>Order of cases</h4><p>Customers come in turn. Every case is open from the start, and no customer returns until all have come once. Completed cases can be replayed at any time, and your best score is kept.</p>'+
+     '<h4>Review</h4><p>After each consultation you can go through all the steps again: your answer, the correct solution and the explanation. View only; nothing can be changed there.</p>'+
+     '<h4>Progress</h4><p>Your progress is stored in this browser. Sign in (e-mail link or Google) and it follows you to every device. Without signing in, everything stays on this device.</p>'+
      '<h4>Insurers in the game</h4><p>All insurer names and logos in the game are invented. Real insurers appear only in the explanations after an answer, as market information.</p>'+
-     '<h4>Note</h4><p>All content serves pharmaceutical training only.</p>',
+     '<h4>Note</h4><p>All content is intended solely for pharmaceutical training.</p>',
   ar:'<h4>\u0627\u0644\u0647\u062f\u0641</h4><p>\u0623\u0646\u062a \u062e\u0644\u0641 \u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u0628\u064a\u0639. \u0643\u0644 \u0627\u0633\u062a\u0634\u0627\u0631\u0629 \u062d\u0627\u0644\u0629 \u0645\u0646 \u062b\u0645\u0627\u0646\u064a \u062e\u0637\u0648\u0627\u062a. \u0645\u0646 \u0645\u062a\u062f\u0631\u0651\u0628 \u0625\u0644\u0649 \u0623\u0633\u0637\u0648\u0631\u0629 \u0635\u064a\u062f\u0644\u064a\u0629.</p>'+
      '<h4>\u0627\u0644\u0635\u064a\u062f\u0644\u064a\u0629</h4><p>\u0644\u0644\u0645\u0643\u0627\u0646 \u062e\u0645\u0633 \u063a\u0631\u0641. \u0641\u064a <b>\u0627\u0644\u0635\u0627\u0644\u0629</b> \u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u0628\u064a\u0639 \u0648\u0631\u0641 \u0627\u0644\u0639\u0631\u0636 \u0648\u0627\u0644\u0631\u0641\u0648\u0641 \u0627\u0644\u062d\u0631\u0629 \u0648\u0622\u0644\u0629 \u0627\u0644\u062a\u062c\u0647\u064a\u0632 \u0648\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0627\u0646\u062a\u0638\u0627\u0631\u060c \u0648\u0641\u064a\u0647\u0627 \u062a\u062c\u0631\u064a \u0627\u0644\u0627\u0633\u062a\u0634\u0627\u0631\u0627\u062a. <b>\u0627\u0644\u0645\u0643\u062a\u0628</b> \u0645\u0643\u0627\u0646 \u062a\u062f\u0642\u064a\u0642 \u0627\u0644\u0648\u0635\u0641\u0627\u062a \u0648\u0627\u0644\u0631\u064a\u062a\u0627\u0643\u0633 \u0648\u0627\u0644\u062a\u0648\u062b\u064a\u0642 \u0648\u062e\u0632\u0627\u0646\u0629 \u0627\u0644\u0645\u062e\u062f\u0631\u0627\u062a \u0648\u0627\u0644\u0628\u0631\u0627\u062f. \u0648\u0641\u064a <b>\u063a\u0631\u0641\u0629 \u0627\u0644\u062a\u062d\u0636\u064a\u0631</b> \u0627\u0644\u0645\u064a\u0632\u0627\u0646 \u0648\u062e\u0644\u0627\u0637 \u0627\u0644\u0645\u0631\u0627\u0647\u0645 \u0648\u0622\u0644\u0629 \u0627\u0644\u0643\u0628\u0633\u0648\u0644\u0627\u062a \u0648\u062d\u0627\u0633\u0648\u0628 \u0627\u0644\u0645\u0639\u0642\u0648\u0644\u064a\u0629. <b>\u0627\u0644\u0645\u0637\u0628\u062e</b> \u0644\u0644\u0627\u0633\u062a\u0631\u0627\u062d\u0629. <b>\u063a\u0631\u0641\u0629 \u0627\u0644\u0627\u0633\u062a\u0634\u0627\u0631\u0629</b> \u0644\u0644\u062d\u062f\u064a\u062b \u0627\u0644\u0645\u063a\u0644\u0642: \u0627\u0644\u0636\u063a\u0637 \u0648\u062d\u0628\u0629 \u0627\u0644\u0637\u0648\u0627\u0631\u0626 \u0648\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u062e\u0637\u0629 \u0627\u0644\u0639\u0644\u0627\u062c\u064a\u0629.</p>'+
-     '<h4>\u0627\u0644\u062d\u0627\u0644\u0627\u062a</h4><p>\u0639\u0644\u0649 \u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u0628\u064a\u0639 \u062b\u0645\u0627\u0646 \u0639\u0634\u0631\u0629 \u0627\u0633\u062a\u0634\u0627\u0631\u0629 \u0645\u0646 \u064a\u0648\u0645\u064a\u0627\u062a \u0627\u0644\u062f\u0648\u0627\u0621 \u0628\u0644\u0627 \u0648\u0635\u0641\u0629: \u0627\u0644\u0623\u0644\u0645 \u0648\u0627\u0644\u0632\u0643\u0627\u0645 \u0648\u0627\u0644\u0645\u0639\u062f\u0629 \u0648\u0627\u0644\u062c\u0644\u062f \u0648\u0627\u0644\u0639\u064a\u0646 \u0648\u0627\u0644\u062d\u0633\u0627\u0633\u064a\u0629 \u0648\u063a\u064a\u0631\u0647\u0627. \u0648\u0641\u064a \u0627\u0644\u0645\u0643\u062a\u0628 \u062a\u0628\u062f\u0623 \u0633\u0644\u0633\u0644\u0629 \u0627\u0644\u0631\u064a\u062a\u0627\u0643\u0633: \u0625\u0634\u0639\u0627\u0631 \u0645\u0646 \u0627\u0644\u0643\u0627\u0633\u0629\u060c \u0648\u0623\u0631\u0628\u0639\u0629 \u0645\u0648\u0627\u0636\u0639\u060c \u0648\u0644\u0643\u0644 \u0645\u0648\u0636\u0639 \u0642\u0631\u0627\u0631\u0647. \u0648\u0633\u062a\u0644\u062d\u0642 \u0633\u0644\u0627\u0633\u0644 \u0623\u062e\u0631\u0649 \u063a\u0631\u0641\u0629 \u0628\u0639\u062f \u063a\u0631\u0641\u0629\u060c \u0648\u0644\u0643\u0644 \u0641\u0626\u0629 \u0642\u0633\u0645\u0647\u0627 \u0641\u064a \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u062d\u0627\u0644\u0627\u062a.</p>'+
+     '<h4>\u0627\u0644\u062d\u0627\u0644\u0627\u062a</h4><p>\u0639\u0644\u0649 \u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u0628\u064a\u0639 \u0627\u0633\u062a\u0634\u0627\u0631\u0627\u062a \u0645\u0646 \u064a\u0648\u0645\u064a\u0627\u062a \u0627\u0644\u062f\u0648\u0627\u0621 \u0628\u0644\u0627 \u0648\u0635\u0641\u0629: \u0627\u0644\u0623\u0644\u0645 \u0648\u0627\u0644\u0632\u0643\u0627\u0645 \u0648\u0627\u0644\u0645\u0639\u062f\u0629 \u0648\u0627\u0644\u062c\u0644\u062f \u0648\u0627\u0644\u0639\u064a\u0646 \u0648\u0627\u0644\u062d\u0633\u0627\u0633\u064a\u0629 \u0648\u063a\u064a\u0631\u0647\u0627. \u0648\u0641\u064a \u0627\u0644\u0645\u0643\u062a\u0628 \u062a\u0628\u062f\u0623 \u0633\u0644\u0633\u0644\u0629 \u0627\u0644\u0631\u064a\u062a\u0627\u0643\u0633: \u0625\u0634\u0639\u0627\u0631 \u0645\u0646 \u0627\u0644\u0643\u0627\u0633\u0629\u060c \u0648\u0623\u0631\u0628\u0639\u0629 \u0645\u0648\u0627\u0636\u0639\u060c \u0648\u0644\u0643\u0644 \u0645\u0648\u0636\u0639 \u0642\u0631\u0627\u0631\u0647. \u0648\u0633\u062a\u0644\u062d\u0642 \u0633\u0644\u0627\u0633\u0644 \u0623\u062e\u0631\u0649 \u063a\u0631\u0641\u0629 \u0628\u0639\u062f \u063a\u0631\u0641\u0629\u060c \u0648\u0644\u0643\u0644 \u0641\u0626\u0629 \u0642\u0633\u0645\u0647\u0627 \u0641\u064a \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u062d\u0627\u0644\u0627\u062a.</p>'+
      '<h4>\u0623\u064a\u0646 \u062a\u0642\u0639 \u0627\u0644\u062d\u0627\u0644\u0627\u062a</h4><p>\u0644\u064a\u0633 \u0643\u0644 \u0634\u064a\u0621 \u064a\u0646\u062a\u0638\u0631 \u0639\u0646\u062f \u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u0628\u064a\u0639. \u0641\u0641\u064a \u0627\u0644\u0645\u0643\u062a\u0628 \u062a\u062c\u062f \u062d\u0627\u0644\u0627\u062a \u0627\u0644\u0631\u064a\u062a\u0627\u0643\u0633 \u0639\u0644\u0649 <b>\u0627\u0644\u0645\u0643\u062a\u0628</b>\u060c \u0648\u0627\u0644\u062a\u0648\u062b\u064a\u0642 \u0639\u0646\u062f <b>\u062e\u0632\u0627\u0646\u0629 \u0627\u0644\u0645\u0644\u0641\u0627\u062a</b>\u060c \u0648\u0627\u0644\u0645\u062e\u062f\u0631\u0627\u062a \u0639\u0646\u062f <b>\u062e\u0632\u0627\u0646\u0629 \u0627\u0644\u0645\u062e\u062f\u0631\u0627\u062a</b>\u060c \u0648\u0633\u0644\u0633\u0644\u0629 \u0627\u0644\u062a\u0628\u0631\u064a\u062f \u0639\u0646\u062f <b>\u0627\u0644\u0628\u0631\u0627\u062f</b>. \u0648\u0641\u064a \u063a\u0631\u0641\u0629 \u0627\u0644\u062a\u062d\u0636\u064a\u0631 \u062a\u0642\u0648\u062f <b>\u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u062a\u062d\u0636\u064a\u0631</b> \u0625\u0644\u0649 \u062d\u0627\u0644\u0627\u062a \u062e\u0627\u0635\u0629 \u0628\u0647\u0627. \u0648\u0643\u0644 \u0646\u0642\u0637\u0629 \u062a\u0641\u062a\u062d \u062d\u0627\u0644\u0627\u062a \u062a\u062d\u0645\u0644 \u0644\u0627\u0641\u062a\u0629 \u0628\u064a\u0636\u0627\u0621 \u0628\u0627\u0633\u0645\u0647\u0627. \u0623\u0645\u0627 \u0627\u0644\u0646\u0642\u0627\u0637 \u0627\u0644\u0635\u0627\u0645\u062a\u0629 \u0641\u062a\u062d\u0643\u064a \u0639\u0646 \u0627\u0644\u0645\u0643\u0627\u0646 \u0641\u0642\u0637.</p>'+
      '<h4>\u0627\u0644\u062a\u0646\u0642\u0644</h4><p>\u0627\u0646\u0642\u0631 \u0639\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 \u0644\u062a\u0645\u0634\u064a. \u0642\u0641 \u0639\u0644\u0649 \u0639\u0644\u0627\u0645\u0629 \u0644\u062a\u0641\u062a\u062d\u0647\u0627. \u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u0628\u064a\u0639 \u062a\u0642\u0648\u062f \u0625\u0644\u0649 \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u062d\u0627\u0644\u0627\u062a.</p>'+
      '<h4>\u0627\u0644\u0646\u0642\u0627\u0637</h4><p>\u0643\u0644 \u062e\u0637\u0648\u0629 \u062a\u0645\u0646\u062d \u0646\u0642\u0627\u0637\u0627\u064b. \u0627\u0644\u062e\u0637\u0623 \u0642\u062f \u064a\u0643\u0644\u0641 \u0646\u0642\u0627\u0637\u0627\u064b\u060c \u0648\u0627\u0644\u0631\u0635\u064a\u062f \u0642\u062f \u064a\u0635\u0628\u062d \u0633\u0627\u0644\u0628\u0627\u064b. \u0644\u0643\u0646 \u0627\u0644\u0631\u062a\u0628\u0629 \u0627\u0644\u062a\u064a \u0628\u0644\u063a\u062a\u0647\u0627 \u0644\u0627 \u062a\u062a\u0631\u0627\u062c\u0639 \u0623\u0628\u062f\u0627\u064b.</p>'+
@@ -1953,13 +1964,13 @@ var PERSONAS = {
      Rezept. Nur 'neutral' wird gezeichnet; die uebrigen Bildfelder
      der alten Comic-Fassung sind tot und bleiben deshalb leer. */
   angeh: {
-    de:"Der Angehörige", en:"The relative", ar:"المرافق",
+    de:"Der Angehörige", en:"The Relative", ar:"المرافق",
     img:{ neutral:"assets/PCG_CU_CUS021_P04_CU-NEUTRAL_v001.webp" },
     trustStart:55, minLevelRank:0
   },
   /* CUS022 · erste Stufe der Rezeptbelieferung (Ammar 16.11.2026) */
   lagerist: {
-    de:"Der Lagerist", en:"The warehouse worker", ar:"عامل المستودع",
+    de:"Der Lagerist", en:"The Warehouse Worker", ar:"عامل المستودع",
     img:{ entrance:"assets/PCG_SCN_CUS022_A_ENTRANCE_v001.webp",
           neutral:"assets/PCG_CU_CUS022_P04_CU-NEUTRAL_v001.webp",
           talking:"assets/PCG_CU_CUS022_P05_CU-TALK_v001.webp",
@@ -1971,7 +1982,7 @@ var PERSONAS = {
   },
   /* CUS023 · Testkäufer, Name bis zur Enttarnung neutral (Ammar 18.11.2026) */
   pseudo: {
-    de:"Der Mann im grauen Mantel", en:"The man in the grey coat", ar:"الرجل ذو المعطف الرمادي",
+    de:"Der Mann im grauen Mantel", en:"The Man in the Grey Coat", ar:"الرجل ذو المعطف الرمادي",
     img:{ entrance:"assets/PCG_SCN_CUS023_A_ENTRANCE_v001.webp",
           neutral:"assets/PCG_CU_CUS023_P04_CU-NEUTRAL_v001.webp",
           talking:"assets/PCG_CU_CUS023_P05_CU-TALK_v001.webp",
@@ -1983,7 +1994,7 @@ var PERSONAS = {
   },
   /* CUS024 · Rentner mit Stock und Leinentasche (Ammar 21.11.2026) */
   tuete: {
-    de:"Der Mann mit der Tüte", en:"The man with the bag", ar:"الرجل ذو الكيس",
+    de:"Der Mann mit der Tüte", en:"The Man with the Bag", ar:"الرجل ذو الكيس",
     img:{ entrance:"assets/PCG_SCN_CUS024_A_ENTRANCE_v001.webp",
           neutral:"assets/PCG_CU_CUS024_P04_CU-NEUTRAL_v001.webp",
           talking:"assets/PCG_CU_CUS024_P05_CU-TALK_v001.webp",
@@ -1995,7 +2006,7 @@ var PERSONAS = {
   },
   /* CUS025 · Projektleiter im hellgrauen Anzug (Ammar 27.11.2026) */
   anzug: {
-    de:"Der Mann im Anzug", en:"The man in the suit", ar:"الرجل ذو البدلة",
+    de:"Der Mann im Anzug", en:"The Man in the Suit", ar:"الرجل ذو البدلة",
     img:{ entrance:"assets/PCG_SCN_CUS025_A_ENTRANCE_v001.webp",
           neutral:"assets/PCG_CU_CUS025_P04_CU-NEUTRAL_v001.webp",
           talking:"assets/PCG_CU_CUS025_P05_CU-TALK_v001.webp",
@@ -2006,7 +2017,7 @@ var PERSONAS = {
     trustStart:60, minLevelRank:0
   },
   vater: {
-    de:"Der besorgte Vater", en:"The worried father", ar:"الأب القلق",
+    de:"Der besorgte Vater", en:"The Worried Father", ar:"الأب القلق",
     img:{ entrance:"assets/PCG_SCN_CUS001_A_ENTRANCE_v003.webp",
           neutral:"assets/PCG_CU_CUS001_P04_CU-NEUTRAL_v003.webp",
           talking:"assets/PCG_CU_CUS001_P05_CU-TALK_v003.webp",
@@ -2017,14 +2028,14 @@ var PERSONAS = {
     trustStart:70, minLevelRank:0
   },
   selbst: {
-    de:"Der Selbstdiagnostiker", en:"The self-diagnoser", ar:"صاحب التشخيص الذاتي",
+    de:"Der Selbstdiagnostiker", en:"The Self-Diagnoser", ar:"صاحب التشخيص الذاتي",
     img:{ entrance:"assets/PCG_SCN_CUS002_A_ENTRANCE_v003.webp", neutral:"assets/PCG_CU_CUS002_P04_CU-NEUTRAL_v003.webp",
           talking:"assets/PCG_CU_CUS002_P05_CU-TALK_v003.webp", happy:"assets/PCG_CU_CUS002_P06_CU-HAPPY_v003.webp",
           upset:"assets/PCG_CU_CUS002_P07_CU-UPSET_v003.webp", worried:"assets/PCG_CU_CUS002_P04_CU-NEUTRAL_v003.webp" },
     trustStart:60, minLevelRank:0
   },
   eilig: {
-    de:"Der Eilige", en:"The impatient one", ar:"المستعجل",
+    de:"Der Eilige", en:"The Impatient One", ar:"المستعجل",
     img:{ entrance:"assets/PCG_SCN_CUS003_A_ENTRANCE_v003.webp",
           neutral:"assets/PCG_CU_CUS003_P04_CU-NEUTRAL_v003.webp",
           talking:"assets/PCG_CU_CUS003_P05_CU-TALK_v003.webp",
@@ -2044,7 +2055,7 @@ var PERSONAS = {
     trustStart:45, minLevelRank:0
   },
   urlaub: {
-    de:"Der Urlaubsvater", en:"The Holiday Father", ar:"الأب المسافر",
+    de:"Der Urlaubsvater", en:"The Travelling Father", ar:"الأب المسافر",
     img:{ entrance:"assets/PCG_SCN_CUS020_A_ENTRANCE_v003.webp",
           neutral:"assets/PCG_CU_CUS020_P04_CU-NEUTRAL_v003.webp",
           talking:"assets/PCG_CU_CUS020_P05_CU-TALK_v003.webp",
@@ -2104,7 +2115,7 @@ var PERSONAS = {
     trustStart:75, minLevelRank:0
   },
   screen: {
-    de:"Der Bildschirmarbeiter", en:"The Screen Worker", ar:"موظف المكتب",
+    de:"Der Bildschirmarbeiter", en:"The Office Worker", ar:"موظف المكتب",
     img:{ entrance:"assets/PCG_SCN_CUS012_A_ENTRANCE_v003.webp",
           neutral:"assets/PCG_CU_CUS012_P04_CU-NEUTRAL_v003.webp",
           talking:"assets/PCG_CU_CUS012_P05_CU-TALK_v003.webp",
@@ -2174,7 +2185,7 @@ var PERSONAS = {
     trustStart:65, minLevelRank:0
   },
   misstrau: {
-    de:"Der Skeptiker", en:"The Skeptic", ar:"المتشكك",
+    de:"Der Skeptiker", en:"The Sceptic", ar:"المتشكك",
     img:{ entrance:"assets/PCG_SCN_CUS004_A_ENTRANCE_v003.webp",
           neutral:"assets/PCG_CU_CUS004_P04_CU-NEUTRAL_v003.webp",
           talking:"assets/PCG_CU_CUS004_P05_CU-TALK_v003.webp",
@@ -2702,7 +2713,7 @@ var M16 = {
         verordnung:'Verordnung',dosis:'Dosierung',stempel:'Arztstempel',
         unterschrift:'Unterschrift des Arztes',typ:'Muster 16',
         leer:'— nicht ausgefüllt —',kartei:'Patientenkartei'},
-    en:{kasse:'Health insurer',ktk:'Payer code',name:'Surname, first name',geb:'date of birth',
+    en:{kasse:'Health insurer',ktk:'Payer code',name:'Surname, first name',geb:'Date of birth',
         adresse:'Street, postcode city',vers:'Insurance no.',status:'Status',
         bsnr:'Practice no.',lanr:'Physician no.',datum:'Date',gebuehr:'Co-payment',
         verordnung:'Prescription',dosis:'Dosage',stempel:'Practice stamp',
@@ -2763,13 +2774,13 @@ var M16 = {
   /* Nach zwanzig Sekunden ohne Tipp atmen die offenen Felder. */
   hintUhr: function(host){
     var t=setTimeout(function(){
-      host.querySelectorAll('.m16-f[data-k]:not(:disabled)').forEach(function(b){
+      host.querySelectorAll('.m16-f[data-k]:not(:disabled),.m16b-f').forEach(function(b){
         b.classList.add('hint');
       });
     }, 20000);
     host.addEventListener('click', function(){
       clearTimeout(t);
-      host.querySelectorAll('.m16-f.hint').forEach(function(b){ b.classList.remove('hint'); });
+      host.querySelectorAll('.m16-f.hint,.m16b-f.hint').forEach(function(b){ b.classList.remove('hint'); });
     }, true);
     return t;
   },
@@ -2807,7 +2818,7 @@ var BTM = {
         apo:'Apotheke, Name und Anschrift',abgabedatum:'Abgabedatum',
         zeichen:'Namenszeichen',vermerk:'Vermerk',
         typ:'Betäubungsmittel-Rezept',teil:'Teil',leer:'— nicht ausgefüllt —'},
-    en:{ktk:'Payer code',name:'Surname, first name',geb:'date of birth',
+    en:{ktk:'Payer code',name:'Surname, first name',geb:'Date of birth',
         adresse:'Street, postcode city',vers:'Insurance no.',status:'Status',
         bsnr:'Practice no.',lanr:'Physician no.',datum:'Date',kennz:'Code letter',
         verordnung:'Prescription',menge:'Quantity in figures and words',gebrauch:'Directions for use',
@@ -2848,7 +2859,7 @@ var BTM = {
 function docHTML(doc){
   if(!doc) return '';
   if(doc.type==='m16r') return '';
-  if(doc.type==='m16') return M16.build(doc);
+  if(doc.type==='m16') return (doc.r && doc.r.set)? '<div class="m16rb" id="m16"></div>'+m16KarteiHTML(doc) : M16.build(doc);
   if(doc.type==='btm') return BTM.build(doc);
   if(doc.type==='ia') return IA.build(doc);
   var rows=(doc.rows||[]).map(function(r){
@@ -2864,6 +2875,42 @@ function docHTML(doc){
     (doc.sub?'<div class="doc-sub">'+doc.sub+'</div>':'')+
     (doc.body||'')+rows+
     (doc.foot?'<div class="doc-foot">'+doc.foot+'</div>':'')+'</div>';
+}
+
+/* =====================================================================
+   B2 · rotes Muster 16 statt Feldraster (R2-11, 01.12.2026)
+   Die Stufe spricht Felder weiter ueber ihre alten Kennungen an
+   (unterschrift, datum, dosis …). Hier bekommen die Stellen des roten
+   Blatts diese Kennung als data-k; die Mechaniken bleiben unveraendert.
+===================================================================== */
+var M16_B2_FELD={ unterschrift:'.sig', datum:'[data-field="datum"]', dosis:'[data-field="rx2"]',
+  verordnung:'[data-field="rx1"]', status:'[data-field="status"]', ktk:'[data-field="kassen_nr"]',
+  vers:'[data-field="vnr"]', kasse:'[data-field="kasse"]', name:'[data-field="versicherter"]',
+  bsnr:'[data-field="bsnr"]', lanr:'[data-field="lanr"]', stempel:'[data-field="stempel"]' };
+function m16KarteiHTML(doc){
+  if(!doc.kartei || !doc.kartei.length) return '';
+  var L=M16.L[state.lang]||M16.L.de, open=doc.open||[];
+  return '<div class="m16-kartei"><h5>'+L.kartei+'</h5>'+doc.kartei.map(function(z){
+    var an=(open.indexOf(z.k)>=0);
+    return '<button class="doc-f m16-f w100'+(an?'':' m16-static')+'"'+(an?' data-k="'+z.k+'"':' disabled')+'>'+
+      '<span class="m16-l">'+z.l+'</span><span class="m16-v">'+z.v+'</span></button>';
+  }).join('')+'</div>';
+}
+function m16RotBauen(host, doc, weiter){
+  var box=host.querySelector('.m16rb'); if(!box) return weiter();
+  pcM16Laden(function(fehler){
+    if(!document.body.contains(box)) return;
+    if(fehler || !(window.M16 && M16.rot)){ box.outerHTML=M16.build({r:{},open:[]}); return weiter(); }
+    var r=doc.r, I=M16.rot.create(box);
+    I.clear(); I.set(r.set||{}); (r.checks||[]).forEach(function(c){ I.check(c,true); });
+    /* Ohne den Zuhoerer des Blatts: die Stufe entscheidet, was Treffer ist */
+    var blatt=I.el.cloneNode(true); I.el.parentNode.replaceChild(blatt,I.el);
+    var sig=blatt.querySelector('.sig');
+    if(sig){ var sp=document.createElement('span'); sp.className='m16b-sig'; sp.textContent=r.sig||''; sig.insertBefore(sp, sig.lastElementChild); }
+    (doc.open||[]).forEach(function(k){ var sel=M16_B2_FELD[k]; if(!sel) return;
+      var e=blatt.querySelector(sel); if(e){ e.dataset.k=k; e.classList.add('m16b-f'); } });
+    weiter();
+  });
 }
 
 /* Sekundenzähler. setTimeout-Kette, damit das bestehende clearTimeout greift. */
@@ -3070,7 +3117,6 @@ function rezeptStrafe(host, d, done){
     sceneStrip(d)+'<div class="a3-hint" id="rzHint"></div>'+
     docHTML(d.doc)+'<div id="fbz"></div></div></div>';
   var wrap=host.querySelector('.stage-body');
-  M16.hintUhr(wrap);
 
   function phaseStarten(){
     var ph=phasen[idx];
@@ -3078,9 +3124,9 @@ function rezeptStrafe(host, d, done){
     var hz=document.getElementById('rzHint');
     if(ph.hint){ hz.textContent=ph.hint; hz.style.display=''; } else hz.style.display='none';
     document.getElementById('fbz').innerHTML='';
-    if(ph.img) rxHint(ph.img, 2600);
+    if(ph.img) hinweisBild(host, ph.img, 2600);
     var stufe = (ph.p!=null?ph.p:25), offen=true;
-    var felder = wrap.querySelectorAll('.m16-f[data-k]');
+    var felder = wrap.querySelectorAll('[data-k]');
     felder.forEach(function(b){
       b.disabled=false; b.classList.remove('miss','hit');
       if(b._h){ b.removeEventListener('click', b._h); }
@@ -3119,7 +3165,7 @@ function rezeptStrafe(host, d, done){
           punkte += stufe; vertrauen += (stufe>0?8:2);
           fbBlock(document.getElementById('fbz'), true, ph.okH+' \u00b7 +'+stufe, ph.expl,
             function(){
-              var lit=wrap.querySelector('.m16-f.lit'); if(lit) lit.classList.remove('lit');
+              var lit=wrap.querySelector('.lit'); if(lit) lit.classList.remove('lit');
               var doc=wrap.querySelector('#m16'); if(doc) doc.classList.remove('teach');
               idx++;
               if(idx<phasen.length) phaseStarten();
@@ -3130,7 +3176,7 @@ function rezeptStrafe(host, d, done){
       b.addEventListener('click', b._h);
     });
   }
-  phaseStarten();
+  m16RotBauen(host, d.doc||{}, function(){ M16.hintUhr(wrap); phaseStarten(); });
 }
 
 /* hunt: document search without a time limit. */
@@ -3140,11 +3186,11 @@ Mech.hunt = function(host, d, done){
     sceneStrip(d)+   /* Bild der Stufe (Retax B3, 20.11.2026) */
     (d.hint?'<div class="a3-hint">'+d.hint+'</div>':'')+
     docHTML(d.doc)+'<div id="fbz"></div></div></div>';
-  var fin=false, started=true, fields=host.querySelectorAll('.doc-f[data-k]');
+  var fin=false, started=true, fields=[];
   var stufe=(d.p||25);
   function fehlgriff(k){
     /* Mit Strafe laeuft die Suche weiter: fuenf Punkte weg, Boden null. */
-    var b=host.querySelector('.doc-f[data-k="'+k+'"]');
+    var b=host.querySelector('[data-k="'+k+'"]');
     if(!b || b.classList.contains('miss')) return;
     b.classList.add('miss');
     stufe=Math.max(0, stufe-5);
@@ -3157,12 +3203,15 @@ Mech.hunt = function(host, d, done){
     fin=true; stopMechTimer();
     var ok=(k===d.answer), p=ok?(d.penalty?stufe:(d.p||25)):0;
     fields.forEach(function(x){ x.disabled=true; if(x.dataset.k===d.answer) x.classList.add('hit'); });
-    if(k && !ok){ var b=host.querySelector('.doc-f[data-k="'+k+'"]'); if(b) b.classList.add('miss'); }
+    if(k && !ok){ var b=host.querySelector('[data-k="'+k+'"]'); if(b) b.classList.add('miss'); }
     var head=(ok?d.okH:(k?((d.wrong&&d.wrong[k])||d.badH):(d.timeoutH||d.badH)))+' · +'+p;
     fbBlock(document.getElementById('fbz'), ok, head,
       (!k&&d.timeoutX?d.timeoutX+' ':'')+d.expl, function(){ done(p, ok?8:-6); });
   }
-  fields.forEach(function(b){ b.addEventListener('click',function(){ close(b.dataset.k); }); });
+  m16RotBauen(host, d.doc||{}, function(){
+    fields=host.querySelectorAll('.stage-body [data-k]');
+    fields.forEach(function(b){ b.addEventListener('click',function(){ close(b.dataset.k); }); });
+  });
 };
 
 /* euro: die finanzielle Folge in echten Euro. */
@@ -3500,6 +3549,14 @@ function rxHint(src, ms){
   setTimeout(function(){ var x=document.getElementById('rxHint'); if(x) x.remove(); }, ms||3000);
 }
 
+/* Hinweisbild: im Szenenstreifen der Stufe statt schwebend ueber dem
+   Rezept (R2-01, 01.12.2026). Ohne Streifen wie bisher als rxHint. */
+function hinweisBild(host, src, ms){
+  var img=host.querySelector('.scene-strip img');
+  if(!img) return rxHint(src, ms);
+  img.src=src;
+}
+
 /* kurze Notiz ohne Schrittende */
 function fbNote(host, text){
   var z=host.querySelector('#fbz'); if(!z) return;
@@ -3552,8 +3609,8 @@ TOPICS.sodbrennen_eilig = { de:"Sodbrennen", en:"Heartburn", ar:"حرقة الم
    {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(){return true;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
   ], src:"data/hv_03_sodbrennen_eilig.js" };
-TOPICS.reisediarrhoe_misstrau = { de:"Reisediarrhö", en:"Traveler's diarrhea", ar:"إسهال المسافر", persona:"misstrau", banner:"assets/PCG_CARD_CUS004_v003.webp", badges:[
-   {icon:"🤝",de:"Skeptiker-Flüsterer",en:"Skeptic Whisperer",ar:"مروّض المتشككين",cond:function(s){return s.step1>=25;}},
+TOPICS.reisediarrhoe_misstrau = { de:"Reisediarrhö", en:"Traveller's diarrhoea", ar:"إسهال المسافر", persona:"misstrau", banner:"assets/PCG_CARD_CUS004_v003.webp", badges:[
+   {icon:"🤝",de:"Skeptiker-Flüsterer",en:"Sceptic Whisperer",ar:"مروّض المتشككين",cond:function(s){return s.step1>=25;}},
    {icon:"🔬",de:"Fakten-Checker",en:"Fact Checker",ar:"مدقق الحقائق",cond:function(s){return s.total>=60;}},
    {icon:"💶",de:"Transparenz-Profi",en:"Transparency Pro",ar:"محترف الشفافية",cond:function(s){return s.step3>=25;}},
    {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(){return true;}}
@@ -3573,7 +3630,7 @@ TOPICS.erkaeltung_chronik = { de:"Erkältung bei Bluthochdruck", en:"Cold with h
 TOPICS.fusspilz_sportler = { de:"Fußpilz", en:"Athlete's foot", ar:"سعفة القدم", persona:"sportler", banner:"assets/PCG_CARD_CUS008_v003.webp", badges:[
    {icon:"🔍",de:"Diagnose-Prüfer",en:"Diagnosis Checker",ar:"مدقق التشخيص",cond:function(s){return s.step1>=25;}},
    {icon:"⏱️",de:"Adhärenz-Coach",en:"Adherence Coach",ar:"مدرّب الالتزام",cond:function(s){return s.step4>=20;}},
-   {icon:"🛡️",de:"Rezidiv-Verhinderer",en:"Relapse Preventer",ar:"مانع الانتكاس",cond:function(s){return s.step5>=25;}},
+   {icon:"🛡️",de:"Rezidiv-Verhinderer",en:"Recurrence Preventer",ar:"مانع الانتكاس",cond:function(s){return s.step5>=25;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
   ], src:"data/hv_08_fusspilz_sportler.js" };
 TOPICS.rueckenschmerzen_handwerk = { de:"Rückenschmerzen", en:"Back pain", ar:"آلام الظهر", persona:"handwerk", banner:"assets/PCG_CARD_CUS009_v003.webp", badges:[
@@ -3590,12 +3647,12 @@ TOPICS.insektenstich_panisch = { de:"Insektenstich beim Kind", en:"Insect sting 
   ], src:"data/hv_10_insektenstich_panisch.js" };
 TOPICS.verstopfung_senior = { de:"Verstopfung", en:"Constipation", ar:"الإمساك", persona:"senior", banner:"assets/PCG_CARD_CUS011_v003.webp", badges:[
    {icon:"💊",de:"Medikations-Detektiv",en:"Medication Detective",ar:"محقق الأدوية",cond:function(s){return s.step1>=25;}},
-   {icon:"🚩",de:"Alarmzeichen-Profi",en:"Alarm-Sign Pro",ar:"خبير علامات الإنذار",cond:function(s){return s.step3>=25;}},
+   {icon:"🚩",de:"Alarmzeichen-Profi",en:"Warning-Sign Pro",ar:"خبير علامات الإنذار",cond:function(s){return s.step3>=25;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}},
    {icon:"🧭",de:"Arzt-Brücke",en:"Doctor Liaison",ar:"جسر الطبيب",cond:function(s){return s.step5>=25;}}
   ], src:"data/hv_11_verstopfung_senior.js" };
 TOPICS.augenroetung_screen = { de:"Augenrötung", en:"Red eye", ar:"احمرار العين", persona:"screen", banner:"assets/PCG_CARD_CUS012_v003.webp", badges:[
-   {icon:"👁️",de:"Auge-Wächter",en:"Eye Guard",ar:"حارس العين",cond:function(s){return s.step1>=25;}},
+   {icon:"👁️",de:"Augen-Wächter",en:"Eye Guard",ar:"حارس العين",cond:function(s){return s.step1>=25;}},
    {icon:"🔍",de:"Linsen-Detektiv",en:"Lens Detective",ar:"محقق العدسات",cond:function(s){return s.step2>=25;}},
    {icon:"🧭",de:"Klare Überweisung",en:"Clear Referral",ar:"إحالة واضحة",cond:function(s){return s.step3>=25;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
@@ -3632,7 +3689,7 @@ TOPICS.haemorrhoiden_zurueck = { de:"Hämorrhoidalleiden", en:"Haemorrhoids", ar
   ], src:"data/hv_06_haemorrhoiden_zurueck.js" };
 TOPICS.husten_raucher = { de:"Husten", en:"Cough", ar:"السعال", persona:"raucher", banner:"assets/PCG_CARD_CUS019_v003.webp", badges:[
    {icon:"⏳",de:"Dauer-Detektiv",en:"Duration Detective",ar:"محقق المدة",cond:function(s){return s.step1>=25;}},
-   {icon:"🫁",de:"Alarmzeichen-Profi",en:"Alarm-Sign Pro",ar:"خبير علامات الإنذار",cond:function(s){return s.step3>=25;}},
+   {icon:"🫁",de:"Alarmzeichen-Profi",en:"Warning-Sign Pro",ar:"خبير علامات الإنذار",cond:function(s){return s.step3>=25;}},
    {icon:"🕊️",de:"Ohne Vorwurf",en:"No Blame",ar:"بلا لوم",cond:function(s){return s.trust>=60;}},
    {icon:"🚪",de:"Offene Tür",en:"Open Door",ar:"الباب المفتوح",cond:function(s){return s.step5>=25;}}
   ], src:"data/hv_19_husten_raucher.js" };
@@ -4389,44 +4446,7 @@ function custDraw(){
   });
 }
 
-/* =====================================================================
-   Die drei Rezepte der Stufe. Nur Daten: die Form kommt aus M16.
-===================================================================== */
-var REZ_A = { logo:'retax_logo_nordwaldt_kasse.webp', kasse:'Nordwaldt Kasse',
-  ktk:'103411401', name:'Mustermann, Johanna', geb:'20.10.45',
-  adresse:'Musterweg 6, 59609 Anröchte', vers:'A123456789', status:'5',
-  bsnr:'123456700', lanr:'123456789', datum:'12.08.26', gebuehr:'geb.-pflichtig',
-  verordnung:'1 × Madopar LT 100 St. N3  &gt;&gt;Dj&lt;&lt;', dosis:'&gt;&gt;Dj&lt;&lt;',
-  stempel:'Dr. Gregory House\nFacharzt für Neurologie\nVersorgungsstr. 25\n59609 Anröchte\nTel. 02947-123456',
-  unterschrift:'' };
-
-var REZ_B = { logo:'retax_logo_bruncker_classic.webp', kasse:'Bruncker Classic',
-  ktk:'103480007', name:'Kleinschmidt, Heinz', geb:'29.12.38', vers:'H012345678', status:'5',
-  datum:'', verordnung:'1 × Ramipril 5 mg 100 St. N3', dosis:'',
-  stempel:'Dr. med. Anke Reuter\nHausärztin\nLindenplatz 3\n59609 Anröchte',
-  unterschrift:'i. V. Reuter' };
-
-var REZ_C = { logo:'retax_logo_spektrion.webp', kasse:'Spektrion',
-  name:'Kellermann, Peter', geb:'24.12.91', datum:'17.08.26',
-  verordnung:'1 × Ibuprofen 600 mg 50 St. N2  &gt;&gt;1-1-1&lt;&lt;', dosis:'&gt;&gt;1-1-1&lt;&lt;',
-  stempel:'Dr. med. Anke Reuter\nHausärztin\nLindenplatz 3\n59609 Anröchte',
-  unterschrift:'i. V. Reuter' };
-
-var KARTEI_C = {
-  de:[{k:'marcumar',l:'Dauermedikation',v:'Marcumar 3 mg 100 St. · letzte Abgabe 09.08.26'},
-      {k:'panto',   l:'Dauermedikation',v:'Pantoprazol 20 mg · letzte Abgabe 09.08.26'},
-      {k:'inr',     l:'Laborwert',      v:'INR letzter Wert 2,8 (11.08.26)'},
-      {k:'abgabe',  l:'Letzte Abgabe',  v:'09.08.26'}],
-  en:[{k:'marcumar',l:'Long-term medication',v:'Marcumar 3 mg 100 St. · last dispensed 09.08.26'},
-      {k:'panto',   l:'Long-term medication',v:'Pantoprazole 20 mg · last dispensed 09.08.26'},
-      {k:'inr',     l:'Lab value',           v:'INR last value 2.8 (11.08.26)'},
-      {k:'abgabe',  l:'Last dispensed',      v:'09.08.26'}],
-  ar:[{k:'marcumar',l:'دواء دائم', v:'Marcumar 3 mg 100 St. · آخر صرف 09.08.26'},
-      {k:'panto',   l:'دواء دائم', v:'Pantoprazol 20 mg · آخر صرف 09.08.26'},
-      {k:'inr',     l:'قيمة مخبرية',v:'INR آخر قيمة 2,8 (11.08.26)'},
-      {k:'abgabe',  l:'آخر صرف',   v:'09.08.26'}]
-};
-function karteiC(){ return KARTEI_C[state.lang]||KARTEI_C.de; }
+/* Die drei Rezepte von B2 (REZ_A/B/C, KARTEI_C) liegen seit 01.12.2026 in data/buero_b2_formfehler_01.js. */
 
 /* ---------- Rank helpers ---------- */
 /* ===== HV · L19 · Fentanyl am Freitagabend =====
@@ -4526,7 +4546,7 @@ function archivGruppen(){
     bild:'assets/maps/map_offizin_v008.webp',
     faelle:LEVELS.slice() });
   if(typeof OFFICE_LEVELS!=='undefined'){
-    [{id:'retax', de:'Retax-Bescheide', en:'Clawback notices', ar:'خصومات التأمين (Retax)',
+    [{id:'retax', de:'Retax-Bescheide', en:'Claw-back notices', ar:'خصومات التأمين (Retax)',
       bild:'assets/Retax/retax_scene_umschlag_oeffnen.webp'},
      {id:'pruef', de:'Rezeptprüfung', en:'Prescription review', ar:'فحص الوصفات',
       bild:'assets/Rezeptpruefung/pruef_drei_stapel.webp'}
@@ -4647,7 +4667,7 @@ function preloadLevel(steps, persona){
 var PC_SAVE_VERSION=1;
 var PC_TEXT={
  de:{best:'Bestleistung',last:'Letzter Versuch',first:'Erster Versuch',earned:'Neu gutgeschriebene Punkte',summary:'Mein Lernrückblick',strong:'Das gelang mir',weak:'Das übe ich noch',rule:'Das merke ich mir',none:'Noch kein vollständig gelöster Bewertungsschritt.',perfect:'Alle Bewertungsschritte mit voller Punktzahl abgeschlossen.',resume:'Fall fortsetzen',restart:'Von vorne beginnen',back:'Zur Apotheke',saved:'Mein Fortschritt ist gespeichert. Ich setze nach dem letzten abgeschlossenen Schritt fort.',timer:'Eine gestartete Uhr läuft bei einer Unterbrechung weiter.',step:'Schritt',saveError:'Der Browser konnte meinen Fortschritt nicht speichern. Ich halte diese Seite offen und prüfe den verfügbaren Browserspeicher.',quit:'Ich breche den Fall ab. Er wird nicht gespeichert und beginnt beim nächsten Mal von vorne. Zur Apotheke zurückkehren?'},
- en:{best:'Best result',last:'Last attempt',first:'First attempt',earned:'New progress points',summary:'My learning review',strong:'What I did well',weak:'What I need to practise',rule:'What I will remember',none:'No scored step was completed with full points yet.',perfect:'All scored steps completed with full points.',resume:'Resume case',restart:'Start from the beginning',back:'Back to the pharmacy',saved:'My progress is saved. I continue after the last completed step.',timer:'A started timer keeps running during an interruption.',step:'Step',saveError:'The browser could not save my progress. I keep this page open and check available browser storage.',quit:'I am leaving this case. It is not saved and starts from the beginning next time. Return to the pharmacy?'},
+ en:{best:'Best result',last:'Last attempt',first:'First attempt',earned:'Newly credited points',summary:'My learning review',strong:'What I did well',weak:'What I need to practise',rule:'What I will remember',none:'No scored step has been completed with full points yet.',perfect:'All scored steps completed with full points.',resume:'Resume case',restart:'Start from the beginning',back:'Back to the pharmacy',saved:'My progress is saved. I will continue after the last completed step.',timer:'A started timer keeps running during an interruption.',step:'Step',saveError:'The browser could not save my progress. I will keep this page open and check the available browser storage.',quit:'I am leaving this case. It is not saved and starts from the beginning next time. Return to the pharmacy?'},
  ar:{best:'أفضل نتيجة',last:'آخر محاولة',first:'المحاولة الأولى',earned:'نقاط التقدم التي أضفتها الآن',summary:'مراجعتي التعليمية',strong:'ما أحسنتُ فيه',weak:'ما أحتاج إلى مراجعته',rule:'ما أتذكره في عملي',none:'لم أُكمل بعد خطوة تقييم بكامل نقاطها.',perfect:'أكملتُ جميع خطوات التقييم بكامل نقاطها.',resume:'أستأنف الحالة',restart:'أبدأ من جديد',back:'أعود إلى الصيدلية',saved:'أحتفظ بتقدمي وأستأنف بعد آخر خطوة أكملتُها.',timer:'إذا بدأتُ المؤقّت فإنه يستمر أثناء الانقطاع.',step:'الخطوة',saveError:'لم أتمكّن من حفظ تقدمي في المتصفح. أُبقي الصفحة مفتوحة وأتحقق من المساحة المتاحة للمتصفح.',quit:'أترك هذه الحالة. لن تُحفظ، وتبدأ من أولها في المرة القادمة. هل أعود إلى الصيدلية؟'}
 };
 function pcText(k){return (PC_TEXT[state.lang]||PC_TEXT.de)[k]||k;}
@@ -5420,7 +5440,7 @@ function worldLayout(){
 var WORK_CATS = {
   buero:[
     {id:"retax", img:"assets/Retax/retax_scene_umschlag_oeffnen.webp",
-     de:"Retax-Bescheide", en:"Clawback notices", ar:"خصومات التأمين (Retax)"},
+     de:"Retax-Bescheide", en:"Claw-back notices", ar:"خصومات التأمين (Retax)"},
     {id:"pruef", img:"assets/Rezeptpruefung/pruef_drei_stapel.webp",
      de:"Rezeptprüfung", en:"Prescription review", ar:"فحص الوصفات"}
   ]
@@ -6015,33 +6035,33 @@ function openSpot(sp){
   openPanel(title, text, acts);
 }
 var WSPOT = {
-  "offizin.counter":{t_de:"Hier warten die Beratungsfälle.", t_en:"The consultation cases wait here.", t_ar:"هنا تنتظر حالات الاستشارة."},
+  "offizin.counter":{t_de:"Hier warten die Beratungsfälle.", t_en:"The consultation cases are waiting here.", t_ar:"هنا تنتظر حالات الاستشارة."},
   "offizin.door_buero":{t_de:"Büro, Rezeptur und Teamküche.", t_en:"Office, compounding room and team kitchen.", t_ar:"المكتب، ومكان التحضير، ومطبخ الفريق."},
   "buero.desk":{t_de:"Zwei Bildschirme, ein Stapel Bescheide, daneben der Prüfkorb. Hier entscheidest du, woran du arbeitest.", t_en:"Two screens, a stack of notices, the review basket beside them. Here you decide what to work on.", t_ar:"شاشتان وكومة إشعارات وبجانبها سلة المراجعة. من هنا تقرّر على ماذا تعمل."},
-  "buero.akten":{t_de:"Zehn Jahre Aufbewahrung. Hier kommen die Dokumentationsfälle hin.", t_en:"Ten years of retention. The documentation cases live here.", t_ar:"هنا تُحفظ الوثائق عشر سنوات، وهنا مراحل التوثيق."},
-  "buero.door_offizin":{t_de:"Zurück in die Offizin oder weiter.", t_en:"Back to the floor or onward.", t_ar:"العودة إلى صالة الصيدلية أو إلى غرفة أخرى."},
+  "buero.akten":{t_de:"Zehn Jahre Aufbewahrung. Hier kommen die Dokumentationsfälle hin.", t_en:"Ten years of retention. This is where the documentation cases go.", t_ar:"هنا تُحفظ الوثائق عشر سنوات، وهنا مراحل التوثيق."},
+  "buero.door_offizin":{t_de:"Zurück in die Offizin oder weiter.", t_en:"Back to the sales floor or on to another room.", t_ar:"العودة إلى صالة الصيدلية أو إلى غرفة أخرى."},
   "rezeptur.waage":{t_de:"Geeicht, zugfrei, vor jedem Ansatz geprüft.", t_en:"Calibrated, draught-free, checked before every batch.", t_ar:"ميزان معايَر، بعيد عن تيار الهواء، ويُفحص قبل كل تحضير."},
   "rezeptur.door_buero":{t_de:"Büro, Rezeptur und Teamküche.", t_en:"Office, compounding room and team kitchen.", t_ar:"المكتب، ومكان التحضير، ومطبخ الفريق."},
   "kueche.kaffee":{t_de:"Die kürzeste Pause der Welt. Und die nötigste.", t_en:"The shortest break in the world. And the most needed.", t_ar:"أقصر استراحة في العالم، وأكثرها ضرورة."},
-  "kueche.tisch":{t_de:"Hier fallen die Absprachen, die nie im Protokoll stehen.", t_en:"Here fall the agreements that never reach the minutes.", t_ar:"هنا نتفق على أمور لا تُكتب في أي محضر."},
-  "kueche.sofa":{t_de:"Zehn Minuten sitzen senkt den Stresspegel messbar.", t_en:"Ten minutes of sitting lowers stress measurably.", t_ar:"الجلوس عشر دقائق يخفف التوتر بشكل واضح."},
-  "kueche.kalender":{t_de:"Wer im Notdienst steht, weiß es lange vorher.", t_en:"Whoever is on emergency duty knows long in advance.", t_ar:"من عنده مناوبة يعرف ذلك قبلها بوقت طويل."},
+  "kueche.tisch":{t_de:"Hier fallen die Absprachen, die nie im Protokoll stehen.", t_en:"This is where the agreements are made that never make it into the minutes.", t_ar:"هنا نتفق على أمور لا تُكتب في أي محضر."},
+  "kueche.sofa":{t_de:"Zehn Minuten sitzen senkt den Stresspegel messbar.", t_en:"Ten minutes of sitting measurably lowers stress.", t_ar:"الجلوس عشر دقائق يخفف التوتر بشكل واضح."},
+  "kueche.kalender":{t_de:"Wer im Notdienst steht, weiß es lange vorher.", t_en:"Whoever is on emergency duty knows it well in advance.", t_ar:"من عنده مناوبة يعرف ذلك قبلها بوقت طويل."},
   "kueche.door_buero":{t_de:"Büro, Rezeptur und Teamküche.", t_en:"Office, compounding room and team kitchen.", t_ar:"المكتب، ومكان التحضير، ومطبخ الفريق."},
-  "beratung.door_offizin":{t_de:"Zurück in die Offizin oder weiter.", t_en:"Back to the floor or onward.", t_ar:"العودة إلى صالة الصيدلية أو إلى غرفة أخرى."}
+  "beratung.door_offizin":{t_de:"Zurück in die Offizin oder weiter.", t_en:"Back to the sales floor or on to another room.", t_ar:"العودة إلى صالة الصيدلية أو إلى غرفة أخرى."}
 };
 var COFFEE_TIPS={
   de:["Bei Kindern wird immer nach Körpergewicht dosiert, nie nach Alter.",
       "Rotes Auge plus Kontaktlinse heißt Augenarzt, bis das Gegenteil bewiesen ist.",
-      "Opioide machen Verstopfung ohne Toleranzentwicklung – das Laxans gehört von Anfang an dazu.",
+      "Gegen die Verstopfung durch Opioide entwickelt sich keine Toleranz – das Laxans gehört von Anfang an dazu.",
       "Pfefferminzöl senkt den Ösophagussphinkter-Tonus und verschlimmert Reflux.",
-      "Bei ASS unter 12 Jahren droht das Reye-Syndrom.",
+      "Kein ASS bei Kindern unter 12 Jahren: Es droht das Reye-Syndrom.",
       "Antihistaminika wirken vorbeugend deutlich besser als bei Bedarf."],
-  en:["In children the dose always follows body weight, never age.",
-      "Red eye plus contact lens means ophthalmologist until proven otherwise.",
-      "Opioids cause constipation without tolerance - the laxative belongs there from day one.",
+  en:["In children, dosing is always based on body weight, never on age.",
+      "Red eye plus contact lenses means ophthalmologist until proven otherwise.",
+      "No tolerance develops to opioid-induced constipation – the laxative belongs from day one.",
       "Peppermint oil lowers oesophageal sphincter tone and worsens reflux.",
-      "ASA under 12 years carries the risk of Reye's syndrome.",
-      "Antihistamines work considerably better preventively than on demand."],
+      "No aspirin for children under 12: there is a risk of Reye's syndrome.",
+      "Antihistamines work considerably better when taken preventively than on demand."],
   ar:["عند الأطفال تُحسب الجرعة بالوزن دائماً لا بالعمر.",
       "عين حمراء مع عدسة لاصقة تعني طبيب عيون حتى يثبت العكس.",
       "الأفيونات تسبب إمساكاً بلا تطوّر تحمّل – والمليّن يرافقها من اليوم الأول.",
@@ -6499,10 +6519,10 @@ function rezAuswahl(){
    erst beim Antippen einer Karte geladen. Kein Fortschritt, keine Sperre. */
 var TEAM_STUFEN=[
   { id:"team_01", src:"data/team_01_streit_hv.js", karte:"assets/Team/PCG_CARD_TEAM01_v002.webp", max:110,
-    de:"Streit am HV-Tisch", en:"The argument at the counter", ar:"شجار عند الكاونتر" },
+    de:"Streit am HV-Tisch", en:"The Argument at the Counter", ar:"شجار عند الكاونتر" },
   /* TEAM03 · Daten data/team_03_last.js · Brief TEAM03_Technik_v001 (25.11.2026) */
   { id:"team_03", src:"data/team_03_last.js", karte:"assets/Team/PCG_CARD_TEAM03_v001.webp", max:170,
-    de:"Der Unersetzliche", en:"The man who never says no", ar:"الموظف الذي لا غنى عنه" }
+    de:"Der Unersetzliche", en:"The Man Who Never Says No", ar:"الموظف الذي لا غنى عنه" }
 ];
 /* Teamplan-Stufen (Kalender in der Kueche), gleicher Motor wie Team */
 var PLAN_STUFEN=[
@@ -6675,7 +6695,7 @@ var words={
     "نقص اكتشفتُه"
   ],
   "visitArrive": [
-    "Der Sachverständige ist da. Er liest Ihren Bericht und geht durch die Apotheke.",
+    "Der Sachverständige ist da. Er liest deinen Bericht und geht durch die Apotheke.",
     "The inspector has arrived. He reads your report and walks through the pharmacy.",
     "وصل المفتّش. يقرأ تقريري ويمرّ على الصيدلية."
   ],
@@ -6693,7 +6713,7 @@ var introCards=[
       "خطاب من الدائرة"
     ],
     "text": [
-      "Sie leiten diese Filialapotheke. Ein Sachverständiger im Auftrag des Kreises kündigt eine Besichtigung an. Vorher prüfen Sie die Apotheke selbst – Raum für Raum, so wie er es tun wird.",
+      "Du leitest diese Filialapotheke. Ein Sachverständiger im Auftrag des Kreises kündigt eine Besichtigung an. Vorher prüfst du die Apotheke selbst – Raum für Raum, so wie er es tun wird.",
       "You run this branch pharmacy. An expert commissioned by the district has announced an inspection. Before he comes, you inspect the pharmacy yourself – room by room, just as he will.",
       "أنا المسؤول عن هذه الصيدلية الفرعية. وصل خطاب: خبير تكلّفه الدائرة سيأتي لتفتيش الصيدلية. قبل أن يأتي، أفتّشها أنا بنفسي، غرفة غرفة، كما يفعل هو."
     ]
@@ -6710,7 +6730,7 @@ var introCards=[
       "أ · الحكم: هل البند مستوفى كلياً، أم جزئياً، أم غير مستوفى؟ · ب · الدليل: أين أجد الإثبات؟ في أي ملف، أم في المكان نفسه، أم لا يوجد؟ · ج · التصحيح: إن وجدتُ نقصاً، فما الإجراء، ومن ينفّذه، ومتى؟"
     ],
     "note": [
-      "Das Bild ist der Befund. Schauen Sie genau hin, bevor Sie urteilen.",
+      "Das Bild ist der Befund. Schau genau hin, bevor du urteilst.",
       "The picture is the evidence. Look closely before you judge.",
       "الصورة هي الدليل. أنظر إليها جيداً قبل أن أحكم."
     ]
@@ -6722,13 +6742,13 @@ var introCards=[
       "التصحيح بعد كل بند"
     ],
     "text": [
-      "Nach jedem Punkt sehen Sie, was richtig war, was nicht, warum – und welche Maßnahme stimmt. Am Ende jedes Kapitels: Ergebnis und Sterne.",
+      "Nach jedem Punkt siehst du, was richtig war, was nicht, warum – und welche Maßnahme stimmt. Am Ende jedes Kapitels: Ergebnis und Sterne.",
       "After every item you see what was right, what wasn't, why – and which correction is correct. At the end of each chapter: your result and stars.",
       "بعد كل بند أعرف أين أصبتُ وأين أخطأتُ، ولماذا، وما الإجراء الصحيح. وفي نهاية كل فصل نتيجتي ونجومي."
     ],
     "note": [
       "„Voll erfüllt“ bei einem Mangel ist ein doppelter Mangel: der Befund selbst und eine Selbstinspektion, die nicht geprüft hat.",
-      "Rating a deficient item as \"fully met\" is a double deficiency: the finding itself and a self-inspection that did not inspect.",
+      "Rating a deficient item as “fully met” is a double deficiency: the finding itself and a self-inspection that did not inspect.",
       "إن قلتُ «مستوفى كلياً» والبند ناقص، فذلك نقص مضاعف: النقص نفسه، وتفتيش ذاتي لم يفتّش."
     ]
   },
@@ -6739,14 +6759,14 @@ var introCards=[
       "ثم يأتي المفتّش"
     ],
     "text": [
-      "Zehn Kapitel, von den Unterlagen bis zum Keller, in beliebiger Reihenfolge. Sie können jederzeit unterbrechen – Ihr Fortschritt bleibt gespeichert. Am Ende unterschreiben Sie Ihren Bericht, der Sachverständige kommt, und das Schreiben des Kreises folgt: übersehene Mängel, Frist, Gebühr und nächste Besichtigung.",
+      "Zehn Kapitel, von den Unterlagen bis zum Keller, in beliebiger Reihenfolge. Du kannst jederzeit unterbrechen – dein Fortschritt bleibt gespeichert. Am Ende unterschreibst du deinen Bericht, der Sachverständige kommt, und das Schreiben des Kreises folgt: übersehene Mängel, Frist, Gebühr und nächste Besichtigung.",
       "Ten chapters, from documents to cellar, in any order. You can stop at any time – your progress is saved. At the end you sign your report, the inspector comes, and the district's letter follows: missed deficiencies, deadline, fee and next inspection.",
       "عشرة فصول، من الوثائق إلى القبو (Keller). أدخلها بالترتيب الذي أريد، وأستطيع التوقف في أي لحظة، فتقدّمي محفوظ. حين أنتهي منها كلها أوقّع تقريري، فيأتي المفتّش، ثم يصل خطاب الدائرة: النواقص التي فاتتني، ومهلة الإصلاح، ورسم التفتيش، وموعد التفتيش القادم."
     ]
   }
 ];
 Object.assign(words,{
- title:['Selbstinspektion','Self-inspection','التفتيش الذاتي'],chapters:['Kapitel','Chapters','الفصول'],start:['Selbstinspektion beginnen','Start self-inspection','ابدأ التفتيش'],skip:['Überspringen','Skip','تخطَّ'],previous:['Zurück','Previous','السابق'],restart:['Neue Selbstinspektion','New self-inspection','تفتيش ذاتي جديد'],confirm:['Möchten Sie eine neue Selbstinspektion beginnen? Der aktuelle Projektstand wird ersetzt.','Start a new self-inspection? The current project will be replaced.','هل أبدأ تفتيشاً جديداً؟ سيُستبدل المشروع الحالي.'],local:['Ihr Fortschritt wird nur auf diesem Gerät gespeichert. Melden Sie sich an, um ihn online zu sichern.','Progress is saved on this device only. Sign in to save it online.','تقدّمي محفوظ على هذا الجهاز فقط. أسجّل الدخول لحفظه على الحساب.'],voll:['Voll erfüllt','Fully met','مستوفى كلياً'],teil:['Teilweise erfüllt','Partly met','مستوفى جزئياً'],nicht:['Nicht erfüllt','Not met','غير مستوفى'],who:['Verantwortlich','Responsible person','المسؤول'],when:['Frist','Deadline','المهلة'],report:['Selbstinspektionsbericht','Self-inspection report','تقرير التفتيش الذاتي'],sign:['Bericht unterschreiben','Sign report','توقيع التقرير'],yes:['Ja','Yes','نعم'],no:['Nein','No','لا'],visit:['Besuch des Sachverständigen','Inspector visit','زيارة المفتّش'],double:['Doppelter Mangel','Double deficiency','نقص مضاعف'],letter:['Schreiben der Behörde','Authority letter','خطاب الدائرة'],number:['Nummer','Number','الرقم'],deviation:['Abweichung','Deviation','النقص'],required:['Erforderliche Maßnahme','Required correction','الإجراء المطلوب'],empty:['Keine Abweichungen','No deviations','لا انحرافات'],error:['Daten konnten nicht geladen werden. Bitte versuchen Sie es erneut.','Could not load data. Please try again.','تعذّر تحميل البيانات. أحاول مجدداً.'],loading:['Wird geladen…','Loading…','جارٍ التحميل…'],area:['Bereich','Area','المجال'],onsite:['Tippen Sie auf die Stelle im Bild.','Tap the location in the image.','ألمس موضع الإثبات في الصورة.'],checklist:['Checkliste','Checklist','قائمة التحقق'],unanswered:['Noch offen','Not answered yet','لم أُجب بعد'],noAnswer:['Keine Angabe','No answer','لم أحدد إجابة'],stars:['Sterne','Stars','نجومي'],total:['Projektpunkte','Project points','نقاط مشروعي']});
+ title:['Selbstinspektion','Self-inspection','التفتيش الذاتي'],chapters:['Kapitel','Chapters','الفصول'],start:['Selbstinspektion beginnen','Start self-inspection','ابدأ التفتيش'],skip:['Überspringen','Skip','تخطَّ'],previous:['Zurück','Previous','السابق'],restart:['Neue Selbstinspektion','New self-inspection','تفتيش ذاتي جديد'],confirm:['Möchtest du eine neue Selbstinspektion beginnen? Der aktuelle Projektstand wird ersetzt.','Start a new self-inspection? The current project will be replaced.','هل أبدأ تفتيشاً جديداً؟ سيُستبدل المشروع الحالي.'],local:['Dein Fortschritt wird nur auf diesem Gerät gespeichert. Melde dich an, um ihn online zu sichern.','Progress is saved on this device only. Sign in to save it online.','تقدّمي محفوظ على هذا الجهاز فقط. أسجّل الدخول لحفظه على الحساب.'],voll:['Voll erfüllt','Fully met','مستوفى كلياً'],teil:['Teilweise erfüllt','Partly met','مستوفى جزئياً'],nicht:['Nicht erfüllt','Not met','غير مستوفى'],who:['Verantwortlich','Responsible person','المسؤول'],when:['Frist','Deadline','المهلة'],report:['Selbstinspektionsbericht','Self-inspection report','تقرير التفتيش الذاتي'],sign:['Bericht unterschreiben','Sign report','توقيع التقرير'],yes:['Ja','Yes','نعم'],no:['Nein','No','لا'],visit:['Besuch des Sachverständigen','Inspector visit','زيارة المفتّش'],double:['Doppelter Mangel','Double deficiency','نقص مضاعف'],letter:['Schreiben der Behörde','Authority letter','خطاب الدائرة'],number:['Nummer','Number','الرقم'],deviation:['Abweichung','Deviation','النقص'],required:['Erforderliche Maßnahme','Required correction','الإجراء المطلوب'],empty:['Keine Abweichungen','No deviations','لا نواقص'],error:['Daten konnten nicht geladen werden. Bitte versuche es erneut.','Could not load data. Please try again.','تعذّر تحميل البيانات. أحاول مجدداً.'],loading:['Wird geladen…','Loading…','جارٍ التحميل…'],area:['Bereich','Area','المجال'],onsite:['Tippe auf die Stelle im Bild.','Tap the location in the image.','ألمس موضع الإثبات في الصورة.'],checklist:['Checkliste','Checklist','قائمة التحقق'],unanswered:['Noch offen','Not answered yet','لم أُجب بعد'],noAnswer:['Keine Angabe','No answer','لم أحدد إجابة'],stars:['Sterne','Stars','نجومي'],total:['Projektpunkte','Project points','نقاط مشروعي']});
 Object.assign(words,{resPartial:['Teilweise richtig','Partly right','صحيح جزئياً'],noAction:['Keine Maßnahme angegeben','I did not write a correction','لم أكتب إجراءً'],
 whyInspector:['Der Sachverständige wird fragen:','The inspector will ask:','سيسأل المفتّش:'],
 wip:['In Vorbereitung','In preparation','قيد الإعداد'],

@@ -23,8 +23,8 @@ window.REZ_FAELLE["01"] = {
       { x0:65.97, x1:90.97, y0:29.69, y1:35.16, text:"Basiscreme DAC" }
       /* Abgabegefaess offen: x 67.71-97.22, y 64.45-76.17, ohne Text */
     ],
-    freigabe: { x0:12.96, x1:25.00, y0:64.06, y1:68.62 },
-    kuehl:    { x0:28.13, x1:71.88, y0:44.92, y1:58.59 }
+    freigabe: { x0:12.7, x1:25.5, y0:64.3, y1:68.9, sag:0.34 },
+    kuehl:    { x0:31.6, x1:68.6, y0:45.3, y1:56.2, sag:0.24 }
   },
 
   /* ---------- 0 · Einstieg ---------- */
@@ -60,7 +60,7 @@ window.REZ_FAELLE["01"] = {
   plausi: {
     cave:{
       de:"CAVE Erythromycin: In wasserhaltigen Zubereitungen reagiert Erythromycin basisch (pH ca. 10) und zersetzt sich. Stabilitätsoptimum pH 8–8,5. Hydrolyse- und lichtempfindlich.",
-      en:"CAVE erythromycin: in water-containing preparations erythromycin reacts alkaline (pH about 10) and degrades. Stability optimum pH 8–8.5. Sensitive to hydrolysis and light.",
+      en:"Caution, erythromycin: in aqueous preparations erythromycin has an alkaline reaction (pH about 10) and degrades. Optimum stability at pH 8–8.5. Sensitive to hydrolysis and light.",
       ar:"انتبه (CAVE) مع Erythromycin: في التحضيرات التي فيها ماء يجعل الوسط قاعدياً (pH قرابة 10)، فيتحلل ويفقد فعاليته. يكون أكثر ثباتاً عند pH بين 8 و8,5. ويتأثر بالماء وبالضوء."
     },
     frage:{ de:"Wie gehe ich mit dieser Rezeptur um?", en:"How do I handle this prescription?", ar:"كيف أتصرف مع هذه الوصفة؟" },
@@ -70,7 +70,7 @@ window.REZ_FAELLE["01"] = {
       { id:"b",
         text:{ de:"Ich lehne die Herstellung ab.", en:"I refuse to make it.", ar:"أرفض تحضيرها." },
         erkl:{ de:"Die Rezeptur ist mit einer einfachen Maßnahme stabil herstellbar. Ablehnen ist hier unverhältnismäßig.",
-               en:"A simple measure makes this preparation stable. Refusing is disproportionate here.",
+               en:"A simple measure makes this preparation stable. Refusing would be disproportionate here.",
                ar:"يمكن تحضير هذه الوصفة بشكل ثابت بإجراء بسيط، فرفضها هنا مبالغة لا داعي لها." } },
       { id:"c",
         text:{ de:"Ich rufe den Arzt an und schlage einen anderen Wirkstoff vor.", en:"I call the doctor and suggest a different active ingredient.", ar:"أتصل بالطبيب وأقترح عليه مادة فعالة أخرى." },
@@ -103,23 +103,23 @@ window.REZ_FAELLE["01"] = {
   rechnen: {
     aufgabe:{
       de:"Berechne die Einwaagen für 30 g. Der Korrekturfaktor für Erythromycin steht im Prüfzertifikat: 1,050.",
-      en:"Calculate the weights for 30 g. The correction factor for erythromycin is on the certificate: 1.050.",
+      en:"Calculate the quantities to weigh for 30 g. The correction factor for erythromycin is on the certificate of analysis: 1.050.",
       ar:"احسب الكميات التي ستزنها لتحضير 30 g. معامل التصحيح لـErythromycin مكتوب في شهادة التحليل: 1,050."
     },
     hilfe:"Citronensäure-Lösung 0,5 %: 8 g pro 100 g Creme",
     erkl:{
       de:"Erythromycin: 0,30 g × 1,050 = 0,315 g. Citronensäure-Lösung: 8 % von 30 g = 2,40 g. Basiscreme: 30,00 − 0,315 − 0,30 − 2,40 = 26,99 g (ad-Einwaage).",
-      en:"Erythromycin: 0.30 g × 1.050 = 0.315 g. Citric acid solution: 8% of 30 g = 2.40 g. Base cream: 30.00 − 0.315 − 0.30 − 2.40 = 26.99 g (made up to weight).",
+      en:"Erythromycin: 0.30 g × 1.050 = 0.315 g. Citric acid solution: 8% of 30 g = 2.40 g. Base cream: 30.00 − 0.315 − 0.30 − 2.40 = 26.99 g (to make up to 30 g).",
       ar:"\u2066Erythromycin: 0,30 g × 1,050 = 0,315 g\u2069\nمحلول حمض الستريك: 8 % من 30 g = 2,40 g\nالكريم الأساسي: \u206630,00 − 0,315 − 0,30 − 2,40 = 26,99 g\u2069، وهو الكمية التي تكمل الوزن حتى 30 g."
     }
   },
 
   /* ---------- 4 · Wiegen ---------- */
   wiegen: {
-    aufgabe:{ de:"Wiege alle Bestandteile ein.", en:"Weigh all ingredients.", ar:"زِن كل المكونات." },
+    aufgabe:{ de:"Wiege alle Bestandteile ein.", en:"Weigh out all ingredients.", ar:"زِن كل المكونات." },
     erkl:{
       de:"Kleine Mengen gehören auf die Analysenwaage. Unter der Mindestlast ist eine Waage nicht genau genug.",
-      en:"Small amounts go on the analytical balance. Below its minimum load a balance is not accurate enough.",
+      en:"Small amounts go on the analytical balance. Below its minimum load, a balance is not accurate enough.",
       ar:"الكميات الصغيرة تُوزن على الميزان التحليلي (Analysenwaage). فإذا كانت الكمية أقل من الحد الأدنى للميزان، لا يكون الوزن دقيقاً."
     },
     tropfen:0.02, tropfenStreu:0.003,   /* g je Tropfen, kleine Streuung */
@@ -130,7 +130,7 @@ window.REZ_FAELLE["01"] = {
   herstellen: {
     anleitung:{
       de:"Erst anreiben, dann die Creme portionsweise einarbeiten, zum Schluss die Citronensäure-Lösung.",
-      en:"Levigate first, then work in the cream in portions, add the citric acid solution last.",
+      en:"Levigate first, then work in the cream in portions, and add the citric acid solution last.",
       ar:"أفرك المادة الفعالة أولاً، ثم أضيف الكريم قليلاً قليلاً وأخلط، وفي النهاية أضيف محلول حمض الستريك."
     },
     einmal:0.8    /* Anteil der Creme in einer Portion, ab dem "alles auf einmal" gilt */
@@ -139,11 +139,11 @@ window.REZ_FAELLE["01"] = {
   /* ---------- 6 · Pruefung und Abfuellen ---------- */
   pruefen: {
     frage:{ de:"Ist die Creme homogen und frei von Agglomeraten?", en:"Is the cream homogeneous and free of agglomerates?", ar:"هل الكريم متجانس، وليس فيه أي كتل صغيرة؟" },
-    homogen:"homogen, freigeben zur Abfüllung",
-    nach:"Agglomerate, nachbearbeiten",
+    homogen:{ de:"homogen, freigeben zur Abfüllung", en:"homogeneous, release for filling", ar:"متجانس، أوافق على تعبئته" },
+    nach:{ de:"Agglomerate, nachbearbeiten", en:"agglomerates, process further", ar:"فيه كتل، أعيد العمل عليه" },
     fuellen:{ de:"Fülle die Creme in die Spenderdose und verschließe sie.", en:"Fill the cream into the dispensing jar and close it.", ar:"عبّئ الكريم في علبة الضخ (Spenderdose) وأغلقها." },
     kruke:{ de:"Für wasserhaltige Cremes ist die Spenderdose hygienischer als eine offene Kruke.",
-            en:"For water-containing creams a dispensing jar is more hygienic than an open jar.",
+            en:"For aqueous creams, a dispensing jar is more hygienic than an open jar.",
             ar:"علبة الضخ أنظف من العلبة المفتوحة (Kruke) للكريمات التي فيها ماء." },
     ladungen:3
   },
@@ -161,21 +161,23 @@ window.REZ_FAELLE["01"] = {
       { id:"dos",    text:"2 x täglich dünn auftragen" },
       { id:"herg",   text:"Hergestellt am: @heute" },
       { id:"verw2",  text:"Verwendbar bis: @plus2" },
-      { id:"verw6",  text:"Verwendbar bis: @plus6", falle:true, auto:true },
+      { id:"verw6",  text:"Verwendbar bis: @plus6", falle:true, auto:true,
+        warum:{ de:"6 Monate sind nur der Vorschlag des Prüfprogramms. Erythromycin-Creme ist 2 Monate im Kühlschrank haltbar.", en:"6 months is only the checking software’s suggestion. Erythromycin cream keeps for 2 months in the refrigerator.", ar:"ستة أشهر مجرد اقتراح من البرنامج. كريم Erythromycin صالح شهرين في الثلاجة." } },
       { id:"kuehl",  text:"Im Kühlschrank lagern (2–8 °C)" },
-      { id:"raum",   text:"Bei Raumtemperatur lagern", falle:true },
+      { id:"raum",   text:"Bei Raumtemperatur lagern", falle:true,
+        warum:{ de:"Erythromycin-Creme gehört in den Kühlschrank, nicht bei Raumtemperatur.", en:"Erythromycin cream belongs in the refrigerator, not at room temperature.", ar:"كريم Erythromycin يُحفظ في الثلاجة، لا في حرارة الغرفة." } },
       { id:"licht",  text:"Vor Licht geschützt aufbewahren" },
       { id:"apo",    text:"@apotheke" }
     ],
     erkl:{
       de:"Der automatische Vorschlag von 6 Monaten gilt nicht für diese Zubereitung. Für Erythromycin-Creme gelten 2 Monate im Kühlschrank.",
-      en:"The automatic suggestion of 6 months does not apply here. Erythromycin cream keeps for 2 months in the refrigerator.",
+      en:"The automatic suggestion of 6 months does not apply to this preparation. Erythromycin cream has a shelf life of 2 months in the refrigerator.",
       ar:"البرنامج يقترح تلقائياً مدة صلاحية 6 أشهر، لكن هذا لا يصح لهذا التحضير. كريم Erythromycin صالح شهرين فقط، ويُحفظ في الثلاجة."
     }
   },
   falscherWeg:{
     de:"Ohne Ansäuerung zersetzt sich Erythromycin in der Creme. Die Creme sieht einwandfrei aus, verliert aber ihre Wirkung, lange bevor sie aufgebraucht ist. Sorgfältig hergestellt, aber nicht abgabefähig.",
-    en:"Without acidification erythromycin degrades in the cream. The cream looks perfect but loses its effect long before it is used up. Carefully made, but not fit for dispensing.",
+    en:"Without acidification, erythromycin degrades in the cream. The cream looks perfect but loses its effect long before it is used up. Carefully made, but not fit for dispensing.",
     ar:"دون إضافة الحمض يتحلل الـErythromycin داخل الكريم. يبدو الكريم سليماً تماماً، لكنه يفقد مفعوله قبل أن ينتهي المريض من استعماله بوقت طويل. حضّرته بإتقان، لكنه لا يصلح للصرف."
   },
 
@@ -196,7 +198,7 @@ window.REZ_FAELLE["01"] = {
       ar:"والباب مفتوح لا تثبت القراءة على الشاشة. ولا يُعتمد إلا الرقم الثابت." } },
     rueckgabe:   { st:4, art:"voll", grund:{ /* TECHNIK */
       de:"Was einmal entnommen ist, geht nicht zurück ins Vorratsgefäß. Sonst wird der Vorrat verunreinigt.",
-      en:"Nothing taken out goes back into the stock container. It would contaminate the stock.",
+      en:"Anything taken out never goes back into the stock container; it would contaminate the stock.",
       ar:"ما أُخرج من العلبة لا يُعاد إليها، وإلا تلوثت المادة كلها." } },
     offen:       { st:4, art:"leicht", grund:{ /* TECHNIK, nach der Regel im Anhang: feuchtigkeitsempfindlich */
       de:"Erythromycin ist feuchtigkeitsempfindlich. Das Standgefäß wird nach der Entnahme gleich wieder verschlossen.",
@@ -212,7 +214,7 @@ window.REZ_FAELLE["01"] = {
     saeure:      { st:5, art:"voll", grund:"herstellen.anleitung" },
     homogen:     { st:6, art:"voll", grund:{ /* TECHNIK */
       de:"Die Creme zeigt Agglomerate. Sie wird nachbearbeitet, nicht abgefüllt.",
-      en:"The cream shows agglomerates. It is reworked, not filled.",
+      en:"The cream shows agglomerates. It is processed further, not filled.",
       ar:"في الكريم كتل صغيرة. يجب أن أعيد خلطه، ولا أعبئه بهذه الحالة." } },
     unnoetig:    { st:6, art:"leicht", grund:{ /* TECHNIK */
       de:"Die Creme war bereits homogen.",

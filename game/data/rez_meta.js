@@ -92,7 +92,7 @@ window.REZ_META = {
     pistill:"assets/lab/PCG_LAB_PISTILL_v001.webp",
     karte:"assets/lab/PCG_LAB_KARTENBLATT_v001.webp",
     karteCreme:"assets/lab/PCG_LAB_KARTENBLATT_CREME_v001.webp",
-    flasche:"assets/lab/PCG_LAB_TROPFFLASCHE_v001.webp",
+    flasche:"assets/lab/PCG_LAB_TROPFFLASCHE_v002.webp",
     topf:"assets/lab/PCG_LAB_CREMETOPF_OPEN_v001.webp",
     blob:"assets/lab/PCG_LAB_CREME_BLOB_v001.webp",
     schiff:"assets/lab/PCG_LAB_WAEGESCHIFFCHEN_v001.webp",

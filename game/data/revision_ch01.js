@@ -195,8 +195,8 @@ window.PCRevisionChapters.ch01=[
       },
       "teil": {
         "de": "Ein Kellerraum heißt im Plan „Technikraum“ – tatsächlich lagern dort Arzneimittel.",
-        "en": "A cellar room is labelled 'technical room' on the plan – medicines are actually stored there.",
-        "ar": "غرفة في القبو (Keller) مكتوب عليها في المخطط «غرفة تقنية»، وهي في الواقع مخزن أدوية."
+        "en": "A cellar room is labelled “technical room” on the plan – medicines are actually stored there.",
+        "ar": "غرفة في القبو مكتوب عليها في المخطط «غرفة تقنية»، وهي في الواقع مخزن أدوية."
       },
       "nicht": {
         "de": "Es gibt keinen Lageplan.",

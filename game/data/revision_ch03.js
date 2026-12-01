@@ -190,17 +190,17 @@ window.PCRevisionChapters.ch03=[
     "stateText": {
       "voll": {
         "de": "Prüfliste mit einem Haken für jeden Monat.",
-        "en": "Check list with a tick for every month.",
+        "en": "Checklist with a tick for every month.",
         "ar": "ورقة المراجعة فيها علامة لكل شهر."
       },
       "teil": {
         "de": "Die Prüfliste ist nur bis zur Hälfte abgehakt, danach leer.",
-        "en": "The check list is ticked only halfway, then empty.",
+        "en": "The checklist is ticked only halfway, then empty.",
         "ar": "ورقة المراجعة فيها علامات حتى منتصفها فقط، والباقي فارغ."
       },
       "nicht": {
         "de": "Ein Arzneitee im Regal ist seit drei Monaten abgelaufen. Keine Prüfliste.",
-        "en": "A medicinal tea on the shelf expired three months ago. No check list.",
+        "en": "A medicinal tea on the shelf expired three months ago. No checklist.",
         "ar": "شاي دوائي على الرف منتهٍ منذ ثلاثة أشهر، ولا ورقة مراجعة."
       }
     },
@@ -215,7 +215,7 @@ window.PCRevisionChapters.ch03=[
     },
     "fehlgriff": {
       "de": "Lager und Kommissionierer prüfen – die Freiwahl vergessen.",
-      "en": "Check stockroom and picker – forget self-service.",
+      "en": "Checking the stockroom and the dispensing robot – and forgetting self-service.",
       "ar": "أن أراجع المخزن والجهاز الآلي وأنسى ما أمام الزبون."
     },
     "inspektor": {

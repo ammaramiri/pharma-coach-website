@@ -255,10 +255,10 @@ TOPICS.ma_polymedikation = {
   timeoutH:"Time's up", timeoutX:"Muscle symptoms on a statin need an answer.",
   options:[
    {t:"With amlodipine, simvastatin is recommended at no more than 20 mg. Because of the symptoms: lower the dose or switch to a statin without this interaction, check CK.",p:25,tr:6,ok:true,h:"Spotted",
-    x:"Amlodipine raises simvastatin levels. Since 2012 the maximum for this combination is 20 mg simvastatin. Without symptoms 40 mg can be justified; with heavy calves it can't. Pravastatin, fluvastatin or rosuvastatin don't have this interaction. The doctor decides."},
+    x:"Amlodipine raises simvastatin levels. Since 2012 the maximum simvastatin dose in this combination has been 20 mg. Without symptoms 40 mg can be justified; with heavy calves it can't. Pravastatin, fluvastatin or rosuvastatin don't have this interaction. The doctor decides."},
    {t:"I tell him to stop the simvastatin from today.",p:0,tr:-6,h:"Overstepping",
     x:"I don't stop a prescribed medicine. The doctor decides whether to lower the dose or switch."},
-   {t:"Suggest another blood pressure drug instead of amlodipine.",p:5,tr:-2,h:"Wrong end",
+   {t:"Suggest another blood pressure drug instead of amlodipine.",p:5,tr:-2,h:"Wrong end of the problem",
     x:"His blood pressure is well controlled. Adjusting the statin is the smaller change."},
    {t:"No action needed, 40 mg is a normal dose.",p:0,tr:-6,h:"Missed",
     x:"Alone 40 mg is normal; with amlodipine the exposure is closer to 80 mg. And he has symptoms."}]}},
@@ -269,7 +269,7 @@ TOPICS.ma_polymedikation = {
   options:[
    {t:"“I did a medication review for your patient. Two points need your decision: simvastatin 40 with amlodipine and calf pain, and pantoprazole for three years with no known reason. My suggestion is in the report I'll fax you.”",p:25,tr:8,ok:true,
     a:"“Fine, that's clear. I'll switch him to pravastatin and look at the stomach protection at his next visit. Send me the report.”",
-    h:"Short, concrete, with a suggestion",x:"Who I am, what it's about, what I suggest, what I'm sending. In two minutes, all of it sticks."},
+    h:"Short, concrete, with a suggestion",x:"Who I am, what it's about, what I suggest, what I'm sending. In two minutes, it all registers with the doctor."},
    {t:"“Let me go through all his medicines with you, ramipril, amlodipine, metformin…”",p:5,tr:-2,
     a:"“Only where you see a problem, please. The waiting room is full.”",
     h:"Too long",x:"The doctor needs the findings that need his decision, not the whole list."},
@@ -294,7 +294,7 @@ TOPICS.ma_polymedikation = {
  {mech:"mcq",data:{kicker:"Scene 8 · “I can't sleep without them”",
   title:"Diphenhydramine every night, blacking out at night, osteoporosis. What do I advise?",
   scene:PC24_IMG.schlaf, seconds:60,
-  timeoutH:"Time's up", timeoutX:"A fall with his bones is the biggest risk in this case.",
+  timeoutH:"Time's up", timeoutX:"With bones like his, a fall is the biggest risk in this case.",
   options:[
    {t:"I advise him to leave it out, explain the fall risk, talk about fixed sleep times and, if he wants, offer a herbal product such as valerian.",p:25,tr:6,ok:true,h:"Fall risk recognised",
     x:"Diphenhydramine is anticholinergic and sedating; the PRISCUS list names it as unsuitable for older people. Going to the toilet at night, drowsy, on two blood pressure drugs, with osteoporosis: a fall here can mean a hip fracture. I mention the night-time dizziness in the report to the doctor."},

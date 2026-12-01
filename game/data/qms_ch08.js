@@ -37,7 +37,7 @@ window.PCQmsChapters.ch08={
           "pos": 1,
           "text": {
             "de": "Was: Bereich oder Gegenstand (Arbeitsfläche, Waage, Fantaschale …).",
-            "en": "What: area or object (worktop, balance, ointment jar …).",
+            "en": "What: area or object (worktop, balance, ointment bowl …).",
             "ar": "ماذا: المكان أو الأداة (سطح العمل، الميزان، وعاء الخلط …)."
           },
           "erkl": {
@@ -72,7 +72,7 @@ window.PCQmsChapters.ch08={
           },
           "erkl": {
             "de": "Genau der Mangel aus dem Protokoll. Ohne Einwirkzeit wirkt das Mittel nicht sicher.",
-            "en": "Exactly the defect from the report. Without contact time the product does not reliably work.",
+            "en": "Exactly the defect from the report. Without the right contact time, the product does not work reliably.",
             "ar": "هذا بالضبط ما كان ناقصاً في تقرير الرقابة. فإذا لم تُترك المادة مدة كافية، لا نضمن أنها قتلت الجراثيم."
           }
         },
@@ -112,7 +112,7 @@ window.PCQmsChapters.ch08={
           "pos": 6,
           "text": {
             "de": "Nachweis: Durchführung mit Datum und Kürzel dokumentieren.",
-            "en": "Record: document with date and initials.",
+            "en": "Record: document each cleaning with date and initials.",
             "ar": "الإثبات: من نظّف يكتب التاريخ والأحرف الأولى من اسمه."
           },
           "erkl": {
@@ -320,7 +320,7 @@ window.PCQmsChapters.ch08={
               "stufe": "falsch",
               "text": {
                 "de": "Bis zur nächsten Begehung der Berufsgenossenschaft warten.",
-                "en": "Wait until the next visit from the accident insurer.",
+                "en": "Wait until the next visit from the statutory accident insurer (BG).",
                 "ar": "أنتظر حتى تزورنا جمعية التأمين المهني (BG) في المرة القادمة."
               },
               "erkl": {
@@ -335,7 +335,7 @@ window.PCQmsChapters.ch08={
           "key": "wer",
           "frage": {
             "de": "Wer muss unterwiesen werden?",
-            "en": "Who must be instructed?",
+            "en": "Who must be trained?",
             "ar": "من يجب أن يتدرب؟"
           },
           "optionen": [
@@ -377,7 +377,7 @@ window.PCQmsChapters.ch08={
               },
               "erkl": {
                 "de": "Unterweisung ist Arbeitgeberpflicht.",
-                "en": "Instruction is the employer's duty.",
+                "en": "Training staff is the employer's duty.",
                 "ar": "تدريب الموظفين واجب على صاحب العمل."
               }
             }
@@ -405,7 +405,7 @@ window.PCQmsChapters.ch08={
       },
       "text": {
         "de": "Juni. Eine neue Reinigungskraft fängt an. Ihre Vorgängerin war zum Hygieneplan unterwiesen; für sie gibt es noch nichts. Der Plan selbst ist aktuell.",
-        "en": "June. A new cleaner starts. Her predecessor had been instructed on the hygiene plan; there is nothing yet for her. The plan itself is current.",
+        "en": "June. A new cleaner starts. Her predecessor had been trained in the hygiene plan; there is nothing yet for her. The plan itself is current.",
         "ar": "يونيو. تبدأ عاملة تنظيف جديدة عملها. التي قبلها تدربت على خطة النظافة، أما الجديدة فلم تتدرب بعد. والخطة نفسها حديثة."
       },
       "fragen": [
@@ -422,7 +422,7 @@ window.PCQmsChapters.ch08={
               "stufe": "richtig",
               "text": {
                 "de": "Nichts am Plan. Sie wird vor dem ersten Einsatz nach dem bestehenden Plan unterwiesen und unterschreibt.",
-                "en": "Nothing in the plan. She is instructed on the existing plan before her first shift and signs.",
+                "en": "Nothing in the plan. She is trained in the existing plan before her first shift and signs.",
                 "ar": "لا شيء في الخطة. تتدرب العاملة الجديدة على الخطة الحالية قبل أول يوم عمل لها، وتوقّع."
               },
               "erkl": {
@@ -465,7 +465,7 @@ window.PCQmsChapters.ch08={
           "key": "wer",
           "frage": {
             "de": "Wer muss unterwiesen werden?",
-            "en": "Who must be instructed?",
+            "en": "Who must be trained?",
             "ar": "من يجب أن يتدرب؟"
           },
           "optionen": [
@@ -479,7 +479,7 @@ window.PCQmsChapters.ch08={
               },
               "erkl": {
                 "de": "Die anderen sind unterwiesen. Eine Wiederholung für alle wäre Aufwand ohne Nutzen.",
-                "en": "The others are instructed. Repeating it for everyone would be effort without benefit.",
+                "en": "The others have already been trained. Repeating it for everyone would be effort without benefit.",
                 "ar": "الآخرون تدربوا من قبل، وإعادة التدريب للجميع جهد دون فائدة."
               }
             },
@@ -516,7 +516,7 @@ window.PCQmsChapters.ch08={
       ],
       "lernpunkt": {
         "de": "Ein neuer Mensch braucht eine Unterweisung, keine neue SOP.",
-        "en": "A new person needs instruction, not a new SOP.",
+        "en": "A new person needs training, not a new SOP.",
         "ar": "الموظف الجديد يحتاج إلى تدريب، لا إلى تعليمات جديدة."
       },
       "vorfall": null
@@ -571,7 +571,7 @@ window.PCQmsChapters.ch08={
               },
               "erkl": {
                 "de": "Hilft heute an dieser Flasche. Der gültige Plan sagt weiter etwas anderes.",
-                "en": "Helps today at this bottle. The valid plan still says something else.",
+                "en": "It helps today, at this bottle. The valid plan still says something else.",
                 "ar": "هذا يساعد اليوم عند هذه الزجاجة، لكن الخطة المعتمدة ما زالت تقول شيئاً آخر."
               }
             },
@@ -682,7 +682,7 @@ window.PCQmsChapters.ch08={
               "stufe": "richtig",
               "text": {
                 "de": "Sofort außer Betrieb nehmen; im Handbuch festlegen: Elektrogeräte – auch private – nur nach Prüfung und mit Eintrag in die Prüfliste.",
-                "en": "Take it out of service at once; set in the handbook: electrical devices – private ones too – only after testing and with an entry in the test list.",
+                "en": "Take it out of service at once; set in the handbook: electrical devices – private ones too – only after testing and with an entry in the testing log.",
                 "ar": "أوقف استعماله فوراً، وأكتب في دليل الجودة: الأجهزة الكهربائية، حتى التي يحضرها الموظفون من بيوتهم، لا تُستعمل إلا بعد فحصها وتسجيلها في قائمة الفحص."
               },
               "erkl": {
@@ -748,7 +748,7 @@ window.PCQmsChapters.ch08={
               "stufe": "falsch",
               "text": {
                 "de": "Unterweisung aller mit Unterschrift.",
-                "en": "Signed instruction for everyone.",
+                "en": "Signed training for everyone.",
                 "ar": "تدريب الجميع مع توقيعهم."
               },
               "erkl": {
@@ -767,7 +767,7 @@ window.PCQmsChapters.ch08={
               },
               "erkl": {
                 "de": "Das nächste private Gerät kommt bestimmt.",
-                "en": "The next private device will certainly come.",
+                "en": "There will certainly be another private device.",
                 "ar": "سيُحضر أحد جهازاً آخر من بيته بالتأكيد."
               }
             }
@@ -803,7 +803,7 @@ window.PCQmsChapters.ch08={
       },
       "text": {
         "de": "Bei der internen Kontrolle wachsen auf der Abklatschplatte von der Rezepturfläche deutlich Kolonien. Das neue Mittel wurde nach alter Gewohnheit nach einer Minute abgewischt – es braucht fünf.",
-        "en": "At the internal check, the contact plate from the compounding worktop grows clear colonies. The new product was wiped off after one minute out of habit – it needs five.",
+        "en": "At the internal check, the contact plate from the compounding worktop shows clear colony growth. The new product was wiped off after one minute out of habit – it needs five.",
         "ar": "في الفحص الداخلي، تنمو على صفيحة الفحص التي لُمس بها سطح التحضير مستعمرات جراثيم واضحة. فقد مسح الجميع المادة الجديدة بعد دقيقة واحدة كما تعودوا، وهي تحتاج إلى خمس دقائق."
       }
     },
@@ -817,8 +817,8 @@ window.PCQmsChapters.ch08={
         ]
       },
       "text_ok": {
-        "de": "Eine Aushilfe soll die Rezepturwaage reinigen. Er schaut in den Plan: Mittel, Einwirkzeit, Verfahren stehen da. Der Glasreiniger bleibt im Schrank.",
-        "en": "A temporary worker is asked to clean the compounding balance. He looks at the plan: product, contact time, method are all there. The glass cleaner stays in the cupboard.",
+        "de": "Eine Aushilfe soll die Rezepturwaage reinigen. Sie schaut in den Plan: Mittel, Einwirkzeit, Verfahren stehen da. Der Glasreiniger bleibt im Schrank.",
+        "en": "A temporary worker is asked to clean the compounding balance. They look at the plan: product, contact time and method are all there. The glass cleaner stays in the cupboard.",
         "ar": "عامل مؤقت يُطلب منه تنظيف ميزان التحضير. ينظر في الخطة، فيجد فيها اسم المادة، ومدة التأثير، وطريقة التنظيف. ويبقى منظف الزجاج في الخزانة."
       },
       "titel": {

@@ -60,7 +60,7 @@ window.PCQmsMeta={
     "ch06": {
       "titel": {
         "de": "Botendienst, Heimversorgung & Stellen",
-        "en": "Delivery, care homes & pill preparation",
+        "en": "Delivery, care homes & dose preparation",
         "ar": "التوصيل، ودور المسنين، وتجهيز علب الأدوية"
       },
       "card": "assets/QMS/qms_card_ch06.webp"

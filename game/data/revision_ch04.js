@@ -383,7 +383,7 @@ window.PCRevisionChapters.ch04=[
     },
     "fehlgriff": {
       "de": "„Soll = Ist“ als Zeichen besonders sauberer Arbeit werten.",
-      "en": "Reading 'target = actual' as a sign of especially careful work.",
+      "en": "Reading “target = actual” as a sign of especially careful work.",
       "ar": "أن أرى تطابق المطلوب مع الفعلي دليلاً على عمل متقن."
     },
     "inspektor": {
@@ -465,7 +465,7 @@ window.PCRevisionChapters.ch04=[
     "frage": {
       "de": "Desinfiziert, wer herstellt, vorher Hände und Fläche, trägt eigene Rezepturkleidung – und ist das im Protokoll vermerkt?",
       "en": "Does the compounder disinfect hands and surface beforehand, wear dedicated compounding clothing – and is it noted in the record?",
-      "ar": "هل يطهّر من يحضّر يديه والسطح قبل البدء، ويلبس ملابس خاصة بـمكان التحضير (Rezeptur)، ويُسجَّل ذلك في المحضر؟"
+      "ar": "هل يطهّر من يحضّر يديه والسطح قبل البدء، ويلبس ملابس خاصة بمكان التحضير (Rezeptur)، ويُسجَّل ذلك في المحضر؟"
     },
     "stateText": {
       "voll": {
@@ -543,7 +543,7 @@ window.PCRevisionChapters.ch04=[
     "korrektur": {
       "text": {
         "de": "Waage sperren und als „nicht benutzen“ kennzeichnen, Nacheichung beauftragen.",
-        "en": "Lock out the balance, label it 'do not use', order re-verification.",
+        "en": "Lock out the balance, label it “do not use”, order re-verification.",
         "ar": "أوقف الميزان وأعلّمه «لا يُستعمل»، وأطلب المعايرة."
       },
       "wer": "leitung",
@@ -644,12 +644,12 @@ window.PCRevisionChapters.ch04=[
       "teil": {
         "de": "Tee wird in der Rezeptur gemischt – Pinsel und Desinfektionsmittel liegen zum Reinigen bereit.",
         "en": "Tea is blended in the compounding area – brush and disinfectant ready for cleaning.",
-        "ar": "الأعشاب تُحضَّر في مكان التحضير (Rezeptur)، وبجانبها فرشاة ومطهّر للتنظيف بعدها."
+        "ar": "الأعشاب تُحضَّر في مكان التحضير، وبجانبها فرشاة ومطهّر للتنظيف بعدها."
       },
       "nicht": {
         "de": "Kräuter auf der Rezepturfläche neben dem Rührsystem, grüner Staub überall.",
         "en": "Herbs on the compounding surface next to the mixer, green dust everywhere.",
-        "ar": "الأعشاب على سطح مكان التحضير (Rezeptur) بجانب جهاز المزج، وغبار أخضر منثور."
+        "ar": "الأعشاب على سطح مكان التحضير بجانب جهاز المزج، وغبار أخضر منثور."
       }
     },
     "korrektur": {

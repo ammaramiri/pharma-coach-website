@@ -487,7 +487,7 @@ window.PCRevisionChapters.ch10=[
     "korrektur": {
       "text": {
         "de": "Korrekturmittel entfernen, Regel unterweisen.",
-        "en": "Remove correction fluid and tape, brief the rule.",
+        "en": "Remove correction fluid and tape, brief the team on the rule.",
         "ar": "أزيل أدوات التصحيح، وأدرّب على القاعدة."
       },
       "wer": "leitung",
@@ -572,7 +572,7 @@ window.PCRevisionChapters.ch10=[
     "titel": {
       "de": "QM-Handbuch vorhanden, gültig, unterschrieben",
       "en": "QM manual present, valid, signed",
-      "ar": "الكتيّب موجود وساري وموقّع"
+      "ar": "كتيّب الجودة موجود وساري وموقّع"
     },
     "frage": {
       "de": "Ist das QM-Handbuch vorhanden, in gültiger Fassung und von der Leitung mit Datum unterschrieben?",
@@ -964,12 +964,12 @@ window.PCRevisionChapters.ch10=[
     "titel": {
       "de": "Jährliche Managementbewertung",
       "en": "Annual management review",
-      "ar": "المراجعة السنوية للنظام"
+      "ar": "المراجعة السنوية لنظام الجودة"
     },
     "frage": {
       "de": "Wird das QM-System jährlich bewertet und dokumentiert – Fehler, Beschwerden, Selbstinspektion, Ziele für das nächste Jahr?",
       "en": "Is the QM system reviewed and documented yearly – errors, complaints, self-inspection, goals for next year?",
-      "ar": "هل تُجرى مراجعة سنوية لـنظام إدارة الجودة (QMS) وتُوثَّق: الأخطاء، والشكاوى، والتفتيش الذاتي، والأهداف القادمة؟"
+      "ar": "هل تُجرى مراجعة سنوية لنظام إدارة الجودة (QMS) وتُوثَّق: الأخطاء، والشكاوى، والتفتيش الذاتي، والأهداف القادمة؟"
     },
     "stateText": {
       "voll": {

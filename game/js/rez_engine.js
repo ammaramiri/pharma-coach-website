@@ -19,7 +19,7 @@
 'use strict';
 
 var META=null, F=null;           /* Kategorie und Fall */
-var root=null, buehne=null, kopf=null, debugEl=null;
+var root=null, buehne=null, kopf=null, debugEl=null, tippZeile=null, obenDock=null, untenDock=null, wrapEl=null;
 var R=null;                       /* Lauf */
 var DEBUG=/[?&]debug=1/.test(location.search);
 var LADEN={};
@@ -35,7 +35,7 @@ var WT={
   laden:['Rezeptur wird geladen …','Loading the compounding bench …','جارٍ تحميل مكان التحضير …'],
   ladeFehler:['Die Rezeptur konnte nicht geladen werden. Bitte Verbindung prüfen.','The compounding stage could not be loaded. Please check your connection.','لم يتم تحميل المرحلة. تأكد من اتصالك بالإنترنت.'],
   zurueck:['Zurück in die Rezeptur','Back to the compounding room','العودة إلى مكان التحضير'],
-  st:[['Rezept','Prescription','الوصفة'],['Plausibilität','Plausibility','المعقولية'],['Rechnen','Calculation','الحساب'],
+  st:[['Rezept','Prescription','الوصفة'],['Plausibilität','Plausibility check','المعقولية'],['Rechnen','Calculation','الحساب'],
       ['Wiegen','Weighing','الوزن'],['Herstellen','Compounding','التحضير'],['Prüfen und Abfüllen','Check and fill','الفحص والتعبئة'],
       ['Etikett','Label','الملصق'],['Freigabe','Release','قرار الصرف']],
   gefunden:['Gefunden','Found','وجدتُه'],
@@ -47,7 +47,7 @@ var WT={
   welcheWaage:['Welche Waage?','Which balance?','أي ميزان أستعمل؟'],
   analyse:['Analysenwaage · d = 0,1 mg','Analytical balance · d = 0.1 mg','الميزان التحليلي (Analysenwaage) · d = 0,1 mg'],
   praezision:['Präzisionswaage · d = 10 mg','Precision balance · d = 10 mg','الميزان الدقيق (Präzisionswaage) · d = 10 mg'],
-  minMax:['Mindestlast {min} g · Höchstlast {max} g','Minimum load {min} g · maximum {max} g','أقل وزن {min} g · أكبر وزن {max} g'],
+  minMax:['Mindestlast {min} g · Höchstlast {max} g','Minimum load {min} g · maximum load {max} g','أقل وزن {min} g · أكبر وزن {max} g'],
   tara:['Tara','Tare','تصفير (Tara)'],
   uebernehmen:['Übernehmen','Accept','اعتمد الرقم'],
   tuerZu:['Tür schließen','Close door','أغلق الباب'],
@@ -55,27 +55,49 @@ var WT={
   stabil:['stabil','stable','مستقر'], instabil:['instabil','unstable','غير مستقر'],
   uebernommen:['übernommen','accepted','اعتُمد'],
   sollIst:['Soll','Target','المطلوب'],
+  etFalsch:['Passt nicht aufs Etikett','Doesn’t belong on the label','لا يناسب الملصق'],
+  etEntfernen:['Tippe die rote Angabe an, um sie zu entfernen.','Tap the red item to remove it.','أضغط على المعلومة الحمراء لأزيلها.'],
+  etListe:['Dein Etikett im Überblick','Your label at a glance','ملصقي باختصار'],
+  etRichtig:['richtig','correct','صحيح'],
+  etFalle:['falsch','wrong','خطأ'],
+  etFehlt:['fehlt','missing','ناقصة'],
+  etKurzFalsch:['zwischendurch falsch gewählt','chosen wrongly along the way','اخترتُه خطأً ثم أزلتُه'],
+  progAbw:['Das Programm weicht von der Herstellungsanweisung ab:','The programme differs from the compounding instructions:','البرنامج لا يطابق تعليمات التحضير:'],
+  progKurz:['Zeit zu kurz','time too short','الوقت قصير جداً'],
+  progLang:['Zeit zu lang','time too long','الوقت طويل جداً'],
+  progLangsam:['Drehzahl zu niedrig','speed too low','السرعة منخفضة جداً'],
+  progSchnell:['Drehzahl zu hoch','speed too high','السرعة عالية جداً'],
+  progKorr:['Korrigiere die Werte oder starte trotzdem.','Correct the values or start anyway.','أصحّح القيم، أو أبدأ رغم ذلك.'],
+  progTrotzdem:['Trotzdem starten','Start anyway','ابدأ رغم ذلك'],
+  waageRichtig:['Passt: {soll} g liegt zwischen Mindest- und Höchstlast dieser Waage.','Right: {soll} g lies between this balance’s minimum and maximum load.','مناسب: {soll} g بين أقل وزن وأكبر وزن لهذا الميزان.'],
+  waageZuKlein:['Diese Waage passt nicht: Mindestlast {min} g, du brauchst nur {soll} g. Unter der Mindestlast ist die relative Messabweichung zu groß. Nimm die {andere}.','This balance doesn’t fit: minimum load {min} g, you only need {soll} g. Below the minimum load the relative measuring error is too large. Use the {andere}.','هذا الميزان غير مناسب: أقل وزن له {min} g، وأنا أحتاج {soll} g فقط. تحت أقل وزن يصبح الخطأ النسبي في القياس كبيراً. أستعمل {andere}.'],
+  waageZuGross:['Diese Waage passt nicht: Höchstlast {max} g, du brauchst {soll} g. Nimm die {andere}.','This balance doesn’t fit: maximum load {max} g, you need {soll} g. Use the {andere}.','هذا الميزان غير مناسب: أكبر وزن له {max} g، وأنا أحتاج {soll} g. أستعمل {andere}.'],
+  kurz_analyse:['Analysenwaage','analytical balance','الميزان التحليلي'],
+  kurz_praezision:['Präzisionswaage','precision balance','الميزان الدقيق'],
+  sollErreicht:['✓ Soll erreicht','✓ Target reached','✓ وصلتُ إلى المطلوب'],
+  sollRest:['Übernommen · noch {rest} g','Recorded · {rest} g to go','سُجّل · بقي {rest} g'],
+  sollAbw:['Übernommen · weicht vom Soll ab','Recorded · differs from target','سُجّل · يختلف عن المطلوب'],
   zumBlatt:['Zum Arbeitsblatt','To the worksheet','إلى ورقة العمل'],
-  tTippen:['+ tippen = kleine Menge · halten = immer schneller · − nimmt zurück','+ tap = small amount · hold = faster and faster · − takes back','اضغط + مرة = كمية صغيرة · اضغط باستمرار = تزداد السرعة · زر − يعيد المادة إلى الملعقة'],
+  tTippen:['+ tippen = kleine Menge · halten = immer schneller · − nimmt zurück','Tap + = small amount · hold = faster and faster · − = take back','اضغط + مرة = كمية صغيرة · اضغط باستمرار = تزداد السرعة · زر − يعيد المادة إلى الملعقة'],
   tLeer:['Spatel leer · im Gefäß nachladen','Spatula empty · reload from the jar','الملعقة فارغة · خذ مادة من العلبة مرة أخرى'],
-  tZuviel:['Zu viel: − nimmt zurück auf den Spatel, dann Spatel in den Abfall','Too much: − takes it back onto the spatula, then spatula into the waste','الكمية زائدة: اضغط − لتعيد الزائد إلى الملعقة، ثم أفرغ الملعقة في سلة النفايات'],
-  tRest:['Rest am Spatel in den Abfall, nie zurück ins Gefäß','Excess on the spatula into the waste, never back into the jar','ما بقي على الملعقة يذهب إلى سلة النفايات، ولا يعود إلى العلبة أبداً'],
-  wiegenAuto:['Wiegen übersprungen: Jeder Bestandteil kommt mit dem richtigen Gewicht in die Schale, sobald du ihn wählst. Anreiben, Mischen und Abschaben machst du selbst.','Weighing skipped: each ingredient goes into the bowl at the right weight as soon as you pick it. Grinding, mixing and scraping are still yours.','تخطيت خطوة الوزن: كل مكون تختاره يدخل وعاء الخلط بالوزن الصحيح تلقائياً. أما الفرك والخلط وجمع المرهم عن الجدار فتقوم بها أنت بيدك.'],
+  tZuviel:['Zu viel: − nimmt zurück auf den Spatel, dann Spatel in den Abfall','Too much: − puts it back on the spatula, then discard it','الكمية زائدة: اضغط − لتعيد الزائد إلى الملعقة، ثم أفرغ الملعقة في سلة النفايات'],
+  tRest:['Rest am Spatel in den Abfall, nie zurück ins Gefäß','Discard what is left on the spatula, never put it back into the jar','ما بقي على الملعقة يذهب إلى سلة النفايات، ولا يعود إلى العلبة أبداً'],
+  wiegenAuto:['Wiegen übersprungen: Jeder Bestandteil kommt mit dem richtigen Gewicht in die Schale, sobald du ihn wählst. Anreiben, Mischen und Abschaben machst du selbst.','Weighing skipped: each ingredient goes into the bowl at the right weight as soon as you pick it. Levigating, mixing and scraping are still up to you.','تخطيت خطوة الوزن: كل مكون تختاره يدخل وعاء الخلط بالوزن الصحيح تلقائياً. أما الفرك والخلط وجمع المرهم عن الجدار فتقوم بها أنت بيدك.'],
   tTropfen:['Tippen = ein Tropfen · Halten = Tropfen in Folge','Tap = one drop · hold = drops in a row','اضغط مرة = قطرة واحدة · اضغط باستمرار = قطرات متتالية'],
-  tBehaelter:['Behälter auf die Waagschale ziehen','Drag the container onto the pan','اسحب الوعاء وضعه على كفة الميزان'],
+  tBehaelter:['Behälter auf die Waagschale ziehen','Drag the container onto the weighing pan','اسحب الوعاء وضعه على كفة الميزان'],
   tGefaess:['Standgefäß antippen · öffnen oder schließen','Tap the stock jar · open or close','اضغط على علبة المادة لتفتحها أو تغلقها'],
   tSpatel:['Spatel ins Gefäß, dann über den Behälter ziehen','Spatula into the jar, then over the container','أدخل الملعقة في العلبة، ثم اسحبها فوق الوعاء'],
   tFlasche:['Tropfflasche über den Behälter ziehen','Drag the dropper bottle over the container','اسحب زجاجة التنقيط فوق الوعاء'],
   tSchiff:['Wägeschiffchen über die Schale ziehen und kippen','Drag the weighing boat over the bowl to tip it','اسحب وعاء الوزن الصغير فوق وعاء الخلط لتفرغه فيه'],
-  tPistill:['Pistill oben am Stiel fassen und kreisen','Hold the pestle at the top and circle','أمسك المدقة من أعلى مقبضها وحرّكها حركة دائرية'],
-  tKarte:['Kartenblatt an der Innenwand entlangziehen','Draw the scraper card along the inner wall','مرّر البطاقة البلاستيكية على الجدار الداخلي للوعاء'],
+  tPistill:['Pistill oben am Stiel fassen und kreisen','Hold the pestle at the top and move it in circles','أمسك المدقة من أعلى مقبضها وحرّكها حركة دائرية'],
+  tKarte:['Ziehe die blaue Karte rundum an der Innenwand entlang, bis keine Creme mehr daran klebt.','Run the blue card round the inner wall until no cream is left on it.','أمرّر البطاقة الزرقاء على الجدار الداخلي للوعاء من كل جهة، حتى لا يبقى عليه شيء من الكريم.'],
   tWeiter:['Zum Arbeitsblatt: nächsten Bestandteil wählen','To the worksheet: pick the next ingredient','عُد إلى ورقة العمل واختر المكون التالي'],
   tFertig:['Alle Bestandteile verarbeitet','All ingredients worked in','أُضيفت كل المكونات'],
   rechnenWert:['Wert','Value','القيمة'],
   protokoll:['Herstellungsprotokoll','Compounding record','محضر التحضير (Herstellungsprotokoll)'],
   etikettAuf:['Ziehe die Angaben auf das Etikett. Antippen geht auch.','Drag the items onto the label. Tapping works too.','اسحب المعلومات إلى الملصق، أو اضغط عليها فقط.'],
   etikettFertig:['Etikett fertig','Label done','الملصق جاهز'],
-  vorschlag:['Vorschlag Prüfprogramm','check software suggestion','اقتراح البرنامج'],
+  vorschlag:['Vorschlag Prüfprogramm','Suggested by the checking software','اقتراح البرنامج'],
   freigabeFrage:['Protokoll und Etikett geprüft. Ich entscheide:','Record and label checked. My decision:','راجعتُ المحضر والملصق. قراري:'],
   freigeben:['freigeben','release','أوافق على الصرف'],
   nichtFreigeben:['nicht freigeben','do not release','لا أوافق على الصرف'],
@@ -83,13 +105,13 @@ var WT={
   gesperrt:['Nicht freigegeben','Not released','غير صالح للصرف'],
   richtigEntschieden:['Richtig entschieden','Right decision','قرار صحيح'],
   falschEntschieden:['Falsch entschieden','Wrong decision','قرار خاطئ'],
-  keineFehler:['Im Protokoll steht keine Abweichung. Die Creme ist abgabefähig.','The record shows no deviation. The cream can be dispensed.','لا يوجد في المحضر أي خطأ. الكريم صالح للصرف.'],
+  keineFehler:['Im Protokoll steht keine Abweichung. Die Zubereitung ist abgabefähig.','The record shows no deviations. The preparation can be dispensed.','لا يوجد في المحضر أي خطأ. المستحضر صالح للصرف.'],
   fehlerListe:['Abweichungen im Protokoll','Deviations in the record','الأخطاء المسجلة في المحضر'],
   auswertung:['Auswertung','Results','النتيجة'],
   punkte:['Punkte','Points','نقاط'],
   nochmal:['Noch einmal','Play again','العب مرة أخرى'],
   station:['Station','Station','المحطة'],
-  ersteMal:['Punkte zählen beim ersten Durchgang.','Points count on the first run.','النقاط تُحسب في المرة الأولى فقط.'],
+  ersteMal:['Punkte zählen beim ersten Durchgang.','Points only count on the first attempt.','النقاط تُحسب في المرة الأولى فقط.'],
   uebersprungen:['übersprungen','skipped','تخطيتها'],
   nachbearbeiten:['Weiter anreiben, bis die Creme homogen ist','Keep working until the cream is homogeneous','تابع الفرك حتى يصبح الكريم متجانساً'],
   spenderdose:['Spenderdose','Dispensing jar','علبة الضخ (Spenderdose)'],
@@ -196,9 +218,15 @@ function geruest(){
   }
   root.replaceChildren();
   root.dir=state.lang==='ar'?'rtl':'ltr';
-  var wrap=el('div','rz-wrap',root);
+  var wrap=wrapEl=el('div','rz-wrap',root);
   kopf=el('header','rz-kopf',wrap);
+  /* R2-01 (01.12.2026): Text nie ueber dem Bild. Hinweiszeile und
+     Textkarten liegen ausserhalb der Buehne; die Buehne wird kleiner. */
+  tippZeile=el('div','rz-tippzeile',wrap); tippZeile.dir=state.lang==='ar'?'rtl':'ltr';
+  obenDock=el('div','rz-dock rz-dock-oben',wrap);
   buehne=el('div','rz-buehne',wrap); buehne.dir='ltr';
+  untenDock=el('div','rz-dock rz-dock-unten',wrap);
+  if(window.ResizeObserver){ var ro=new ResizeObserver(function(){ masse(); }); [tippZeile,obenDock,untenDock,wrap].forEach(function(x){ ro.observe(x); }); }
   if(DEBUG){ debugEl=el('pre','rz-debug',root); }
   showNow('rezScreen');
   desktopMass();
@@ -216,6 +244,18 @@ function desktopMass(){
   var d = window.innerWidth>=700;
   root.classList.toggle('rz-desk',d);
   wrap.style.zoom = d? String(Math.min((window.innerHeight-16)/DESK_H,(window.innerWidth-16)/DESK_B)) : '';
+  masse();
+}
+/* Buehnengroesse: was Kopf, Hinweiszeile und Karten uebrig lassen */
+function masse(){
+  if(!wrapEl||!buehne) return;
+  var d=root.classList.contains('rz-desk');
+  var H=d? DESK_H : wrapEl.clientHeight-(parseFloat(getComputedStyle(wrapEl).paddingTop)||0);
+  var Bw=d? DESK_B : wrapEl.clientWidth;
+  var rest=H-kopf.offsetHeight-tippZeile.offsetHeight-obenDock.offsetHeight-untenDock.offsetHeight-6;
+  var b=Math.max(120,Math.min(Bw,rest*864/1536));
+  buehne.style.width=Math.floor(b)+'px';
+  buehne.classList.toggle('rz-nurtext',!!buehne.querySelector(':scope > .rz-karte.rz-voll'));
 }
 function kopfZeichnen(nr){
   kopf.replaceChildren();
@@ -232,10 +272,22 @@ function leeren(){
   /* Neue Buehne statt replaceChildren: so haengen keine Zeiger-Lauscher
      einer frueheren Ansicht mehr daran. */
   var neu=buehne.cloneNode(false); buehne.parentNode.replaceChild(neu,buehne); buehne=neu;
+  neu.classList.remove('rz-nurtext'); neu.style.display='';
+  var alt=wrapEl&&wrapEl.querySelector('.rz-ausschnitt'); if(alt) alt.remove();
+  if(tippZeile){ tippZeile.replaceChildren(); obenDock.replaceChildren(); untenDock.replaceChildren(); }
+  if(window.MutationObserver){ new MutationObserver(function(){ masse(); }).observe(neu,{childList:true}); }
   rauschen(0); R.ticks=[]; zieht=null; sZieht=null;
 }
 function hintergrund(src){ bildEl(src,'rz-szene',buehne); }
-function karte(cls){ var k=el('div','rz-karte '+(cls||''),buehne); k.dir=state.lang==='ar'?'rtl':'ltr'; return k; }
+function karte(cls){
+  cls=cls||'';
+  var ort=/rz-voll/.test(cls)? buehne : (/rz-oben/.test(cls)? obenDock : untenDock);
+  var k=el('div','rz-karte '+cls,ort); k.dir=state.lang==='ar'?'rtl':'ltr';
+  if(ort===buehne) buehne.classList.add('rz-nurtext');
+  return k;
+}
+/* Hinweiszeile ueber der Buehne (eine je Ansicht) */
+function tippEl(txt){ var t=tippZeile.querySelector('.rz-tipp')||el('div','rz-tipp',tippZeile); if(txt!=null) t.textContent=txt; return t; }
 function raus(){
   stopSchleife();
   try{ enterRoom('rezeptur'); openWorld(); }catch(e){ try{ showNow('worldScreen'); }catch(e2){} }
@@ -301,7 +353,23 @@ function etikettAuf(eltern,pos,html,cls){
   var e=el('div','rz-etik '+(cls||''),eltern);
   e.style.left=pos.x0+'%'; e.style.top=pos.y0+'%';
   e.style.width=(pos.x1-pos.x0)+'%'; e.style.height=(pos.y1-pos.y0)+'%';
+  if(/rz-etik-mini/.test(cls||'')){ e.innerHTML=etikettGewickelt(pos.sag); e.setAttribute('aria-label',(html||'').replace(/<[^>]+>/g,' ')); return e; }
   var i=el('div','rz-etik-in',e); i.innerHTML=html; return e;
+}
+/* R2-10 (01.12.2026): Etikett auf der Dose. Papier, um den Zylinder
+   gewoelbt (Kanten nach unten gebogen), Schatten zum Rand hin,
+   Textzeilen als Striche. Lesbar ist der Inhalt im Dock darunter. */
+function etikettGewickelt(sag){
+  var S=(sag==null?0.2:sag)*100, id='eg'+Math.random().toString(36).slice(2,7);
+  function kurve(y,x0,x1){ var d=''; for(var k=0;k<=8;k++){ var x=x0+(x1-x0)*k/8, u=(x-50)/50; d+=(k?' L':'M')+x.toFixed(2)+','+(y+S*(1-u*u)).toFixed(2); } return d; }
+  var linien=[[20,13,84,1.0,0.55],[36,13,76,0.7,0.32],[50,13,80,0.7,0.32],[64,13,62,0.7,0.32],[78,13,70,0.7,0.32]];
+  var h='<svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%" style="overflow:visible">'+
+    '<defs><linearGradient id="'+id+'g" x1="0" x2="1" y1="0" y2="0">'+
+      '<stop offset="0" stop-color="#C9C3BA"/><stop offset=".14" stop-color="#ECE8E1"/><stop offset=".42" stop-color="#FCFBF8"/>'+
+      '<stop offset=".62" stop-color="#F7F5F1"/><stop offset=".88" stop-color="#DDD7CE"/><stop offset="1" stop-color="#BDB6AC"/></linearGradient></defs>'+
+    '<path d="M0,0 Q50,'+(2*S)+' 100,0 L100,'+(100-S)+' Q50,'+(100+S)+' 0,'+(100-S)+' Z" fill="url(#'+id+'g)" stroke="rgba(0,0,0,.10)" stroke-width=".6" vector-effect="non-scaling-stroke"/>';
+  linien.forEach(function(l){ var y=l[0]*(100-S)/100; h+='<path d="'+kurve(y,l[1],l[2])+'" fill="none" stroke="rgba(55,60,68,'+l[4]+')" stroke-width="'+l[3]+'" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'; });
+  return h+'</svg>';
 }
 
 /* =====================================================================
@@ -414,22 +482,44 @@ function s3(){
   aktiv=zutaten()[0].id;
   function markieren(){ Object.keys(felder).forEach(function(id){ felder[id].el.classList.toggle('aktiv',id===aktiv); }); }
   markieren();
-  var pad=el('div','rz-pad',k);
-  ['7','8','9','4','5','6','1','2','3',',','0','⌫'].forEach(function(z){
-    knopf(z,function(){
+  /* R2-02 (01.12.2026): Ziffernblock mit Grundrechenarten.
+     Rechnung im aktiven Feld, "=" setzt das Ergebnis ein; runden muss
+     der Spieler selbst. */
+  var pad=el('div','rz-pad rz-pad-rechner',k);
+  var OPS='+−×÷';
+  function letzteZahl(t){ var m=t.split(/[+−×÷]/); return m[m.length-1]; }
+  function rechne(t){
+    var tok=t.match(/(\d+(?:,\d*)?|,\d+|[+−×÷])/g); if(!tok||tok.join('')!==t) return null;
+    var z=[],o=[];
+    tok.forEach(function(x){ if(OPS.indexOf(x)>=0) o.push(x); else z.push(parseFloat(x.replace(',','.'))); });
+    if(z.length!==o.length+1||z.some(function(v){ return !isFinite(v); })) return null;
+    for(var i=0;i<o.length;){ if(o[i]==='×'||o[i]==='÷'){ var r=o[i]==='×'? z[i]*z[i+1] : (z[i+1]===0? NaN : z[i]/z[i+1]); z.splice(i,2,r); o.splice(i,1); } else i++; }
+    var v=z[0]; for(var j=0;j<o.length;j++) v= o[j]==='+'? v+z[j+1] : v-z[j+1];
+    if(!isFinite(v)) return null;
+    return String(Math.round(v*1e5)/1e5).replace('.',',');
+  }
+  function ausrechnen(f){ if(!/[+−×÷]/.test(f.text.slice(1))) return true; var r=rechne(f.text); if(r==null){ f.el.classList.add('leer'); setTimeout(function(){ f.el.classList.remove('leer'); },500); vib(20); return false; } f.text=r; f.v.textContent=r; return true; }
+  ['7','8','9','÷','4','5','6','×','1','2','3','−',',','0','⌫','+','C','='].forEach(function(z){
+    var b=knopf(z,function(){
       var f=felder[aktiv]; if(!f) return;
+      var letzt=f.text.slice(-1);
       if(z==='⌫') f.text=f.text.slice(0,-1);
-      else if(z===','){ if(f.text.indexOf(',')<0) f.text=(f.text||'0')+','; }
-      else if(f.text.replace(',','').length<6) f.text+=z;
+      else if(z==='C') f.text='';
+      else if(z==='='){ ausrechnen(f); }
+      else if(OPS.indexOf(z)>=0){ if(!f.text) return; if(OPS.indexOf(letzt)>=0||letzt===',') f.text=f.text.slice(0,-1); if(f.text.length<20) f.text+=z; }
+      else if(z===','){ if(letzteZahl(f.text).indexOf(',')<0 && f.text.length<20) f.text+=(!f.text||OPS.indexOf(letzt)>=0?'0':'')+','; }
+      else if(letzteZahl(f.text).replace(',','').length<7 && f.text.length<20) f.text+=z;
       f.v.textContent=f.text; klack(1200,0.03);
-    },pad,'rz-taste');
+    },pad,'rz-taste'+(OPS.indexOf(z)>=0?' rz-op':'')+(z==='='?' rz-gleich':'')+(z==='C'||z==='='?' rz-breit':''));
+    if(z==='÷') b.setAttribute('aria-label','geteilt');
   });
   var ok=knopf(w('pruefen'),pruefen,k,'rz-btn rz-haupt');
   var okWeg=function(){ ok.style.display='none'; };
   function pruefen(){
     var alle=true, werte={};
+    Object.keys(felder).forEach(function(id){ ausrechnen(felder[id]); });
     Object.keys(felder).forEach(function(id){
-      var v=parseFloat(felder[id].text.replace(',','.'));
+      var v=/[+−×÷]/.test(felder[id].text.slice(1))? NaN : parseFloat(felder[id].text.replace(',','.'));
       if(!isFinite(v)||v<=0||v>=100){ alle=false; felder[id].el.classList.add('leer'); setTimeout(function(){ felder[id].el.classList.remove('leer'); },500); }
       werte[id]=v;
     });
@@ -519,11 +609,32 @@ function zutatWaehlen(id){
   el('h4','rz-h4',k,w('welcheWaage'));
   ['analyse','praezision'].forEach(function(n){
     var c=META.waagen[n];
-    var b=knopf('',function(){ waageWaehlen(n); },k,'rz-wkarte');
+    var b=knopf('',function(){ waageWahlPruefen(n,b,k); },k,'rz-wkarte');
     el('b',null,b,w(n));
     el('span',null,b,w('minMax').replace('{min}',zahl(c.min,2)).replace('{max}',String(c.max)));
   });
   knopf(w('zumBlatt'),blatt,k,'rz-btn');
+}
+/* R2-04 (01.12.2026): sofortige Rueckmeldung zur Waagenwahl.
+   Falsche Wahl: Fehler wie bisher gebucht, Begruendung, andere Waage waehlen. */
+function waageWahlPruefen(n,b,k){
+  if(k.dataset.fertig) return;
+  var c=META.waagen[n], soll=sollVon(B.zutat), andere=n==='analyse'?'praezision':'analyse';
+  var alt=k.querySelector('.rz-wmeldung'); if(alt) alt.remove();
+  var m=el('p','rz-wmeldung',null);
+  if(soll<c.min || soll>c.max){
+    if(soll<c.min) fehler('mindestlast',B.zutat);
+    m.classList.add('falsch'); vib(20); klack(300,0.06);
+    m.textContent=w(soll<c.min?'waageZuKlein':'waageZuGross').replace('{min}',zahl(c.min,2)).replace('{max}',String(c.max)).replace('{soll}',zahl(soll,zutatDef(B.zutat).nk)).replace('{andere}',w('kurz_'+andere));
+    b.classList.add('falsch'); b.disabled=true;
+    b.parentNode.insertBefore(m,b.nextSibling);
+    return;
+  }
+  k.dataset.fertig='1';
+  m.classList.add('richtig'); klack(900,0.1);
+  m.textContent=w('waageRichtig').replace('{soll}',zahl(soll,zutatDef(B.zutat).nk));
+  b.classList.add('richtig'); b.parentNode.insertBefore(m,b.nextSibling);
+  setTimeout(function(){ waageWaehlen(n); },900);
 }
 function waageWaehlen(n){
   B.waage=n; B.ansicht='waage'; B.tuerZu=false;
@@ -578,11 +689,12 @@ function waageAnsicht(){
   WV.wert=el('div','rz-wert',WV.anzeige,'0');
   var sm=el('small',null,WV.anzeige); WV.stabil=el('span','rz-stabil',sm); WV.stabilTxt=el('span',null,sm,'');
   /* Sollwert immer sichtbar: kein Zurueckblaettern zum Arbeitsblatt */
-  WV.soll=el('div','rz-soll',buehne); setze(WV.soll,{x:c.anzeige.x,y:c.anzeige.y+52});
+  WV.soll=el('div','rz-soll',tippZeile);
   el('span',null,WV.soll,zutatDef(z).name); el('b',null,WV.soll,w('sollIst')+' '+zahl(sollVon(z),zutatDef(z).nk)+' g');
+  WV.sollStatus=el('i',null,WV.soll,''); sollStatus();
   WV.tara=knopf(w('tara'),tara,buehne,'rz-wknopf'); setze(WV.tara,c.tara);
   WV.ueber=knopf(w('uebernehmen'),uebernehmen,buehne,'rz-wknopf hell'); setze(WV.ueber,c.uebernehmen);
-  WV.tipp=el('div','rz-tipp',buehne);
+  WV.tipp=tippEl('');
   var leiste=el('div','rz-leiste',buehne);
   if(ruehr() && z==='creme') knopf(w('weiter'),sitzungEnde,leiste,'rz-btn rz-haupt');
   else knopf(w('zumBlatt'),sitzungEnde,leiste,'rz-btn');
@@ -718,7 +830,7 @@ function waageZeichnen(){
     if(B.flascheUeber){ var pf=WV.pos.schale; P.flasche.x=pf.x; P.flasche.y=pf.y-210; WV.flasche.classList.add('kopf'); }
     else WV.flasche.classList.remove('kopf');
     setze(WV.flasche,P.flasche,92);
-    etikettTeil(WV.flascheEt,{x:P.flasche.x,y:P.flasche.y+(B.flascheUeber?-30:30)},70,0.05);
+    etikettTeil(WV.flascheEt,{x:P.flasche.x,y:P.flasche.y+(B.flascheUeber?-40:40)},70,0.05);
     WV.flascheEt.classList.toggle('kopf',B.flascheUeber);
   }
 }
@@ -757,6 +869,17 @@ function uebernehmen(){
   if(z==='ery') B.eryAngenommen=true;
   klack(900,0.1); vib(12);
   WV.ueber.classList.add('ok'); setTimeout(function(){ if(WV.ueber) WV.ueber.classList.remove('ok'); },600);
+  sollStatus();
+}
+/* R2-04: Zustand der Soll-Karte nach "Uebernehmen" */
+function sollStatus(){
+  if(!WV.soll||!WV.sollStatus) return;
+  var z=B.zutat, ist=B.ist[z]; WV.soll.classList.remove('ok','abw','teil');
+  if(!ist){ WV.sollStatus.textContent=''; return; }
+  var soll=sollVon(z), tol=F.wiegen.toleranz*soll, m=ist.masse;
+  if(Math.abs(m-soll)<=tol){ WV.soll.classList.add('ok'); WV.sollStatus.textContent=w('sollErreicht'); }
+  else if(z==='creme' && m<soll){ WV.soll.classList.add('teil'); WV.sollStatus.textContent=w('sollRest').replace('{rest}',zahl(soll-m,2)); }
+  else { WV.soll.classList.add('abw'); WV.sollStatus.textContent=w('sollAbw'); }
 }
 function sitzungEnde(zurSchale){
   if(ruehr()) return sitzungEndeR();
@@ -962,7 +1085,7 @@ function schaleAnsicht(){
     SV.haufen=bildEl(META.bilder.haufen,'rz-teil rz-haufen',buehne); setze(SV.haufen,{x:200,y:1256},90);
   }
   SV.ring=el('div','rz-ring',buehne); SV.ring.innerHTML='<svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="16"/><circle class="fg" cx="20" cy="20" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53" transform="rotate(-90 20 20)"/></svg>';
-  SV.tipp=el('div','rz-tipp',buehne);
+  SV.tipp=tippEl('');
   var leiste=el('div','rz-leiste',buehne);
   knopf(w('zumBlatt'),blatt,leiste,'rz-btn');
   SV.fertig=knopf(w('fertig'),bankFertig,leiste,'rz-btn rz-haupt'); SV.fertig.style.display='none';
@@ -1123,7 +1246,7 @@ function wiegenUeberspringen(){
   if(!B.erledigt.ery){ B.schiff=0; B.eryAngenommen=false; delete B.ist.ery; }
   R.fehler=R.fehler.filter(function(f){ return f.st!==4; });
   blatt();
-  var k=buehne.querySelector('.rz-karte');
+  var k=wrapEl.querySelector('.rz-karte');
   if(k){ var fb=el('div','rz-fbk gut',k); k.insertBefore(fb,k.firstChild); el('h5',null,fb,w('uebersprungen')); el('p',null,fb,w('wiegenAuto')); }
 }
 function autoWiegen(id){
@@ -1176,7 +1299,7 @@ function s6(){
   el('p','rz-frage',k,tr(F.pruefen.frage));
   var liste=el('div','rz-optionen',k), fertig=false;
   [['homogen',F.pruefen.homogen],['nach',F.pruefen.nach]].forEach(function(o){
-    knopf(o[1],function(){
+    knopf(typeof o[1]==='string'? o[1] : tr(o[1]),function(){
       if(fertig) return; fertig=true;
       R.pruefung=o[0];
       if(o[0]==='homogen'){ if(R.klumpen) fehler('homogen'); klack(700,0.1); fuellen(); }
@@ -1198,7 +1321,7 @@ function nacharbeit(){
   SV.pistill.style.width=(META.schale.pistill.w*META.schale.pistill.scale/META.W*100)+'%';
   SV.griff=el('div','rz-griff',buehne); SV.griff.style.width=(340/META.W*100)+'%'; SV.griff.style.height=(320/META.H*100)+'%';
   bildEl(META.bilder.rand,'rz-szene rz-rand',buehne);
-  SV.tipp=el('div','rz-tipp',buehne,w('nachbearbeiten'));
+  SV.tipp=tippEl(w('nachbearbeiten'));
   var leiste=el('div','rz-leiste',buehne);
   var weiter=knopf(w('weiter'),function(){ R.klumpen=false; fuellen(); },leiste,'rz-btn rz-haupt'); weiter.style.display='none';
   B.nach=0; B.phi=-Math.PI/2; pistillMalen();
@@ -1345,14 +1468,21 @@ function s7Etikett(){
     etikett.replaceChildren();
     if(!gesetzt.length) el('div','rz-etikett-leer',etikett,'—');
     bausteine.forEach(function(b){ if(gesetzt.indexOf(b.id)<0) return;
-      var z=el('button','rz-chip gesetzt',etikett,bausteinText(b)); z.type='button';
+      var z=el('button','rz-chip gesetzt'+(b.falle?' falsch':''),etikett,bausteinText(b)); z.type='button';
       z.addEventListener('click',function(){ gesetzt.splice(gesetzt.indexOf(b.id),1); klack(400,0.05); malen(); }); });
     pool.replaceChildren();
     reihe.forEach(function(b){ if(gesetzt.indexOf(b.id)>=0) return;
       var z=el('button','rz-chip',pool); z.type='button'; el('span',null,z,bausteinText(b));
       if(b.auto) el('small',null,z,w('vorschlag'));
-      ziehbar(z,etikett,function(){ gesetzt.push(b.id); klack(800,0.05); malen(); }); });
+      ziehbar(z,etikett,function(){ gesetzt.push(b.id); klack(800,0.05);
+        /* R2-09 (01.12.2026): falsche Angabe sofort melden; der Fehler zaehlt ab hier */
+        if(b.falle){ R.etGewaehlt[b.id]=true; fehler(b.fehler||'etikettFalle',b.id); vib(20); klack(300,0.06); warnen(b); }
+        malen(); }); });
   }
+  R.etGewaehlt=R.etGewaehlt||{};
+  var warn=el('div','rz-etwarn',null); k.insertBefore(warn,pool);
+  function warnen(b){ warn.replaceChildren(); var x=el('div',null,warn);
+    var bb=el('b',null,x,'⚠ '+w('etFalsch')+': '); el('bdi',null,bb,bausteinText(b)).dir='ltr'; if(b.warum) el('p',null,x,tr(b.warum)); el('p','rz-klein',x,w('etEntfernen')); }
   malen();
   var fb=el('div','rz-fb',k);
   var fertig=knopf(w('etikettFertig'),function(){
@@ -1365,7 +1495,17 @@ function s7Etikett(){
     R.etikett=bausteine.filter(function(b){ return gesetzt.indexOf(b.id)>=0; }).map(bausteinText);
     var falle=hatFehler('etikettFalle');
     if(falle) schlecht(); else gut();
+    warn.replaceChildren(); pool.style.display='none';
     rueckmeldung(fb,!falle,'',tr(F.etikett.erkl),s7Freigabe);
+    /* R2-09: Liste aller Angaben, richtig, falsch oder fehlend */
+    var li=el('div','rz-etliste',null); fb.insertBefore(li,fb.firstChild); el('h5',null,li,w('etListe'));
+    bausteine.forEach(function(b){ var drin=gesetzt.indexOf(b.id)>=0, art;
+      if(b.falle){ if(!drin && !R.etGewaehlt[b.id]) return; art=drin? 'falsch' : 'weg'; }
+      else art=drin? 'ok' : 'fehlt';
+      var z=el('div','rz-etz '+art,li); el('span','rz-etz-m',z,art==='ok'?'✓':(art==='weg'?'↺':'✗'));
+      var t=el('span',null,z); el('bdi',null,t,bausteinText(b)).dir='ltr';
+      el('small',null,t,' · '+w(art==='ok'?'etRichtig':(art==='falsch'?'etFalle':(art==='weg'?'etKurzFalsch':'etFehlt'))));
+      if(b.falle && b.warum) el('em',null,t,tr(b.warum)); });
   },k,'rz-btn rz-haupt');
   R.s7Loesen=function(){ R.uebersprungen[7]=true; R.fehler=R.fehler.filter(function(f){ return f.st!==7; });
     gesetzt=bausteine.filter(function(b){ return !b.falle; }).map(function(b){ return b.id; }); malen(); fertig.disabled=true; fertig.style.display='none';
@@ -1426,13 +1566,9 @@ function etikettSzene(szene,pos,mitLupe){
   leeren(); hintergrund(szene);
   var e=etikettAuf(buehne,pos,etikettHTML(R.etikett||[]),'rz-etik-mini');
   if(mitLupe){
-    var lupe=el('div','rz-lupe',buehne); lupe.dir='ltr';
+    /* R2-01: Etikett-Lupe unter dem Bild statt darueber */
+    var lupe=el('div','rz-lupe',untenDock); lupe.dir='ltr';
     lupe.innerHTML='<div class="rz-etikett-blatt">'+etikettHTML(R.etikett||[])+'</div>';
-    var linie=document.createElementNS('http://www.w3.org/2000/svg','svg'); linie.setAttribute('class','rz-linie');
-    linie.setAttribute('viewBox','0 0 100 100'); linie.setAttribute('preserveAspectRatio','none');
-    var mx=(pos.x0+pos.x1)/2, my=pos.y1;
-    linie.innerHTML='<line x1="'+(pos.x1)+'" y1="'+((pos.y0+pos.y1)/2)+'" x2="33" y2="62" stroke="#23272E" stroke-width="1.5" vector-effect="non-scaling-stroke"/>';
-    buehne.appendChild(linie);
   }
 }
 function freigabeSzene(){
@@ -1539,7 +1675,8 @@ function ueberspringen(nr){
    oder bei der Freigabe.
 ===================================================================== */
 var LAB='assets/lab/';
-var OEFF={x:49.2, y:35.9, rx:25.2, ry:10.2};          /* Krukenoeffnung (Prototyp §3) */
+var OEFF={x:49.2, y:35.9, rx:25.2, ry:10.2};
+var DECKEL={x:49.0, y:35.2, w:62};                  /* Deckel auf der Kruke (R2-07) */          /* Krukenoeffnung (Prototyp §3) */
 var RING={x:50.35, y:78.1, w:15.1};                   /* Kruke im Ring (JAR) */
 function kruckeBild(){ return LAB+(R.kruke===100?'PCG_LAB_TKRUKE_GROSS_v001.webp':'PCG_LAB_TKRUKE_CLOSED_v001.webp'); }
 function kruckeBreite(){ return R.kruke===100? 235 : 165; }
@@ -1555,7 +1692,7 @@ function pZone(x1,x2,y1,y2,eckig){ var z=el('div','rz-zone'+(eckig?' eckig':''),
 function pFeld(x1,x2,y1,y2){ var f=el('div','rz-feld',buehne);
   f.style.left=x1+'%'; f.style.top=y1+'%'; f.style.width=(x2-x1)+'%'; f.style.height=(y2-y1)+'%'; return f; }
 function pEtikett(txt,x,y){ var e=el('div','rz-rlabel',buehne,txt); pSetze(e,x,y); return e; }
-function pTipp(txt){ var t=buehne.querySelector('.rz-tipp')||el('div','rz-tipp',buehne); t.textContent=txt; return t; }
+function pTipp(txt){ return tippEl(txt); }
 function pWeiter(fn,haupt){ var l=buehne.querySelector('.rz-leiste')||el('div','rz-leiste',buehne); l.replaceChildren();
   el('span',null,l); return knopf(w('weiter'),fn,l,'rz-btn'+(haupt===false?'':' rz-haupt')); }
 function pZiehbar(e,opt){
@@ -1620,7 +1757,7 @@ var GT={
   portion1:['Salbe · Portion 1: Kruke auf die Waage, Tara, dann die erste Hälfte der Salbe.','Ointment · portion 1: jar on the balance, tare, then the first half of the ointment.','المرهم · الجزء الأول: ضع العلبة على الميزان، واضغط تصفير (Tara)، ثم زِن النصف الأول من المرهم.'],
   portion2:['Salbe · Portion 2: Kruke zurück auf die Waage, auffüllen bis zur Einwaage.','Ointment · portion 2: jar back on the balance, fill up to the target weight.','المرهم · الجزء الثاني: أعد العلبة إلى الميزان، وأضف المرهم حتى تصل إلى الوزن المطلوب.'],
   sandwich:['Wägeschiffchen in die Kruke leeren.','Empty the weighing boats into the jar.','أفرغ وعاءي الوزن الصغيرين في العلبة.'],
-  ausstreifen:['Wägeschiffchen mit dem Kartenblatt ausstreifen, dann weiter.','Wipe out the weighing boats with the card, then continue.','امسح وعاءي الوزن بالبطاقة حتى لا يبقى فيهما شيء، ثم تابع.'],
+  ausstreifen:['Ziehe die blaue Karte dreimal über jedes Wägeschiffchen. Sonst fehlt der Pulverrest in der Salbe.','Drag the blue card across each weighing boat three times. Otherwise the leftover powder is missing from the ointment.','أسحب البطاقة الزرقاء فوق كل وعاء وزن ثلاث مرات، وإلا نقصت بقايا المسحوق من المرهم.'],
   saeure:['Tropfflasche über die Kruke ziehen.','Drag the dropper bottle over the jar.','اسحب زجاجة التنقيط فوق العلبة.'],
   welle:['Rührwerkzeug in die Mitte der Kruke ziehen.','Drag the mixing tool into the centre of the jar.','اسحب أداة الخلط وضعها في وسط العلبة.'],
   deckel:['Deckel auf die Kruke ziehen.','Drag the lid onto the jar.','اسحب الغطاء وضعه على العلبة.'],
@@ -1633,7 +1770,7 @@ var GT={
   buegelAuf:['Beide Bügel nach außen ziehen.','Pull both clamps outwards.','اسحب المشبكين إلى الخارج.'],
   krukeRaus:['Kruke nach oben herausziehen.','Lift the jar out.','اسحب العلبة إلى الأعلى لتخرجها.'],
   welleRaus:['Rührwerkzeug nach oben herausziehen.','Pull the mixing tool up and out.','اسحب أداة الخلط إلى الأعلى لتخرجها.'],
-  abstreifen:['Mit dem Kartenblatt am Werkzeug entlang abstreifen, dann weiter.','Scrape along the tool with the card, then continue.','امسح أداة الخلط بالبطاقة على طولها، ثم تابع.'],
+  abstreifen:['Ziehe die blaue Karte viermal am Rührwerkzeug entlang. Was daran klebt, gehört in die Salbe.','Drag the blue card along the stirring tool four times. What sticks to it belongs in the ointment.','أسحب البطاقة الزرقاء على أداة الخلط أربع مرات، فما يلتصق بها جزء من المرهم.'],
   entlueften:['Boden drehen, bis die Salbe an der Öffnung steht, dann weiter.','Turn the bottom until the ointment reaches the opening, then continue.','أدِر قاعدة العلبة حتى يصل المرهم إلى الفتحة، ثم تابع.'],
   bodenAuf:['Boden aufdrehen.','Unscrew the bottom.','أدِر قاعدة العلبة لتفكها.'],
   bodenWeg:['Boden abziehen.','Pull the bottom away.','اسحب القاعدة وأبعدها.'],
@@ -1701,7 +1838,7 @@ function salbeWiegen(weiter,tipp){
   B.waage='praezision'; B.ansicht='waage'; B.tuerZu=false; B.schaleOrt='bank';
   B.sitzungStart=B.inSchale.creme;
   waageAnsicht();
-  if(WV.tipp){ var h=el('div','rz-rhinweis',buehne,tipp); }
+  if(WV.tipp){ var h=el('div','rz-rhinweis',untenDock,tipp); }
 }
 
 /* ---------- 5 · Herstellung ---------- */
@@ -1748,7 +1885,7 @@ function sandwichR(){
         B.inKruke[T.id]=B.boot[T.id]||0;
         pSetze(T.el,T.x,T.y); T.el.style.cursor='default';
         /* Rest am Schiffchen: kleiner Haufen bleibt sichtbar, bis ausgestreift */
-        if(B.boot[T.id]>0){ pSetze(T.h,T.x,T.y-1.0,T.w*0.22); T.rest=true; } else T.h.classList.add('weg');
+        if(B.boot[T.id]>0){ pSetze(T.h,T.x,T.y-1.0,T.w*0.3); T.rest=true; } else T.h.classList.add('weg');
         if(basis) hg.src=LAB+'PCG_LAB_TKRUKE_LAYER_POWDER_v001.webp'; else hBoden.classList.remove('weg');
         if(gelegt===boote.length) kartenblatt();
         return true;
@@ -1759,6 +1896,10 @@ function sandwichR(){
     var k=pBild('PCG_LAB_KARTENBLATT_CREME_v001.webp',14,85,19); k.style.zIndex=30;
     pEtikett(g('karte'),14,91.2);
     var drin={};
+    /* R2-05: Fortschritt je Schiffchen und eine Wischhilfe bis zum ersten Strich */
+    boote.forEach(function(T){ if(!T.rest) return; T.z=el('div','rz-zaehler',buehne,'0/3'); pSetze(T.z,T.x,T.y-7.5); });
+    var hilfe=null, erst=boote.filter(function(T){ return T.rest; })[0];
+    if(erst){ hilfe=el('div','rz-wischhilfe',buehne); pSetze(hilfe,erst.x,erst.y); }
     pZiehbar(k,{ bewegt:function(x,y){
       boote.forEach(function(T){
         if(!T.rest) return;
@@ -1766,9 +1907,11 @@ function sandwichR(){
         if(!nahe && drin[T.id]) drin[T.id]=false;
         if(nahe && !drin[T.id]){
           drin[T.id]=true; B.striche[T.id]=(B.striche[T.id]||0)+1; vib(6); klack(900,0.03);
+          if(hilfe){ hilfe.remove(); hilfe=null; }
           blob.classList.remove('weg'); setTimeout(function(){ blob.classList.add('weg'); },380);
-          pSetze(T.h,T.x,T.y-1.0,T.w*0.22*Math.max(0,1-B.striche[T.id]/3));
-          if(B.striche[T.id]>=3){ T.rest=false; T.h.classList.add('weg'); }
+          pSetze(T.h,T.x,T.y-1.0,T.w*0.3*Math.max(0,1-B.striche[T.id]/3));
+          if(T.z) T.z.textContent=Math.min(3,B.striche[T.id])+'/3';
+          if(B.striche[T.id]>=3){ T.rest=false; T.h.classList.add('weg'); if(T.z){ T.z.textContent='✓'; T.z.classList.add('ok'); } klack(784,0.1,'sine'); }
         }
       });
     }, abwurf:function(){ return false; } });
@@ -1791,7 +1934,7 @@ function nachPortion2(){
 function saeureR(){
   kopfZeichnen(5); leeren(); bildEl(LAB+'PCG_LAB_TKRUKE_LAYER_FULL_v001.webp','rz-szene',buehne);
   pTipp(g('saeure'));
-  var f=pBild('PCG_LAB_TROPFFLASCHE_v001.webp',84,84,12); f.style.zIndex=30;
+  var f=pBild('PCG_LAB_TROPFFLASCHE_v002.webp',84,83,11); f.style.zIndex=30;   /* R2-06: neue Tropfflasche */
   pEtikett(zutatDef('cit').etikett,84,93);
   pZiehbar(f,{abwurf:function(x,y){
     if(!inOeffnung(x,y+8,1.8)) return false;
@@ -1807,7 +1950,7 @@ function saeureR(){
 }
 function welleR(){
   kopfZeichnen(5); leeren(); bildEl(LAB+'PCG_LAB_TKRUKE_LAYER_FULL_v001.webp','rz-szene',buehne);
-  el('div','rz-tablett',buehne);
+  var tablett=el('div','rz-tablett',buehne);
   pTipp(g('welle'));
   var z=pZone(OEFF.x-8,OEFF.x+8,OEFF.y-6,OEFF.y+6);
   var wl=pBild('PCG_LAB_RUEHRWELLE_CLEAN_v001.webp',50,87,42); wl.style.zIndex=30;
@@ -1823,19 +1966,24 @@ function welleR(){
     var d=pBild('PCG_LAB_TKRUKE_DECKEL_v001.webp',50,87,34); d.style.zIndex=35;
     pZiehbar(d,{abwurf:function(x,y){
       if(!inOeffnung(x,y,1.6)) return false;
-      pSetze(d,OEFF.x,OEFF.y+1.2,57); z2.remove(); wl.classList.add('weg'); vib(8);
+      /* R2-07 (01.12.2026): Deckel deckt Rand und Gewinde ganz ab; Ablage weg */
+      pSetze(d,DECKEL.x,DECKEL.y,DECKEL.w); z2.remove(); wl.classList.add('weg'); tablett.remove(); vib(8);
       d.style.pointerEvents='none'; zudrehen(d); return true;
     }});
   }
   function zudrehen(d){
     pTipp(g('zudrehen'));
     var f=pFeld(OEFF.x-OEFF.rx-4,OEFF.x+OEFF.rx+4,OEFF.y-OEFF.ry-8,OEFF.y+OEFF.ry+10);
-    var gesten=0, ges=0;
-    /* mindestens eine Viertelumdrehung, zweimal (Prototyp §4/3) */
-    pDrehung(f,{x:OEFF.x,y:OEFF.y+1.2},{
-      dreh:function(dw){ ges+=dw; d.style.transform='translate(-50%,-50%) rotate('+(ges*180/Math.PI*0.35).toFixed(1)+'deg)'; },
-      ende:function(summe){ if(Math.abs(summe)>=Math.PI/2){ gesten++; vib(10); klack(660,0.06); }
-        if(gesten>=2){ f.remove(); setTimeout(einspannenR,350); } }
+    var gesten=0;
+    /* mindestens eine Viertelumdrehung, zweimal (Prototyp §4/3).
+       Ein perspektivisches Bild laesst sich nicht glaubhaft drehen: der
+       Deckel bleibt liegen und setzt sich mit jeder Drehung etwas tiefer. */
+    var zl=el('div','rz-zaehler',buehne,'↻ 0/2'); pSetze(zl,DECKEL.x,DECKEL.y+16);
+    pDrehung(f,{x:DECKEL.x,y:DECKEL.y},{
+      dreh:function(dw){},
+      ende:function(summe){ if(Math.abs(summe)>=Math.PI/2 && gesten<2){ gesten++; vib(10); klack(660,0.06);
+          pSetze(d,DECKEL.x,DECKEL.y+gesten*0.45,DECKEL.w); zl.textContent=gesten<2? '↻ '+gesten+'/2' : '✓'; if(gesten>=2) zl.classList.add('ok'); }
+        if(gesten>=2){ f.remove(); setTimeout(einspannenR,450); } }
     });
   }
 }
@@ -1877,8 +2025,12 @@ function programmR(hg,weiter,tipp){
   var z=pZone(38.1,61.9,15.5,33.5,true), f=pFeld(38.1,61.9,15.5,33.5);
   f.style.pointerEvents='auto'; f.style.cursor='pointer';
   f.addEventListener('click',function(){
-    tonAn(); if(buehne.querySelector('.rz-displaykarte')) return;
-    var k=el('div','rz-displaykarte',buehne); k.dir='ltr';
+    tonAn(); if(untenDock.querySelector('.rz-displaykarte')) return;
+    var k=el('div','rz-displaykarte',untenDock); k.dir='ltr';
+    /* Waehrend der Eingabe: Ausschnitt des Geraets in voller Breite
+       statt des ganzen, stark verkleinerten Bildes */
+    var aus=el('div','rz-ausschnitt'); aus.style.backgroundImage='url("'+hg.src+'")';
+    wrapEl.insertBefore(aus,buehne); buehne.style.display='none';
     el('h4',null,k,g('programm'));
     [0,1].forEach(function(i){
       var ph=el('div','rz-phase',k); el('b',null,ph,i?D.ph2:D.ph1);
@@ -1892,11 +2044,29 @@ function programmR(hg,weiter,tipp){
         zeig();
       });
     });
+    /* R2-08 (01.12.2026): Rueckmeldung vor dem Start, was vom Soll abweicht.
+       Der erste falsche Start zaehlt als Fehler (wie bisher); danach darf
+       korrigiert werden. */
+    var fb=el('div','rz-pfb',k), erstFalsch=false; fb.dir=state.lang==='ar'?'rtl':'ltr';
     var st=el('button','rz-btn rz-haupt rz-pstart',k,D.start); st.type='button';
+    function abw(){ var l=[]; werte.forEach(function(p,i){ var s=H.programm[i], t=[];
+      if(p.z<s.z) t.push(w('progKurz')); else if(p.z>s.z) t.push(w('progLang'));
+      if(p.d<s.d) t.push(w('progLangsam')); else if(p.d>s.d) t.push(w('progSchnell'));
+      if(t.length) l.push((i?D.ph2:D.ph1)+': '+t.join(' · ')); }); return l; }
+    k.addEventListener('click',function(ev){ if(erstFalsch && ev.target.classList.contains('rz-pm')){ var l=abw(); st.textContent=l.length? w('progTrotzdem') : D.start; } });
     st.addEventListener('click',function(){
-      tonAn(); k.remove(); z.remove(); f.remove();
-      var richtig=werte.every(function(p,i){ return p.z===H.programm[i].z && p.d===H.programm[i].d; });
-      weiter(werte,richtig);
+      tonAn();
+      var l=abw();
+      if(l.length && !erstFalsch){
+        erstFalsch=true; vib(20); klack(300,0.06);
+        fb.replaceChildren(); el('b',null,fb,w('progAbw'));
+        var ul=el('ul',null,fb); l.forEach(function(t){ el('li',null,ul,t); });
+        el('p',null,fb,w('progKorr')); st.textContent=w('progTrotzdem');
+        try{ st.scrollIntoView({block:'nearest'}); }catch(e){}
+        return;
+      }
+      k.remove(); z.remove(); f.remove(); aus.remove(); buehne.style.display=''; masse();
+      weiter(werte,!l.length,erstFalsch);
     });
   });
   R.programmTest=function(v){ werte=v; };
@@ -1920,18 +2090,19 @@ function laufStarten(hg,werte,ende){
     malen(); requestAnimationFrame(tick);
   })(performance.now());
 }
-function laufR(werte,richtig){
+function laufR(werte,richtig,erstFalsch){
   R.programm=werte.map(function(p){ return {z:p.z,d:p.d}; });
-  if(!richtig) fehler('programm');
+  if(!richtig || erstFalsch) fehler('programm');
+  R.programmKorrigiert = !!(richtig && erstFalsch);
   var hg=buehne.querySelector('.rz-szene');
-  var tp=buehne.querySelector('.rz-tipp'); if(tp) tp.style.display='none';
+  var tp=tippZeile.querySelector('.rz-tipp'); if(tp) tp.style.visibility='hidden';
   laufStarten(hg,werte,function(anz){
     var M=tr(F.herstellen.meldungen);
     anz.innerHTML='<div class="meldung">'+esc(M[0])+'</div>';
     setTimeout(function(){
       klack(988,0.22,'sine');
       anz.innerHTML='<div class="meldung">'+esc(M[1])+'</div>';
-      if(tp){ tp.style.display=''; } pTipp(g('welleLoesen'));
+      if(tp){ tp.style.visibility=''; } pTipp(g('welleLoesen'));
       var z=pZone(45,55,50,66,true), f=pFeld(43,57,48,68); f.style.pointerEvents='auto'; f.style.cursor='pointer';
       f.addEventListener('click',function(){
         z.remove(); f.remove(); vib(8); klack(520,0.05);
@@ -1976,12 +2147,16 @@ function werkzeugR(){
     pTipp(g('abstreifen'));
     var drin=false;
     var k=pBild('PCG_LAB_KARTENBLATT_v001.webp',82,90,18); k.style.zIndex=40;
+    var zl=el('div','rz-zaehler',buehne,'0/4'); pSetze(zl,50,62);
+    var hilfe=el('div','rz-wischhilfe rz-wisch-schraeg',buehne); pSetze(hilfe,50,74);
     pZiehbar(k,{bewegt:function(x,y){
       var u=(x-50)/31, v=(y-74)/9.5, nahe=Math.abs(v+u*0.62)<0.34 && Math.abs(u)<1.05;
       if(!nahe && drin) drin=false;
       if(nahe && !drin){ drin=true; R.striche7++; vib(6); klack(900,0.03);
+        if(hilfe){ hilfe.remove(); hilfe=null; }
+        zl.textContent=Math.min(4,R.striche7)+'/4';
         blob.classList.remove('weg'); setTimeout(function(){ blob.classList.add('weg'); },380);
-        if(R.striche7>=4){ wl.src=LAB+'PCG_LAB_RUEHRWELLE_CLEAN_v001.webp'; } }
+        if(R.striche7>=4){ wl.src=LAB+'PCG_LAB_RUEHRWELLE_CLEAN_v001.webp'; if(!zl.classList.contains('ok')){ zl.textContent='✓'; zl.classList.add('ok'); klack(784,0.1,'sine'); } } }
     }, abwurf:function(){ return false; }});
     pWeiter(function(){ if(R.striche7<4) fehler('abstreifen'); entlueftenR(); });
   }
@@ -2016,7 +2191,7 @@ function herstellenEnde(){
 /* ---------- 6 · Pruefen durch Oeffnen des Bodens ---------- */
 function pruefBild(){
   if(R.nachgeruehrt) return R.remixOk? 'SMOOTH' : 'LUMPS';
-  return hatFehler('sandwich')? 'POCKETS' : (hatFehler('programm')? 'LUMPS' : (hatFehler('kruke')? 'AIR' : 'SMOOTH'));
+  return hatFehler('sandwich')? 'POCKETS' : (hatFehler('programm') && !R.programmKorrigiert? 'LUMPS' : (hatFehler('kruke')? 'AIR' : 'SMOOTH'));
 }
 function s6R(){
   stopSchleifeTicks(); kopfZeichnen(6); leeren(); hintergrund(META.bilder.bank);
@@ -2038,7 +2213,7 @@ function pruefFrage(){
   kopfZeichnen(6); leeren();
   var b=pruefBild(); R.pruefbild=b;
   bildEl(LAB+'PCG_LAB_TKRUKE_BOTTOM_'+b+'_v001.webp','rz-szene',buehne);
-  el('div','rz-rtitel',buehne,tr(F.pruefen.bodenOffen));
+  tippEl(tr(F.pruefen.bodenOffen));
   var k=karte('rz-unten');
   el('p','rz-frage',k,tr(F.pruefen.frage));
   var liste=el('div','rz-optionen',k), fertig=false;
@@ -2060,7 +2235,7 @@ function nachruehren(){
   var hg=bildEl(LAB+'PCG_LAB_TOPITEC_JAR_v001.webp','rz-szene',buehne);
   programmR(hg,function(werte,richtig){
     R.programm2=werte.map(function(p){ return {z:p.z,d:p.d}; }); R.nachgeruehrt=true; R.remixOk=richtig;
-    var tp=buehne.querySelector('.rz-tipp'); if(tp) tp.style.display='none';
+    var tp=tippZeile.querySelector('.rz-tipp'); if(tp) tp.style.visibility='hidden';
     laufStarten(hg,werte,function(anz){ anz.innerHTML='<div class="meldung">'+esc(tr(F.herstellen.meldungen)[0])+'</div>';
       setTimeout(function(){ klack(988,0.22,'sine'); motorAus(); pruefFrage(); },1200); });
   },g('nochmalRuehren'));
@@ -2119,7 +2294,7 @@ function s7ProtokollR(){
   zeile('Kruke: '+K.g+' g / '+K.ml+' mL', hatFehler('kruke'));
   zeile('Gerät: '+F.geraetName.de+' · Sandwich, 1. Portion '+zahl(B.portionen[0]||0,2)+' g', hatFehler('sandwich'));
   var P=R.programm||[];
-  zeile('Rührprogramm: Phase 1 '+(P[0]? mmss(P[0].z)+' / '+P[0].d+' U/min' : '—')+' · Phase 2 '+(P[1]? mmss(P[1].z)+' / '+P[1].d+' U/min' : '—'), hatFehler('programm'));
+  zeile('Rührprogramm: Phase 1 '+(P[0]? mmss(P[0].z)+' / '+P[0].d+' U/min' : '—')+' · Phase 2 '+(P[1]? mmss(P[1].z)+' / '+P[1].d+' U/min' : '—'), hatFehler('programm') && !R.programmKorrigiert);
   zeile('Wägeschiffchen ausgestreift: '+(hatFehler('schiffchen')?'nein':'ja'), hatFehler('schiffchen'));
   zeile('Rührwerkzeug abgestreift: '+(hatFehler('abstreifen')?'nein':'ja'), hatFehler('abstreifen'));
   zeile('Kruke entlüftet: '+(hatFehler('entlueften')?'nein':'ja'), hatFehler('entlueften'));
@@ -2139,11 +2314,49 @@ var STIL=[
 '.rz-wrap{height:100%;display:flex;flex-direction:column;align-items:center;padding-top:env(safe-area-inset-top,0px)}',
 /* Computer: feste Telefonmasse, Vergroesserung per zoom (desktopMass) */
 '#rezScreen.rz-desk.active{display:flex;align-items:center;justify-content:center}',
-'#rezScreen.rz-desk .rz-wrap{height:auto;width:'+DESK_B+'px;padding-top:0}',
+'#rezScreen.rz-desk .rz-wrap{height:'+DESK_H+'px;width:'+DESK_B+'px;padding-top:0}',
 '#rezScreen.rz-desk .rz-kopf{max-width:none}',
 '#rezScreen.rz-desk .rz-buehne{width:'+DESK_B+'px}',
 '.rz-kopf{width:100%;max-width:600px;display:flex;align-items:center;gap:8px;padding:6px 10px;min-height:44px;font:600 13px/1.2 Inter,system-ui,sans-serif}',
 '.rz-kopf-titel{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Montserrat,Inter,sans-serif;font-weight:800}',
+/* R2-01: Hinweiszeile und Karten ausserhalb der Buehne */
+'.rz-kopf-titel{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15}',
+'.rz-tippzeile{width:100%;max-width:600px;box-sizing:border-box;padding:0 3% 6px;display:flex;gap:6px;align-items:stretch}',
+'.rz-tippzeile:empty{display:none}',
+'.rz-tippzeile .rz-tipp{position:static;flex:1 1 auto;min-height:32px;display:flex;align-items:center;justify-content:center;left:auto;right:auto;top:auto}',
+'.rz-tippzeile .rz-tipp:empty{background:transparent}',
+'.rz-tippzeile .rz-soll{position:static;transform:none;flex:0 0 auto;display:flex;flex-direction:column;justify-content:center}',
+'.rz-dock{width:100%;max-width:600px;box-sizing:border-box;padding:0 3%;flex:0 0 auto}',
+'.rz-dock:empty{display:none}',
+'.rz-dock-oben{padding-bottom:6px;max-height:40%;overflow:auto}',
+'.rz-dock-unten{padding-top:6px;max-height:58%;overflow:auto;-webkit-overflow-scrolling:touch}',
+'.rz-buehne{container-type:inline-size}',
+'.rz-dock-unten:has(.rz-displaykarte){max-height:none}',
+'.rz-chip.gesetzt.falsch{border-color:#E8192B;background:#FDECEE;color:#9B1220}',
+'.rz-etwarn:empty{display:none}.rz-etwarn{margin:0 0 8px;padding:9px 11px;border-radius:10px;background:#FDECEE;color:#9B1220;font:600 13px/1.4 Inter,sans-serif}.rz-etwarn p{margin:3px 0 0}.rz-etwarn .rz-klein{color:#B4434F}',
+'.rz-etliste{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#fff;border:1.5px solid #E5E0D8}.rz-etliste h5{margin:0 0 6px;font:800 13px Inter,sans-serif}',
+'.rz-etz{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font:600 12.5px/1.35 Inter,sans-serif;border-top:1px solid #F0ECE4}.rz-etz small{font-weight:700}.rz-etz em{display:block;font-style:normal;font-weight:500;color:#6B7280}',
+'.rz-etz-m{flex:0 0 18px;text-align:center;font-weight:800}.rz-etz.ok .rz-etz-m,.rz-etz.ok small{color:#22A565}.rz-etz.falsch .rz-etz-m,.rz-etz.falsch small,.rz-etz.fehlt .rz-etz-m,.rz-etz.fehlt small{color:#E8192B}.rz-etz.weg .rz-etz-m,.rz-etz.weg small{color:#D97706}',
+'.rz-pfb:empty{display:none}.rz-pfb{margin:10px 0 0;padding:9px 11px;border-radius:10px;background:#4A2A2E;color:#FFD9DC;font:600 13px/1.4 Inter,sans-serif}.rz-pfb ul{margin:4px 0;padding-inline-start:18px}.rz-pfb p{margin:4px 0 0;color:#F3E6E7}',
+'.rz-wmeldung{margin:-4px 0 10px;padding:9px 12px;border-radius:10px;font:600 13px/1.4 Inter,sans-serif}.rz-wmeldung.falsch{background:#FDECEE;color:#9B1220}.rz-wmeldung.richtig{background:#E9F8EF;color:#14683A}',
+'.rz-wkarte.falsch{border-color:#E8192B;opacity:.75}.rz-wkarte.richtig{border-color:#22A565;background:#F2FBF5}',
+'.rz-tippzeile .rz-soll i{display:block;font:700 10.5px/1.2 Inter,sans-serif;font-style:normal;margin-top:2px}.rz-tippzeile .rz-soll i:empty{display:none}',
+'.rz-tippzeile .rz-soll.ok{border-color:#22A565;background:#EAF8EF;color:#14683A}.rz-tippzeile .rz-soll.teil{border-color:#16B8A6}.rz-tippzeile .rz-soll.abw{border-color:#F29E1F;background:#FFF6E6;color:#8A4B00}',
+'.rz-zaehler{position:absolute;z-index:35;transform:translate(-50%,-50%);background:#23272E;color:#fff;border-radius:999px;padding:3px 9px;font:800 12px/1.2 Inter,sans-serif;pointer-events:none}.rz-zaehler.ok{background:#22A565}',
+'.rz-wischhilfe{position:absolute;z-index:34;width:11%;aspect-ratio:1.6;margin:-3.4% 0 0 -5.5%;border-radius:6px;background:rgba(30,120,230,.35);border:2px dashed rgba(30,120,230,.8);pointer-events:none;animation:rzWisch 1.1s ease-in-out infinite alternate}',
+'.rz-wisch-schraeg{animation-name:rzWischS}',
+'@keyframes rzWisch{from{transform:translateX(-70%)}to{transform:translateX(70%)}}',
+'@keyframes rzWischS{from{transform:translate(-120%,70%) rotate(-30deg)}to{transform:translate(120%,-70%) rotate(-30deg)}}',
+'@media (prefers-reduced-motion: reduce){.rz-wischhilfe{animation:none}}',
+'.rz-ausschnitt{flex:1 1 0;min-height:120px;width:100%;max-width:600px;box-sizing:border-box;border-radius:14px;background-color:#EDE9E1;background-repeat:no-repeat;background-size:100% auto;background-position:50% 22%}',
+'.rz-wrap .rz-dock .rz-karte{position:relative;left:auto;right:auto;top:auto;bottom:auto;max-height:none!important;overflow:visible!important;box-shadow:0 3px 12px rgba(35,39,46,.10)}',
+'.rz-wrap .rz-dock .rz-rhinweis,.rz-wrap .rz-dock .rz-lupe{position:static;transform:none;left:auto;top:auto;bottom:auto;width:auto;max-height:none;margin:0}',
+'.rz-pad.rz-pad-rechner{grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0}.rz-pad-rechner .rz-taste{padding:7px 0;font-size:16px}',
+'.rz-pad-rechner .rz-op{background:#EEF8F6;border-color:#BFE7DF;color:#0F7F72}.rz-pad-rechner .rz-breit{grid-column:span 2}.rz-pad-rechner .rz-gleich{background:#16B8A6;border-color:#16B8A6;color:#fff}',
+'.rz-rwert{white-space:nowrap;overflow:hidden;direction:ltr;max-width:55%}',
+'.rz-wrap .rz-dock .rz-displaykarte{position:relative;left:auto;top:auto;width:auto}',
+'.rz-buehne.rz-nurtext{background:#F6F3EC}',
+'.rz-buehne.rz-nurtext>:not(.rz-karte):not(.rz-leiste){visibility:hidden}',
 '.rz-zu,.rz-skip{border:1.5px solid #E5E0D8;background:#fff;color:#23272E;border-radius:10px;padding:6px 10px;font:700 12px Inter,sans-serif;cursor:pointer}',
 '.rz-punkte{display:flex;gap:4px}.rz-dot{width:7px;height:7px;border-radius:50%;background:#E5E0D8}.rz-dot.fertig{background:#16B8A6}.rz-dot.jetzt{background:#E8192B}',
 '.rz-buehne{position:relative;flex:0 0 auto;width:min(100vw,calc((100dvh - 52px - env(safe-area-inset-top,0px)) * 864 / 1536));aspect-ratio:864/1536;overflow:hidden;background:#EDE9E1;border-radius:14px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}',
@@ -2184,10 +2397,10 @@ var STIL=[
 '.rz-tropfen{position:absolute;z-index:41;width:1.2%;height:.9%;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:rgba(255,236,170,.95);transform:translate(-50%,-50%);animation:rzTropf .35s ease-in forwards}',
 '@keyframes rzTropf{to{transform:translate(-50%,900%);opacity:.3}}',
 '.rz-etik{position:absolute;z-index:21;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}',
-'.rz-etik-in{width:100%;text-align:center;color:#23272E;font:700 clamp(7px,2.4vw,13px)/1.15 Inter,sans-serif;padding:0 3%;word-break:break-word}',
-'.rz-etik-mini .rz-etik-in{font:600 clamp(3px,.75vw,6px)/1.2 Inter,sans-serif;text-align:left}',
-'.rz-etik-mini{background:rgba(255,255,255,.65);border-radius:4px;border-radius:2px/10px;box-shadow:inset 6px 0 6px -6px rgba(0,0,0,.25),inset -6px 0 6px -6px rgba(0,0,0,.25)}',
-'.rz-etik-teil .rz-etik-in{font-size:clamp(6px,1.8vw,10px)}.rz-etik-schmal .rz-etik-in{font-size:clamp(5px,1.4vw,8px)}.rz-etik.kopf .rz-etik-in{transform:rotate(180deg)}',
+'.rz-etik-in{width:100%;text-align:center;color:#23272E;font:700 clamp(6px,2.4cqw,13px)/1.15 Inter,sans-serif;padding:0 3%;word-break:break-word}',
+'.rz-etik-mini .rz-etik-in{font:600 clamp(3px,.75cqw,6px)/1.2 Inter,sans-serif;text-align:left}',
+'.rz-etik-mini{background:none;overflow:visible;filter:drop-shadow(0 .3px .4px rgba(0,0,0,.12))}',
+'.rz-etik-teil .rz-etik-in{font-size:clamp(5px,1.8cqw,10px)}.rz-etik-schmal .rz-etik-in{font-size:clamp(4px,1.4cqw,8px)}.rz-etik.kopf .rz-etik-in{transform:rotate(180deg)}',
 '.rz-lupe{position:absolute;z-index:52;left:33%;top:60%;width:63%;max-height:38%;overflow:hidden;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(35,39,46,.25);padding:6px}',
 '.rz-linie{position:absolute;inset:0;width:100%;height:100%;z-index:51;pointer-events:none}',
 '.rz-etikett-blatt{border:1.5px solid #23272E;border-radius:8px;background:#fff;padding:8px 10px;min-height:70px;font:600 12.5px/1.45 Inter,sans-serif;color:#23272E;display:flex;flex-direction:column;gap:3px;margin-bottom:10px}',

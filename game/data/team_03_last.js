@@ -7,7 +7,7 @@ window.PC_TEAM = window.PC_TEAM || {};
 window.PC_TEAM["team_03"] = {
   id: "team_03",
   card: "assets/Team/PCG_CARD_TEAM03_v001.webp",
-  title: { de: "Der Unersetzliche", en: "The man who never says no", ar: "الموظف الذي لا غنى عنه" },
+  title: { de: "Der Unersetzliche", en: "The Man Who Never Says No", ar: "الموظف الذي لا غنى عنه" },
   maxPoints: 170,
 
   intro: {
@@ -39,7 +39,7 @@ window.PC_TEAM["team_03"] = {
         { options: [
           { id: "a", grade: "green", points: 10, face: "offen",
             line:  { de: "„Bevor wir über das Angebot reden: Ich will verstehen, was dich dahin gebracht hat.“", en: "\"Before we talk about the offer: I want to understand what brought you to this point.\"", ar: "«قبل أن نتكلم عن العرض، أريد أن أفهم ما الذي أوصلك إلى هذه النقطة.»" },
-            reply: { de: "Er atmet aus. „Seit Monaten bin ich der Einzige für die Rezeptur und das QMS. Dazu die Touren, die Notdienst-Tausche, die Retax-Einsprüche. Freitags gehe ich um halb acht. Niemand fragt.“", en: "He breathes out. \"For months I've been the only one doing compounding and the QMS. Plus the delivery routes, the on-call swaps, the retax appeals. On Fridays I leave at half past seven. Nobody asks.\"", ar: "يتنهد ويقول: «منذ أشهر وأنا وحدي المسؤول عن مكان التحضير (Rezeptur) ونظام إدارة الجودة (QMS). وفوق ذلك جولات التوصيل، وتبديل دوامات المناوبة، والاعتراضات على خصومات التأمين (Retax). يوم الجمعة أخرج في السابعة والنصف مساءً. ولا أحد يسأل عني.»" } },
+            reply: { de: "Er atmet aus. „Seit Monaten bin ich der Einzige für die Rezeptur und das QMS. Dazu die Touren, die Notdienst-Tausche, die Retax-Einsprüche. Freitags gehe ich um halb acht. Niemand fragt.“", en: "He breathes out. \"For months I've been the only one doing compounding and the QMS. Plus the delivery routes, the on-call swaps, the claw-back appeals. On Fridays I leave at half past seven. Nobody asks.\"", ar: "يتنهد ويقول: «منذ أشهر وأنا وحدي المسؤول عن مكان التحضير (Rezeptur) ونظام إدارة الجودة (QMS). وفوق ذلك جولات التوصيل، وتبديل دوامات المناوبة، والاعتراضات على خصومات التأمين (Retax). يوم الجمعة أخرج في السابعة والنصف مساءً. ولا أحد يسأل عني.»" } },
           { id: "b", grade: "red", points: 0, face: "zu",
             line:  { de: "„Wie viel bieten sie dir?“", en: "\"How much are they offering you?\"", ar: "«كم يعرضون عليك؟»" },
             reply: { de: "„Darum geht es nicht.“ Er verschränkt die Arme. Über das Gehalt entscheidet ohnehin der Inhaber, nicht ich, und das weiß er.", en: "\"That's not the point.\" He crosses his arms. Pay is decided by the owner anyway, not by me, and he knows it.", ar: "«المسألة ليست مسألة مال.» ويعقد ذراعيه. ثم إن الراتب يقرره صاحب الصيدلية لا أنا، وهو يعرف ذلك." } },
@@ -74,11 +74,11 @@ window.PC_TEAM["team_03"] = {
           img: "assets/Team/PCG_CU_TEAM03_B_ZEITERFASSUNG_v001.webp",
           overlay: "zeiterfassung",
           label: { de: "Zeiterfassung der letzten vier Wochen", en: "Time records for the last four weeks", ar: "سجل ساعات العمل في الأسابيع الأربعة الأخيرة" },
-          why: { de: "Zweimal 10,5 Stunden an einem Freitag. Über zehn Stunden pro Werktag ist auch mit Ausgleich nicht erlaubt (§ 3 ArbZG). Und die Stunden über acht muss der Arbeitgeber aufzeichnen (§ 16 Abs. 2 ArbZG).", en: "Twice 10.5 hours on a Friday. More than ten hours per working day is not allowed even with compensation (§ 3 ArbZG). And the employer must record the hours above eight (§ 16(2) ArbZG).", ar: "مرتين عمل 10,5 ساعة في يوم جمعة. والعمل أكثر من عشر ساعات في اليوم ممنوع، حتى لو عُوِّض لاحقاً (§ 3 ArbZG). والساعات التي تزيد على ثماني ساعات يجب على صاحب العمل أن يسجلها (§ 16 Abs. 2 ArbZG)." } },
+          why: { de: "An zwei Freitagen je 10,5 Stunden. Über zehn Stunden pro Werktag ist auch mit Ausgleich nicht erlaubt (§ 3 ArbZG). Und die Stunden über acht muss der Arbeitgeber aufzeichnen (§ 16 Abs. 2 ArbZG).", en: "10.5 hours on each of two Fridays. More than ten hours per working day is not allowed even with compensation (§ 3 ArbZG). And the employer must record the hours above eight (§ 16(2) ArbZG).", ar: "عمل 10,5 ساعة في يومَي جمعة. والعمل أكثر من عشر ساعات في اليوم ممنوع، حتى لو عُوِّض لاحقاً (§ 3 ArbZG). والساعات التي تزيد على ثماني ساعات يجب على صاحب العمل أن يسجلها (§ 16 Abs. 2 ArbZG)." } },
         { id: 2, good: true, points: 10,
           img: "assets/Team/PCG_SCN_TEAM03_C_EMRE_STEHEND_v001.webp",
           label: { de: "Mittagspause im Stehen an der Rezeptur", en: "Lunch break standing at the compounding bench", ar: "يأكل غداءه واقفاً عند طاولة التحضير" },
-          why: { de: "Essen und gleichzeitig dokumentieren ist keine Pause. Ab mehr als sechs Stunden Arbeit sind mindestens 30 Minuten im Voraus feststehende Ruhepause Pflicht (§ 4 ArbZG).", en: "Eating while documenting is not a break. Above six hours of work, at least 30 minutes of rest break fixed in advance are mandatory (§ 4 ArbZG).", ar: "أن يأكل ويكتب التوثيق في الوقت نفسه ليس استراحة. فمن يعمل أكثر من ست ساعات تجب له استراحة لا تقل عن 30 دقيقة، ويُحدَّد وقتها مسبقاً (§ 4 ArbZG)." } },
+          why: { de: "Essen und gleichzeitig dokumentieren ist keine Pause. Ab mehr als sechs Stunden Arbeit sind mindestens 30 Minuten im Voraus feststehende Ruhepause Pflicht (§ 4 ArbZG).", en: "Eating while documenting is not a break. For more than six hours of work, a rest break of at least 30 minutes, fixed in advance, is mandatory (§ 4 ArbZG).", ar: "أن يأكل ويكتب التوثيق في الوقت نفسه ليس استراحة. فمن يعمل أكثر من ست ساعات تجب له استراحة لا تقل عن 30 دقيقة، ويُحدَّد وقتها مسبقاً (§ 4 ArbZG)." } },
         { id: 3, good: false, points: 5,
           img: "assets/Team/PCG_SCN_TEAM03_D_EMRE_ABEND_v001.webp",
           label: { de: "Emre abends allein in der Rezeptur", en: "Emre alone in the compounding room in the evening", ar: "Emre يعمل وحده في مكان التحضير مساءً" },
@@ -125,7 +125,7 @@ window.PC_TEAM["team_03"] = {
             line:  { de: "„Jeder muss mitziehen, auch du.“", en: "\"Everyone has to pull their weight, you too.\"", ar: "«الكل يجب أن يساعد، وأنت منهم.»" },
             reply: { de: "„Ich ziehe seit sechsundzwanzig Jahren mit.“ Er steht auf.", en: "\"I've been pulling my weight for twenty-six years.\" He stands up.", ar: "«أنا أساعد منذ ست وعشرين سنة.» ثم يقف." } },
           { id: "c", grade: "yellow", points: 5, face: "gekraenkt",
-            line:  { de: "„Dann übernimm wenigstens die Retax-Einsprüche.“", en: "\"Then at least take over the retax appeals.\"", ar: "«إذن تولَّ على الأقل الاعتراضات على خصومات التأمين (Retax).»" },
+            line:  { de: "„Dann übernimm wenigstens die Retax-Einsprüche.“", en: "\"Then at least take over the claw-back appeals.\"", ar: "«إذن تولَّ على الأقل الاعتراضات على خصومات التأمين (Retax).»" },
             reply: { de: "„Den Papierkram, den keiner will. Danke.“", en: "\"The paperwork nobody wants. Thanks.\"", ar: "«الأوراق التي لا يريدها أحد. شكراً لك.»" } }
         ]},
         { options: [
@@ -219,7 +219,7 @@ window.PC_TEAM["team_03"] = {
           name: { de: "Michael in der Rezeptur einarbeiten", en: "Train Michael in compounding", ar: "تدريب Michael في مكان التحضير" },
           reject: { de: "Michael kann sich nicht selbst einarbeiten.", en: "Michael can't train himself.", ar: "Michael لا يستطيع أن يدرب نفسه." } },
         { id: "retax",          load: 1, start: "emre",
-          name: { de: "Retax-Einsprüche", en: "Retax appeals", ar: "الاعتراضات على خصومات التأمين (Retax)" } },
+          name: { de: "Retax-Einsprüche", en: "Claw-back appeals", ar: "الاعتراضات على خصومات التأمين (Retax)" } },
         { id: "pruefung",       load: 1, start: "ich",
           name: { de: "Prüfung der Fertigarzneimittel", en: "Checking finished medicines", ar: "فحص الأدوية الجاهزة" } }
       ],
@@ -228,7 +228,7 @@ window.PC_TEAM["team_03"] = {
       checks: [
         { id: "emre_frei",   points: 10,
           ok:   { de: "Emre liegt in seiner Kapazität.", en: "Emre is within his capacity.", ar: "عمل Emre الآن ضمن طاقته." },
-          fail: { de: "Emre trägt immer noch mehr, als er kann.", en: "Emre is still carrying more than he can.", ar: "Emre ما زال يحمل أكثر مما يستطيع." } },
+          fail: { de: "Emre trägt immer noch mehr, als er kann.", en: "Emre is still carrying more than he can handle.", ar: "Emre ما زال يحمل أكثر مما يستطيع." } },
         { id: "ich_frei",    points: 10,
           ok:   { de: "Ich habe mich nicht selbst überladen.", en: "I haven't overloaded myself.", ar: "لم أحمّل نفسي أكثر من طاقتي." },
           fail: { de: "Ich habe alles auf mich genommen. Jetzt bin ich der neue Emre.", en: "I took everything on myself. Now I'm the new Emre.", ar: "أخذت كل شيء على نفسي، فصرت أنا الـEmre الجديد." } },
@@ -244,7 +244,7 @@ window.PC_TEAM["team_03"] = {
           fail: { de: "Fällt der Verantwortliche aus, steht die Rezeptur still.", en: "If the person in charge is off, compounding stops.", ar: "إذا غاب المسؤول، يتوقف العمل في مكان التحضير." } },
         { id: "vertretung_qms", points: 10,
           ok:   { de: "Das QMS hat eine Vertretung.", en: "The QMS has a deputy.", ar: "نظام إدارة الجودة له شخص بديل." },
-          fail: { de: "Das QMS hängt wieder an einer einzigen Person.", en: "The QMS hangs on a single person again.", ar: "نظام إدارة الجودة يعتمد مرة أخرى على شخص واحد." } }
+          fail: { de: "Das QMS hängt wieder an einer einzigen Person.", en: "The QMS depends on a single person again.", ar: "نظام إدارة الجودة يعتمد مرة أخرى على شخص واحد." } }
       ]
     },
 
@@ -274,7 +274,7 @@ window.PC_TEAM["team_03"] = {
           imgs: ["assets/Team/PCG_SCN_TEAM03_I_KARIM_LEHRT_v001.webp"],
           text: {
             de: "Karim steht neben Michael an der Rezeptur und zeigt ihm, wie man die Salbe richtig anreibt. Das läuft.\nEmre lehnt an der Tür. Er ist geblieben, aber er sieht immer noch müde aus. Gestern hat er mir gesagt, dass die andere Apotheke ihr Angebot verlängert hat.",
-            en: "Karim stands next to Michael at the compounding bench and shows him how to rub the ointment down properly. That part is working.\nEmre leans against the door. He has stayed, but he still looks tired. Yesterday he told me the other pharmacy has extended its offer.",
+            en: "Karim stands next to Michael at the compounding bench and shows him how to levigate the ointment properly. That part is working.\nEmre leans against the door. He has stayed, but he still looks tired. Yesterday he told me the other pharmacy has extended its offer.",
             ar: "Karim يقف بجانب Michael عند طاولة التحضير، ويريه كيف يُمزج المرهم بالطريقة الصحيحة. هذا الجزء يسير جيداً.\nأما Emre فيستند إلى الباب. لقد بقي، لكنه ما زال يبدو متعباً. وأمس قال لي إن الصيدلية الأخرى مددت عرضها له."
           }
         }
@@ -320,7 +320,7 @@ window.PC_TEAM["team_03"] = {
     heading: { de: "Was ich als Filialleiter gelernt habe", en: "What I learned as branch manager", ar: "ما تعلمته بصفتي مدير الفرع" },
     points: [
       { de: "Erst zuhören, dann verteilen: Wer nie Nein sagt, meldet sich erst, wenn er schon geht.", en: "Listen first, then redistribute: someone who never says no only speaks up when they're already leaving.", ar: "أستمع أولاً، ثم أوزع المهام: الموظف الذي لا يقول لا أبداً، لا يشتكي إلا وهو على وشك أن يترك العمل." },
-      { de: "Höchstens zehn Stunden pro Werktag, im Durchschnitt acht; ab mehr als sechs Stunden mindestens 30 Minuten feste Pause. Der Samstag ist ein Werktag. Die Verantwortung trägt der Arbeitgeber, im Alltag also ich.", en: "No more than ten hours per working day, eight on average; above six hours at least 30 minutes of fixed break. Saturday is a working day. The employer is responsible, which day to day means me.", ar: "الحد الأقصى عشر ساعات عمل في اليوم، والمتوسط ثماني ساعات. ومن يعمل أكثر من ست ساعات تجب له استراحة ثابتة لا تقل عن 30 دقيقة. ويوم السبت يوم عمل. والمسؤول عن ذلك صاحب العمل، أي أنا في العمل اليومي." },
+      { de: "Höchstens zehn Stunden pro Werktag, im Durchschnitt acht; ab mehr als sechs Stunden mindestens 30 Minuten feste Pause. Der Samstag ist ein Werktag. Die Verantwortung trägt der Arbeitgeber, im Alltag also ich.", en: "No more than ten hours per working day, eight on average; for more than six hours, a fixed break of at least 30 minutes. Saturday is a working day. The employer is responsible, which day to day means me.", ar: "الحد الأقصى عشر ساعات عمل في اليوم، والمتوسط ثماني ساعات. ومن يعمل أكثر من ست ساعات تجب له استراحة ثابتة لا تقل عن 30 دقيقة. ويوم السبت يوم عمل. والمسؤول عن ذلك صاحب العمل، أي أنا في العمل اليومي." },
       { de: "Der beste Mitarbeiter ist die größte Schwachstelle, wenn er keine Vertretung hat.", en: "Your best employee is your biggest weak point if he has no deputy.", ar: "أفضل موظف عندك يصبح أكبر نقطة ضعف إذا لم يكن له بديل." }
     ],
     source: "ArbZG §§ 3, 4, 16 · https://www.gesetze-im-internet.de/arbzg/ · ArbSchG § 5 · https://www.gesetze-im-internet.de/arbschg/__5.html · ApBetrO § 1a · https://www.gesetze-im-internet.de/apobetro_1987/"

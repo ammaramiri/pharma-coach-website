@@ -3,13 +3,13 @@ window.PCQmsChapters.ch06={
   "id": "ch06",
   "titel": {
     "de": "Botendienst, Heimversorgung & Stellen",
-    "en": "Delivery, care homes & pill preparation",
+    "en": "Delivery, care homes & dose preparation",
     "ar": "التوصيل، ودور المسنين، وتجهيز علب الأدوية"
   },
   "card": "assets/QMS/qms_card_ch06.webp",
   "einleitung": {
     "de": "Ein Jahr, in dem Arzneimittel die Apotheke verlassen – im Auto des Boten und in den Dosetten eines Pflegeheims. Was draußen passiert, muss drinnen geregelt sein.",
-    "en": "A year in which medicines leave the pharmacy – in the courier's car and in a care home's pill organizers. What happens outside must be regulated inside.",
+    "en": "A year in which medicines leave the pharmacy – in the courier's car and in a care home's dosette boxes. What happens outside must be regulated inside.",
     "ar": "سنة تخرج فيها الأدوية من الصيدلية: في سيارة السائق، وفي علب الأدوية الأسبوعية لدار المسنين. وكل ما يحدث في الخارج يجب أن يكون منظماً من الداخل."
   },
   "ereignisse": [
@@ -27,7 +27,7 @@ window.PCQmsChapters.ch06={
       },
       "text": {
         "de": "Februar. Seit dem Winter liefert die Apotheke täglich aus, auch Kühlware. Eine SOP gibt es nicht – der Bote macht es „wie immer“. Du baust sie.",
-        "en": "February. Since winter the pharmacy delivers daily, including cold-chain goods. There is no SOP – the courier does it \"as always\". You build it.",
+        "en": "February. Since the winter the pharmacy has been delivering daily, including cold-chain goods. There is no SOP – the courier does it \"as always\". You build it.",
         "ar": "فبراير. منذ الشتاء توصل الصيدلية الأدوية كل يوم، ومنها الأدوية المبردة. ولا توجد تعليمات مكتوبة، والسائق يعمل «كما تعوّد». سأكتب التعليمات."
       },
       "karten": [
@@ -311,7 +311,7 @@ window.PCQmsChapters.ch06={
               },
               "erkl": {
                 "de": "Richtig für den Patienten – nächste Woche passiert es wieder.",
-                "en": "Right for the patient – it happens again next week.",
+                "en": "Right for the patient – but it will happen again next week.",
                 "ar": "هذا صحيح لهذا المريض، لكن الخطأ نفسه سيتكرر في الأسبوع القادم."
               }
             },
@@ -377,7 +377,7 @@ window.PCQmsChapters.ch06={
               },
               "erkl": {
                 "de": "Wer nie packt, braucht die Unterweisung nicht.",
-                "en": "Those who never pack do not need the instruction.",
+                "en": "Those who never pack do not need the training.",
                 "ar": "من لا يغلف الطلبات أبداً لا يحتاج إلى هذا التدريب."
               }
             }
@@ -386,7 +386,7 @@ window.PCQmsChapters.ch06={
       ],
       "lernpunkt": {
         "de": "Eine gute Regel scheitert an einer schlechten Übergabe.",
-        "en": "A good rule fails at a bad hand-over.",
+        "en": "A good rule fails at a poor hand-over.",
         "ar": "القاعدة الجيدة تفشل إذا لم يكن انتقال العمل بين الأشخاص واضحاً."
       },
       "vorfall": null
@@ -455,7 +455,7 @@ window.PCQmsChapters.ch06={
               },
               "erkl": {
                 "de": "Strafe statt Lösung – und der Patient bleibt ohne Versorgung.",
-                "en": "Punishment instead of a solution – and the patient goes without supply.",
+                "en": "Punishment instead of a solution – and the patient goes without medicines.",
                 "ar": "هذا عقاب لا حل، والمريض يبقى دون دوائه."
               }
             }
@@ -474,7 +474,7 @@ window.PCQmsChapters.ch06={
               "stufe": "richtig",
               "text": {
                 "de": "Ein kurzes Gespräch: Die SOP gilt auch, wenn der Patient etwas anderes wünscht. Keine neue Unterweisung.",
-                "en": "A short talk: the SOP applies even when the patient wants something else. No new instruction.",
+                "en": "A short talk: the SOP applies even when the patient wants something else. No new training.",
                 "ar": "حديثاً قصيراً: التعليمات تبقى سارية حتى لو طلب المريض شيئاً آخر. دون تدريب جديد."
               },
               "erkl": {
@@ -488,12 +488,12 @@ window.PCQmsChapters.ch06={
               "stufe": "falsch",
               "text": {
                 "de": "Eine neue Unterweisung mit Unterschrift.",
-                "en": "A new signed instruction.",
+                "en": "New signed training.",
                 "ar": "تدريب جديد مع توقيع."
               },
               "erkl": {
                 "de": "Er wurde schon unterwiesen. Eine zweite Unterschrift ändert nichts.",
-                "en": "He has already been instructed. A second signature changes nothing.",
+                "en": "He has already been trained. A second signature changes nothing.",
                 "ar": "هو تدرب من قبل، وتوقيع ثانٍ لن يغير شيئاً."
               }
             },
@@ -530,12 +530,12 @@ window.PCQmsChapters.ch06={
       "quelle": "§ 34 ApBetrO · § 12a ApoG",
       "titel": {
         "de": "Die Stell-SOP für das Pflegeheim",
-        "en": "The pill-preparation SOP for the care home",
+        "en": "The dose-preparation SOP for the care home",
         "ar": "تعليمات تجهيز علب الأدوية لدار المسنين"
       },
       "text": {
         "de": "September. Ab Oktober versorgt die Apotheke ein Pflegeheim mit vierzig Bewohnern. Die Wochendosetten werden in der Apotheke von Hand gestellt. Du baust das Verfahren.",
-        "en": "September. From October the pharmacy supplies a care home with forty residents. Weekly pill organizers are filled by hand in the pharmacy. You build the procedure.",
+        "en": "September. From October the pharmacy supplies a care home with forty residents. Weekly dosette boxes are filled by hand in the pharmacy. You build the procedure.",
         "ar": "سبتمبر. من أكتوبر ستزود الصيدلية دار مسنين يسكن فيها أربعون شخصاً. وعلب الأدوية الأسبوعية تُجهَّز في الصيدلية باليد. سأكتب طريقة العمل."
       },
       "karten": [
@@ -590,12 +590,12 @@ window.PCQmsChapters.ch06={
           "pos": 4,
           "text": {
             "de": "Jede Dosette kennzeichnen: Bewohner, Einnahmezeit, Arzneimittel, Charge und Verfall.",
-            "en": "Label every organizer: resident, time of intake, medicine, batch and expiry.",
+            "en": "Label every dosette box: resident, time of intake, medicine, batch and expiry.",
             "ar": "أكتب على كل علبة: اسم المقيم، ووقت تناول الدواء، واسم الدواء، ورقم التشغيلة، وتاريخ انتهاء الصلاحية."
           },
           "erkl": {
             "de": "Ohne Kennzeichnung ist die Dosette im Heim nicht zuzuordnen.",
-            "en": "Without a label the organizer cannot be traced in the home.",
+            "en": "Without a label, nobody in the home can tell whose dosette box it is.",
             "ar": "دون هذه المعلومات، لا يعرف أحد في الدار لمن هذه العلبة."
           }
         },
@@ -695,7 +695,7 @@ window.PCQmsChapters.ch06={
           "pos": null,
           "text": {
             "de": "Wir arbeiten vertrauensvoll mit dem Heim zusammen.",
-            "en": "We work trustfully with the home.",
+            "en": "We have a relationship of trust with the home.",
             "ar": "نتعاون مع الدار بثقة متبادلة."
           },
           "erkl": {
@@ -768,7 +768,7 @@ window.PCQmsChapters.ch06={
       },
       "lernpunkt": {
         "de": "Erst prüfen, dann stellen – und jede Dosette muss sagen, was in ihr ist.",
-        "en": "Check first, then fill – and every organizer must say what is in it.",
+        "en": "Check first, then fill – and every dosette box must say what is in it.",
         "ar": "المراجعة أولاً ثم التجهيز، وكل علبة يجب أن يكون مكتوباً عليها ما فيها."
       },
       "vorfall": "v06_02"
@@ -787,7 +787,7 @@ window.PCQmsChapters.ch06={
       },
       "text": {
         "de": "November. Für einen Bewohner fehlt der aktuelle Medikationsplan. Gestellt wurde trotzdem – „wie letzte Woche“. Die Dosetten sind nicht gekennzeichnet.",
-        "en": "November. The current medication plan for one resident is missing. The organizers were filled anyway – \"same as last week\". They are not labelled.",
+        "en": "November. The current medication plan for one resident is missing. The dosette boxes were filled anyway – \"same as last week\". They are not labelled.",
         "ar": "نوفمبر. أحد المقيمين ليست له خطة أدوية حديثة. ومع ذلك جُهزت علبه «كما في الأسبوع الماضي». ولم يُكتب على العلب شيء."
       },
       "fragen": [
@@ -809,7 +809,7 @@ window.PCQmsChapters.ch06={
               },
               "erkl": {
                 "de": "Ein Fehler ohne Ursachenanalyse wiederholt sich. Die SOP muss sagen, was passiert, wenn der Plan fehlt.",
-                "en": "An error without root-cause analysis repeats. The SOP must say what happens when the plan is missing.",
+                "en": "An error without root-cause analysis will happen again. The SOP must say what happens when the plan is missing.",
                 "ar": "الخطأ الذي لا نبحث عن سببه يتكرر. والتعليمات يجب أن تقول ماذا نفعل إذا لم تصل الخطة."
               }
             },
@@ -818,7 +818,7 @@ window.PCQmsChapters.ch06={
               "stufe": "teil",
               "text": {
                 "de": "Die Dosetten neu stellen und kennzeichnen.",
-                "en": "Refill and label the organizers.",
+                "en": "Refill and label the dosette boxes.",
                 "ar": "أجهز العلب من جديد، وأكتب عليها المعلومات."
               },
               "erkl": {
@@ -870,7 +870,7 @@ window.PCQmsChapters.ch06={
               "stufe": "falsch",
               "text": {
                 "de": "Nur wer an diesem Tag gestellt hat.",
-                "en": "Only whoever filled that day.",
+                "en": "Only the person who filled that day.",
                 "ar": "من جهّز العلب في ذلك اليوم فقط."
               },
               "erkl": {

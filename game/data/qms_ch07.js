@@ -67,12 +67,12 @@ window.PCQmsChapters.ch07={
           "pos": 3,
           "text": {
             "de": "Gefundene Packungen sofort absondern und kennzeichnen.",
-            "en": "Separate and label packs found at once.",
+            "en": "Immediately separate and label any packs found.",
             "ar": "نعزل العلب التي وجدناها فوراً، ونضع عليها علامة."
           },
           "erkl": {
             "de": "Eine gefundene Packung im Regal kann noch abgegeben werden.",
-            "en": "A found pack still on the shelf can still be dispensed.",
+            "en": "A pack that is found but left on the shelf can still be dispensed.",
             "ar": "العلبة التي وجدناها وتركناها على الرف قد يصرفها أحد."
           }
         },
@@ -162,7 +162,7 @@ window.PCQmsChapters.ch07={
           },
           "erkl": {
             "de": "Falsch: Absondern heißt räumlich trennen.",
-            "en": "Wrong: separating means physically apart.",
+            "en": "Wrong: separating means keeping physically apart.",
             "ar": "خطأ: العزل يعني أن نضعها في مكان منفصل."
           }
         },
@@ -247,7 +247,7 @@ window.PCQmsChapters.ch07={
             },
             "erkl": {
               "de": "Er leitet Rückrufe weiter; das Verfahren der Apotheke ist nicht seins.",
-              "en": "He forwards recalls; the pharmacy's procedure is not his.",
+              "en": "It forwards recalls; the pharmacy's procedure is not its business.",
               "ar": "تاجر الجملة يرسل إشعارات السحب فقط، ولا يضع طريقة عمل الصيدلية."
             }
           }
@@ -279,7 +279,7 @@ window.PCQmsChapters.ch07={
       },
       "text": {
         "de": "Mai. Eine PTA findet in einer versiegelten Packung zerbrochene Tabletten. Sie legt die Packung beiseite. Gemeldet wird nichts – niemand weiß, wer meldet und wie.",
-        "en": "May. A PTA finds broken tablets in a sealed pack. She puts the pack aside. Nothing is reported – nobody knows who reports and how.",
+        "en": "May. A PTA finds broken tablets in a sealed pack. She puts the pack aside. Nothing is reported – nobody knows who is supposed to report it, or how.",
         "ar": "مايو. موظفة PTA تجد أقراصاً مكسورة داخل علبة كانت مغلقة ومختومة. تضع العلبة جانباً، ولا يبلغ أحد عن الأمر، لأن أحداً لا يعرف من يبلغ ولا كيف."
       },
       "fragen": [
@@ -301,7 +301,7 @@ window.PCQmsChapters.ch07={
               },
               "erkl": {
                 "de": "Der Fund war richtig, die Meldung fehlte. Ohne Meldung erfährt niemand außerhalb der Apotheke vom Mangel.",
-                "en": "The find was right, the report was missing. Without a report nobody outside the pharmacy learns of the defect.",
+                "en": "Finding it was right; the report was missing. Without a report nobody outside the pharmacy learns of the defect.",
                 "ar": "اكتشاف العيب كان صحيحاً، لكن البلاغ لم يحدث. ودون بلاغ لن يعرف أحد خارج الصيدلية بهذا العيب."
               }
             },
@@ -390,7 +390,7 @@ window.PCQmsChapters.ch07={
       ],
       "lernpunkt": {
         "de": "Ein gefundener Mangel ohne Meldung ist für alle anderen nicht passiert.",
-        "en": "A defect found but not reported never happened for everyone else.",
+        "en": "For everyone else, a defect that is found but not reported never happened.",
         "ar": "العيب الذي نكتشفه ولا نبلغ عنه، كأنه لم يحدث بالنسبة لكل الآخرين."
       },
       "vorfall": null
@@ -409,7 +409,7 @@ window.PCQmsChapters.ch07={
       },
       "text": {
         "de": "Juli. Beim Scannen meldet securPharm einen Alarm. Der Kunde wartet, „der Scanner spinnt sowieso oft“ – die Packung wird abgegeben. Am Abend fällt es auf.",
-        "en": "July. On scanning, securPharm raises an alert. The customer is waiting, \"the scanner acts up anyway\" – the pack is dispensed. In the evening someone notices.",
+        "en": "July. On scanning, securPharm raises an alert. The customer is waiting, \"the scanner plays up all the time anyway\" – the pack is dispensed. In the evening someone notices.",
         "ar": "يوليو. عند مسح العلبة يظهر تحذير من نظام securPharm. الزبون ينتظر، والموظف يقول في نفسه: «جهاز المسح يخطئ كثيراً أصلاً»، فيصرف العلبة. وفي المساء ينتبه أحد للأمر."
       },
       "fragen": [
@@ -445,7 +445,7 @@ window.PCQmsChapters.ch07={
               },
               "erkl": {
                 "de": "Der Patient ist sicher – beim nächsten Alarm entscheidet wieder die Ungeduld.",
-                "en": "The patient is safe – at the next alert impatience decides again.",
+                "en": "The patient is safe – but at the next alert, impatience will decide again.",
                 "ar": "المريض صار في أمان، لكن عند التحذير القادم سيكون الاستعجال هو الذي يقرر مرة أخرى."
               }
             },
@@ -478,7 +478,7 @@ window.PCQmsChapters.ch07={
               "stufe": "richtig",
               "text": {
                 "de": "Alle, die abgeben – auch im Notdienst.",
-                "en": "Everyone who dispenses – including night duty.",
+                "en": "Everyone who dispenses – including emergency duty.",
                 "ar": "كل من يصرف الأدوية، بمن فيهم من يعمل في المناوبة."
               },
               "erkl": {
@@ -589,7 +589,7 @@ window.PCQmsChapters.ch07={
               },
               "erkl": {
                 "de": "Die Ursache ist das Regal, nicht die Person. Morgen greift jemand anderes daneben.",
-                "en": "The cause is the shelf, not the person. Tomorrow someone else picks wrong.",
+                "en": "The cause is the shelf, not the person. Tomorrow someone else picks the wrong one.",
                 "ar": "السبب في طريقة ترتيب الرف، لا في الموظفة. وغداً سيخطئ شخص آخر."
               }
             }
@@ -622,7 +622,7 @@ window.PCQmsChapters.ch07={
               "stufe": "falsch",
               "text": {
                 "de": "Nur wer abgibt.",
-                "en": "Only whoever dispenses.",
+                "en": "Only those who dispense.",
                 "ar": "من يصرف الأدوية فقط."
               },
               "erkl": {
@@ -752,7 +752,7 @@ window.PCQmsChapters.ch07={
               "stufe": "falsch",
               "text": {
                 "de": "Nur wer den Kunden bedient hat.",
-                "en": "Only whoever served the customer.",
+                "en": "Only the person who served the customer.",
                 "ar": "من خدم هذا الزبون فقط."
               },
               "erkl": {
@@ -803,7 +803,7 @@ window.PCQmsChapters.ch07={
       },
       "text": {
         "de": "Ein Blutdruckmittel wird wegen einer Verunreinigung bis zur Patientenebene zurückgerufen. Das Lager wird geräumt, die Patienten werden nicht informiert. Ein Patient nimmt die Packung noch sechs Wochen weiter.",
-        "en": "A blood-pressure medicine is recalled down to patient level because of an impurity. The stock is cleared, the patients are not informed. One patient keeps taking the pack for six more weeks.",
+        "en": "A blood-pressure medicine is recalled down to patient level because of an impurity. The stock is cleared, the patients are not informed. One patient keeps taking the medicine for another six weeks.",
         "ar": "دواء للضغط يُسحب من السوق بسبب شائبة فيه، والسحب يشمل العلب التي عند المرضى. ننظف المخزون، لكننا لا نبلغ المرضى. ويستمر أحدهم في أخذ الدواء ستة أسابيع أخرى."
       },
       "text_ok": {

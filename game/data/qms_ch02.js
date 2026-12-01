@@ -72,7 +72,7 @@ window.PCQmsChapters.ch02={
           },
           "erkl": {
             "de": "Logistischer Teil – darf auch die PKA übernehmen.",
-            "en": "Logistic part – a PKA may do this.",
+            "en": "The logistics part – a PKA may do this.",
             "ar": "هذا جزء إداري، ويجوز أن يقوم به موظف PKA أيضاً."
           }
         },
@@ -246,7 +246,7 @@ window.PCQmsChapters.ch02={
             },
             "erkl": {
               "de": "Der Großhandel liefert; das Verfahren der Apotheke gehört ihm nicht.",
-              "en": "The wholesaler delivers; the pharmacy's procedure is not his.",
+              "en": "The wholesaler delivers; the pharmacy's procedure is not its business.",
               "ar": "تاجر الجملة يورّد البضاعة فقط، وطريقة العمل في الصيدلية ليست من شأنه."
             }
           }
@@ -361,7 +361,7 @@ window.PCQmsChapters.ch02={
               "stufe": "falsch",
               "text": {
                 "de": "Nur wer die Inventur macht.",
-                "en": "Only whoever does stocktaking.",
+                "en": "Only the person who does the stocktaking.",
                 "ar": "من يقوم بالجرد فقط."
               },
               "erkl": {
@@ -482,7 +482,7 @@ window.PCQmsChapters.ch02={
               },
               "erkl": {
                 "de": "Eine SOP wirkt nur bei denen, die sie kennen. Die Unterschrift belegt die Unterweisung.",
-                "en": "An SOP only works for those who know it. The signature proves the instruction.",
+                "en": "An SOP only works for those who know it. The signature is proof of training.",
                 "ar": "التعليمات لا تنفع إلا من يعرفها، والتوقيع يثبت أنه تدرب عليها."
               }
             },
@@ -607,7 +607,7 @@ window.PCQmsChapters.ch02={
               "stufe": "richtig",
               "text": {
                 "de": "Alle, die abgeben – auch im Notdienst und am Wochenende.",
-                "en": "Everyone who dispenses – including night duty and weekends.",
+                "en": "Everyone who dispenses – including emergency duty and weekends.",
                 "ar": "كل من يصرف الأدوية، بمن فيهم من يعمل في المناوبة وفي عطلة نهاية الأسبوع."
               },
               "erkl": {
@@ -626,7 +626,7 @@ window.PCQmsChapters.ch02={
               },
               "erkl": {
                 "de": "Die PKA erfährt von der Abgabe nur, wenn der Abgebende es auslöst.",
-                "en": "The PKA only learns of the dispensing if the dispenser triggers it.",
+                "en": "The PKA only learns of the dispensing if the person dispensing triggers it.",
                 "ar": "موظف PKA لا يعرف أن الدواء صُرف، إلا إذا أخبره من صرفه."
               }
             },
@@ -649,7 +649,7 @@ window.PCQmsChapters.ch02={
       ],
       "lernpunkt": {
         "de": "Fehler entstehen an Übergaben. Die SOP muss die Übergabe festlegen, nicht nur das Ziel.",
-        "en": "Errors happen at hand-overs. The SOP must fix the hand-over, not only the goal.",
+        "en": "Errors happen at hand-overs. The SOP must define the hand-over, not only the goal.",
         "ar": "الأخطاء تحدث حين ينتقل العمل من شخص إلى آخر. والتعليمات يجب أن تحدد كيف ينتقل العمل، لا الهدف فقط."
       },
       "vorfall": null
@@ -737,12 +737,12 @@ window.PCQmsChapters.ch02={
               "stufe": "richtig",
               "text": {
                 "de": "Eine kurze Information, z. B. im Dienstplan – keine Unterweisung mit Unterschrift.",
-                "en": "A short notice, e.g. in the rota – no signed instruction.",
+                "en": "A short notice, e.g. in the rota – no signed training.",
                 "ar": "إبلاغاً قصيراً، مثلاً في جدول الدوام، دون تدريب ودون توقيع."
               },
               "erkl": {
                 "de": "Information und Unterweisung sind zwei Dinge. Unterschrieben wird nur, was das Verfahren ändert.",
-                "en": "Information and instruction are two things. Only what changes the procedure gets signed.",
+                "en": "Information and training are two different things. Only what changes the procedure gets signed.",
                 "ar": "الإبلاغ شيء والتدريب شيء آخر. لا نوقّع إلا على ما يغيّر طريقة العمل."
               }
             },
@@ -751,7 +751,7 @@ window.PCQmsChapters.ch02={
               "stufe": "falsch",
               "text": {
                 "de": "Eine Unterweisung aller mit Unterschrift.",
-                "en": "A signed instruction for everyone.",
+                "en": "Signed training for everyone.",
                 "ar": "تدريب الجميع مع توقيعهم."
               },
               "erkl": {
@@ -770,7 +770,7 @@ window.PCQmsChapters.ch02={
               },
               "erkl": {
                 "de": "Die Kühlbox um 11:15 vor der Tür trifft dann niemanden an.",
-                "en": "The cool box at the door at 11:15 then finds nobody.",
+                "en": "Then nobody is there when the cool box arrives at 11:15.",
                 "ar": "وعندها سيصل صندوق التبريد في 11:15 ولن يجد أحداً عند الباب."
               }
             }
@@ -796,7 +796,7 @@ window.PCQmsChapters.ch02={
       },
       "text_ok": {
         "de": "Im Winter läuft das Heizungsrohr auf Hochtouren. Der Logger schlägt an, die SOP greift: Die Zäpfchen kommen in einen kühleren Raum, bevor eine Packung Schaden nimmt.",
-        "en": "In winter the heating pipe runs at full power. The logger alarms, the SOP kicks in: the suppositories move to a cooler room before a single pack is damaged.",
+        "en": "In winter the heating pipe runs at full power. The logger raises the alarm, the SOP kicks in: the suppositories move to a cooler room before a single pack is damaged.",
         "ar": "في الشتاء يعمل أنبوب التدفئة بأقصى حرارته. يطلق جهاز القياس إنذاراً، فنطبق التعليمات: تُنقل التحاميل إلى غرفة أبرد قبل أن تتلف أي علبة."
       },
       "titel": {

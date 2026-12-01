@@ -179,12 +179,12 @@ window.PCRevisionChapters.ch09=[
     "beleg": "personal",
     "titel": {
       "de": "Brandschutzhelfer",
-      "en": "Fire safety assistant",
+      "en": "Fire warden",
       "ar": "مساعد الحماية من الحريق (Brandschutzhelfer)"
     },
     "frage": {
       "de": "Ist ein ausgebildeter Brandschutzhelfer benannt, liegt sein Nachweis vor, und hängt sein Name aus?",
-      "en": "Has a trained fire safety assistant been named, is the proof on file, and is his name posted?",
+      "en": "Has a trained fire warden been named, is the proof on file, and is his name posted?",
       "ar": "هل عُيّن عامل مدرَّب على الحريق، وشهادته محفوظة، واسمه معلّق؟"
     },
     "stateText": {
@@ -516,7 +516,7 @@ window.PCRevisionChapters.ch09=[
     "titel": {
       "de": "Sicherheitstechnische und betriebsärztliche Betreuung",
       "en": "Occupational safety and medical care",
-      "ar": "الرعاية الأمنية والطبية المهنية"
+      "ar": "رعاية السلامة المهنية وطب العمل"
     },
     "frage": {
       "de": "Hat die Apotheke einen Vertrag mit Fachkraft für Arbeitssicherheit und Betriebsarzt, mit dem Bericht des letzten Besuchs?",
@@ -632,7 +632,7 @@ window.PCRevisionChapters.ch09=[
     },
     "frage": {
       "de": "Nennt der Hygieneplan für jeden Bereich den genauen Namen des Desinfektions- und Reinigungsmittels, die Konzentration und die Einwirkzeit – nicht nur „Desinfektionsmittel“?",
-      "en": "Does the hygiene plan name, for each area, the exact disinfectant and cleaning product, its concentration and contact time – not just 'disinfectant'?",
+      "en": "Does the hygiene plan name, for each area, the exact disinfectant and cleaning product, its concentration and contact time – not just “disinfectant”?",
       "ar": "هل تذكر خطة النظافة لكل مكان الاسم الدقيق لمادة التطهير والتنظيف، وتركيزها، وزمن تأثيرها، لا «مطهّر» فقط؟"
     },
     "stateText": {
@@ -699,7 +699,7 @@ window.PCRevisionChapters.ch09=[
       },
       "teil": {
         "de": "Die Spalte „Person“ ist leer.",
-        "en": "The 'person' column is empty.",
+        "en": "The “person” column is empty.",
         "ar": "عمود الشخص فارغ."
       },
       "nicht": {
@@ -724,8 +724,8 @@ window.PCRevisionChapters.ch09=[
     },
     "inspektor": {
       "de": "Wer hat gestern die Rezepturfläche gewischt? Wenn „alle“ – dann niemand.",
-      "en": "Who wiped the compounding surface yesterday? If 'everyone' – then nobody.",
-      "ar": "من مسح سطح مكان التحضير (Rezeptur) أمس؟ إن كان «الكل»، فهو لا أحد."
+      "en": "Who wiped the compounding surface yesterday? If “everyone” – then nobody.",
+      "ar": "من مسح سطح مكان التحضير أمس؟ إن كان «الكل»، فهو لا أحد."
     }
   },
   {
@@ -823,7 +823,7 @@ window.PCRevisionChapters.ch09=[
     "korrektur": {
       "text": {
         "de": "Fehlende Spender anbringen und Waschplätze in die Kontrollliste aufnehmen.",
-        "en": "Fit the missing dispensers and add basins to the check list.",
+        "en": "Fit the missing dispensers and add basins to the checklist.",
         "ar": "أركّب الموزّعات الناقصة، وأضيف المغاسل إلى جدول التفقّد."
       },
       "wer": "qmb",
@@ -837,7 +837,7 @@ window.PCRevisionChapters.ch09=[
     "inspektor": {
       "de": "Wie viele Hände wurden heute an diesem Handtuch getrocknet, bevor eine Salbe hergestellt wurde?",
       "en": "How many hands were dried on this towel today before an ointment was made?",
-      "ar": "كم يداً جفّت بهذه المنشفة اليوم قبل أن تحضّر مرهماً؟"
+      "ar": "كم يداً جفّت بهذه المنشفة اليوم قبل أن يُحضَّر مرهم؟"
     }
   },
   {

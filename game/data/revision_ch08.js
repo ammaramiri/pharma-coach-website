@@ -185,7 +185,7 @@ window.PCRevisionChapters.ch08=[
     "frage": {
       "de": "Liegen zu jeder Impfung alle Angaben vor – Aufklärung, Anamnese, Einwilligung, Datum, Impfstoff mit Charge, Geimpfter, Impfender – und werden sie zehn Jahre aufbewahrt?",
       "en": "Is every vaccination fully documented – information given, history, consent, date, vaccine and batch, person vaccinated, vaccinator – and kept for ten years?",
-      "ar": "هل لكل تطعيم كل البيانات المطلوبة: تاريخ الشرح، والسوابق، والموافقة، والتاريخ، واسم اللقاح ودفعته، وبيانات المطعَّم، ومن طعّم؟ وهل تُحفظ عشر سنوات؟"
+      "ar": "هل لكل تطعيم كل البيانات المطلوبة: الشرح للمريض، والسوابق المرضية، والموافقة، والتاريخ، واسم اللقاح ودفعته، وبيانات المطعَّم، ومن طعّم؟ وهل تُحفظ عشر سنوات؟"
     },
     "stateText": {
       "voll": {

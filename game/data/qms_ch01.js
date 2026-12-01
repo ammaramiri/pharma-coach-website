@@ -113,7 +113,7 @@ window.PCQmsChapters.ch01={
           "id": "t4",
           "text": {
             "de": "Wochendosetten für das Pflegeheim stellen",
-            "en": "Fill weekly pill organizers for the care home",
+            "en": "Fill weekly dosette boxes for the care home",
             "ar": "تجهيز علب الأدوية الأسبوعية لدار المسنين"
           },
           "richtig": [
@@ -188,7 +188,7 @@ window.PCQmsChapters.ch01={
           "id": "t7",
           "text": {
             "de": "Tägliche Reinigung nach Hygieneplan in Verkaufsraum und Pausenraum",
-            "en": "Daily cleaning per hygiene plan in the sales room and staff room",
+            "en": "Daily cleaning according to the hygiene plan in the sales room and staff room",
             "ar": "التنظيف اليومي حسب خطة النظافة في صالة البيع وغرفة الاستراحة"
           },
           "richtig": [
@@ -244,7 +244,7 @@ window.PCQmsChapters.ch01={
               "stufe": "richtig",
               "text": {
                 "de": "Lenkung der Dokumente regeln: Versionsnummer und Datum auf jeder SOP, ein Verteiler, und alte Versionen werden eingezogen und als ungültig archiviert.",
-                "en": "Regulate document control: version number and date on every SOP, a distribution list, and old versions are withdrawn and archived as invalid.",
+                "en": "Set up document control: version number and date on every SOP, a distribution list, and old versions are withdrawn and archived as invalid.",
                 "ar": "تنظيم إدارة الوثائق: كل تعليمات عمل عليها رقم نسخة وتاريخ، وهناك قائمة بمن يستلم النسخ، والنسخ القديمة تُسحب وتُحفظ في الأرشيف مع ملاحظة أنها لم تعد سارية."
               },
               "erkl": {
@@ -263,7 +263,7 @@ window.PCQmsChapters.ch01={
               },
               "erkl": {
                 "de": "Heute ist es klar – bei der nächsten Änderung liegen wieder zwei Fassungen herum.",
-                "en": "Today it is clear – at the next change two versions lie around again.",
+                "en": "Today it is clear – but at the next change there will be two versions lying around again.",
                 "ar": "اليوم صار الأمر واضحاً، لكن عند التعديل القادم ستعود نسختان إلى الظهور."
               }
             },
@@ -272,7 +272,7 @@ window.PCQmsChapters.ch01={
               "stufe": "falsch",
               "text": {
                 "de": "Beide liegen lassen – die Kollegen wissen ja, welche neu ist.",
-                "en": "Leave both – colleagues know which is new.",
+                "en": "Leave both – the team knows which one is new.",
                 "ar": "أترك النسختين، فالزملاء يعرفون أيهما الجديدة."
               },
               "erkl": {
@@ -310,7 +310,7 @@ window.PCQmsChapters.ch01={
               "stufe": "falsch",
               "text": {
                 "de": "Alle, mit einer neuen Unterweisung zu jeder SOP.",
-                "en": "Everyone, with a new instruction on every SOP.",
+                "en": "Everyone, with new training on every SOP.",
                 "ar": "الجميع، مع تدريب جديد على كل تعليمات العمل."
               },
               "erkl": {
@@ -329,7 +329,7 @@ window.PCQmsChapters.ch01={
               },
               "erkl": {
                 "de": "Dann liegen bald drei Versionen herum.",
-                "en": "Then three versions will soon lie around.",
+                "en": "Then there will soon be three versions lying around.",
                 "ar": "عندها ستصبح هناك قريباً ثلاث نسخ."
               }
             }
@@ -357,7 +357,7 @@ window.PCQmsChapters.ch01={
       },
       "text": {
         "de": "Mai. Eine neue SOP gilt seit sechs Wochen. Auf der Unterweisungsliste fehlen noch drei Unterschriften – zwei Teilzeitkräfte und eine Kollegin aus der Elternzeit.",
-        "en": "May. A new SOP has been valid for six weeks. Three signatures are still missing on the instruction list – two part-timers and a colleague back from parental leave.",
+        "en": "May. A new SOP has been valid for six weeks. Three signatures are still missing on the training record – two part-timers and a colleague back from parental leave.",
         "ar": "مايو. تعليمات عمل جديدة أصبحت سارية منذ ستة أسابيع، لكن ما زالت ثلاثة تواقيع ناقصة في قائمة التدريب: موظفتان بدوام جزئي، وزميلة عادت من إجازة الأمومة."
       },
       "fragen": [
@@ -374,7 +374,7 @@ window.PCQmsChapters.ch01={
               "stufe": "richtig",
               "text": {
                 "de": "Nichts an der SOP. Die drei werden mit Frist unterwiesen und unterschreiben; wer zurückkehrt, wird künftig vor dem ersten Dienst unterwiesen.",
-                "en": "Nothing in the SOP. The three are instructed with a deadline and sign; anyone returning is instructed before their first shift from now on.",
+                "en": "Nothing in the SOP. The three are trained by a set deadline and sign; from now on, anyone returning is trained before their first shift.",
                 "ar": "لا شيء في التعليمات نفسها. الثلاث يتلقين التدريب خلال مدة محددة ويوقّعن. ومن الآن فصاعداً، كل من يعود من غياب طويل يتلقى التدريب قبل أول يوم عمل له."
               },
               "erkl": {
@@ -393,7 +393,7 @@ window.PCQmsChapters.ch01={
               },
               "erkl": {
                 "de": "Geschickt ist nicht gelesen, und gelesen ist nicht unterwiesen.",
-                "en": "Sent is not read, and read is not instructed.",
+                "en": "Sent is not read, and read is not trained.",
                 "ar": "إرسال التعليمات لا يعني أنها قُرئت، وقراءتها لا تعني التدريب عليها."
               }
             },
@@ -402,12 +402,12 @@ window.PCQmsChapters.ch01={
               "stufe": "falsch",
               "text": {
                 "de": "Die Liste so lassen – sie haben es ja mündlich mitbekommen.",
-                "en": "Leave the list – they heard about it verbally.",
+                "en": "Leave the list as it is – they were told about it verbally.",
                 "ar": "أترك القائمة كما هي، فقد سمعن بالأمر شفهياً."
               },
               "erkl": {
                 "de": "Ohne Nachweis ist für die Aufsicht niemand unterwiesen.",
-                "en": "Without a record nobody is instructed as far as the inspector is concerned.",
+                "en": "Without a record, nobody has been trained as far as the inspectors are concerned.",
                 "ar": "دون توقيع يثبت التدريب، تعتبر جهة الرقابة أن أحداً لم يتدرب."
               }
             }
@@ -426,12 +426,12 @@ window.PCQmsChapters.ch01={
               "stufe": "richtig",
               "text": {
                 "de": "Die drei und die Person, die unterweist.",
-                "en": "The three and the person who instructs.",
+                "en": "The three and the person who trains them.",
                 "ar": "الموظفات الثلاث، والشخص الذي يدربهن."
               },
               "erkl": {
-                "de": "Vier Personen, eine Aufgabe – der Rest des Teams ist erledigt.",
-                "en": "Four people, one task – the rest of the team is done.",
+                "de": "Vier Personen, eine Aufgabe – der Rest des Teams ist bereits unterwiesen.",
+                "en": "Four people, one task – the rest of the team has already been trained.",
                 "ar": "أربعة أشخاص ومهمة واحدة، وبقية الفريق أنهوا ما عليهم."
               }
             },
@@ -504,12 +504,12 @@ window.PCQmsChapters.ch01={
               "stufe": "richtig",
               "text": {
                 "de": "Einen QMS-Jahresplan ins Handbuch: Selbstinspektion, Ringversuche, Geräteprüfungen und Unterweisungen – jeweils mit Termin und Zuständigem.",
-                "en": "Add a QMS annual plan to the handbook: self-inspection, proficiency tests, device checks and instructions – each with date and owner.",
+                "en": "Add a QMS annual plan to the handbook: self-inspection, proficiency tests, equipment checks and staff training – each with a date and an owner.",
                 "ar": "إضافة خطة سنوية لنظام إدارة الجودة (QMS) إلى الدليل: التفتيش الذاتي، واختبارات الجودة الخارجية، وفحص الأجهزة، وتدريب الموظفين، ولكل منها موعد وشخص مسؤول."
               },
               "erkl": {
                 "de": "Alles, was jährlich wiederkehrt, braucht einen Platz im Kalender und einen Namen daneben.",
-                "en": "Everything that recurs yearly needs a place in the calendar and a name next to it.",
+                "en": "Everything that recurs every year needs a place in the calendar and a name next to it.",
                 "ar": "كل عمل يتكرر كل سنة يحتاج إلى موعد في التقويم، واسم شخص مسؤول بجانبه."
               }
             },
@@ -634,7 +634,7 @@ window.PCQmsChapters.ch01={
               "stufe": "richtig",
               "text": {
                 "de": "Die Jahresbewertung durchführen: Fehler, Beschwerden, Rückrufe, Selbstinspektion, Ringversuche und Unterweisungen auswerten; Ziele fürs neue Jahr festlegen; dokumentieren und unterschreiben.",
-                "en": "Carry out the annual review: evaluate errors, complaints, recalls, self-inspection, proficiency tests and instructions; set goals for the new year; document and sign.",
+                "en": "Carry out the annual review: evaluate errors, complaints, recalls, self-inspection, proficiency tests and training; set goals for the new year; document and sign.",
                 "ar": "أقوم بالمراجعة السنوية: أقيّم الأخطاء، والشكاوى، وسحب الأدوية من السوق، والتفتيش الذاتي، واختبارات الجودة الخارجية، والتدريبات. ثم أحدد أهداف السنة الجديدة، وأوثّق كل ذلك وأوقّعه."
               },
               "erkl": {
@@ -667,7 +667,7 @@ window.PCQmsChapters.ch01={
               },
               "erkl": {
                 "de": "Ob es gut lief, zeigt erst die Bewertung.",
-                "en": "Whether it went well is shown only by the review.",
+                "en": "Only the review shows whether it went well.",
                 "ar": "لا أعرف هل مرّت السنة على خير إلا بعد المراجعة."
               }
             }
@@ -744,12 +744,12 @@ window.PCQmsChapters.ch01={
       },
       "titel": {
         "de": "August: die Freigabe im Urlaub",
-        "en": "August: the release during holidays",
+        "en": "August: a release during the holidays",
         "ar": "أغسطس: الموافقة على الصرف أثناء الإجازة"
       },
       "text": {
         "de": "Während der Urlaubszeit gibt eine PTA eine Rezeptur frei – die neue Zuständigkeitsliste nennt sie dafür. Bei der Kontrolle der Aufsicht wird es beanstandet; die Rezeptur hätte so nicht abgegeben werden dürfen.",
-        "en": "During the holidays a PTA releases a compounded medicine – the new responsibility list names her for it. The inspection objects; the medicine should not have been dispensed like that.",
+        "en": "During the holidays a PTA releases a compounded medicine – the new responsibility list names her for it. The inspectors object: the medicine should never have been dispensed that way.",
         "ar": "في فترة الإجازات وافقت موظفة PTA على صرف مستحضر حضّرته، لأن قائمة المسؤوليات الجديدة تذكر اسمها لهذا العمل. وعند تفتيش جهة الرقابة سُجّلت مخالفة: ما كان يجوز صرف هذا المستحضر بهذه الطريقة."
       },
       "text_ok": {
@@ -777,8 +777,8 @@ window.PCQmsChapters.ch01={
         "ar": "موظف مؤقت في قسم استلام البضاعة يعمل حسب تعليمات قديمة وجدها في الدرج، وهي لا تذكر صندوق التبريد. فتبقى علبتا إنسولين ساعة كاملة في حرارة الغرفة."
       },
       "text_ok": {
-        "de": "Eine Aushilfe sucht die Wareneingangs-SOP. Die Schublade ist leer; im Ordner findet er nur die gültige Fassung – mit der Kühlbox an zweiter Stelle.",
-        "en": "A temp looks for the goods-receipt SOP. The drawer is empty; in the binder he finds only the valid version – with the cool box as step two.",
+        "de": "Eine Aushilfe sucht die Wareneingangs-SOP. Die Schublade ist leer; im Ordner findet sie nur die gültige Fassung – mit der Kühlbox an zweiter Stelle.",
+        "en": "A temp looks for the goods-receipt SOP. The drawer is empty; in the binder they find only the valid version – with the cool box as step two.",
         "ar": "موظف مؤقت يبحث عن تعليمات استلام البضاعة. الدرج فارغ، وفي الملف لا يجد إلا النسخة المعتمدة، وفيها صندوق التبريد هو الخطوة الثانية."
       }
     }

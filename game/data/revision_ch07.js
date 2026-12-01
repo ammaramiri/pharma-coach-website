@@ -256,7 +256,7 @@ window.PCRevisionChapters.ch07=[
       },
       "nicht": {
         "de": "Hinter dem Register „Temperatur“ ist nichts.",
-        "en": "Nothing behind the 'Temperature' divider.",
+        "en": "Nothing behind the “Temperature” divider.",
         "ar": "في ملف نظام إدارة الجودة (QMS) فاصل «الحرارة»، وخلفه لا شيء."
       }
     },
@@ -388,7 +388,7 @@ window.PCRevisionChapters.ch07=[
     },
     "inspektor": {
       "de": "Diese Kisten standen zwei Stunden auf dem Gehweg. Wer hätte sich daraus bedienen können?",
-      "en": "These crates stood on the pavement for two hours. Who could have helped himself?",
+      "en": "These crates stood on the pavement for two hours. Who could have helped themselves?",
       "ar": "هذه الصناديق وقفت على الرصيف ساعتين. من كان يستطيع أن يأخذ منها؟"
     }
   },
@@ -408,7 +408,7 @@ window.PCRevisionChapters.ch07=[
     },
     "frage": {
       "de": "Gibt es einen als „gesperrt – nicht abgeben“ gekennzeichneten, getrennten Platz für Verfallenes, Beanstandetes, Fälschungsverdacht und Zurückgerufenes – mit einer Liste, was darin ist und warum?",
-      "en": "Is there a separate place marked 'blocked – do not dispense' for expired, defective, suspected-falsified and recalled goods – with a list of what is in it and why?",
+      "en": "Is there a separate place marked “blocked – do not dispense” for expired, defective, suspected-falsified and recalled goods – with a list of what is in it and why?",
       "ar": "هل يوجد مكان معلَّم «محجوز، لا يُصرف»، مفصول عن البضاعة الصالحة، للمنتهي والمعيب والمشتبه بتزويره والمسحوب، ومعه قائمة بما فيه وسبب وجوده؟"
     },
     "stateText": {
@@ -424,7 +424,7 @@ window.PCRevisionChapters.ch07=[
       },
       "nicht": {
         "de": "Kein Behälter – Verfallenes liegt mit Gummiband am Rand des normalen Warenregals.",
-        "en": "No container – expired stock sits banded with a rubber band at the edge of the normal shelf.",
+        "en": "No container – expired stock sits bundled with a rubber band at the edge of the normal shelf.",
         "ar": "لا صندوق. علب منتهية على حافة رف البضاعة العادي بشريط مطاطي."
       }
     },
@@ -439,7 +439,7 @@ window.PCRevisionChapters.ch07=[
     },
     "fehlgriff": {
       "de": "Verfallenes „zur Seite“ auf dasselbe Regal legen.",
-      "en": "Putting expired stock 'to one side' on the same shelf.",
+      "en": "Putting expired stock “to one side” on the same shelf.",
       "ar": "أن أضع المنتهي «على جنب» على الرف نفسه."
     },
     "inspektor": {
@@ -612,7 +612,7 @@ window.PCRevisionChapters.ch07=[
     },
     "inspektor": {
       "de": "Ein Krebspatient im Nachtdienst, der Schmerz wartet nicht. Wo ist das schnell wirksame Opioid?",
-      "en": "A cancer patient on night duty, the pain won't wait. Where is the fast-acting opioid?",
+      "en": "A cancer patient during night duty, and the pain won't wait. Where is the fast-acting opioid?",
       "ar": "مريض سرطان في المناوبة الليلية، والألم لا ينتظر. أين المخدّر السريع؟"
     }
   },
@@ -628,7 +628,7 @@ window.PCRevisionChapters.ch07=[
     "titel": {
       "de": "Notfallvorrat abgegrenzt und gekennzeichnet",
       "en": "Emergency stock separated and marked",
-      "ar": "العزل والتعليم"
+      "ar": "عزل الاحتياطي وتعليمه"
     },
     "frage": {
       "de": "Ist der Notfallvorrat an seinen drei Orten – Box im Kühlschrank, Fach im Tresor, Regal im Lager – abgegrenzt und gekennzeichnet, damit er nicht versehentlich abverkauft wird?",

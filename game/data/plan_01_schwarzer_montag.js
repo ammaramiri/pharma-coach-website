@@ -24,13 +24,13 @@ window.PC_PLAN["plan_01"] = {
       img: "assets/Team/PCG_SCN_PLAN01_B_MICHAEL_KRANK_v001.webp",
       text: {
         de: "Michael, mit heiserer Stimme: „Tut mir leid … 38,9 Fieber. Ich kann heute nicht kommen.“",
-        en: "Michael, in a hoarse voice: \"I'm sorry ... 38.9 fever. I can't come in today.\"",
+        en: "Michael, in a hoarse voice: \"I'm sorry ... I've got a fever of 38.9. I can't come in today.\"",
         ar: "Michael بصوت مبحوح: «آسف... حرارتي 38,9. لا أستطيع أن آتي اليوم.»"
       },
       options: [
         { id: "a", grade: "green", points: 10,
           text: { de: "„Gute Besserung, ruh dich aus. Wenn es länger als drei Tage dauert, geh zum Arzt, damit die Krankschreibung vorliegt.“",
-                  en: "\"Get well, rest. If it lasts longer than three days, see the doctor so the sick note is in place.\"",
+                  en: "\"Get well soon and rest. If it lasts longer than three days, see the doctor so the sick note is in place.\"",
                   ar: "«سلامتك، ارتح في البيت. وإن استمر المرض أكثر من ثلاثة أيام فاذهب إلى الطبيب ليكتب لك إجازة مرضية.»" },
           result: { de: "Genau so sieht es das Gesetz vor: Michael hat sich sofort gemeldet, und ab einer Krankheit von mehr als drei Kalendertagen braucht es eine ärztliche Bescheinigung.",
                     en: "That's exactly what the law says: Michael reported sick at once, and a doctor's certificate is needed once the illness lasts more than three calendar days.",
@@ -40,7 +40,7 @@ window.PC_PLAN["plan_01"] = {
                   en: "\"I need the sick note today.\"",
                   ar: "«أحتاج الإجازة المرضية من الطبيب اليوم.»" },
           result: { de: "Das darf der Arbeitgeber verlangen. Aber ich schicke einen Mann mit fast 39 Fieber am Morgen in die Praxis, für ein Papier, das ich heute nicht brauche.",
-                    en: "The employer is allowed to ask for that. But I'm sending a man with almost 39 fever to the practice in the morning, for a paper I don't need today.",
+                    en: "The employer is allowed to ask for that. But I'm sending a man with a fever of almost 39 to the doctor's surgery first thing in the morning, for a piece of paper I don't need today.",
                     ar: "يحق لصاحب العمل أن يطلبها من اليوم الأول. لكنني بهذا أرسل رجلاً حرارته قرابة 39 إلى العيادة في الصباح الباكر، من أجل ورقة لا أحتاجها اليوم." } },
         { id: "c", grade: "red", points: 0,
           text: { de: "„Kannst du nicht wenigstens zwei Stunden kommen? Wir stecken in der Klemme.“",
@@ -76,7 +76,7 @@ window.PC_PLAN["plan_01"] = {
         { id: "a", grade: "green", points: 10,
           img: "assets/Team/PCG_SCN_PLAN01_E_EMRE_HEIM_v001.webp",
           text: { de: "„Danke, aber geh nach Hause. Ich bin ab acht hier, die Apotheke ist nicht ohne Apotheker.“",
-                  en: "\"Thank you, but go home. I'm here from eight, the pharmacy isn't without a pharmacist.\"",
+                  en: "\"Thank you, but go home. I'm here from eight, so the pharmacy won't be without a pharmacist.\"",
                   ar: "«شكراً، لكن اذهب إلى البيت. أنا هنا من الثامنة، فالصيدلية لن تبقى دون صيدلي.»" },
           result: { de: "Nach einem Notdienst von bis zu 24 Stunden hat er Anspruch auf mindestens 12 Stunden Freizeit. Die einzige Ausnahme sind dringende betriebliche Gründe, und die gibt es nicht, solange ich da bin.",
                     en: "After an emergency duty of up to 24 hours he is entitled to at least 12 hours off. The only exception is urgent operational reasons, and there are none as long as I'm here.",
@@ -118,7 +118,7 @@ window.PC_PLAN["plan_01"] = {
           blocked: { de: "Ruhezeit nach dem Notdienst bis 20:00 Uhr", en: "Rest after emergency duty until 8 p.m.", ar: "راحة بعد المناوبة حتى الساعة 20:00" } },
         { id: "michael",  role: "apotheker", name: { de: "Michael", en: "Michael", ar: "Michael" },
           blocked: { de: "Krank", en: "Sick", ar: "مريض" } },
-        { id: "lena",     role: "pta", name: { de: "Lena", en: "Lena", ar: "Lena" },
+        { id: "lena",     role: "pta", name: { de: "Lina", en: "Lina", ar: "Lina" },
           available: ["08:00","18:30"] },
         { id: "julia",    role: "pta", name: { de: "Julia", en: "Julia", ar: "Julia" },
           blocked: { de: "Urlaub", en: "On holiday", ar: "في إجازة" } }
@@ -180,10 +180,10 @@ window.PC_PLAN["plan_01"] = {
                     ar: "الراحة بعد المناوبة لا تنتهي عندما يشعر الموظف أنه بخير. إنها 12 ساعة كاملة تبدأ من نهاية المناوبة." } },
         { id: "b", grade: "red", points: 0,
           text: { de: "„Komm, Karim wird sich freuen.“",
-                  en: "\"Come, Karim will be glad.\"",
+                  en: "\"Come in, Karim will be glad.\"",
                   ar: "«تعال، سيفرح Karim بك.»" },
-          result: { de: "Emre arbeitet nur 7 Stunden nach dem Ende eines 24-Stunden-Dienstes, ohne dringenden Grund.",
-                    en: "Emre works only 7 hours after the end of a 24-hour duty, with no urgent reason.",
+          result: { de: "Emre stünde schon 7 Stunden nach dem Ende eines 24-Stunden-Dienstes wieder in der Apotheke, ohne dringenden Grund.",
+                    en: "Emre would be back at work just 7 hours after the end of a 24-hour duty, with no urgent reason.",
                     ar: "Emre سيعمل بعد 7 ساعات فقط من نهاية مناوبة 24 ساعة، ودون ظرف طارئ." } },
         { id: "c", grade: "yellow", points: 5,
           text: { de: "„Komm nur, wenn wir dich brauchen, ich rufe an.“",
@@ -195,21 +195,21 @@ window.PC_PLAN["plan_01"] = {
       ]
     },
 
-    /* ---------- Teil 7 · Lenas Vorschlag ---------- */
+    /* ---------- Teil 7 · Linas Vorschlag ---------- */
     {
       id: "lena", type: "choice",
       img: "assets/Team/PCG_SCN_PLAN01_I_UEBERGABE_v001.webp",
       text: {
-        de: "13:25 Uhr. Ich übergebe Karim die Schlüssel. Hinter mir sagt Lena:\nLena: „Karim, iss um zwei, wenn es ruhiger ist. Ich halte die Apotheke eine halbe Stunde.“\nKarim schaut mich an.",
-        en: "1:25 p.m. I hand Karim the keys. Behind me Lena says:\nLena: \"Karim, eat at two when it's quieter. I'll hold the pharmacy for half an hour.\"\nKarim looks at me.",
-        ar: "الساعة 13:25. أسلّم Karim المفاتيح. فتقول Lena من خلفي:\nLena: «Karim، تناول غداءك في الثانية حين يخف الزبائن. أنا أتدبر أمر الصيدلية نصف ساعة.»\nينظر Karim إليّ."
+        de: "13:25 Uhr. Ich übergebe Karim die Schlüssel. Hinter mir sagt Lina:\nLina: „Karim, iss um zwei, wenn es ruhiger ist. Ich halte die Apotheke eine halbe Stunde.“\nKarim schaut mich an.",
+        en: "1:25 p.m. I hand Karim the keys. Behind me Lina says:\nLina: \"Karim, eat at two when it's quieter. I'll mind the pharmacy for half an hour.\"\nKarim looks at me.",
+        ar: "الساعة 13:25. أسلّم Karim المفاتيح. فتقول Lina من خلفي:\nLina: «Karim، تناول غداءك في الثانية حين يخف الزبائن. أنا أتدبر أمر الصيدلية نصف ساعة.»\nينظر Karim إليّ."
       },
       options: [
         { id: "a", grade: "green", points: 10,
           img: "assets/Team/PCG_SCN_PLAN01_L_KARIM_ALLEIN_v001.webp",
-          text: { de: "„Danke, Lena, aber nein. Karim hatte seine Pause, und ab jetzt geht er nicht weg, bis ich zurück bin.“",
-                  en: "\"Thank you, Lena, but no. Karim has had his break, and from now on he doesn't leave until I'm back.\"",
-                  ar: "«شكراً يا Lena، لكن لا. Karim أخذ استراحته، ومن الآن لن يغادر الصيدلية حتى أعود.»" },
+          text: { de: "„Danke, Lina, aber nein. Karim hatte seine Pause, und ab jetzt geht er nicht weg, bis ich zurück bin.“",
+                  en: "\"Thank you, Lina, but no. Karim has had his break, and from now on he doesn't leave until I'm back.\"",
+                  ar: "«شكراً يا Lina، لكن لا. Karim أخذ استراحته، ومن الآن لن يغادر الصيدلية حتى أعود.»" },
           result: { de: "Eine halbe Stunde ohne Apotheker lässt sich durch keine gute Absicht ausgleichen.",
                     en: "Half an hour without a pharmacist can't be made up for by any good intention.",
                     ar: "نصف ساعة دون صيدلي لا تبررها أي نية حسنة." } },
@@ -248,8 +248,8 @@ window.PC_PLAN["plan_01"] = {
       { de: "Keine Apotheke ohne Apotheker. Eine PTA öffnet sie nicht und bleibt nicht allein darin, keine einzige Minute.", en: "No pharmacy without a pharmacist. A PTA does not open it or stay in it alone, not for a single minute.", ar: "لا صيدلية دون صيدلي. موظفة PTA لا تفتح الصيدلية، ولا تبقى فيها وحدها، ولا دقيقة واحدة." },
       { de: "Meine Abwesenheit deckt ein Apotheker als Vertreter ab, höchstens drei Monate im Jahr.", en: "My absence is covered by a pharmacist as my deputy, for no more than three months a year.", ar: "إذا غبت، ينوب عني صيدلي آخر، وذلك ثلاثة أشهر في السنة على الأكثر." },
       { de: "Nach dem Notdienst mindestens 12 Stunden Ruhe, auch wenn der Mitarbeiter sagt, es geht ihm gut.", en: "At least 12 hours of rest after emergency duty, even if the employee says he is fine.", ar: "بعد المناوبة 12 ساعة راحة على الأقل، حتى لو قال الموظف إنه بخير." },
-      { de: "Nicht mehr als 6 Stunden am Stück ohne Pause. Die Pause liegt dort, wo ein anderer Apotheker anwesend ist.", en: "No more than 6 hours in a row without a break. The break goes where another pharmacist is present.", ar: "لا أكثر من 6 ساعات عمل متواصلة دون استراحة. وتوضع الاستراحة في وقت يكون فيه صيدلي آخر موجوداً." },
-      { de: "Wer krank ist, bleibt zu Hause. Ab mehr als drei Kalendertagen ist die ärztliche Bescheinigung Pflicht.", en: "Whoever is sick stays at home. From more than three calendar days, a doctor's certificate is required.", ar: "من كان مريضاً يبقى في البيت. وإذا استمر المرض أكثر من ثلاثة أيام متتالية، فالإجازة المرضية من الطبيب إلزامية." }
+      { de: "Nicht mehr als 6 Stunden am Stück ohne Pause. Die Pause liegt dort, wo ein anderer Apotheker anwesend ist.", en: "No more than 6 hours in a row without a break. Breaks are scheduled when another pharmacist is present.", ar: "لا أكثر من 6 ساعات عمل متواصلة دون استراحة. وتوضع الاستراحة في وقت يكون فيه صيدلي آخر موجوداً." },
+      { de: "Wer krank ist, bleibt zu Hause. Ab mehr als drei Kalendertagen ist die ärztliche Bescheinigung Pflicht.", en: "Anyone who is sick stays at home. For absences of more than three calendar days, a doctor's certificate is required.", ar: "من كان مريضاً يبقى في البيت. وإذا استمر المرض أكثر من ثلاثة أيام متتالية، فالإجازة المرضية من الطبيب إلزامية." }
     ],
     source: "ApBetrO § 2 · ArbZG §§ 3–5 · BRTV § 5 Nr. 5 · EntgFG § 5"
   }

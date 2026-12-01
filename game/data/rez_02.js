@@ -24,7 +24,7 @@ window.REZ_FAELLE["02"] = {
       { x0:64.2, x1:86.2, y0:31.7, y1:37.2, text:"Emulgierende Salbe" }
       /* Waegeschiffchen: x 14-45, y 44.6-55.0 und y 58.0-69.0 · Ruehrkruke: x 59-82, y 42.3-68.2 · Kartenblatt: x 29-66, y 72.0-86.2, ohne Text */
     ],
-    freigabe: { x0:11.6, x1:25.7, y0:60.9, y1:67.1 }
+    freigabe: { x0:12.3, x1:25.2, y0:63.0, y1:67.6, sag:0.34 }
   },
   /* Station 6 heisst hier nur Pruefen: die Ruehrkruke ist das Abgabegefaess. */
   stationen: { 6:{ de:"Prüfen", en:"Check", ar:"الفحص" } },
@@ -64,7 +64,7 @@ window.REZ_FAELLE["02"] = {
   plausi: {
     cave:{
       de:"Unguentum emulsificans (Emulgierende Salbe DAB) ist eine wasserfreie Grundlage. Clotrimazol: Antimykotikum, üblich 1 %. Triamcinolonacetonid: mittelstarkes Glucocorticoid (Klasse II), üblich 0,025–0,1 %. Beide in Wasser praktisch unlöslich, werden suspendiert.",
-      en:"Unguentum emulsificans (emulsifying ointment DAB) is a water-free base. Clotrimazole: antifungal, usually 1%. Triamcinolone acetonide: moderately potent corticosteroid (class II), usually 0.025–0.1%. Both practically insoluble in water and are suspended.",
+      en:"Unguentum emulsificans (emulsifying ointment DAB) is an anhydrous base. Clotrimazole: antifungal, usually 1%. Triamcinolone acetonide: moderately potent corticosteroid (class II), usually 0.025–0.1%. Both are practically insoluble in water and are incorporated as a suspension.",
       ar:"الـUnguentum emulsificans (Emulgierende Salbe DAB) قاعدة لا ماء فيها. الـClotrimazol مضاد للفطريات، وتركيزه المعتاد 1 %. والـTriamcinolonacetonid كورتيزون متوسط القوة (الفئة II)، وتركيزه المعتاد بين 0,025 و0,1 %. المادتان لا تذوبان في الماء تقريباً، لذلك تبقيان حبيبات موزعة داخل المرهم."
     },
     frage:{ de:"Wie gehe ich mit dieser Rezeptur um?", en:"How do I handle this prescription?", ar:"كيف أتصرف مع هذه الوصفة؟" },
@@ -72,7 +72,7 @@ window.REZ_FAELLE["02"] = {
       { id:"a", richtig:true,
         text:{ de:"Ich stelle die Rezeptur so her, wie sie verordnet ist.", en:"I make it exactly as prescribed.", ar:"أحضّرها كما كتبها الطبيب." },
         erkl:{ de:"Konzentrationen üblich, Grundlage geeignet, kein Fertigarzneimittel mit genau dieser Zusammensetzung. In einer wasserfreien Salbe gibt es keinen pH-Wert, also auch keinen pH-Konflikt.",
-               en:"Usual strengths, a suitable base, and no finished product with exactly this composition. A water-free ointment has no pH, so there is no pH conflict either.",
+               en:"Usual strengths, a suitable base, and no finished product with exactly this composition. An anhydrous ointment has no pH, so there is no pH conflict either.",
                ar:"التركيزان ضمن المعتاد، والقاعدة مناسبة، ولا يوجد دواء جاهز بهذه التركيبة نفسها. والمرهم الذي لا ماء فيه ليس له pH أصلاً، فلا توجد مشكلة حموضة." } },
       { id:"b", pfad:"ende",
         text:{ de:"Ich gebe Lotricomb ab. Das ist fast dasselbe.", en:"I dispense Lotricomb instead. It is almost the same.", ar:"أصرف Lotricomb بدلاً منها، فهو تقريباً الدواء نفسه." },
@@ -83,10 +83,10 @@ window.REZ_FAELLE["02"] = {
         text:{ de:"Ich rufe den Arzt an: Die beiden Wirkstoffe haben unterschiedliche pH-Optima.", en:"I call the doctor: the two active ingredients have different pH optima.", ar:"أتصل بالطبيب، لأن كل مادة من المادتين تحتاج درجة حموضة (pH) مختلفة." },
         antwort:{ de:"„Bitte stellen Sie es so her, wie es verordnet ist.“", en:"\"Please make it as prescribed.\"", ar:"«من فضلك حضّرها كما كتبتُها.»" },
         erkl:{ de:"In einer wasserfreien Salbe spielt der pH-Wert keine Rolle. Der Anruf hat nur Zeit gekostet. Was bei Erythromycin in einer Creme richtig war, gilt hier nicht.",
-               en:"In a water-free ointment the pH plays no role. The call only cost time. What was right for erythromycin in a cream does not apply here.",
+               en:"In an anhydrous ointment the pH plays no role. The call only cost time. What was right for erythromycin in a cream does not apply here.",
                ar:"في المرهم الذي لا ماء فيه لا أهمية لدرجة الحموضة. الاتصال أضاع الوقت فقط. وما كان صحيحاً مع كريم Erythromycin لا يصح هنا." } },
       { id:"d", pfad:"falsch",
-        text:{ de:"Ich arbeite Citronensäure-Lösung 0,5 % ein, wie bei der Erythromycin-Creme.", en:"I work in 0.5% citric acid solution, as with the erythromycin cream.", ar:"أضيف محلول حمض الستريك 0,5 %، كما فعلت في كريم Erythromycin." } }
+        text:{ de:"Ich arbeite Citronensäure-Lösung 0,5 % ein, wie bei der Erythromycin-Creme.", en:"I incorporate 0.5% citric acid solution, as with the erythromycin cream.", ar:"أضيف محلول حمض الستريك 0,5 %، كما فعلت في كريم Erythromycin." } }
     ]
   },
 
@@ -106,12 +106,12 @@ window.REZ_FAELLE["02"] = {
   rechnen: {
     aufgabe:{
       de:"Berechne die Einwaagen für 50 g. Die Korrekturfaktoren stehen in den Prüfzertifikaten: Clotrimazol 1,006, Triamcinolonacetonid 1,021.",
-      en:"Calculate the weights for 50 g. The correction factors are on the certificates: clotrimazole 1.006, triamcinolone acetonide 1.021.",
+      en:"Calculate the quantities to weigh for 50 g. The correction factors are on the certificates of analysis: clotrimazole 1.006, triamcinolone acetonide 1.021.",
       ar:"احسب الكميات التي ستزنها لتحضير 50 g. معاملات التصحيح مكتوبة في شهادات التحليل: Clotrimazol 1,006، وTriamcinolonacetonid 1,021."
     },
     erkl:{
       de:"Clotrimazol: 0,50 g × 1,006 = 0,503 g. Triamcinolonacetonid: 0,050 g × 1,021 = 0,0511 g. Salbe: 50,00 − 0,503 − 0,0511 = 49,45 g (ad-Einwaage).",
-      en:"Clotrimazole: 0.50 g × 1.006 = 0.503 g. Triamcinolone acetonide: 0.050 g × 1.021 = 0.0511 g. Ointment: 50.00 − 0.503 − 0.0511 = 49.45 g (made up to weight).",
+      en:"Clotrimazole: 0.50 g × 1.006 = 0.503 g. Triamcinolone acetonide: 0.050 g × 1.021 = 0.0511 g. Ointment: 50.00 − 0.503 − 0.0511 = 49.45 g (to make up to 50 g).",
       ar:"\u2066Clotrimazol: 0,50 g × 1,006 = 0,503 g\u2069\n\u2066Triamcinolonacetonid: 0,050 g × 1,021 = 0,0511 g\u2069\nالمرهم: \u206650,00 − 0,503 − 0,0511 = 49,45 g\u2069، وهو الكمية التي تكمل الوزن حتى 50 g."
     }
   },
@@ -119,11 +119,11 @@ window.REZ_FAELLE["02"] = {
   /* ---------- 4 · Wiegen ---------- */
   wiegen: {
     aufgabe:{ de:"Wiege die Wirkstoffe ab und die Salbe direkt in die Rührkruke.",
-              en:"Weigh the active ingredients, and weigh the ointment directly into the mixing jar.",
+              en:"Weigh out the active ingredients, and weigh the ointment directly into the mixing jar.",
               ar:"زِن المادتين الفعالتين، ثم زِن المرهم مباشرة في علبة الخلط (Kruke)." },
     erkl:{
       de:"51 mg Triamcinolonacetonid gehören auf die Analysenwaage. Die Präzisionswaage wiegt erst ab 5 g genau genug und zeigt nur zwei Nachkommastellen.",
-      en:"51 mg of triamcinolone acetonide belong on the analytical balance. The precision balance is only accurate from 5 g and shows only two decimal places.",
+      en:"51 mg of triamcinolone acetonide belong on the analytical balance. The precision balance is only accurate enough from 5 g upwards and shows only two decimal places.",
       ar:"كمية Triamcinolonacetonid صغيرة جداً (51 mg)، لذلك تُوزن على الميزان التحليلي (Analysenwaage). فالميزان الدقيق (Präzisionswaage) لا يزن بدقة كافية إلا من 5 g فما فوق، ولا يعرض إلا رقمين بعد الفاصلة."
     },
     tropfen:0.02, tropfenStreu:0.003,
@@ -136,7 +136,7 @@ window.REZ_FAELLE["02"] = {
   herstellen: {
     anleitung:{
       de:"Kruke passend zur Menge wählen. Sandwich: die Hälfte der Salbe, darauf die Wirkstoffe, darüber der Rest der Salbe. Deckel mit Rührwerkzeug aufsetzen, Kruke einspannen, Programm eingeben, rühren. Danach Werkzeug abstreifen und die Kruke entlüften.",
-      en:"Choose a jar that fits the quantity. Sandwich: half of the ointment, the active ingredients on top, the rest of the ointment above. Fit the lid with the mixing tool, clamp the jar, enter the programme, mix. Then scrape off the tool and vent the jar.",
+      en:"Choose a jar that fits the quantity. Sandwich method: half of the ointment, the active ingredients on top of it, then the rest of the ointment. Fit the lid with the mixing tool, clamp the jar, enter the programme, mix. Then scrape the ointment off the tool and vent the jar.",
       ar:"اختر علبة خلط حجمها مناسب للكمية. ثم ضع المكونات طبقات: نصف المرهم، وفوقه المادتان الفعالتان، ثم باقي المرهم فوقهما. ركّب الغطاء ومعه أداة الخلط، وثبّت العلبة في الجهاز، وأدخل البرنامج، وشغّل الخلط. بعد ذلك امسح أداة الخلط، وأخرج الهواء من العلبة."
     },
     kruken:[ { g:50, ml:70, richtig:true }, { g:100, ml:140 } ],
@@ -156,7 +156,7 @@ window.REZ_FAELLE["02"] = {
   /* ---------- 6 · Pruefung ---------- */
   pruefen: {
     frage:{ de:"Ich öffne den Boden. Ist die Salbe homogen, frei von Agglomeraten und Pulvernestern?",
-            en:"I open the bottom. Is the ointment homogeneous, free of agglomerates and powder pockets?",
+            en:"I open the jar from the bottom. Is the ointment homogeneous and free of agglomerates and powder pockets?",
             ar:"أفتح العلبة من الأسفل. هل المرهم متجانس، وليس فيه كتل ولا تجمعات من المسحوق؟" },
     /* Antworten DE aus dem Anhang; EN und AR: TECHNIK */
     antworten:[
@@ -179,22 +179,25 @@ window.REZ_FAELLE["02"] = {
       { id:"dos",    text:"2 x täglich dünn auftragen" },
       { id:"herg",   text:"Hergestellt am: @heute" },
       { id:"verw6",  text:"Verwendbar bis: @plus6m" },
-      { id:"verw2",  text:"Verwendbar bis: @plus2m", falle:true },
-      { id:"verw4w", text:"Verwendbar bis: @plus4w", falle:true },
+      { id:"verw2",  text:"Verwendbar bis: @plus2m", falle:true,
+        warum:{ de:"2 Monate galten für die wasserhaltige Erythromycin-Creme. Diese wasserfreie Salbe ist 6 Monate haltbar.", en:"2 months applied to the aqueous erythromycin cream. This anhydrous ointment keeps for 6 months.", ar:"الشهران كانا لكريم Erythromycin الذي فيه ماء. هذا المرهم الخالي من الماء صالح 6 أشهر." } },
+      { id:"verw4w", text:"Verwendbar bis: @plus4w", falle:true,
+        warum:{ de:"4 Wochen passen nicht zu dieser Zubereitung. Diese wasserfreie Salbe ist 6 Monate haltbar.", en:"4 weeks does not fit this preparation. This anhydrous ointment keeps for 6 months.", ar:"أربعة أسابيع لا تناسب هذا التحضير. هذا المرهم الخالي من الماء صالح 6 أشهر." } },
       { id:"raum",   text:"Nicht über 25 °C lagern" },
-      { id:"kuehl",  text:"Im Kühlschrank lagern (2–8 °C)", falle:true, fehler:"kuehl" },
+      { id:"kuehl",  text:"Im Kühlschrank lagern (2–8 °C)", falle:true, fehler:"kuehl",
+        warum:{ de:"Eine wasserfreie Salbe muss nicht in den Kühlschrank. Nicht über 25 °C lagern reicht.", en:"An anhydrous ointment does not need the refrigerator. Storing below 25 °C is enough.", ar:"المرهم الخالي من الماء لا يحتاج إلى الثلاجة. يكفي أن يُحفظ تحت 25 درجة." } },
       { id:"apo",    text:"@apotheke" }
     ],
     erkl:{
       de:"Für diese wasserfreie Salbe gelten 6 Monate. Die 2 Monate im Kühlschrank galten für die wasserhaltige Erythromycin-Creme und werden nicht übertragen.",
-      en:"This water-free ointment keeps for 6 months. The 2 months in the refrigerator applied to the water-containing erythromycin cream and are not carried over.",
+      en:"This anhydrous ointment has a shelf life of 6 months. The 2 months in the refrigerator applied to the aqueous erythromycin cream and do not carry over.",
       ar:"هذا المرهم لا ماء فيه، فصلاحيته 6 أشهر. أما الشهران في الثلاجة فكانا لكريم Erythromycin الذي فيه ماء، ولا ينطبقان هنا."
     }
   },
   falscherWeg:{
     saeure:{
       de:"Ich habe Wasser und eine nicht verordnete Säure in eine wasserfreie Salbe gebracht. Die Zubereitung entspricht nicht mehr der Verordnung, und die Haltbarkeit einer wasserfreien Salbe gilt nicht mehr. Sorgfältig hergestellt, aber nicht abgabefähig.",
-      en:"I brought water and an acid that was not prescribed into a water-free ointment. The preparation no longer matches the prescription, and the shelf life of a water-free ointment no longer applies. Carefully made, but not fit for dispensing.",
+      en:"I added water and an acid that was not prescribed to an anhydrous ointment. The preparation no longer matches the prescription, and the shelf life of an anhydrous ointment no longer applies. Carefully made, but not fit for dispensing.",
       ar:"أضفت ماءً وحمضاً لم يكتبهما الطبيب إلى مرهم لا ماء فيه. فلم يعد التحضير مطابقاً للوصفة، ولم تعد صلاحية المرهم الخالي من الماء تنطبق عليه. حضّرته بإتقان، لكنه لا يصلح للصرف."
     },
     lotricomb:{
@@ -224,7 +227,7 @@ window.REZ_FAELLE["02"] = {
       ar:"والباب مفتوح لا تثبت القراءة على الشاشة. ولا يُعتمد إلا الرقم الثابت." } },
     rueckgabe:   { st:4, art:"voll", grund:{ /* wie rez_01.js */
       de:"Was einmal entnommen ist, geht nicht zurück ins Vorratsgefäß. Sonst wird der Vorrat verunreinigt.",
-      en:"Nothing taken out goes back into the stock container. It would contaminate the stock.",
+      en:"Anything taken out never goes back into the stock container; it would contaminate the stock.",
       ar:"ما أُخرج من العلبة لا يُعاد إليها، وإلا تلوثت المادة كلها." } },
     offen:       { st:4, art:"leicht", grund:{ /* TECHNIK, ohne Stoffnamen (Brief §5) */
       de:"Das Standgefäß wird nach der Entnahme gleich wieder verschlossen.",
@@ -236,10 +239,10 @@ window.REZ_FAELLE["02"] = {
       ar:"الكمية التي وزنتها تختلف عن الكمية المطلوبة بأكثر من 5 %." } },
     kruke:       { st:5, art:"voll", grund:{
       de:"Zu viel Luftraum über 50 g Salbe. Die Kruke passt zur Menge, nicht umgekehrt.",
-      en:"Too much air space above 50 g of ointment. The jar must fit the quantity.",
+      en:"Too much air space above 50 g of ointment. The jar is chosen to fit the quantity, not the other way round.",
       ar:"العلبة كبيرة على 50 g من المرهم، والفراغ فوقه كبير. حجم العلبة يُختار حسب الكمية، لا العكس." } },
     sandwich:    { st:5, art:"voll", grund:{
-      de:"Wirkstoffe direkt auf den Krukenboden oder ganz oben aufgelegt werden schlecht erfasst. Sie gehören zwischen zwei Salbenschichten.",
+      de:"Wirkstoffe, die direkt auf dem Krukenboden oder ganz oben liegen, werden schlecht erfasst. Sie gehören zwischen zwei Salbenschichten.",
       en:"Active ingredients placed directly on the bottom or on top are poorly mixed in. They belong between two layers of ointment.",
       ar:"إذا وُضعت المادة الفعالة على قاع العلبة مباشرة أو فوق المرهم، فلا تختلط جيداً. مكانها بين طبقتين من المرهم." } },
     schiffchen:  { st:5, art:"voll", grund:{
@@ -247,8 +250,8 @@ window.REZ_FAELLE["02"] = {
       en:"Powder sticks to the weighing boat. With 51 mg of active ingredient, a noticeable share would be missing. I wipe the boat out with a little ointment.",
       ar:"يبقى بعض المسحوق عالقاً في وعاء الوزن الصغير (Wägeschiffchen). ومع 51 mg فقط يضيع جزء مهم من المادة. لذلك أمسح الوعاء بقليل من المرهم." } },
     programm:    { st:5, art:"voll", grund:{
-      de:"Das Programm stimmt nicht mit der Herstellungsanweisung überein. Zu kurz oder zu langsam gerührt, bleiben Agglomerate.",
-      en:"The programme does not match the compounding instruction. Mixed too briefly or too slowly, agglomerates remain.",
+      de:"Das Programm stimmt nicht mit der Herstellungsanweisung überein. Wird zu kurz oder zu langsam gerührt, bleiben Agglomerate.",
+      en:"The programme does not match the compounding instructions. If mixing is too short or too slow, agglomerates remain.",
       ar:"البرنامج المختار لا يطابق تعليمات التحضير. إذا كان الخلط قصيراً جداً أو بطيئاً جداً تبقى في المرهم كتل." } },
     abstreifen:  { st:5, art:"voll", grund:{
       de:"Am Rührwerkzeug hängt Salbe mit Wirkstoff. Ohne Abstreifen fehlt sie in der Kruke.",

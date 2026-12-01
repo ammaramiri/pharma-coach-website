@@ -24,7 +24,7 @@ var GELADEN={};
 var WT={
   weiter:['Weiter','Continue','متابعة'],
   bestaetigen:['Bestätigen','Confirm','تأكيد'],
-  besser:['Besser wäre gewesen:','The best choice was:','الأفضل كان:'],
+  besser:['Besser wäre gewesen:','A better choice would have been:','الأفضل كان:'],
   punkte:['Punkte','points','نقاط'],
   abbrechen:['Gespräch verlassen? Es beginnt dann wieder von vorn.','Leave the conversation? It will start again from the beginning.','هل تريد الخروج من الحديث؟ إذا خرجت فسيبدأ من أوله في المرة القادمة.'],
   laden:['Wird geladen …','Loading …','جارٍ التحميل …'],
@@ -35,7 +35,7 @@ var WT={
   gewaehlt:['{k} von {n} gewählt','{k} of {n} chosen','اخترتَ {k} من {n}'],
   ich:['Ich','Me','أنا'],
   quelle:['Quelle','Source','المرجع'],
-  ersteMal:['Punkte zählen beim ersten Durchgang.','Points count on the first run.','النقاط تُحسب في المرة الأولى فقط.'],
+  ersteMal:['Punkte zählen beim ersten Durchgang.','Points only count on the first attempt.','النقاط تُحسب في المرة الأولى فقط.'],
   /* Plantafel (Bedienung, kein Fachtext) */
   planOk:['Plan bestätigen','Confirm the plan','تأكيد الخطة'],
   keineWarnung:['Keine Warnung.','No warnings.','لا توجد تحذيرات.'],

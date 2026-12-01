@@ -9,7 +9,7 @@ window.PCQmsChapters.ch05={
   "card": "assets/QMS/qms_card_ch05.webp",
   "einleitung": {
     "de": "Ein Jahr, in dem die Apotheke misst, berät und impft. Wer eine Dienstleistung anbietet, muss sie jedes Mal gleich gut erbringen.",
-    "en": "A year in which the pharmacy measures, advises and vaccinates. Whoever offers a service must deliver it equally well every time.",
+    "en": "A year in which the pharmacy measures, advises and vaccinates. A pharmacy that offers a service must deliver it equally well every time.",
     "ar": "سنة تقيس فيها الصيدلية ضغط الدم، وتقدم النصيحة، وتعطي اللقاحات. ومن يقدم خدمة يجب أن يقدمها بالجودة نفسها في كل مرة."
   },
   "ereignisse": [
@@ -147,7 +147,7 @@ window.PCQmsChapters.ch05={
           },
           "erkl": {
             "de": "Falsch: Dosisänderungen sind Sache des Arztes.",
-            "en": "Wrong: dose changes are the doctor's matter.",
+            "en": "Wrong: dose changes are a matter for the doctor.",
             "ar": "خطأ: تغيير الجرعة قرار الطبيب."
           }
         },
@@ -314,7 +314,7 @@ window.PCQmsChapters.ch05={
               },
               "erkl": {
                 "de": "Diese Gefahr ist weg, die nächste Lanzette liegt morgen wieder da.",
-                "en": "This hazard is gone, the next lancet lies there again tomorrow.",
+                "en": "This hazard is gone, but tomorrow the next lancet will be lying there.",
                 "ar": "هذا الخطر انتهى، لكن غداً ستكون هناك إبرة أخرى على الطاولة."
               }
             },
@@ -361,7 +361,7 @@ window.PCQmsChapters.ch05={
               "stufe": "falsch",
               "text": {
                 "de": "Nur wer heute gemessen hat.",
-                "en": "Only whoever tested today.",
+                "en": "Only the person who tested today.",
                 "ar": "من قاس اليوم فقط."
               },
               "erkl": {
@@ -425,7 +425,7 @@ window.PCQmsChapters.ch05={
               "stufe": "richtig",
               "text": {
                 "de": "Gerät bis zur Kontrolle sperren; eine Geräteliste mit Prüffristen und Zuständigem ins Handbuch aufnehmen.",
-                "en": "Lock the device until checked; add a device list with test deadlines and a responsible person to the handbook.",
+                "en": "Take the device out of use until it is checked; add a device list with test deadlines and a responsible person to the handbook.",
                 "ar": "نوقف استعمال الجهاز حتى يُفحص، ونضيف إلى دليل الجودة قائمة بالأجهزة، ومواعيد فحصها، والشخص المسؤول عنها."
               },
               "erkl": {
@@ -444,7 +444,7 @@ window.PCQmsChapters.ch05={
               },
               "erkl": {
                 "de": "Dieses Gerät ist bald wieder in Ordnung – das nächste Fristende kommt unbemerkt.",
-                "en": "This device will soon be fine again – the next deadline passes unnoticed.",
+                "en": "This device will soon be fine again – but the next deadline will pass unnoticed.",
                 "ar": "هذا الجهاز سيصبح جاهزاً قريباً، لكن الموعد القادم سيمر أيضاً دون أن ينتبه أحد."
               }
             },
@@ -477,7 +477,7 @@ window.PCQmsChapters.ch05={
               "stufe": "richtig",
               "text": {
                 "de": "Die für die Geräteliste zuständige Person – das Team erfährt nur, dass das Gerät gesperrt ist.",
-                "en": "The person responsible for the device list – the team only learns that the device is locked.",
+                "en": "The person responsible for the device list – the team only learns that the device is out of use.",
                 "ar": "الشخص المسؤول عن قائمة الأجهزة. أما الفريق فيكفي أن يعرف أن الجهاز موقوف."
               },
               "erkl": {
@@ -491,7 +491,7 @@ window.PCQmsChapters.ch05={
               "stufe": "falsch",
               "text": {
                 "de": "Unterweisung aller zur Geräteliste.",
-                "en": "Instruction for everyone on the device list.",
+                "en": "Training for everyone on the device list.",
                 "ar": "تدريب الجميع على قائمة الأجهزة."
               },
               "erkl": {
@@ -510,7 +510,7 @@ window.PCQmsChapters.ch05={
               },
               "erkl": {
                 "de": "Bis dahin misst sonst jemand mit dem gesperrten Gerät.",
-                "en": "Until then someone would measure with the locked device.",
+                "en": "Otherwise someone would keep measuring with the device until then.",
                 "ar": "وإلى أن يُفحص، قد يقيس أحد بالجهاز الموقوف."
               }
             }
@@ -668,7 +668,7 @@ window.PCQmsChapters.ch05={
       },
       "text": {
         "de": "November. Nach einer Impfung wird einer Patientin schwindelig; es geht ihr schnell wieder gut. Beim Griff zum Notfallset zeigt sich: Der Adrenalin-Pen ist seit zwei Monaten abgelaufen.",
-        "en": "November. After a vaccination a patient feels dizzy; she quickly recovers. Reaching for the emergency kit shows: the adrenaline pen expired two months ago.",
+        "en": "November. After a vaccination a patient feels dizzy; she quickly recovers. When someone reaches for the emergency kit, it turns out the adrenaline pen expired two months ago.",
         "ar": "نوفمبر. بعد اللقاح شعرت مريضة بدوخة، ثم تحسنت بسرعة. لكن عندما فتحنا حقيبة الطوارئ تبين أن قلم الأدرينالين انتهت صلاحيته منذ شهرين."
       },
       "fragen": [
@@ -704,7 +704,7 @@ window.PCQmsChapters.ch05={
               },
               "erkl": {
                 "de": "Heute ist das Set vollständig – in einem Jahr läuft der nächste Pen ab.",
-                "en": "Today the kit is complete – in a year the next pen expires.",
+                "en": "Today the kit is complete – in a year the next pen will expire.",
                 "ar": "اليوم صارت الحقيبة كاملة، لكن بعد سنة ستنتهي صلاحية القلم الجديد أيضاً."
               }
             },
@@ -751,7 +751,7 @@ window.PCQmsChapters.ch05={
               "stufe": "falsch",
               "text": {
                 "de": "Nur wer an diesem Tag geimpft hat.",
-                "en": "Only whoever vaccinated that day.",
+                "en": "Only the person who vaccinated that day.",
                 "ar": "من أعطى اللقاح في ذلك اليوم فقط."
               },
               "erkl": {

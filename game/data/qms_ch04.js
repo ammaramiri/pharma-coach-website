@@ -147,7 +147,7 @@ window.PCQmsChapters.ch04={
           },
           "erkl": {
             "de": "Falsch: Verunsichert wird er erst recht, wenn er zu Hause zwei verschiedene Packungen findet.",
-            "en": "Wrong: he gets truly confused when he finds two different packs at home.",
+            "en": "Wrong: he will be far more confused when he finds two different packs at home.",
             "ar": "خطأ: سيقلق أكثر حين يجد في بيته علبتين مختلفتين."
           }
         },
@@ -314,7 +314,7 @@ window.PCQmsChapters.ch04={
               },
               "erkl": {
                 "de": "Der Fall wird vielleicht geheilt – der nächste ist schon unterwegs.",
-                "en": "This case may be repaired – the next one is already on its way.",
+                "en": "This case may be put right – the next one is already on its way.",
                 "ar": "ربما تُحل هذه الحالة، لكن الحالة التالية في الطريق."
               }
             },
@@ -328,7 +328,7 @@ window.PCQmsChapters.ch04={
               },
               "erkl": {
                 "de": "Die Verschreibungspflicht kennt keine Stammkunden.",
-                "en": "The prescription requirement knows no regulars.",
+                "en": "The prescription requirement makes no exception for regulars.",
                 "ar": "إلزامية الوصفة لا تفرق بين زبون دائم وزبون جديد."
               }
             }
@@ -347,7 +347,7 @@ window.PCQmsChapters.ch04={
               "stufe": "richtig",
               "text": {
                 "de": "Alle, die abgeben – auch Aushilfen und Notdienst.",
-                "en": "Everyone who dispenses – including temps and night duty.",
+                "en": "Everyone who dispenses – including temps and emergency duty.",
                 "ar": "كل من يصرف الأدوية، بمن فيهم الموظفون المؤقتون ومن يعمل في المناوبة."
               },
               "erkl": {
@@ -408,7 +408,7 @@ window.PCQmsChapters.ch04={
       },
       "text": {
         "de": "Juni. Ein Kollege hat die Interaktionswarnungen in der Kassensoftware abgeschaltet – „zu viele Meldungen, die keiner liest“. Seitdem erscheint gar nichts mehr.",
-        "en": "June. A colleague has switched off interaction warnings in the till software – \"too many messages nobody reads\". Since then nothing appears at all.",
+        "en": "June. A colleague has switched off the interaction warnings in the pharmacy software – \"too many messages nobody reads\". Since then nothing appears at all.",
         "ar": "يونيو. زميل أطفأ تحذيرات التداخلات الدوائية في برنامج الكاونتر، وقال: «رسائل كثيرة لا يقرؤها أحد». ومنذ ذلك اليوم لا يظهر أي تحذير أبداً."
       },
       "fragen": [
@@ -444,7 +444,7 @@ window.PCQmsChapters.ch04={
               },
               "erkl": {
                 "de": "Sicherer als nichts – in vier Wochen sind sie wieder aus.",
-                "en": "Safer than nothing – in four weeks they are off again.",
+                "en": "Safer than nothing – in four weeks they will be off again.",
                 "ar": "هذا أفضل من لا شيء، لكن بعد أربعة أسابيع سيطفئها أحد مرة أخرى."
               }
             },
@@ -458,7 +458,7 @@ window.PCQmsChapters.ch04={
               },
               "erkl": {
                 "de": "Erfahrung sieht nicht in die Kundendatei.",
-                "en": "Experience does not look into the customer record.",
+                "en": "Experience cannot see into the customer record.",
                 "ar": "الخبرة لا ترى ملف أدوية الزبون."
               }
             }
@@ -477,12 +477,12 @@ window.PCQmsChapters.ch04={
               "stufe": "richtig",
               "text": {
                 "de": "Die für die Software zuständige Person stellt ein; alle, die abgeben, werden zum Umgang mit Warnungen unterwiesen.",
-                "en": "The person responsible for the software sets it up; everyone who dispenses is instructed on handling warnings.",
+                "en": "The person responsible for the software sets it up; everyone who dispenses is trained in handling warnings.",
                 "ar": "الشخص المسؤول عن البرنامج يضبط الإعدادات، وكل من يصرف الأدوية يتدرب على التعامل مع التحذيرات."
               },
               "erkl": {
                 "de": "Einstellung und Umgang sind zwei Aufgaben für verschiedene Personen.",
-                "en": "Setting and handling are two tasks for different people.",
+                "en": "Configuration and handling are two tasks for different people.",
                 "ar": "ضبط البرنامج والتعامل مع التحذيرات عملان مختلفان لشخصين مختلفين."
               }
             },
@@ -533,12 +533,12 @@ window.PCQmsChapters.ch04={
       "quelle": "§ 129 SGB V",
       "titel": {
         "de": "Ein neuer Rabattvertrag",
-        "en": "A new discount contract",
+        "en": "A new rebate contract",
         "ar": "عقد تخفيض جديد"
       },
       "text": {
         "de": "September. Eine große Krankenkasse wechselt ihre Rabattverträge. Viele Dauerpatienten bekommen ab Oktober Präparate anderer Hersteller.",
-        "en": "September. A large health insurer changes its discount contracts. From October many long-term patients will get products from other manufacturers.",
+        "en": "September. A large health insurer changes its rebate contracts. From October many long-term patients will get products from other manufacturers.",
         "ar": "سبتمبر. شركة تأمين كبيرة تغير عقود التخفيض (Rabattverträge). ومن أكتوبر سيستلم كثير من المرضى الدائمين أدويتهم من شركات أخرى."
       },
       "fragen": [
@@ -555,7 +555,7 @@ window.PCQmsChapters.ch04={
               "stufe": "richtig",
               "text": {
                 "de": "Nichts. Rabattverträge gehören zum Alltag; die bestehende SOP zum Hinweis auf anderes Aussehen greift.",
-                "en": "Nothing. Discount contracts are routine; the existing SOP on pointing out a different look applies.",
+                "en": "Nothing. Rebate contracts are routine; the existing SOP on pointing out a different look applies.",
                 "ar": "لا شيء. عقود التخفيض جزء من العمل اليومي، والتعليمات الحالية عن تنبيه المريض إلى شكل العلبة المختلف تكفي."
               },
               "erkl": {
@@ -621,7 +621,7 @@ window.PCQmsChapters.ch04={
               "stufe": "falsch",
               "text": {
                 "de": "Eine Unterweisung aller mit Unterschrift.",
-                "en": "A signed instruction for everyone.",
+                "en": "Signed training for everyone.",
                 "ar": "تدريب الجميع مع توقيعهم."
               },
               "erkl": {
@@ -742,7 +742,7 @@ window.PCQmsChapters.ch04={
               },
               "erkl": {
                 "de": "Das Muster entsteht genau dadurch, dass jeder nur einen Teil sieht.",
-                "en": "The pattern arises precisely because each sees only a part.",
+                "en": "The pattern arises precisely because each person sees only part of it.",
                 "ar": "المشكلة لم تُلاحظ أصلاً لأن كل واحد رأى جزءاً منها فقط."
               }
             },
@@ -807,7 +807,7 @@ window.PCQmsChapters.ch04={
       },
       "text_ok": {
         "de": "Ein Patient bekommt wegen eines Engpasses ein anderes Präparat. Die PTA zeigt ihm beide Packungen: gleicher Wirkstoff, nur eine davon. Er legt die alte zur Seite.",
-        "en": "Because of a shortage a patient gets a different product. The PTA shows him both packs: same active ingredient, only one of them. He puts the old one aside.",
+        "en": "Because of a shortage a patient gets a different product. The PTA shows him both packs: same active ingredient, take only one of them. He puts the old one aside.",
         "ar": "بسبب انقطاع الدواء يستلم مريض دواءً من شركة أخرى. موظفة الـPTA تريه العلبتين وتقول: المادة نفسها، فخذ من علبة واحدة فقط. فيضع العلبة القديمة جانباً."
       }
     },

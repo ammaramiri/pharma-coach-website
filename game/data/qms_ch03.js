@@ -27,7 +27,7 @@ window.PCQmsChapters.ch03={
       },
       "text": {
         "de": "Januar. Die Rezeptur-SOP stammt von 2012 und kennt weder Plausibilitätsprüfung noch Herstellungsanweisung. Du baust den Ablauf neu – von der Verordnung bis zur Freigabe.",
-        "en": "January. The compounding SOP dates from 2012 and knows neither plausibility check nor manufacturing instruction. You rebuild the process – from prescription to release.",
+        "en": "January. The compounding SOP dates from 2012 and covers neither the plausibility check nor manufacturing instructions. You rebuild the process – from prescription to release.",
         "ar": "يناير. تعليمات العمل في مكان التحضير مكتوبة سنة 2012، ولا تذكر فحص المعقولية ولا تعليمات التحضير المكتوبة. سأبني خطوات العمل من جديد، من الوصفة حتى الموافقة على الصرف."
       },
       "karten": [
@@ -52,12 +52,12 @@ window.PCQmsChapters.ch03={
           "pos": 2,
           "text": {
             "de": "Herstellungsanweisung schriftlich festlegen, vom Apotheker unterschrieben.",
-            "en": "Set a written manufacturing instruction, signed by the pharmacist.",
+            "en": "Draw up written manufacturing instructions, signed by the pharmacist.",
             "ar": "تُكتب تعليمات التحضير (Herstellungsanweisung) ويوقّعها الصيدلي."
           },
           "erkl": {
             "de": "Die Anweisung entsteht vor der Herstellung, nicht danach.",
-            "en": "The instruction is made before compounding, not after.",
+            "en": "The instructions are drawn up before compounding, not after.",
             "ar": "التعليمات تُكتب قبل التحضير، لا بعده."
           }
         },
@@ -82,7 +82,7 @@ window.PCQmsChapters.ch03={
           "pos": 4,
           "text": {
             "de": "Herstellen nach Anweisung; Herstellungsprotokoll mit tatsächlichen Einwaagen und Chargen.",
-            "en": "Compound per instruction; manufacturing record with actual weights and batches.",
+            "en": "Compound according to the instructions; manufacturing record with actual weights and batch numbers.",
             "ar": "التحضير حسب التعليمات، وتسجيل الأوزان الفعلية وأرقام التشغيلات في محضر التحضير."
           },
           "erkl": {
@@ -192,7 +192,7 @@ window.PCQmsChapters.ch03={
           },
           "erkl": {
             "de": "Stolz ist gut, regelt aber nichts.",
-            "en": "Pride is good, but regulates nothing.",
+            "en": "Pride is fine, but it regulates nothing.",
             "ar": "الفخر جميل، لكنه لا ينظم شيئاً."
           }
         }
@@ -366,7 +366,7 @@ window.PCQmsChapters.ch03={
               },
               "erkl": {
                 "de": "Die meisten nehmen nie einen Ausgangsstoff an.",
-                "en": "Most never receive a starting material.",
+                "en": "Most of them never receive starting materials.",
                 "ar": "أغلبهم لا يستلمون مواد أولية أبداً."
               }
             },
@@ -403,7 +403,7 @@ window.PCQmsChapters.ch03={
       "quelle": "§ 2a ApBetrO",
       "titel": {
         "de": "Ringversuch nicht bestanden",
-        "en": "External quality test failed",
+        "en": "Proficiency test failed",
         "ar": "الرسوب في اختبار الجودة الخارجي"
       },
       "text": {
@@ -482,7 +482,7 @@ window.PCQmsChapters.ch03={
               },
               "erkl": {
                 "de": "Die Ursache liegt im Ablauf – und den teilen alle Herstellenden.",
-                "en": "The cause lies in the process – which all who compound share.",
+                "en": "The cause lies in the process – and everyone who compounds shares that process.",
                 "ar": "السبب في طريقة العمل، وطريقة العمل يتبعها كل من يحضّر."
               }
             },
@@ -569,7 +569,7 @@ window.PCQmsChapters.ch03={
               "stufe": "teil",
               "text": {
                 "de": "Die Tuben jetzt nachträglich mit einer Charge beschriften.",
-                "en": "Label the tubes with a batch number now, afterwards.",
+                "en": "Label the tubes with a batch number retrospectively.",
                 "ar": "أكتب الآن رقم تشغيلة على الأنابيب."
               },
               "erkl": {
@@ -626,7 +626,7 @@ window.PCQmsChapters.ch03={
               },
               "erkl": {
                 "de": "Morgen macht eine andere dasselbe.",
-                "en": "Tomorrow another does the same.",
+                "en": "Tomorrow someone else does the same.",
                 "ar": "وغداً ستفعل زميلة أخرى الشيء نفسه."
               }
             },
@@ -704,7 +704,7 @@ window.PCQmsChapters.ch03={
               },
               "erkl": {
                 "de": "Dafür gibt es die Herstellungsanweisung. Eine SOP pro Salbe macht das Handbuch unlesbar.",
-                "en": "That is what the manufacturing instruction is for. One SOP per ointment makes the handbook unreadable.",
+                "en": "That is what the manufacturing instructions are for. One SOP per ointment makes the handbook unreadable.",
                 "ar": "لهذا الغرض توجد تعليمات التحضير. وإذا كتبنا تعليمات عمل لكل مرهم، فلن يستطيع أحد قراءة دليل الجودة."
               }
             },
@@ -737,7 +737,7 @@ window.PCQmsChapters.ch03={
               "stufe": "richtig",
               "text": {
                 "de": "Der Apotheker (Plausibilitätsprüfung, Anweisung) und wer herstellt – keine Unterweisung des Teams.",
-                "en": "The pharmacist (plausibility check, instruction) and whoever compounds – no team instruction.",
+                "en": "The pharmacist (plausibility check, manufacturing instructions) and whoever compounds – no team training.",
                 "ar": "الصيدلي (فحص المعقولية وكتابة تعليمات التحضير) ومن يحضّر، دون تدريب للفريق."
               },
               "erkl": {
@@ -797,7 +797,7 @@ window.PCQmsChapters.ch03={
       },
       "titel": {
         "de": "Juni: die gebrochene Salbe",
-        "en": "June: the broken ointment",
+        "en": "June: the ointment that separated",
         "ar": "يونيو: المرهم المنفصل"
       },
       "text": {

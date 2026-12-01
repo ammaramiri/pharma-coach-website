@@ -174,7 +174,7 @@ TOPICS.retax_nachweis = {
   items:[{t:"Ohne Rabattverträge zum Wirkstoff gehen die Mehrkosten zulasten der Kasse.",
     ok:false, p:25, why:"Ohne Rabattvertrag ist die Voraussetzung nicht erfüllt. Die Mehrkosten zahlt der Patient."}], /* TECHNIK why */
   okH:"Gegen die Intuition richtig", badH:"Die naheliegende Falle", /* TECHNIK */
-  expl:"Das genaue Gegenteil dessen, was intuitiv erscheint. § 11 Abs. 3 Rahmenvertrag knüpft die Übernahme der Mehrkosten durch die Kasse daran, dass die Abgabe im Rahmen von Abs. 2 erfolgt, also die Abgabe eines Rabattarzneimittels. Gibt es überhaupt keine Rabattverträge, ist die Voraussetzung nicht erfüllt, und die Mehrkosten gehen nie zulasten der Kasse. Ein dokumentierter Fall: Phenytoin AWD 200 St. war nicht lieferbar, abgegeben wurde die 100er-Packung desselben Herstellers. Der Wirkstoff steht auf der Substitutionsausschlussliste, ein Austausch war ausgeschlossen, Rabattverträge bestanden nicht. Berechnet wurde der volle Preis von 18,91 € bei einem Festbetrag von 15,57 €. Retax: 3,34 €. Richtig ist: Die Mehrkosten werden privat beim Patienten erhoben, mit dem Hinweis, die Quittung bei seiner Kasse zur Erstattung einzureichen. Gestützt wird das durch ein Rundschreiben des Bundesamtes für Soziale Sicherung vom 19.01.2022, wonach lieferengpassbedingte Mehrkosten von der GKV zu tragen wären. In den Rahmenvertrag aufgenommen wurde das bis heute nicht. Und Mehrkosten zahlen auch Zuzahlungsbefreite, einschließlich derer, die die Belastungsgrenze nach § 62 SGB V erreicht haben, sowie Kinder und Jugendliche bis zur Vollendung des achtzehnten Lebensjahres. Das ist das schwierigste Gespräch am HV überhaupt."}},
+  expl:"Das genaue Gegenteil dessen, was intuitiv erscheint. § 11 Abs. 3 Rahmenvertrag knüpft die Übernahme der Mehrkosten durch die Kasse daran, dass die Abgabe im Rahmen von Abs. 2 erfolgt, also die Abgabe eines Rabattarzneimittels. Gibt es überhaupt keine Rabattverträge, ist die Voraussetzung nicht erfüllt, und die Mehrkosten gehen nie zulasten der Kasse. Ein dokumentierter Fall: Phenytoin AWD 200 St. war nicht lieferbar, abgegeben wurde die 100er-Packung desselben Herstellers. Der Wirkstoff steht auf der Substitutionsausschlussliste, ein Austausch war ausgeschlossen, Rabattverträge bestanden nicht. Berechnet wurde der volle Preis von 18,91 € bei einem Festbetrag von 15,57 €. Retax: 3,34 €. Richtig ist: Die Mehrkosten werden privat beim Patienten erhoben, mit dem Hinweis, die Quittung bei seiner Kasse zur Erstattung einzureichen. Dagegen steht zwar ein Rundschreiben des Bundesamtes für Soziale Sicherung vom 19.01.2022, wonach lieferengpassbedingte Mehrkosten von der GKV zu tragen wären. In den Rahmenvertrag aufgenommen wurde das aber bis heute nicht, und maßgeblich für die Abrechnung ist der Rahmenvertrag. Und Mehrkosten zahlen auch Zuzahlungsbefreite, einschließlich derer, die die Belastungsgrenze nach § 62 SGB V erreicht haben, sowie Kinder und Jugendliche bis zur Vollendung des achtzehnten Lebensjahres. Das ist das schwierigste Gespräch am HV überhaupt."}},
 
  {mech:"hunt",data:{kicker:"Suche · vier Protokolle",
   title:"Einspruch zur Celecoxib-Position, Abgabe am 23.01.2025. Tippe das richtige Protokoll an.",
@@ -243,7 +243,7 @@ TOPICS.retax_nachweis = {
    {l:"Salbutamol · ohne Protokoll",      v:"8,12 €",  cls:"minus"},
    {l:"Zurück",                           v:"20,73 €", cls:"big plus"}],
   okH:"Genau gerechnet", badH:"Die Rechnung geht anders", /* TECHNIK */
-  expl:"5,24 + 15,49 = 20,73 €. Die Salbutamol-Position bleibt stehen, und sie blieb im realen Fall auch stehen. Drei Anmerkungen. Erstens der Summeneffekt: Die drei Positionen zusammen liegen bei knapp neunundzwanzig Euro, deutlich über der Lohnschwelle, während jede einzelne nahe daran liegt. Einsprüche gegen Mehrkosten-Positionen werden in einem Schreiben gebündelt, dadurch sinkt der Zeitaufwand je Position. Zweitens ist der Abstand zwischen 20,73 und 28,85 kein Zufall, sondern die Differenz einer nicht protokollierten Abfrage. Acht Euro sind in einem Moment verloren gegangen, in dem die richtige Handlung keine zehn Sekunden gedauert hätte. Drittens kann der Apothekerverband zwischen Ihnen und der Kasse stehen. Im realen Fall forderte der Verband Nachweise zu acht PZN per Fax unter Angabe der Vorgangsnummer und ergänzte: <b>Danach werden wir den Einspruch umgehend auf den Weg bringen</b>. Er kann den Einspruch aber auch gar nicht erst einlegen; dann endet die Sache bei Ihnen, ohne dass Sie es aus mehr erfahren als dem nächsten Schreiben. Das Schreiben des Verbandes ist damit eine interne Frist, die kürzer ist als die der Kasse."}}
+  expl:"5,24 + 15,49 = 20,73 €. Die Salbutamol-Position bleibt stehen, und sie blieb im realen Fall auch stehen. Drei Anmerkungen. Erstens der Summeneffekt: Die drei Positionen zusammen liegen bei knapp neunundzwanzig Euro, deutlich über der Schwelle, ab der sich ein Einspruch lohnt, während einzelne Positionen nur knapp darüber liegen. Einsprüche gegen Mehrkosten-Positionen werden in einem Schreiben gebündelt, dadurch sinkt der Zeitaufwand je Position. Zweitens ist der Abstand zwischen 20,73 und 28,85 kein Zufall, sondern die Differenz einer nicht protokollierten Abfrage. Acht Euro gingen in einem Moment verloren, in dem die richtige Handlung keine zehn Sekunden gedauert hätte. Drittens kann der Apothekerverband zwischen dir und der Kasse stehen. Im realen Fall forderte der Verband Nachweise zu acht PZN per Fax unter Angabe der Vorgangsnummer und ergänzte: <b>Danach werden wir den Einspruch umgehend auf den Weg bringen</b>. Er kann den Einspruch aber auch gar nicht erst einlegen; dann endet die Sache bei dir, und du erfährst es erst aus dem nächsten Schreiben. Das Schreiben des Verbandes ist damit eine interne Frist, die kürzer ist als die der Kasse."}}
 ],
   steps_en:[
  {mech:"comic",data:{kicker:"Scene 1 · The office",
@@ -251,35 +251,35 @@ TOPICS.retax_nachweis = {
   cta:"Check the notice →", /* TECHNIK */
   visual:{seq:R2_SEQ1},
   bubbles:[
-   {who:"Office",txt:"The office. On the screen an open notice from Nordwaldt Kasse, containing a position of five euros twenty-four on Celecoxib."},
-   {who:"Office",txt:"Below the reason, one printed line: <b>ggf. Nichtverfügbarkeitsnachweise nachreichen</b>."},
-   {who:"Office",txt:"Beside the screen a list from the pharmacists' association carrying eight PZN, headed <b>Zu folgenden Absetzungen haben wir noch Fragen</b>."}]}},
+   {who:"Office",txt:"In the office. On the screen is an open notice from Nordwaldt Kasse, with a position of 5.24 € for Celecoxib."},
+   {who:"Office",txt:"Below the stated reason is one printed line: <b>ggf. Nichtverfügbarkeitsnachweise nachreichen</b>."},
+   {who:"Office",txt:"Next to the screen lies a list from the pharmacists' association with eight PZNs, headed <b>Zu folgenden Absetzungen haben wir noch Fragen</b>."}]}},
 
  {mech:"mcq",data:{kicker:"Decision · What the insurer wants",
-  title:"The insurer deducts the extra cost. What is it actually asking for?",
+  title:"The insurer has deducted the extra cost. What is it actually asking for?",
   visual:r2Bescheid(),
   options:[
    {t:"A legal argument",p:0,tr:0,h:"The law is not in dispute", /* TECHNIK h/x */
     x:"Both sides know the legal position. What is disputed is a fact."},
-   {t:"Proof of unavailability",p:25,tr:0,ok:true,h:"The gate is evidence",
+   {t:"Proof of unavailability",p:25,tr:0,ok:true,h:"Evidence is the key",
     x:"The insurer says so itself: ggf. Nichtverfügbarkeitsnachweise nachreichen."},
    {t:"A price correction in the record",p:0,tr:0,h:"The price is not in dispute",
     x:"The deduction is for missing evidence, not for a calculation error."},
-   {t:"A retrospective authorisation",p:0,tr:0,h:"No authorisation foreseen",
+   {t:"A retrospective authorisation",p:0,tr:0,h:"No authorisation provided for",
     x:"The insurer does not authorise after the fact. It asks for proof."}],
   okH:"The proof",badH:"Not what the insurer asks for", /* TECHNIK */
-  expl:"The reason reads literally: extra costs are billable to statutory insurance only where a rebate partner was unavailable and no alternative below the reference price existed. And the insurer expressly adds <b>ggf. Nichtverfügbarkeitsnachweise nachreichen</b>. The gate is evidence, not a provision. The legal position is known to both sides and undisputed. What is disputed is a fact: was the rebated product available or not? And that is settled by a sheet of paper, not by advocacy. In practice: a legally elegant appeal with no attachment is refused. A one-sentence appeal with the right protocol is granted."}},
+  expl:"In substance, the stated reason is: extra costs can only be billed to statutory health insurance if no rebate partner was available and no alternative below the reference price existed. And the insurer expressly adds <b>ggf. Nichtverfügbarkeitsnachweise nachreichen</b>. The key is evidence, not a legal provision. Both sides know the legal position, and it is undisputed. What is disputed is a fact: was the rebate-contract product available or not? That is settled by a sheet of paper, not by eloquence. In practice, a legally elegant appeal without an attachment is rejected. A one-sentence appeal with the right log is accepted."}},
 
  {mech:"truefalse",data:{kicker:"Statement · Extra cost without a rebate contract", title:"True or false?",
   visual:r2Schachteln(),
   trueLabel:"true", falseLabel:"false", maxWrong:0,
   items:[{t:"With no rebate contracts for the substance, the extra cost falls to the insurer.",
     ok:false, p:25, why:"Without a rebate contract the condition is not met. The patient pays the extra cost."}], /* TECHNIK why */
-  okH:"Right against intuition", badH:"The obvious trap", /* TECHNIK */
-  expl:"The exact opposite of what feels intuitive. § 11 (3) of the framework contract ties the insurer's assumption of extra costs to dispensing within Abs. 2, that is, dispensing a rebated product. Where no rebate contracts exist at all the condition is unmet, and the extra cost never falls to the insurer. A documented case: Phenytoin AWD 200 was unavailable, so the 100 pack from the same manufacturer was dispensed. The substance is on the substitution exclusion list, so no swap was permitted, and no rebate contracts existed. The full price of 18.91 € was billed against a reference price of 15.57 €. Claw-back: 3.34 €. The correct route: collect the extra cost privately from the patient, advising them to submit the receipt to their insurer for reimbursement. This is supported by a circular of the Federal Social Insurance Office of 19.01.2022, holding that shortage-driven extra costs should be borne by statutory insurance. To date it has not been written into the framework contract. And extra costs are paid even by those exempt from co-payment, including people who have reached the burden limit under § 62 SGB V, and children and adolescents up to the age of eighteen. That is the hardest conversation at the counter there is."}},
+  okH:"Correct, against intuition", badH:"The obvious trap", /* TECHNIK */
+  expl:"The exact opposite of what feels intuitive. § 11 (3) of the framework contract makes the insurer's coverage of extra costs conditional on dispensing under para. 2, that is, dispensing a rebate-contract product. Where no rebate contracts exist at all, that condition is not met, and the extra cost never falls to the insurer. A documented case: Phenytoin AWD in the pack of 200 was unavailable, so the pack of 100 from the same manufacturer was dispensed. The substance is on the substitution exclusion list, so no swap was permitted, and no rebate contracts existed. The full price of 18.91 € was billed against a reference price of 15.57 €. Claw-back: 3.34 €. The correct route: charge the extra cost privately to the patient and advise them to submit the receipt to their insurer for reimbursement. A circular from the Federal Office for Social Security dated 19.01.2022 does state that extra costs caused by supply shortages should be borne by statutory health insurance. To date, however, this has not been written into the framework contract, and the framework contract is what governs billing. Extra costs are also payable by patients exempt from co-payments, including those who have reached their co-payment cap under § 62 SGB V, and by children and adolescents under eighteen. It is the hardest conversation at the counter."}},
 
- {mech:"hunt",data:{kicker:"Search · four protocols",
-  title:"Appeal on the Celecoxib position, dispensed 23.01.2025. Tap the correct protocol.",
+ {mech:"hunt",data:{kicker:"Search · four logs",
+  title:"Appeal against the Celecoxib position, dispensed on 23.01.2025. Tap the correct log.",
   visual:r2Protokolle(),
   penalty:true, p:25,
   doc:R2_PROTOKOLLE,
@@ -289,22 +289,22 @@ TOPICS.retax_nachweis = {
    p3:"The PZN matches. The date is six weeks off.",
    p4:"Belongs to another notice."},
   okH:"PZN and date match", badH:"Only one filter checked", /* TECHNIK */
-  expl:"Two filters, not one: the PZN and the date. Protocol 3 matches the PZN exactly and misses the date by six weeks. That is the real trap here, because the eye grabs the name and skims past the date. Unavailability is a momentary state. A protocol from March says nothing about January. Protocol 1 is entirely correct but belongs to a different position; protocol 4 to the Rizatriptan position in another notice. The most important lesson comes earlier: a protocol has to exist at all. If nothing is queried and documented on the day of dispensing, there is nothing to search for a year later."}},
+  expl:"Two filters, not one: the PZN and the date. Log 3 matches the PZN exactly and misses the date by six weeks. That is the real trap here, because the eye catches the name and skims over the date. Unavailability is a momentary state. A log from March says nothing about January. Log 1 is entirely correct but belongs to a different position; log 4 to the Rizatriptan position in another notice. The most important lesson comes earlier: a log has to exist at all. If nothing is queried and documented on the day of dispensing, there is nothing to search for a year later."}},
 
  {mech:"mcq",data:{kicker:"Decision · Evidential force",
-  title:"What gives the protocol its evidential force?",
+  title:"What does the log's evidential force rest on?",
   visual:r2Streifen(),
   options:[
    {t:"On letterhead and signature",p:0,tr:0,h:"No signature needed", /* TECHNIK h/x */
-    x:"The protocol carries no signature. Its force lies elsewhere."},
+    x:"The log carries no signature. Its force lies elsewhere."},
    {t:"On its unalterability",p:25,tr:0,ok:true,h:"Unalterable",
-    x:"The protocol says so itself: alterations to it are excluded."},
+    x:"The log says so itself: it cannot be altered."},
    {t:"On the link to the patient",p:0,tr:0,h:"The patient plays no part",
-    x:"The protocol does not name the patient. What is disputed is availability in the market."},
+    x:"The log does not name the patient. What is disputed is availability in the market."},
    {t:"On certification by the chamber",p:0,tr:0,h:"No certification",
-    x:"No chamber certifies it. The software generates it technically."}],
+    x:"No chamber certifies it. The software generates it automatically."}],
   okH:"Unalterable", badH:"Not the source of its force", /* TECHNIK */
-  expl:"The text on the protocol itself: it is generated technically by the ADG software from the query times logged in the pharmacy system, and alterations to it are excluded. The evidential force rests on unalterability, not on a signature and not on certification. That is why it can be retrieved retrospectively: in a documented case the query was made on 07.02.2024 at 09:38:07 and the protocol printed on 29.01.2025, almost a year later, for a subsequent appeal. The data sit in the software, not on the paper; the printout is only an extract. It contains: pharmacy and proprietor, PZN, article name, pack size, manufacturer, wholesaler with IK number, query time to the second, and print time. The answer about the patient misleads: the protocol does not name the patient and does not need to. What is disputed is availability in the market, not the identity of the recipient."}},
+  expl:"The text on the log itself states that it is generated automatically by the ADG software from the query times recorded in the pharmacy system, and that it cannot be altered. The evidential force rests on unalterability, not on a signature and not on certification. That is why it can be retrieved retrospectively: in a documented case the query was made on 07.02.2024 at 09:38:07 and the log was printed on 29.01.2025, almost a year later, for a subsequent appeal. The data are stored in the software, not on paper; the printout is only an extract. It contains: pharmacy and proprietor, PZN, article name, pack size, manufacturer, wholesaler with IK number, query time to the second, and print time. The answer about the patient is misleading: the log does not name the patient and does not need to. What is disputed is availability in the market, not the identity of the recipient."}},
 
  {mech:"rezept",data:{kicker:"Pharmacy system · Dispensing record",
   title:"The dispensing is in progress. In the record, tap the field whose absence leaves the extra cost with the pharmacy.",
@@ -317,35 +317,35 @@ TOPICS.retax_nachweis = {
    pzn: "The PZN is correct.",
    sond:"The special PZN is set. It explains why, not who pays.",
    char:"The batch belongs to documentation, not to billing the difference.",
-   zuz: "The co-payment is correct and a different quantity.",
+   zuz: "The co-payment is correct and a separate matter.",
    fakt:"The factor is set."},
-  expl:"The special PZN is set and the reason for the deviation is stated. But the extra-cost assumption field is empty, so the statement that the difference is claimed from the insurer is missing. The two fields work together: the unavailability entry explains why, and the extra-cost entry explains who pays. If only the second is missing, the pharmacy bears the difference without noticing, and in the notice months later it looks like a dispensing error. The documentation is coded, not free-form: a free-text note such as \"rebated product unavailable\" is not machine-read and has no effect. The protocol itself is not submitted with the billing; it is pulled only at the appeal months later. But it can only be pulled if the query was made at the time. The sequence is: query at the moment of dispensing, documentation in the record, protocol extract when the notice arrives."}},
+  expl:"The special PZN is set and the reason for the deviation is stated. But the extra-cost coverage field is empty, so there is no statement that the difference is being claimed from the insurer. The two fields work together: the unavailability entry explains why, and the extra-cost entry explains who pays. If only the second is missing, the pharmacy bears the difference without noticing, and in the notice months later it looks like a dispensing error. The documentation is coded, not free text: a note such as \"rebate product not available\" is not read by the machine and has no effect. The log itself is not submitted with the billing; it is retrieved only for the appeal months later. But it can only be retrieved if the query was made at the time. The sequence is: query at the moment of dispensing, documentation in the record, log extract when the notice arrives."}},
 
  {mech:"sort",data:{kicker:"Sorting · five causes",
-  title:"An appeal on an extra-cost position was refused. Sort the possible causes.",
+  title:"An appeal against an extra-cost position was rejected. Sort the possible causes.",
   visual:r2Karten(),
   hint:"Five cards, two trays.", pts:25, /* TECHNIK hint */
   flagLabel:"Plausible cause", safeLabel:"Ruled out",
   cards:[
-   {t:"Protocol covers only one rebate partner",flag:true},
+   {t:"Log covers only one rebate partner",flag:true},
    {t:"Query date misses the day of dispensing",flag:true},
    {t:"Query at one of two wholesalers only",flag:true},
    {t:"The amount was too small to review",flag:false},
    {t:"The insurer never reviews extra costs",flag:false}],
-  okH:"The gaps spotted", badH:"Causes mixed up", /* TECHNIK */
-  expl:"The commonest ground for refusal is not the absence of evidence but its gap. All three plausible causes are gaps: a protocol covering one rebate partner while the insurer has three; a date that does not match the day of dispensing; a query at one wholesaler while the pharmacy works with two. The card about the amount being too small is ruled out despite its appeal: the review runs automatically and the amount does not affect it. The card claiming the insurer never reviews extra costs likewise: the insurer does review, it simply demands evidence. Note the sharpening of the reason: <b>951</b> speaks of inability to supply rather than unavailability and drops the invitation to submit evidence later. The insurer is no longer inviting completion; it has decided. From this follows the practical rule: on unavailability, query all rebate partners of that insurer, not only the first, and all wholesalers where there are several."}},
+  okH:"Gaps spotted", badH:"Causes mixed up", /* TECHNIK */
+  expl:"The most common reason for rejection is not missing evidence but evidence with gaps. All three plausible causes are gaps: a log covering one rebate partner while the insurer has three; a date that does not match the day of dispensing; a query at one wholesaler while the pharmacy works with two. The card about the amount being too small is ruled out, however tempting it looks: the review runs automatically and the amount does not affect it. The card claiming the insurer never reviews extra costs likewise: the insurer does review, it simply demands evidence. Note how the wording has hardened: <b>951</b> speaks of inability to supply rather than unavailability and drops the invitation to submit evidence later. The insurer is no longer inviting you to submit evidence later; it has made its decision. The practical rule follows: in case of unavailability, query all of that insurer's rebate partners, not just the first, and all wholesalers if you use several."}},
 
- {mech:"euro",data:{kicker:"Balance · What comes back",
-  title:"Three positions: 5.24 € · 15.49 € · 8.12 €. Protocols for the first two only. Outcome?",
+ {mech:"euro",data:{kicker:"Bottom line · What comes back",
+  title:"Three positions: 5.24 € · 15.49 € · 8.12 €. Logs for the first two only. Outcome?",
   visual:r2Muenzen(),
   options:[{t:"28.85 € recovered",p:0},{t:"20.73 € recovered",p:50,ok:true},{t:"8.12 € recovered",p:0},{t:"Nothing recovered",p:0}],
   ledger:[
-   {l:"Celecoxib · protocol on file",  v:"5.24 €",  cls:"plus"},
-   {l:"Position 2 · protocol on file", v:"15.49 €", cls:"plus"},
-   {l:"Salbutamol · no protocol",      v:"8.12 €",  cls:"minus"},
+   {l:"Celecoxib · log on file",  v:"5.24 €",  cls:"plus"},
+   {l:"Position 2 · log on file", v:"15.49 €", cls:"plus"},
+   {l:"Salbutamol · no log",      v:"8.12 €",  cls:"minus"},
    {l:"Recovered",                     v:"20.73 €", cls:"big plus"}],
-  okH:"Exactly calculated", badH:"The sum works out differently", /* TECHNIK */
-  expl:"5.24 + 15.49 = 20.73 €. The Salbutamol position stands, and it stood in the real case too. Three notes. First, the aggregation effect: the three positions together come to nearly twenty-nine euros, well above the worthwhile threshold, while each alone sits close to it. Appeals on extra-cost positions are bundled into one letter, which lowers the time cost per position. Second, the gap between 20.73 and 28.85 is not luck but the difference made by an unlogged query. Eight euros were lost in a moment where the right action would have taken under ten seconds. Third, the pharmacists' association may stand between you and the insurer. In the real case it requested evidence on eight PZN by fax quoting the case number and added that it would then put the appeal on its way immediately. But it can also decline to lodge the appeal at all, in which case the matter ends with you, and you learn of it only from the next letter. The association's letter is therefore an internal deadline shorter than the insurer's."}}
+  okH:"Calculated exactly", badH:"The calculation works out differently", /* TECHNIK */
+  expl:"5.24 + 15.49 = 20.73 €. The Salbutamol position is not recovered, and it was not recovered in the real case either. Three notes. First, the bundling effect: together the three positions come to nearly twenty-nine euros, well above the threshold at which an appeal pays off, while some positions on their own are only just above it. Appeals against extra-cost positions are bundled into one letter, which reduces the time spent per position. Second, the gap between 20.73 and 28.85 is not chance but the cost of one query that was never logged. Eight euros were lost at a moment when the right action would have taken less than ten seconds. Third, the pharmacists' association may stand between you and the insurer. In the real case it requested evidence for eight PZNs by fax, quoting the case number, and added that it would then lodge the appeal without delay. But it can also decide not to lodge the appeal at all; then the matter ends with you, and you only find out from the next letter. The association's letter therefore sets an internal deadline that is shorter than the insurer's."}}
 ],
   steps_ar:[
  /* Arabisch neu geschrieben am 22.11.2026 (Ammar: die erste Fassung las

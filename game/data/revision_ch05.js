@@ -27,12 +27,12 @@ window.PCRevisionChapters.ch05=[
       },
       "teil": {
         "de": "Im Ergebnisfeld nur „entspricht“ und ein Haken – kein Messwert.",
-        "en": "Result field says only 'complies' with a tick – no measured value.",
+        "en": "Result field says only “complies” with a tick – no measured value.",
         "ar": "خانة النتيجة فيها «مطابق» وعلامة صحّ فقط، بلا رقم."
       },
       "nicht": {
         "de": "Zwei Gefäße ohne Prüfprotokoll und ohne Kennzeichnung „ungeprüft“.",
-        "en": "Two containers with no test record and no 'untested' marking.",
+        "en": "Two containers with no test record and no “untested” marking.",
         "ar": "وعاءان بلا محضر فحص، ولا علامة «غير مفحوص» عليهما."
       }
     },
@@ -52,7 +52,7 @@ window.PCRevisionChapters.ch05=[
     },
     "inspektor": {
       "de": "„Entspricht“ ist kein Messwert. Welche Temperatur haben Sie gemessen?",
-      "en": "'Complies' is not a measurement. What temperature did you measure?",
+      "en": "“Complies” is not a measurement. What temperature did you measure?",
       "ar": "«مطابق» ليست قيمة مقيسة. كم درجة قستُم؟"
     }
   },
@@ -72,7 +72,7 @@ window.PCRevisionChapters.ch05=[
     },
     "frage": {
       "de": "Steht ein eingegangener Stoff bis zur Prüfung getrennt an einem als „ungeprüft“ gekennzeichneten Platz (Quarantäne) – nicht zwischen geprüften Stoffen?",
-      "en": "Is a newly received substance kept apart in a place marked 'untested' (quarantine) until tested – not among tested ones?",
+      "en": "Is a newly received substance kept apart in a place marked “untested” (quarantine) until tested – not among tested ones?",
       "ar": "هل المادة الواصلة قبل فحصها معزولة في مكان معلَّم «غير مفحوص»، لا بين المواد المفحوصة؟"
     },
     "stateText": {
@@ -544,7 +544,7 @@ window.PCRevisionChapters.ch05=[
       "text": {
         "de": "Verzeichnis und Datenblätter vervollständigen und den Ordner im Labor ablegen.",
         "en": "Complete the register and data sheets and keep the folder in the lab.",
-        "ar": "أستكمل القائمة والصحائف، وأحفظ الملف في المختبر (Labor)."
+        "ar": "أستكمل القائمة والصحائف، وأحفظ الملف في المختبر."
       },
       "wer": "pta",
       "frist": "2w"
@@ -668,7 +668,7 @@ window.PCRevisionChapters.ch05=[
     },
     "inspektor": {
       "de": "Wenn diese Flasche von oben rutscht – wohin läuft ihr Inhalt?",
-      "en": "If this bottle slips from up there – where does its contents go?",
+      "en": "If this bottle slips from up there – where do its contents go?",
       "ar": "إن انزلقت هذه الزجاجة من فوق، فإلى أين يسقط ما فيها؟"
     }
   },

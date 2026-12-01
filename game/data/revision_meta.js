@@ -60,7 +60,7 @@ window.PCRevisionMeta={
     "personal": {
       "de": "Personalordner",
       "en": "Staff folder",
-      "ar": "ملف الموظفين (Personal Ordner)"
+      "ar": "ملف الموظفين (Personalordner)"
     },
     "wepa": {
       "de": "WEPA-Ordner",
@@ -75,7 +75,7 @@ window.PCRevisionMeta={
     "betrieb": {
       "de": "Betriebsordner",
       "en": "Operations folder",
-      "ar": "ملف التشغيل (Betriebs Ordner)"
+      "ar": "ملف التشغيل (Betriebsordner)"
     },
     "aushang": {
       "de": "Aushang",

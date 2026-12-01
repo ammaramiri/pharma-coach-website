@@ -32,7 +32,7 @@ window.PCRevisionChapters.ch02=[
       },
       "nicht": {
         "de": "Nichts Schriftliches. Im Team heißt es: „Dann macht es, wer gerade da ist.“",
-        "en": "Nothing in writing. The team's rule: \"Whoever is around takes over.\"",
+        "en": "Nothing in writing. The team's rule: “Whoever is around takes over.”",
         "ar": "لا شيء مكتوب. والعرف في الفريق: «من يكون موجوداً يتولّى»."
       }
     },
@@ -235,7 +235,7 @@ window.PCRevisionChapters.ch02=[
     "beleg": "personal",
     "titel": {
       "de": "Berufserlaubnis ausländischer Apotheker",
-      "en": "Temporary licence of foreign pharmacists",
+      "en": "Temporary licence to practise for foreign pharmacists",
       "ar": "صلاحية المزاولة للصيادلة الأجانب"
     },
     "frage": {
@@ -296,7 +296,7 @@ window.PCRevisionChapters.ch02=[
     },
     "frage": {
       "de": "Arbeitet ein PTA ohne Aufsicht eines Apothekers: Ist die Befreiung schriftlich erteilt und sind die Voraussetzungen erfüllt – drei Jahre Vollzeit mit Prüfungsnote mindestens „gut“ oder fünf Jahre, plus gültiges Fortbildungszertifikat?",
-      "en": "If a PTA works without a pharmacist's supervision: is the exemption in writing and are the conditions met – three years full-time with an exam grade of at least 'good' or five years, plus a valid CPD certificate?",
+      "en": "If a PTA works without a pharmacist's supervision: is the exemption in writing and are the conditions met – three years full-time with an exam grade of at least “good” or five years, plus a valid CPD certificate?",
       "ar": "إن كان PTA يعمل دون إشراف صيدلي، هل الإعفاء مكتوب؟ وهل الشروط مستوفاة: ثلاث سنوات دوام كامل مع امتحان بتقدير «جيد» على الأقل، أو خمس سنوات، مع شهادة تعليم مستمر سارية؟"
     },
     "stateText": {
@@ -439,7 +439,7 @@ window.PCRevisionChapters.ch02=[
     },
     "fehlgriff": {
       "de": "Die Messenger-Gruppe gilt als „einsehbar“.",
-      "en": "Treating the messenger group as 'visible to all'.",
+      "en": "Treating the messenger group as “visible to all”.",
       "ar": "أن أعدّ مجموعة المحادثة كافيةً ليطّلع الجميع."
     },
     "inspektor": {
@@ -495,7 +495,7 @@ window.PCRevisionChapters.ch02=[
     },
     "fehlgriff": {
       "de": "„Wir sind alle Apotheker, Erste Hilfe können wir.“",
-      "en": "\"We're all pharmacists – we know first aid.\"",
+      "en": "“We're all pharmacists – we know first aid.”",
       "ar": "«كلنا صيادلة، نعرف الإسعاف»."
     },
     "inspektor": {

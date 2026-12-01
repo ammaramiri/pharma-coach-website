@@ -5,7 +5,7 @@ window.PC_TEAM = window.PC_TEAM || {};
 window.PC_TEAM["team_01"] = {
   id: "team_01",
   card: "assets/Team/PCG_CARD_TEAM01_v002.webp",
-  title: { de: "Streit am HV-Tisch", en: "The argument at the counter", ar: "شجار عند الكاونتر" },
+  title: { de: "Streit am HV-Tisch", en: "The Argument at the Counter", ar: "شجار عند الكاونتر" },
   maxPoints: 110,
 
   intro: {
@@ -61,7 +61,7 @@ window.PC_TEAM["team_01"] = {
       img: "assets/Team/PCG_SCN_TEAM01_C_KUNDE_v001.webp",
       text: {
         de: "Der Herr steht vor mir, besorgt, die Packung an die Brust gedrückt. Hinter mir steht Emre mit rotem Gesicht. Ich muss die Beratung korrigieren, ohne meinen Kollegen vor einem Kunden bloßzustellen.",
-        en: "The man stands in front of me, worried, pressing the pack to his chest. Behind me Emre stands, red in the face. I have to correct the advice without showing up my colleague in front of a customer.",
+        en: "The man stands in front of me, worried, pressing the pack to his chest. Emre is standing behind me, red in the face. I have to correct the advice without showing up my colleague in front of a customer.",
         ar: "الرجل أمامي قلق، يضم العلبة إلى صدره. وخلفي يقف Emre ووجهه أحمر. عليّ أن أصحح النصيحة دون أن أُحرج زميلي أمام الزبون."
       },
       options: [
@@ -118,7 +118,7 @@ window.PC_TEAM["team_01"] = {
                   en: "Nothing, I send him to the doctor.",
                   ar: "لا أعطيه شيئاً، وأرسله إلى الطبيب." },
           result: { de: "Sicher, aber er geht mit seinen Schmerzen ohne Lösung, obwohl die Apotheke ihm hier helfen kann.",
-                    en: "Safe, but he leaves with his pain unsolved, although the pharmacy can help him here.",
+                    en: "Safe, but he leaves with his pain untreated, even though the pharmacy could help him here.",
                     ar: "هذا آمن، لكنه يخرج وألمه معه دون حل، مع أن الصيدلية تستطيع مساعدته في هذه الحالة." } }
       ],
       outro: {
@@ -249,7 +249,7 @@ window.PC_TEAM["team_01"] = {
           text: { de: "Wer ein NSAR-Schmerzmittel verlangt, wird nach seiner Dauermedikation gefragt, besonders nach Blutdruckmitteln und Diuretika.", en: "Anyone asking for an NSAID painkiller is asked about their regular medication, especially blood pressure drugs and diuretics.", ar: "كل من يطلب مسكناً من مضادات الالتهاب (NSAR) نسأله عن أدويته التي يأخذها باستمرار، وخاصة أدوية الضغط ومدرات البول." } },
         { id: 3, good: false, points: 0,
           text: { de: "Der Dienstälteste in der Schicht hat das letzte Wort.", en: "The most senior person on shift has the final word.", ar: "الموظف الأقدم في الدوام له الكلمة الأخيرة." },
-          why:  { de: "Dienstalter schützt keinen Patienten.", en: "Seniority doesn't protect any patient.", ar: "الأقدمية لا تحمي أي مريض." } },
+          why:  { de: "Dienstalter schützt keinen Patienten.", en: "Seniority protects no patient.", ar: "الأقدمية لا تحمي أي مريض." } },
         { id: 4, good: false, points: 0,
           text: { de: "Gespräche zwischen Kollegen vor dem Kunden sind verboten.", en: "Talking between colleagues in front of the customer is forbidden.", ar: "ممنوع أن يتكلم الزملاء مع بعضهم أمام الزبون." },
           why:  { de: "Diese Regel hätte Michael zum Schweigen gebracht, und der Herr wäre mit dem Ibuprofen gegangen.", en: "This rule would have silenced Michael, and the man would have left with the ibuprofen.", ar: "هذه القاعدة كانت ستُسكت Michael، فيخرج الرجل ومعه الـIbuprofen." } },
