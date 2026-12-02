@@ -66,24 +66,22 @@ window.REZ_FAELLE["01"] = {
     frage:{ de:"Wie gehe ich mit dieser Rezeptur um?", en:"How do I handle this prescription?", ar:"كيف أتصرف مع هذه الوصفة؟" },
     optionen: [
       { id:"a", pfad:"falsch",
-        text:{ de:"Ich stelle die Rezeptur genau so her, wie sie verordnet ist.", en:"I make it exactly as prescribed.", ar:"أحضّرها تماماً كما كتبها الطبيب." } },
+        text:{ de:"Ich stelle die Creme genau nach Verordnung her.", en:"I make the cream exactly as prescribed.", ar:"أحضّر الكريم تماماً كما كتبه الطبيب." } },
       { id:"b",
-        text:{ de:"Ich lehne die Herstellung ab.", en:"I refuse to make it.", ar:"أرفض تحضيرها." },
+        text:{ de:"Ich lehne die Herstellung dieser Creme ab.", en:"I refuse to make this cream at all.", ar:"أعتذر عن تحضير هذا الكريم من الأساس." },
         erkl:{ de:"Die Rezeptur ist mit einer einfachen Maßnahme stabil herstellbar. Ablehnen ist hier unverhältnismäßig.",
                en:"A simple measure makes this preparation stable. Refusing would be disproportionate here.",
                ar:"يمكن تحضير هذه الوصفة بشكل ثابت بإجراء بسيط، فرفضها هنا مبالغة لا داعي لها." } },
       { id:"c",
-        text:{ de:"Ich rufe den Arzt an und schlage einen anderen Wirkstoff vor.", en:"I call the doctor and suggest a different active ingredient.", ar:"أتصل بالطبيب وأقترح عليه مادة فعالة أخرى." },
+        text:{ de:"Ich bitte den Arzt um einen anderen Wirkstoff dafür.", en:"I ask the doctor for a different active drug.", ar:"أطلب من الطبيب مادة فعالة أخرى بدلاً منها." },
         erkl:{ de:"Der Wirkstoff ist richtig. Das Problem liegt im pH-Wert, und den kann ich selbst korrigieren.",
                en:"The active ingredient is fine. The problem is the pH, and I can correct that myself.",
                ar:"المادة الفعالة صحيحة. المشكلة في درجة الحموضة (pH)، وأستطيع أن أصححها بنفسي." } },
       { id:"d", richtig:true,
-        text:{ de:"Ich säuere die Basiscreme mit Citronensäure-Lösung 0,5 % an und reibe Erythromycin mit mittelkettigen Triglyceriden an, wie im DAC/NRF-Rezepturhinweis beschrieben.",
-               en:"I acidify the base cream with 0.5% citric acid solution and levigate erythromycin with medium-chain triglycerides, as described in the DAC/NRF compounding note.",
-               ar:"أُضيف إلى الكريم الأساسي محلول حمض الستريك 0,5 % ليصبح أكثر حموضة، وأفرك الـErythromycin أولاً مع الزيت المتوسط السلسلة (Triglyceride)، كما يوصي دليل DAC/NRF." },
-        erkl:{ de:"Grundlage und Wirkstoff bleiben gleich, nur Hilfsstoffe kommen hinzu. Dafür ist keine Rücksprache mit dem Arzt nötig.",
-               en:"Base and active ingredient stay the same; only excipients are added. No call to the doctor is needed for that.",
-               ar:"القاعدة والمادة الفعالة لا تتغيران، وكل ما أضيفه مواد مساعدة فقط. ولهذا لا أحتاج أن أتصل بالطبيب." } }
+        text:{ de:"Ich säuere an und reibe Erythromycin mit MCT an.", en:"I acidify and levigate erythromycin in MCT.", ar:"أحمّض الكريم وأفرك Erythromycin مع MCT." },
+        erkl:{ de:"Ansäuern der Basiscreme mit Citronensäure-Lösung 0,5 % und Anreiben von Erythromycin mit mittelkettigen Triglyceriden, wie im DAC/NRF-Rezepturhinweis beschrieben. Grundlage und Wirkstoff bleiben gleich, nur Hilfsstoffe kommen hinzu. Dafür ist keine Rücksprache mit dem Arzt nötig.",
+               en:"Acidifying the base cream with 0.5% citric acid solution and levigating erythromycin with medium-chain triglycerides, as described in the DAC/NRF compounding note. Base and active ingredient stay the same; only excipients are added. No call to the doctor is needed for that.",
+               ar:"أضيف إلى الكريم الأساسي محلول حمض الستريك 0,5 % ليصبح أكثر حموضة، وأفرك الـErythromycin أولاً مع الزيت المتوسط السلسلة (Triglyceride)، كما يوصي دليل DAC/NRF. القاعدة والمادة الفعالة لا تتغيران، وكل ما أضيفه مواد مساعدة فقط. ولهذا لا أحتاج أن أتصل بالطبيب." } }
     ]
   },
 

@@ -70,23 +70,23 @@ window.REZ_FAELLE["02"] = {
     frage:{ de:"Wie gehe ich mit dieser Rezeptur um?", en:"How do I handle this prescription?", ar:"كيف أتصرف مع هذه الوصفة؟" },
     optionen: [
       { id:"a", richtig:true,
-        text:{ de:"Ich stelle die Rezeptur so her, wie sie verordnet ist.", en:"I make it exactly as prescribed.", ar:"أحضّرها كما كتبها الطبيب." },
+        text:{ de:"Ich stelle die Salbe genau nach Verordnung her.", en:"I make the ointment exactly as prescribed.", ar:"أحضّر المرهم تماماً كما كتبه الطبيب." },
         erkl:{ de:"Konzentrationen üblich, Grundlage geeignet, kein Fertigarzneimittel mit genau dieser Zusammensetzung. In einer wasserfreien Salbe gibt es keinen pH-Wert, also auch keinen pH-Konflikt.",
                en:"Usual strengths, a suitable base, and no finished product with exactly this composition. An anhydrous ointment has no pH, so there is no pH conflict either.",
                ar:"التركيزان ضمن المعتاد، والقاعدة مناسبة، ولا يوجد دواء جاهز بهذه التركيبة نفسها. والمرهم الذي لا ماء فيه ليس له pH أصلاً، فلا توجد مشكلة حموضة." } },
       { id:"b", pfad:"ende",
-        text:{ de:"Ich gebe Lotricomb ab. Das ist fast dasselbe.", en:"I dispense Lotricomb instead. It is almost the same.", ar:"أصرف Lotricomb بدلاً منها، فهو تقريباً الدواء نفسه." },
-        erkl:{ de:"Lotricomb enthält Clotrimazol, aber Betamethasondipropionat statt Triamcinolonacetonid. Ein anderes, stärkeres Corticoid ist ein anderes Arzneimittel. Diesen Tausch entscheidet der Arzt, nicht ich.",
-               en:"Lotricomb contains clotrimazole, but betamethasone dipropionate instead of triamcinolone acetonide. A different, stronger corticosteroid is a different medicine. That switch is the doctor's decision, not mine.",
-               ar:"في Lotricomb مادة Clotrimazol، لكن فيه Betamethasondipropionat بدل Triamcinolonacetonid. والكورتيزون المختلف والأقوى يعني دواءً مختلفاً. وهذا التبديل يقرره الطبيب، لا أنا." } },
+        text:{ de:"Ich gebe stattdessen die Lotricomb Salbe ab.", en:"I dispense Lotricomb ointment in its place.", ar:"أصرف للمريض مرهم Lotricomb بدلاً منه." },
+        erkl:{ de:"Fast dasselbe ist nicht dasselbe. Lotricomb enthält Clotrimazol, aber Betamethasondipropionat statt Triamcinolonacetonid. Ein anderes, stärkeres Corticoid ist ein anderes Arzneimittel. Diesen Tausch entscheidet der Arzt, nicht ich.",
+               en:"Almost the same is not the same. Lotricomb contains clotrimazole, but betamethasone dipropionate instead of triamcinolone acetonide. A different, stronger corticosteroid is a different medicine. That switch is the doctor's decision, not mine.",
+               ar:"«تقريباً الدواء نفسه» ليس الدواء نفسه. في Lotricomb مادة Clotrimazol، لكن فيه Betamethasondipropionat بدل Triamcinolonacetonid. والكورتيزون المختلف والأقوى يعني دواءً مختلفاً. وهذا التبديل يقرره الطبيب، لا أنا." } },
       { id:"c", pfad:"arzt",
-        text:{ de:"Ich rufe den Arzt an: Die beiden Wirkstoffe haben unterschiedliche pH-Optima.", en:"I call the doctor: the two active ingredients have different pH optima.", ar:"أتصل بالطبيب، لأن كل مادة من المادتين تحتاج درجة حموضة (pH) مختلفة." },
+        text:{ de:"Ich kläre den pH-Wert telefonisch mit dem Arzt ab.", en:"I phone the doctor about the pH question.", ar:"أتصل بالطبيب لأستوضح منه مسألة الحموضة." },
         antwort:{ de:"„Bitte stellen Sie es so her, wie es verordnet ist.“", en:"\"Please make it as prescribed.\"", ar:"«من فضلك حضّرها كما كتبتُها.»" },
-        erkl:{ de:"In einer wasserfreien Salbe spielt der pH-Wert keine Rolle. Der Anruf hat nur Zeit gekostet. Was bei Erythromycin in einer Creme richtig war, gilt hier nicht.",
-               en:"In an anhydrous ointment the pH plays no role. The call only cost time. What was right for erythromycin in a cream does not apply here.",
-               ar:"في المرهم الذي لا ماء فيه لا أهمية لدرجة الحموضة. الاتصال أضاع الوقت فقط. وما كان صحيحاً مع كريم Erythromycin لا يصح هنا." } },
+        erkl:{ de:"Die beiden Wirkstoffe haben unterschiedliche pH-Optima. Doch in einer wasserfreien Salbe spielt der pH-Wert keine Rolle. Der Anruf hat nur Zeit gekostet. Was bei Erythromycin in einer Creme richtig war, gilt hier nicht.",
+               en:"The two active ingredients have different pH optima. But in an anhydrous ointment the pH plays no role. The call only cost time. What was right for erythromycin in a cream does not apply here.",
+               ar:"لكل مادة من المادتين درجة حموضة (pH) مثلى مختلفة. لكن في المرهم الذي لا ماء فيه لا أهمية لدرجة الحموضة. الاتصال أضاع الوقت فقط. وما كان صحيحاً مع كريم Erythromycin لا يصح هنا." } },
       { id:"d", pfad:"falsch",
-        text:{ de:"Ich arbeite Citronensäure-Lösung 0,5 % ein, wie bei der Erythromycin-Creme.", en:"I incorporate 0.5% citric acid solution, as with the erythromycin cream.", ar:"أضيف محلول حمض الستريك 0,5 %، كما فعلت في كريم Erythromycin." } }
+        text:{ de:"Ich arbeite Citronensäure-Lösung 0,5 % ein.", en:"I also work in 0.5% citric acid solution.", ar:"أضيف إليه محلول حمض الستريك 0,5 %." } }
     ]
   },
 
@@ -160,9 +160,9 @@ window.REZ_FAELLE["02"] = {
             ar:"أفتح العلبة من الأسفل. هل المرهم متجانس، وليس فيه كتل ولا تجمعات من المسحوق؟" },
     /* Antworten DE aus dem Anhang; EN und AR: TECHNIK */
     antworten:[
-      { id:"homogen", de:"homogen, freigeben zur Abgabe", en:"homogeneous, release for dispensing", ar:"متجانس، أوافق على صرفه" },
-      { id:"ruehren", de:"Agglomerate oder Pulvernester, nochmals rühren", en:"agglomerates or powder pockets, mix again", ar:"فيه كتل أو تجمعات مسحوق، أعيد الخلط" },
-      { id:"luft",    de:"Lufteinschlüsse, entlüften und im Protokoll vermerken", en:"air pockets, vent and note in the record", ar:"فيه فقاعات هواء، أخرج الهواء وأكتب ذلك في المحضر" }
+      { id:"homogen", de:"Homogen: Ich gebe die Salbe frei.", en:"Homogeneous: I release the ointment.", ar:"متجانس: أوافق على صرف المرهم." },
+      { id:"ruehren", de:"Klumpen oder Nester: noch einmal rühren.", en:"Lumps or pockets: I mix it again.", ar:"فيه كتل أو تجمعات: أعيد الخلط." },
+      { id:"luft",    de:"Luftblasen: Ich entlüfte und notiere es.", en:"Air bubbles: I vent it and note it.", ar:"فيه فقاعات هواء: أُخرجها وأوثّق ذلك." }
     ],
     bodenOffen:{ de:"Boden geöffnet", en:"Bottom opened", ar:"العلبة مفتوحة من الأسفل" }
   },
@@ -196,9 +196,9 @@ window.REZ_FAELLE["02"] = {
   },
   falscherWeg:{
     saeure:{
-      de:"Ich habe Wasser und eine nicht verordnete Säure in eine wasserfreie Salbe gebracht. Die Zubereitung entspricht nicht mehr der Verordnung, und die Haltbarkeit einer wasserfreien Salbe gilt nicht mehr. Sorgfältig hergestellt, aber nicht abgabefähig.",
-      en:"I added water and an acid that was not prescribed to an anhydrous ointment. The preparation no longer matches the prescription, and the shelf life of an anhydrous ointment no longer applies. Carefully made, but not fit for dispensing.",
-      ar:"أضفت ماءً وحمضاً لم يكتبهما الطبيب إلى مرهم لا ماء فيه. فلم يعد التحضير مطابقاً للوصفة، ولم تعد صلاحية المرهم الخالي من الماء تنطبق عليه. حضّرته بإتقان، لكنه لا يصلح للصرف."
+      de:"Wie bei der Erythromycin-Creme habe ich angesäuert. Ich habe Wasser und eine nicht verordnete Säure in eine wasserfreie Salbe gebracht. Die Zubereitung entspricht nicht mehr der Verordnung, und die Haltbarkeit einer wasserfreien Salbe gilt nicht mehr. Sorgfältig hergestellt, aber nicht abgabefähig.",
+      en:"I acidified, as with the erythromycin cream. I added water and an acid that was not prescribed to an anhydrous ointment. The preparation no longer matches the prescription, and the shelf life of an anhydrous ointment no longer applies. Carefully made, but not fit for dispensing.",
+      ar:"حمّضت المرهم كما فعلت في كريم Erythromycin. أضفت ماءً وحمضاً لم يكتبهما الطبيب إلى مرهم لا ماء فيه. فلم يعد التحضير مطابقاً للوصفة، ولم تعد صلاحية المرهم الخالي من الماء تنطبق عليه. حضّرته بإتقان، لكنه لا يصلح للصرف."
     },
     lotricomb:{
       de:"Herr Hoffmann hat ein anderes Arzneimittel bekommen, als der Arzt verordnet hat. Ohne Rücksprache ist dieser Austausch nicht zulässig.",
