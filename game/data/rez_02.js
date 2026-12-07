@@ -14,7 +14,7 @@ window.REZ_FAELLE["02"] = {
 
   /* ---------- Szenen und Etikettlagen (Prozent der Bildflaeche, Brief §6) ---------- */
   szenen: {
-    intro:"assets/rezeptur/PCG_REZ02_SCENE_INTRO_v001.webp",
+    intro:"assets/rezeptur/PCG_REZ02_SCENE_INTRO_v002.webp",
     freigabe:"assets/rezeptur/PCG_REZ02_SCENE_FREIGABE_v001.webp"
   },
   etiketten: {
@@ -22,7 +22,7 @@ window.REZ_FAELLE["02"] = {
       { x0:9.5,  x1:26.2, y0:25.7, y1:34.8, text:"Clotrimazol" },
       { x0:33.6, x1:50.2, y0:25.7, y1:34.8, text:"Triamcinolonacetonid" },
       { x0:64.2, x1:86.2, y0:31.7, y1:37.2, text:"Emulgierende Salbe" }
-      /* Waegeschiffchen: x 14-45, y 44.6-55.0 und y 58.0-69.0 · Ruehrkruke: x 59-82, y 42.3-68.2 · Kartenblatt: x 29-66, y 72.0-86.2, ohne Text */
+      /* Waegeschiffchen: x 14-45, y 44.6-55.0 und y 58.0-69.0 · Ruehrkruke: x 59-82, y 42.3-68.2 (04.12.2026: Kartenblatt aus der Szene entfernt, INTRO_v002) */
     ],
     freigabe: { x0:12.3, x1:25.2, y0:63.0, y1:67.6, sag:0.34 }
   },
@@ -135,9 +135,9 @@ window.REZ_FAELLE["02"] = {
   geraetName:{ de:"Elektrisches Rührsystem", en:"electric mixing system", ar:"جهاز الخلط الكهربائي" },
   herstellen: {
     anleitung:{
-      de:"Kruke passend zur Menge wählen. Sandwich: die Hälfte der Salbe, darauf die Wirkstoffe, darüber der Rest der Salbe. Deckel mit Rührwerkzeug aufsetzen, Kruke einspannen, Programm eingeben, rühren. Danach Werkzeug abstreifen und die Kruke entlüften.",
-      en:"Choose a jar that fits the quantity. Sandwich method: half of the ointment, the active ingredients on top of it, then the rest of the ointment. Fit the lid with the mixing tool, clamp the jar, enter the programme, mix. Then scrape the ointment off the tool and vent the jar.",
-      ar:"اختر علبة خلط حجمها مناسب للكمية. ثم ضع المكونات طبقات: نصف المرهم، وفوقه المادتان الفعالتان، ثم باقي المرهم فوقهما. ركّب الغطاء ومعه أداة الخلط، وثبّت العلبة في الجهاز، وأدخل البرنامج، وشغّل الخلط. بعد ذلك امسح أداة الخلط، وأخرج الهواء من العلبة."
+      de:"Kruke passend zur Menge wählen. Sandwich: die Hälfte der Salbe, darauf die Wirkstoffe, darüber der Rest der Salbe. Deckel mit Rührwerkzeug aufsetzen, Kruke einspannen, Programm eingeben, rühren. Danach die Kruke entlüften.",
+      en:"Choose a jar that fits the quantity. Sandwich method: half of the ointment, the active ingredients on top of it, then the rest of the ointment. Fit the lid with the mixing tool, clamp the jar, enter the programme, mix. Then vent the jar.",
+      ar:"اختر علبة خلط حجمها مناسب للكمية. ثم ضع المكونات طبقات: نصف المرهم، وفوقه المادتان الفعالتان، ثم باقي المرهم فوقهما. ركّب الغطاء ومعه أداة الخلط، وثبّت العلبة في الجهاز، وأدخل البرنامج، وشغّل الخلط. بعد ذلك أخرج الهواء من العلبة."
     },
     kruken:[ { g:50, ml:70, richtig:true }, { g:100, ml:140 } ],
     programm:[ { z:30, d:2000 }, { z:180, d:1000 } ],
@@ -245,18 +245,10 @@ window.REZ_FAELLE["02"] = {
       de:"Wirkstoffe, die direkt auf dem Krukenboden oder ganz oben liegen, werden schlecht erfasst. Sie gehören zwischen zwei Salbenschichten.",
       en:"Active ingredients placed directly on the bottom or on top are poorly mixed in. They belong between two layers of ointment.",
       ar:"إذا وُضعت المادة الفعالة على قاع العلبة مباشرة أو فوق المرهم، فلا تختلط جيداً. مكانها بين طبقتين من المرهم." } },
-    schiffchen:  { st:5, art:"voll", grund:{
-      de:"Am Wägeschiffchen bleibt Pulver hängen. Bei 51 mg Wirkstoff fehlt dann ein spürbarer Anteil. Ich streife das Schiffchen mit etwas Salbe aus.",
-      en:"Powder sticks to the weighing boat. With 51 mg of active ingredient, a noticeable share would be missing. I wipe the boat out with a little ointment.",
-      ar:"يبقى بعض المسحوق عالقاً في وعاء الوزن الصغير (Wägeschiffchen). ومع 51 mg فقط يضيع جزء مهم من المادة. لذلك أمسح الوعاء بقليل من المرهم." } },
     programm:    { st:5, art:"voll", grund:{
       de:"Das Programm stimmt nicht mit der Herstellungsanweisung überein. Wird zu kurz oder zu langsam gerührt, bleiben Agglomerate.",
       en:"The programme does not match the compounding instructions. If mixing is too short or too slow, agglomerates remain.",
       ar:"البرنامج المختار لا يطابق تعليمات التحضير. إذا كان الخلط قصيراً جداً أو بطيئاً جداً تبقى في المرهم كتل." } },
-    abstreifen:  { st:5, art:"voll", grund:{
-      de:"Am Rührwerkzeug hängt Salbe mit Wirkstoff. Ohne Abstreifen fehlt sie in der Kruke.",
-      en:"Ointment containing active ingredient clings to the mixing tool. Without scraping it off, it is missing from the jar.",
-      ar:"على أداة الخلط بقي مرهم فيه مادة فعالة. إذا لم أمسحها ينقص هذا الجزء من العلبة." } },
     homogen:     { st:6, art:"voll", grund:{
       de:"Die Salbe ist nicht homogen. Sie wird nachgerührt, nicht abgegeben.",
       en:"The ointment is not homogeneous. It is mixed again, not dispensed.",

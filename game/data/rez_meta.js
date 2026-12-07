@@ -18,7 +18,7 @@ window.REZ_META = {
     /* REZ_02 (29.11.2026): Elektrisches Ruehrsystem. Noch keine eigene
        Karte: die Einstiegsszene, beschnitten wie eine Karte. */
     { id:"02", level:"R2", src:"data/rez_02.js",
-      karte:"assets/rezeptur/PCG_REZ02_SCENE_INTRO_v001.webp",
+      karte:"assets/rezeptur/PCG_REZ02_SCENE_INTRO_v002.webp",
       titel:{ de:"Clotrimazol + Triamcinolonacetonid in Emulgierender Salbe", en:"Clotrimazole + triamcinolone acetonide in emulsifying ointment", ar:"Clotrimazol مع Triamcinolonacetonid في مرهم مستحلب (Emulgierende Salbe)" } }
   ],
 
@@ -68,7 +68,7 @@ window.REZ_META = {
     oeffnung:{x:420,y:672,rx:276,ry:178},
     bahn:{x:420,y:745,rx:165,ry:100},       /* Weg der Pistillspitze */
     /* Cremesee in CREAM_PARTIAL, am Bild gemessen: was ausserhalb liegt,
-       ist Wandbelag und verschwindet beim Abschaben. */
+       ist Wandbelag und verschwindet beim Mischen (04.12.2026). */
     see:{x:420,y:752,rx:190,ry:105},
     pistill:{w:341,h:940,scale:0.66,griff:0.82,neigung:7},
     umdrehungen:16
@@ -90,8 +90,6 @@ window.REZ_META = {
     rand:"assets/lab/PCG_LAB_FANTASCHALE_RIM_FRONT_v001.webp",
     schaleKlein:"assets/lab/PCG_LAB_FANTASCHALE_CUT_v001.webp",
     pistill:"assets/lab/PCG_LAB_PISTILL_v001.webp",
-    karte:"assets/lab/PCG_LAB_KARTENBLATT_v001.webp",
-    karteCreme:"assets/lab/PCG_LAB_KARTENBLATT_CREME_v001.webp",
     flasche:"assets/lab/PCG_LAB_TROPFFLASCHE_v002.webp",
     topf:"assets/lab/PCG_LAB_CREMETOPF_OPEN_v001.webp",
     blob:"assets/lab/PCG_LAB_CREME_BLOB_v001.webp",

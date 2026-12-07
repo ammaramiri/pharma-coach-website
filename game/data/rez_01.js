@@ -12,7 +12,7 @@ window.REZ_FAELLE["01"] = {
 
   /* ---------- Szenen und Etikettlagen (Prozent der Bildflaeche) ---------- */
   szenen: {
-    intro:"assets/rezeptur/PCG_REZ01_SCENE_INTRO_v001.webp",
+    intro:"assets/rezeptur/PCG_REZ01_SCENE_INTRO_v002.webp",
     freigabe:"assets/rezeptur/PCG_REZ01_SCENE_FREIGABE_v002.webp",
     kuehl:"assets/rezeptur/PCG_REZ01_SCENE_KUEHLSCHRANK_v001.webp"
   },
@@ -208,7 +208,6 @@ window.REZ_FAELLE["01"] = {
       ar:"الكمية التي وزنتها تختلف عن الكمية المطلوبة بأكثر من 5 %." } },
     anreiben:    { st:5, art:"voll", grund:"herstellen.anleitung" },
     einmal:      { st:5, art:"voll", grund:"herstellen.anleitung" },
-    abschaben:   { st:5, art:"voll", grund:"herstellen.anleitung" },
     saeure:      { st:5, art:"voll", grund:"herstellen.anleitung" },
     homogen:     { st:6, art:"voll", grund:{ /* TECHNIK */
       de:"Die Creme zeigt Agglomerate. Sie wird nachbearbeitet, nicht abgefüllt.",

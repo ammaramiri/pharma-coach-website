@@ -69,6 +69,7 @@ var WT={
   progSchnell:['Drehzahl zu hoch','speed too high','السرعة عالية جداً'],
   progKorr:['Korrigiere die Werte oder starte trotzdem.','Correct the values or start anyway.','أصحّح القيم، أو أبدأ رغم ذلك.'],
   progTrotzdem:['Trotzdem starten','Start anyway','ابدأ رغم ذلك'],
+  progVorgabe:['Vorgabe der Herstellungsanweisung','Set as in the instructions','البرنامج المطلوب حسب التعليمات'],
   waageRichtig:['Passt: {soll} g liegt zwischen Mindest- und Höchstlast dieser Waage.','Right: {soll} g lies between this balance’s minimum and maximum load.','مناسب: {soll} g بين أقل وزن وأكبر وزن لهذا الميزان.'],
   waageZuKlein:['Diese Waage passt nicht: Mindestlast {min} g, du brauchst nur {soll} g. Unter der Mindestlast ist die relative Messabweichung zu groß. Nimm die {andere}.','This balance doesn’t fit: minimum load {min} g, you only need {soll} g. Below the minimum load the relative measuring error is too large. Use the {andere}.','هذا الميزان غير مناسب: أقل وزن له {min} g، وأنا أحتاج {soll} g فقط. تحت أقل وزن يصبح الخطأ النسبي في القياس كبيراً. أستعمل {andere}.'],
   waageZuGross:['Diese Waage passt nicht: Höchstlast {max} g, du brauchst {soll} g. Nimm die {andere}.','This balance doesn’t fit: maximum load {max} g, you need {soll} g. Use the {andere}.','هذا الميزان غير مناسب: أكبر وزن له {max} g، وأنا أحتاج {soll} g. أستعمل {andere}.'],
@@ -82,7 +83,7 @@ var WT={
   tLeer:['Spatel leer · im Gefäß nachladen','Spatula empty · reload from the jar','الملعقة فارغة · خذ مادة من العلبة مرة أخرى'],
   tZuviel:['Zu viel: − nimmt zurück auf den Spatel, dann Spatel in den Abfall','Too much: − puts it back on the spatula, then discard it','الكمية زائدة: اضغط − لتعيد الزائد إلى الملعقة، ثم أفرغ الملعقة في سلة النفايات'],
   tRest:['Rest am Spatel in den Abfall, nie zurück ins Gefäß','Discard what is left on the spatula, never put it back into the jar','ما بقي على الملعقة يذهب إلى سلة النفايات، ولا يعود إلى العلبة أبداً'],
-  wiegenAuto:['Wiegen übersprungen: Jeder Bestandteil kommt mit dem richtigen Gewicht in die Schale, sobald du ihn wählst. Anreiben, Mischen und Abschaben machst du selbst.','Weighing skipped: each ingredient goes into the bowl at the right weight as soon as you pick it. Levigating, mixing and scraping are still up to you.','تخطيت خطوة الوزن: كل مكون تختاره يدخل وعاء الخلط بالوزن الصحيح تلقائياً. أما الفرك والخلط وجمع المرهم عن الجدار فتقوم بها أنت بيدك.'],
+  wiegenAuto:['Wiegen übersprungen: Jeder Bestandteil kommt mit dem richtigen Gewicht in die Schale, sobald du ihn wählst. Anreiben und Mischen machst du selbst.','Weighing skipped: each ingredient goes into the bowl at the right weight as soon as you pick it. Levigating and mixing are still up to you.','تخطيت خطوة الوزن: كل مكون تختاره يدخل وعاء الخلط بالوزن الصحيح تلقائياً. أما الفرك والخلط فتقوم بهما أنت بيدك.'],
   tTropfen:['Tippen = ein Tropfen · Halten = Tropfen in Folge','Tap = one drop · hold = drops in a row','اضغط مرة = قطرة واحدة · اضغط باستمرار = قطرات متتالية'],
   tBehaelter:['Behälter auf die Waagschale ziehen','Drag the container onto the weighing pan','اسحب الوعاء وضعه على كفة الميزان'],
   tGefaess:['Standgefäß antippen · öffnen oder schließen','Tap the stock jar · open or close','اضغط على علبة المادة لتفتحها أو تغلقها'],
@@ -90,7 +91,6 @@ var WT={
   tFlasche:['Tropfflasche über den Behälter ziehen','Drag the dropper bottle over the container','اسحب زجاجة التنقيط فوق الوعاء'],
   tSchiff:['Wägeschiffchen über die Schale ziehen und kippen','Drag the weighing boat over the bowl to tip it','اسحب وعاء الوزن الصغير فوق وعاء الخلط لتفرغه فيه'],
   tPistill:['Pistill oben am Stiel fassen und kreisen','Hold the pestle at the top and move it in circles','أمسك المدقة من أعلى مقبضها وحرّكها حركة دائرية'],
-  tKarte:['Ziehe die blaue Karte rundum an der Innenwand entlang, bis keine Creme mehr daran klebt.','Run the blue card round the inner wall until no cream is left on it.','أمرّر البطاقة الزرقاء على الجدار الداخلي للوعاء من كل جهة، حتى لا يبقى عليه شيء من الكريم.'],
   tWeiter:['Zum Arbeitsblatt: nächsten Bestandteil wählen','To the worksheet: pick the next ingredient','عُد إلى ورقة العمل واختر المكون التالي'],
   tFertig:['Alle Bestandteile verarbeitet','All ingredients worked in','أُضيفت كل المكونات'],
   rechnenWert:['Wert','Value','القيمة'],
@@ -558,9 +558,9 @@ function bankNeu(){
     schiffLeer:false,
     ruhigBis:0, fliesst:false,
     sitzungStart:0,           /* Cremeanteil zu Beginn der Sitzung */
-    portionen:[], brauchtSchaben:false,
+    portionen:[], 
     anreib:0, misch:0, end:0, rot:0,
-    wandSauber:0, karteCreme:false,
+    wandSauber:0,
     phi:-Math.PI/2, greift:false, zeiger:null, letztePhi:0, tempoRoh:0, tempo:0, rastend:0
   };
 }
@@ -664,8 +664,8 @@ function waageAnsicht(){
     WV.spatel=teil(META.bilder.spatel,'spatel',bank.spatel,216,true);
     WV.abfall=teil(META.bilder.abfall,'abfall',bank.abfall,112,false);
   } else {
-    /* REZ_02: die Ruehrkruke ist der Behaelter auf der Waage (Deckel abgeschnitten) */
-    WV.schale=teil(ruehr()? kruckeBild() : META.bilder.schaleKlein,'schale',bank.schale,ruehr()? kruckeBreite() : c.schaleBreite,true);
+    /* REZ_02: die offene Ruehrkruke ist der Behaelter auf der Waage (04.12.2026) */
+    WV.schale=teil(ruehr()? kruckeAufBild() : META.bilder.schaleKlein,'schale',bank.schale,ruehr()? kruckeBreite() : c.schaleBreite,true);
     WV.schale.classList.add(ruehr()? 'rz-tkruke' : 'rz-schale-klein');
     WV.blob=teil(META.bilder.blob,'blob',bank.schale,10,false); WV.blob.classList.add('rz-blob');
     if(z==='creme'){
@@ -811,7 +811,7 @@ function waageZeichnen(){
     if(aufPfanne('schale')){ P.schale.x=c.pfanne.x; P.schale.y=c.pfanne.y; }
     setze(WV.schale,P.schale,ruehr()? kruckeBreite() : c.schaleBreite);
     var cr=B.inSchale.creme;
-    if(cr>0 && ruehr()){ WV.blob.style.display='block'; setze(WV.blob,{x:P.schale.x,y:P.schale.y-kruckeBreite()*0.42},Math.max(30,kruckeBreite()*0.8*Math.cbrt(cr/50))); }
+    if(ruehr()){ WV.blob.style.display='none'; var kb=kruckeAufBild(); if(WV.schale.dataset.src!==kb){ WV.schale.src=kb; WV.schale.dataset.src=kb; } }
     else if(cr>0){ WV.blob.style.display='block'; setze(WV.blob,{x:P.schale.x,y:P.schale.y-c.schaleBreite*0.06},Math.max(30,c.schaleBreite*0.62*Math.cbrt(cr/30))); }
     else WV.blob.style.display='none';
   }
@@ -888,16 +888,14 @@ function sitzungEnde(zurSchale){
   if(z==='creme'){
     var portion=B.inSchale.creme-B.sitzungStart;
     if(portion>0){
-      if(B.brauchtSchaben) fehler('abschaben');
       if(B.portionen.length===0 && B.anreib < META.schale.umdrehungen*2*Math.PI - 1e-6) fehler('anreiben');
       B.portionen.push(portion);
       if(B.portionen.length===1 && portion >= F.herstellen.einmal*cremeSoll()) fehler('einmal');
-      B.brauchtSchaben=true; B.wandSauber=0; B.rot=0; B.misch=0;
+      B.wandSauber=0; B.rot=0; B.misch=0;
     }
   }
   if((z==='mct'||z==='cit') && B.ist[z]){
     if(z==='cit'){
-      if(B.brauchtSchaben) fehler('abschaben');
       if(B.inSchale.creme < 0.95*cremeSoll()) fehler('saeure');
       if(B.inSchale.creme<=0 && B.anreib < META.schale.umdrehungen*2*Math.PI - 1e-6) fehler('anreiben');
       B.end=0; B.rot=0;
@@ -1003,7 +1001,7 @@ function ablegen(n){
       s.menge=0; s.rest=0; s.zustand='leer'; klack(200,0.14); waageZeichnen(); return;
     }
     if(behaelter && treffer(behaelter,FANG)){
-      p.x=behaelter.x+150; p.y=behaelter.y-(creme?230:190); s.zustand='ueber'; waageZeichnen(); return;
+      p.x=behaelter.x+150; p.y=behaelter.y-(creme?(ruehr()?290:230):190); s.zustand='ueber'; waageZeichnen(); return;
     }
     if(s.zustand==='ueber') s.zustand='voll';
     waageZeichnen();
@@ -1078,8 +1076,6 @@ function schaleAnsicht(){
   SV.griff=el('div','rz-griff',buehne);
   SV.griff.style.width=(340/META.W*100)+'%'; SV.griff.style.height=(320/META.H*100)+'%';
   SV.rand=bildEl(META.bilder.rand,'rz-szene rz-rand',buehne);
-  SV.karte=bildEl(META.bilder.karte,'rz-teil greifbar rz-karteblatt',buehne);
-  SV.kpos={x:700,y:1250}; setze(SV.karte,SV.kpos,190);
   if(B.erledigt.ery===undefined && B.eryAngenommen && B.schiff>0){
     SV.schiff=bildEl(META.bilder.schiff,'rz-teil greifbar',buehne); SV.spos={x:200,y:1250}; setze(SV.schiff,SV.spos,190);
     SV.haufen=bildEl(META.bilder.haufen,'rz-teil rz-haufen',buehne); setze(SV.haufen,{x:200,y:1256},90);
@@ -1095,7 +1091,7 @@ function schaleAnsicht(){
   R.ticks=[schaleTick];
   schaleMalen();
 }
-/* Wandbelag: CREAM_PARTIAL zeigt Creme an der Innenwand. Abschaben
+/* Wandbelag: CREAM_PARTIAL zeigt Creme an der Innenwand. Mischen
    legt die saubere Wand aus EMPTY darueber, nur ausserhalb des Sees. */
 function wandBauen(){
   var cv=SV.wand, ctx=null; try{ ctx=cv.getContext('2d'); }catch(e){}
@@ -1122,9 +1118,9 @@ function schaleMalen(){
   var a='EMPTY', b=null, f=0, wand=0;
   if(z==='POWDER') a='POWDER';
   else if(z==='PASTE'){ a='PASTE_LUMPY'; b='PASTE_SMOOTH'; f=Math.min(1,B.anreib/U); }
-  else if(z==='CREAM'){ a='CREAM_PARTIAL'; wand=B.wandSauber; }
+  else if(z==='CREAM'){ a='CREAM_PARTIAL'; wand=Math.min(1,B.misch/(U/2)); }   /* 04.12.2026: kein Kartenblatt mehr, Mischen reinigt die Wand */
   else if(z==='ACID'){ a='CREAM_ACID'; b='CREAM_SMOOTH'; f=Math.min(1,B.end/U); }
-  else if(z==='ENDE'){ a='CREAM_PARTIAL'; b='CREAM_SMOOTH'; f=Math.min(1,B.end/U); wand=B.wandSauber; }
+  else if(z==='ENDE'){ a='CREAM_PARTIAL'; b='CREAM_SMOOTH'; f=Math.min(1,B.end/U); wand=1; }
   if(SV.a.dataset.k!==a){ SV.a.src=BS[a]; SV.a.dataset.k=a; }
   SV.a.style.opacity='1';
   if(b){ if(SV.b.dataset.k!==b){ SV.b.src=BS[b]; SV.b.dataset.k=b; } SV.b.style.opacity=f.toFixed(3); } else SV.b.style.opacity='0';
@@ -1132,8 +1128,6 @@ function schaleMalen(){
   var aktiv=z!=='EMPTY' && z!=='POWDER';
   SV.pistill.style.display=aktiv?'block':'none'; SV.schatten.style.display=aktiv?'block':'none';
   SV.griff.style.display=aktiv && !B.greift?'block':'none';
-  SV.karte.style.display=(z==='CREAM'||z==='ACID'||z==='ENDE')?'block':'none';
-  SV.karte.src = B.karteCreme? META.bilder.karteCreme : META.bilder.karte;
   pistillMalen();
   /* Ring: Anreiben oder Endmischen */
   var rf=0; if(z==='PASTE') rf=Math.min(1,B.anreib/U); else if(z==='ACID'||z==='ENDE') rf=Math.min(1,B.end/U); else if(z==='CREAM') rf=Math.min(1,B.misch/(U/2));
@@ -1141,7 +1135,7 @@ function schaleMalen(){
   SV.ring.style.display=aktiv?'block':'none';
   var fertig = alleDrin() && (z==='ACID'||z==='ENDE') && f>=0.999;
   SV.fertig.style.display=fertig?'inline-block':'none';
-  var t = SV.schiff? w('tSchiff') : (fertig? w('tFertig') : (z==='CREAM' && B.brauchtSchaben && B.misch>0? w('tKarte') : (aktiv? w('tPistill') : (B.eryAngenommen && B.schiff>0? w('tSchiff') : w('tWeiter')))));
+  var t = SV.schiff? w('tSchiff') : (fertig? w('tFertig') : (aktiv? w('tPistill') : (B.eryAngenommen && B.schiff>0? w('tSchiff') : w('tWeiter'))));
   if(SV.tipp.textContent!==t) SV.tipp.textContent=t;
 }
 function spitze(phi){ var b=META.schale.bahn; return {x:b.x+b.rx*Math.cos(phi), y:b.y+b.ry*Math.sin(phi)}; }
@@ -1160,7 +1154,6 @@ function schaleRunter(ev){
   tonAn();
   var p=inBild(ev), z=inhaltZustand();
   if(SV.schiff && nah(p,SV.spos,140)){ sZieht={n:'schiff',id:ev.pointerId,dx:SV.spos.x-p.x,dy:SV.spos.y-p.y}; fang(ev); return; }
-  if(SV.karte.style.display!=='none' && nah(p,SV.kpos,130)){ sZieht={n:'karte',id:ev.pointerId,dx:SV.kpos.x-p.x,dy:SV.kpos.y-p.y,bins:{}}; fang(ev); return; }
   if(z==='EMPTY'||z==='POWDER') return;
   var g=griffPunkt(B.phi);
   if(Math.abs(p.x-g.x)<=170 && p.y>=g.y-120 && p.y<=g.y+200){
@@ -1177,7 +1170,6 @@ function schaleBewegen(ev){
     while(d>Math.PI) d-=2*Math.PI; while(d<-Math.PI) d+=2*Math.PI; B.letztePhi=neu; drehen(d); }
   else if(sZieht.n==='schiff'){ SV.spos.x=p.x+sZieht.dx; SV.spos.y=p.y+sZieht.dy; setze(SV.schiff,SV.spos,190); setze(SV.haufen,{x:SV.spos.x,y:SV.spos.y+6},90);
     var o=META.schale.oeffnung; SV.schiff.style.transform='translate(-50%,-50%)'+(nah(SV.spos,{x:o.x,y:o.y-40},200)?' rotate(-28deg)':''); }
-  else if(sZieht.n==='karte'){ SV.kpos.x=p.x+sZieht.dx; SV.kpos.y=p.y+sZieht.dy; setze(SV.karte,SV.kpos,190); karteSchaben(SV.kpos,sZieht.bins); }
   ev.preventDefault();
 }
 function schaleHoch(ev){
@@ -1186,10 +1178,6 @@ function schaleHoch(ev){
   if(z.n==='schiff'){ var o=META.schale.oeffnung;
     if(nah(SV.spos,{x:o.x,y:o.y-40},200)) schiffLeeren();
     else { SV.spos={x:200,y:1250}; setze(SV.schiff,SV.spos,190); setze(SV.haufen,{x:200,y:1256},90); SV.schiff.style.transform=''; } }
-  if(z.n==='karte'){
-    if(B.karteCreme && nah(SV.kpos,{x:420,y:860},120)){ B.karteCreme=false; klack(500,0.08); }
-    SV.kpos={x:700,y:1250}; setze(SV.karte,SV.kpos,190);
-  }
   schaleMalen();
 }
 function schiffLeeren(){
@@ -1206,26 +1194,12 @@ function drehen(d){
   B.tempoRoh=(B.tempoRoh||0)+a;
   var stufe=Math.floor((B.anreib+B.misch+B.end)/(Math.PI/2)); if(stufe!==B.rastend){ B.rastend=stufe; vib(8); }
 }
-function karteSchaben(p,bins){
-  /* Hintere Haelfte der Oeffnung: phi von pi bis 2 pi, zwoelf Faecher */
-  var o=META.schale.oeffnung, phi=Math.atan2((p.y-o.y)/o.ry,(p.x-o.x)/o.rx);
-  var auf={x:o.x+o.rx*Math.cos(phi), y:o.y+o.ry*Math.sin(phi)};
-  if(p.y>o.y+10 || !nah(p,auf,70)) return;
-  var t=phi<0? phi+2*Math.PI : phi; var fach=Math.floor((t-Math.PI)/(Math.PI/12));
-  if(fach<0||fach>11) return;
-  if(!bins[fach]){ bins[fach]=true; rauschen(0.08,1700); setTimeout(function(){ rauschen(0); },90); }
-  var n=Object.keys(bins).length;
-  if(inhaltZustand()==='CREAM'||inhaltZustand()==='ENDE') B.wandSauber=Math.max(B.wandSauber,Math.min(1,n/9));
-  if(n>=9 && B.brauchtSchaben){ B.brauchtSchaben=false; B.karteCreme=true; klack(640,0.1); vib(12); }
-  schaleMalen();
-}
 function schaleTick(t,dt){
   var roh=(B.tempoRoh||0)/dt; B.tempoRoh=0; B.tempo=B.tempo+(roh-B.tempo)*0.25;
   if(B.greift) rauschen(Math.min(0.30,B.tempo*0.045),900+Math.min(900,B.tempo*110));
   if(B.greift||B.tempo>0.01) schaleMalen();
 }
 function bankFertig(){
-  if(B.brauchtSchaben) fehler('abschaben');
   /* Toleranz: Ist gegen das eigene Soll */
   zutaten().forEach(function(b){
     var ist=B.ist[b.id], soll=sollVon(b.id);
@@ -1233,7 +1207,7 @@ function bankFertig(){
     if(!ist || Math.abs(masse-soll) > F.wiegen.toleranz*soll) fehler('toleranz',b.id);
   });
   if(R.uebersprungen[4]) R.fehler=R.fehler.filter(function(f){ return f.st!==4; });
-  R.klumpen = hatFehler('anreiben')||hatFehler('einmal')||hatFehler('abschaben');
+  R.klumpen = hatFehler('anreiben')||hatFehler('einmal');
   R.fertig[4]=R.fertig[5]=true; s6();
 }
 /* ---------- Nur Wiegen ueberspringen (15.11.2026) ----------
@@ -1257,15 +1231,13 @@ function autoWiegen(id){
     if(B.erledigt.creme) return;
     var rest=r2(soll-B.inSchale.creme), portion=Math.min(rest, Math.round(soll/3*100)/100);
     if(rest-portion < 0.05) portion=rest;
-    if(B.brauchtSchaben) fehler('abschaben');
     if(B.portionen.length===0 && B.anreib < U-1e-6) fehler('anreiben');
     B.sitzungStart=B.inSchale.creme; B.inSchale.creme=r2(B.inSchale.creme+portion); B.portionen.push(portion);
-    B.brauchtSchaben=true; B.wandSauber=0; B.rot=0; B.misch=0;
+    B.wandSauber=0; B.rot=0; B.misch=0;
     B.erledigt.creme = B.inSchale.creme >= 0.95*soll;
   }
   else if(id==='cit'){
     if(B.erledigt.cit) return;
-    if(B.brauchtSchaben) fehler('abschaben');
     if(B.inSchale.creme < 0.95*cremeSoll()) fehler('saeure');
     if(B.inSchale.creme<=0 && B.anreib < U-1e-6) fehler('anreiben');
     B.inSchale.cit=soll; B.erledigt.cit=true; B.end=0; B.rot=0;
@@ -1447,8 +1419,8 @@ function s7Protokoll(){
   });
   var hz=el('div','rz-doc-zeile',k);
   var pr = R.pruefung==='nach'? 'Agglomerate · nachbearbeitet · homogen' : (R.klumpen? 'homogen (Agglomerate sichtbar)' : 'homogen');
-  var herst = hatFehler('anreiben')||hatFehler('einmal')||hatFehler('abschaben')||hatFehler('saeure');
-  hz.innerHTML='<span class="'+(herst?'rz-abw':'')+'">Herstellung: Fantaschale, Pistill, Kartenblatt</span>';
+  var herst = hatFehler('anreiben')||hatFehler('einmal')||hatFehler('saeure');
+  hz.innerHTML='<span class="'+(herst?'rz-abw':'')+'">Herstellung: Fantaschale, Pistill</span>';
   var pz=el('div','rz-doc-zeile',k); pz.innerHTML='<span class="'+(fehlerBei(6,null)&&!hatFehler('kruke')?'rz-abw':'')+'">Inprozesskontrolle: '+esc(pr)+'</span>';
   var gz=el('div','rz-doc-zeile',k); gz.innerHTML='<span class="'+(hatFehler('kruke')?'rz-abw':'')+'">Abgabegefäß: '+(R.gefaess==='kruke'?'Kruke':'Spenderdose')+'</span><span>'+esc(datum(new Date()))+'</span>';
   var leiste=el('div','rz-reihe',k);
@@ -1679,6 +1651,13 @@ var OEFF={x:49.2, y:35.9, rx:25.2, ry:10.2};
 var DECKEL={x:49.0, y:35.2, w:62};                  /* Deckel auf der Kruke (R2-07) */          /* Krukenoeffnung (Prototyp §3) */
 var RING={x:50.35, y:78.1, w:15.1};                   /* Kruke im Ring (JAR) */
 function kruckeBild(){ return LAB+(R.kruke===100?'PCG_LAB_TKRUKE_GROSS_v001.webp':'PCG_LAB_TKRUKE_CLOSED_v001.webp'); }
+/* 04.12.2026: offene Kruke auf der Waage, Fuellung je nach Stand */
+function kruckeAufBild(){
+  var cr=B.inSchale.creme||0, n;
+  if(!B.portionen.length) n = cr>0.005? 'BASIS' : 'LEER';
+  else n = cr>(B.sitzungStart||0)+0.005? 'VOLL' : 'PULVER';
+  return LAB+'PCG_LAB_TKRUKE_AUF_'+n+'_v001.webp';
+}
 function kruckeBreite(){ return R.kruke===100? 235 : 165; }
 function kruckeMasse(){ var b=F.behaelter||{}; return R.kruke===100? (b.masse100||40) : (b.masse50||27); }
 function gName(){ return tr(F.geraetName); }
@@ -1757,7 +1736,6 @@ var GT={
   portion1:['Salbe · Portion 1: Kruke auf die Waage, Tara, dann die erste Hälfte der Salbe.','Ointment · portion 1: jar on the balance, tare, then the first half of the ointment.','المرهم · الجزء الأول: ضع العلبة على الميزان، واضغط تصفير (Tara)، ثم زِن النصف الأول من المرهم.'],
   portion2:['Salbe · Portion 2: Kruke zurück auf die Waage, auffüllen bis zur Einwaage.','Ointment · portion 2: jar back on the balance, fill up to the target weight.','المرهم · الجزء الثاني: أعد العلبة إلى الميزان، وأضف المرهم حتى تصل إلى الوزن المطلوب.'],
   sandwich:['Wägeschiffchen in die Kruke leeren.','Empty the weighing boats into the jar.','أفرغ وعاءي الوزن الصغيرين في العلبة.'],
-  ausstreifen:['Ziehe die blaue Karte dreimal über jedes Wägeschiffchen. Sonst fehlt der Pulverrest in der Salbe.','Drag the blue card across each weighing boat three times. Otherwise the leftover powder is missing from the ointment.','أسحب البطاقة الزرقاء فوق كل وعاء وزن ثلاث مرات، وإلا نقصت بقايا المسحوق من المرهم.'],
   saeure:['Tropfflasche über die Kruke ziehen.','Drag the dropper bottle over the jar.','اسحب زجاجة التنقيط فوق العلبة.'],
   welle:['Rührwerkzeug in die Mitte der Kruke ziehen.','Drag the mixing tool into the centre of the jar.','اسحب أداة الخلط وضعها في وسط العلبة.'],
   deckel:['Deckel auf die Kruke ziehen.','Drag the lid onto the jar.','اسحب الغطاء وضعه على العلبة.'],
@@ -1770,11 +1748,9 @@ var GT={
   buegelAuf:['Beide Bügel nach außen ziehen.','Pull both clamps outwards.','اسحب المشبكين إلى الخارج.'],
   krukeRaus:['Kruke nach oben herausziehen.','Lift the jar out.','اسحب العلبة إلى الأعلى لتخرجها.'],
   welleRaus:['Rührwerkzeug nach oben herausziehen.','Pull the mixing tool up and out.','اسحب أداة الخلط إلى الأعلى لتخرجها.'],
-  abstreifen:['Ziehe die blaue Karte viermal am Rührwerkzeug entlang. Was daran klebt, gehört in die Salbe.','Drag the blue card along the stirring tool four times. What sticks to it belongs in the ointment.','أسحب البطاقة الزرقاء على أداة الخلط أربع مرات، فما يلتصق بها جزء من المرهم.'],
   entlueften:['Boden drehen, bis die Salbe an der Öffnung steht, dann weiter.','Turn the bottom until the ointment reaches the opening, then continue.','أدِر قاعدة العلبة حتى يصل المرهم إلى الفتحة، ثم تابع.'],
   bodenAuf:['Boden aufdrehen.','Unscrew the bottom.','أدِر قاعدة العلبة لتفكها.'],
   bodenWeg:['Boden abziehen.','Pull the bottom away.','اسحب القاعدة وأبعدها.'],
-  karte:['Kartenblatt','Card','البطاقة'],
   zurHerstellung:['Zur Herstellung','To compounding','إلى التحضير'],
   programm:['Programm','Programme','البرنامج'],
   nochmalRuehren:['Erneut rühren: Programm eingeben.','Mix again: enter the programme.','أعد الخلط: أدخل البرنامج مرة أخرى.']
@@ -1783,11 +1759,11 @@ function g(k){ var i=(state.lang==='en')?1:(state.lang==='ar'?2:0); return GT[k]
 
 /* ---------- 4 · Wiegen der Wirkstoffe ---------- */
 function s4R(){
-  B.boot={}; B.inKruke={}; B.striche={}; R.s5=false;
+  B.boot={}; B.inKruke={}; R.s5=false;
   bilderVorladen(['PCG_LAB_TOPITEC_EMPTY_v001.webp','PCG_LAB_TOPITEC_JAR_v001.webp','PCG_LAB_TOPITEC_RUN_v001.webp',
     'PCG_LAB_TKRUKE_OPEN_EMPTY_v001.webp','PCG_LAB_TKRUKE_LAYER_BASE_v001.webp','PCG_LAB_TKRUKE_LAYER_POWDER_v001.webp',
     'PCG_LAB_TKRUKE_LAYER_FULL_v001.webp','PCG_LAB_TKRUKE_MIXED_v001.webp','PCG_LAB_TKRUKE_CLOSED_v001.webp','PCG_LAB_TKRUKE_GROSS_v001.webp',
-    'PCG_LAB_TKRUKE_DECKEL_v001.webp','PCG_LAB_TKRUKE_BODEN_v001.webp','PCG_LAB_RUEHRWELLE_CLEAN_v001.webp','PCG_LAB_RUEHRWELLE_CREME_v001.webp']
+    'PCG_LAB_TKRUKE_DECKEL_v001.webp','PCG_LAB_TKRUKE_BODEN_v001.webp','PCG_LAB_TKRUKE_AUF_LEER_v001.webp','PCG_LAB_TKRUKE_AUF_BASIS_v001.webp','PCG_LAB_TKRUKE_AUF_PULVER_v001.webp','PCG_LAB_TKRUKE_AUF_VOLL_v001.webp','PCG_LAB_RUEHRWELLE_CLEAN_v001.webp','PCG_LAB_RUEHRWELLE_CREME_v001.webp']
     .map(function(n){ return LAB+n; }).concat([META.waagen.analyse.bild,META.waagen.analyse.bildZu,META.waagen.praezision.bild]));
   blattR();
 }
@@ -1866,7 +1842,6 @@ function sandwichR(){
   var basis=(B.portionen[0]||0)>0;
   var hg=bildEl(LAB+(basis?'PCG_LAB_TKRUKE_LAYER_BASE_v001.webp':'PCG_LAB_TKRUKE_OPEN_EMPTY_v001.webp'),'rz-szene',buehne);
   var hBoden=pBild('PCG_LAB_PULVER_HEAP_v001.webp',49.2,40.5,13,'weg');
-  var blob=pBild('PCG_LAB_CREME_BLOB_v001.webp',49.2,36,10,'weg');
   el('div','rz-tablett',buehne);
   pTipp(g('sandwich'));
   var boote=zutaten().filter(function(b){ return pulver(b.id); }).map(function(b,i){ return {id:b.id,name:b.etikett||b.name,x:[38,62][i]||50,y:86,w:19}; });
@@ -1884,47 +1859,14 @@ function sandwichR(){
         T.gelegt=true; gelegt++; vib(8); klack(420,0.06);
         B.inKruke[T.id]=B.boot[T.id]||0;
         pSetze(T.el,T.x,T.y); T.el.style.cursor='default';
-        /* Rest am Schiffchen: kleiner Haufen bleibt sichtbar, bis ausgestreift */
-        if(B.boot[T.id]>0){ pSetze(T.h,T.x,T.y-1.0,T.w*0.3); T.rest=true; } else T.h.classList.add('weg');
+        /* 04.12.2026: kein Kartenblatt mehr, das Pulver geht ganz in die Kruke */
+        T.h.classList.add('weg'); T.el.classList.add('weg'); T.lbl.classList.add('weg');
         if(basis) hg.src=LAB+'PCG_LAB_TKRUKE_LAYER_POWDER_v001.webp'; else hBoden.classList.remove('weg');
-        if(gelegt===boote.length) kartenblatt();
+        if(gelegt===boote.length) setTimeout(function(){ salbeWiegen(nachPortion2,g('portion2')); },600);
         return true;
       }
     });
   });
-  function kartenblatt(){
-    var k=pBild('PCG_LAB_KARTENBLATT_CREME_v001.webp',14,85,19); k.style.zIndex=30;
-    pEtikett(g('karte'),14,91.2);
-    var drin={};
-    /* R2-05: Fortschritt je Schiffchen und eine Wischhilfe bis zum ersten Strich */
-    boote.forEach(function(T){ if(!T.rest) return; T.z=el('div','rz-zaehler',buehne,'0/3'); pSetze(T.z,T.x,T.y-7.5); });
-    var hilfe=null, erst=boote.filter(function(T){ return T.rest; })[0];
-    if(erst){ hilfe=el('div','rz-wischhilfe',buehne); pSetze(hilfe,erst.x,erst.y); }
-    pZiehbar(k,{ bewegt:function(x,y){
-      boote.forEach(function(T){
-        if(!T.rest) return;
-        var nahe=Math.abs(x-T.x)<T.w*0.55 && Math.abs(y-T.y)<5;
-        if(!nahe && drin[T.id]) drin[T.id]=false;
-        if(nahe && !drin[T.id]){
-          drin[T.id]=true; B.striche[T.id]=(B.striche[T.id]||0)+1; vib(6); klack(900,0.03);
-          if(hilfe){ hilfe.remove(); hilfe=null; }
-          blob.classList.remove('weg'); setTimeout(function(){ blob.classList.add('weg'); },380);
-          pSetze(T.h,T.x,T.y-1.0,T.w*0.3*Math.max(0,1-B.striche[T.id]/3));
-          if(T.z) T.z.textContent=Math.min(3,B.striche[T.id])+'/3';
-          if(B.striche[T.id]>=3){ T.rest=false; T.h.classList.add('weg'); if(T.z){ T.z.textContent='✓'; T.z.classList.add('ok'); } klack(784,0.1,'sine'); }
-        }
-      });
-    }, abwurf:function(){ return false; } });
-    pTipp(g('ausstreifen'));
-    pWeiter(function(){
-      if(boote.some(function(T){ return T.rest; })){
-        fehler('schiffchen');
-        /* Was am Schiffchen bleibt, fehlt in der Kruke (Folge im Protokoll) */
-        boote.forEach(function(T){ if(T.rest) B.inKruke[T.id]=Math.round(B.inKruke[T.id]*0.9*1e4)/1e4; });
-      }
-      salbeWiegen(nachPortion2,g('portion2'));
-    });
-  }
 }
 function nachPortion2(){
   if(R.falsch) return saeureR();
@@ -2024,6 +1966,10 @@ function programmR(hg,weiter,tipp){
   var werte=[{z:H.programmStart.z,d:H.programmStart.d},{z:H.programmStart.z,d:H.programmStart.d}];
   var z=pZone(38.1,61.9,15.5,33.5,true), f=pFeld(38.1,61.9,15.5,33.5);
   f.style.pointerEvents='auto'; f.style.cursor='pointer';
+  /* 04.12.2026: Vorgabe oben sichtbar, der Spieler stellt nur ein */
+  var vg=el('div','rz-soll rz-pvorgabe',tippZeile); vg.dir=state.lang==='ar'?'rtl':'ltr';
+  el('span',null,vg,w('progVorgabe'));
+  H.programm.forEach(function(s,i){ var r=el('b',null,vg,(i?D.ph2:D.ph1)+' · '+mmss(s.z)+' · '+s.d+' U/min'); r.dir='ltr'; });
   f.addEventListener('click',function(){
     tonAn(); if(untenDock.querySelector('.rz-displaykarte')) return;
     var k=el('div','rz-displaykarte',untenDock); k.dir='ltr';
@@ -2038,7 +1984,7 @@ function programmR(hg,weiter,tipp){
         var zl=el('div','rz-pzeile',ph); el('span','rz-plbl',zl,q[1]);
         var minus=el('button','rz-pm',zl,'−'), wv=el('span','rz-pwert',zl), plus=el('button','rz-pm',zl,'+');
         minus.type=plus.type='button';
-        function zeig(){ wv.textContent=q[3](werte[i][q[0]]); }
+        function zeig(){ wv.textContent=q[3](werte[i][q[0]]); wv.classList.toggle('ok',werte[i][q[0]]===H.programm[i][q[0]]); }
         minus.addEventListener('click',function(){ werte[i][q[0]]=Math.max(q[2][0],werte[i][q[0]]-q[2][2]); klack(1200,0.03); zeig(); });
         plus.addEventListener('click',function(){ werte[i][q[0]]=Math.min(q[2][1],werte[i][q[0]]+q[2][2]); klack(1200,0.03); zeig(); });
         zeig();
@@ -2065,7 +2011,7 @@ function programmR(hg,weiter,tipp){
         try{ st.scrollIntoView({block:'nearest'}); }catch(e){}
         return;
       }
-      k.remove(); z.remove(); f.remove(); aus.remove(); buehne.style.display=''; masse();
+      k.remove(); z.remove(); f.remove(); aus.remove(); vg.remove(); buehne.style.display=''; masse();
       weiter(werte,!l.length,erstFalsch);
     });
   });
@@ -2134,32 +2080,13 @@ function laufR(werte,richtig,erstFalsch){
 function werkzeugR(){
   kopfZeichnen(5); leeren(); bildEl(LAB+'PCG_LAB_TKRUKE_MIXED_v001.webp','rz-szene',buehne);
   pTipp(g('welleRaus'));
-  var blob=pBild('PCG_LAB_CREME_BLOB_v001.webp',49.2,36,9,'weg');
   var wl=pBild('PCG_LAB_RUEHRWELLE_CREME_v001.webp',OEFF.x,OEFF.y-17,58);
   wl.style.transform='translate(-50%,-50%) rotate(-52deg)'; wl.style.zIndex=30;
-  R.striche7=0;
   pZiehbar(wl,{abwurf:function(x,y){
     if(y>OEFF.y-24) return false;
     wl.style.transform='translate(-50%,-50%)'; pSetze(wl,50,74,62); wl.style.pointerEvents='none'; vib(8);
-    abstreifen(); return true;
+    setTimeout(entlueftenR,450); return true;
   }});
-  function abstreifen(){
-    pTipp(g('abstreifen'));
-    var drin=false;
-    var k=pBild('PCG_LAB_KARTENBLATT_v001.webp',82,90,18); k.style.zIndex=40;
-    var zl=el('div','rz-zaehler',buehne,'0/4'); pSetze(zl,50,62);
-    var hilfe=el('div','rz-wischhilfe rz-wisch-schraeg',buehne); pSetze(hilfe,50,74);
-    pZiehbar(k,{bewegt:function(x,y){
-      var u=(x-50)/31, v=(y-74)/9.5, nahe=Math.abs(v+u*0.62)<0.34 && Math.abs(u)<1.05;
-      if(!nahe && drin) drin=false;
-      if(nahe && !drin){ drin=true; R.striche7++; vib(6); klack(900,0.03);
-        if(hilfe){ hilfe.remove(); hilfe=null; }
-        zl.textContent=Math.min(4,R.striche7)+'/4';
-        blob.classList.remove('weg'); setTimeout(function(){ blob.classList.add('weg'); },380);
-        if(R.striche7>=4){ wl.src=LAB+'PCG_LAB_RUEHRWELLE_CLEAN_v001.webp'; if(!zl.classList.contains('ok')){ zl.textContent='✓'; zl.classList.add('ok'); klack(784,0.1,'sine'); } } }
-    }, abwurf:function(){ return false; }});
-    pWeiter(function(){ if(R.striche7<4) fehler('abstreifen'); entlueftenR(); });
-  }
 }
 function entlueftenR(){
   kopfZeichnen(5); leeren(); hintergrund(META.bilder.bank);
@@ -2260,7 +2187,7 @@ function ueberspringenR(nr){
     if(pulver(b.id)){ B.inKruke[b.id]=B.boot[b.id]; }
     else if(!B.ist[b.id] || b.id==='creme'){ B.inSchale[b.id]=v; B.ist[b.id]={masse:v,abgelesen:v,waage:'praezision',sitzungen:1}; } });
   B.portionen=[Math.round(sollVon('creme')/2*100)/100];
-  R.uebersprungen[5]=true; R.entlueftet=true; R.striche7=4;
+  R.uebersprungen[5]=true; R.entlueftet=true;
   R.programm=F.herstellen.programm.map(function(p){ return {z:p.z,d:p.d}; });
   R.fehler=R.fehler.filter(function(f){ return f.st!==5 && f.id!=='entlueften' && !(R.uebersprungen[4] && f.st===4); });
   R.fertig[4]=R.fertig[5]=true;
@@ -2280,7 +2207,7 @@ function s7ProtokollR(){
   var tb=el('tbody',null,tab);
   zutaten().forEach(function(b){
     var ist=B&&B.ist[b.id], tr_=el('tr',null,tb);
-    var rechenF=fehlerBei(3,b.id), wiegeF=fehlerBei(4,b.id) || (pulver(b.id) && hatFehler('schiffchen'));
+    var rechenF=fehlerBei(3,b.id), wiegeF=fehlerBei(4,b.id);
     var soll=b.ad? 'ad '+zahl(b.ad,2) : zahl(b.soll,b.nk>3?3:2);
     var masse = ist? (pulver(b.id)? (B.inKruke[b.id]!=null? B.inKruke[b.id] : B.boot[b.id]) : (b.id==='creme'? B.inSchale.creme : B.inSchale[b.id])) : null;
     var zellen=[b.name, soll, b.faktor? zahl(b.faktor,3) : '—',
@@ -2295,8 +2222,6 @@ function s7ProtokollR(){
   zeile('Gerät: '+F.geraetName.de+' · Sandwich, 1. Portion '+zahl(B.portionen[0]||0,2)+' g', hatFehler('sandwich'));
   var P=R.programm||[];
   zeile('Rührprogramm: Phase 1 '+(P[0]? mmss(P[0].z)+' / '+P[0].d+' U/min' : '—')+' · Phase 2 '+(P[1]? mmss(P[1].z)+' / '+P[1].d+' U/min' : '—'), hatFehler('programm') && !R.programmKorrigiert);
-  zeile('Wägeschiffchen ausgestreift: '+(hatFehler('schiffchen')?'nein':'ja'), hatFehler('schiffchen'));
-  zeile('Rührwerkzeug abgestreift: '+(hatFehler('abstreifen')?'nein':'ja'), hatFehler('abstreifen'));
   zeile('Kruke entlüftet: '+(hatFehler('entlueften')?'nein':'ja'), hatFehler('entlueften'));
   var pr = R.pruefung==='ruehren'? 'Agglomerate · nachgerührt'+(R.remixOk?' · homogen':'') :
            (R.pruefung==='luft'? 'Lufteinschlüsse · entlüftet' : (R.pruefbild && R.pruefbild!=='SMOOTH'? 'homogen (Abweichung sichtbar)' : 'homogen'));
@@ -2321,6 +2246,7 @@ var STIL=[
 '.rz-kopf-titel{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Montserrat,Inter,sans-serif;font-weight:800}',
 /* R2-01: Hinweiszeile und Karten ausserhalb der Buehne */
 '.rz-kopf-titel{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15}',
+'.rz-tippzeile .rz-pvorgabe b{font-size:12.5px;white-space:nowrap}.rz-tippzeile .rz-pvorgabe span{font-size:10.5px;color:#4B5563;white-space:normal}.rz-pwert.ok{color:#5BE3A0}',
 '.rz-tippzeile{width:100%;max-width:600px;box-sizing:border-box;padding:0 3% 6px;display:flex;gap:6px;align-items:stretch}',
 '.rz-tippzeile:empty{display:none}',
 '.rz-tippzeile .rz-tipp{position:static;flex:1 1 auto;min-height:32px;display:flex;align-items:center;justify-content:center;left:auto;right:auto;top:auto}',
@@ -2343,11 +2269,7 @@ var STIL=[
 '.rz-tippzeile .rz-soll i{display:block;font:700 10.5px/1.2 Inter,sans-serif;font-style:normal;margin-top:2px}.rz-tippzeile .rz-soll i:empty{display:none}',
 '.rz-tippzeile .rz-soll.ok{border-color:#22A565;background:#EAF8EF;color:#14683A}.rz-tippzeile .rz-soll.teil{border-color:#16B8A6}.rz-tippzeile .rz-soll.abw{border-color:#F29E1F;background:#FFF6E6;color:#8A4B00}',
 '.rz-zaehler{position:absolute;z-index:35;transform:translate(-50%,-50%);background:#23272E;color:#fff;border-radius:999px;padding:3px 9px;font:800 12px/1.2 Inter,sans-serif;pointer-events:none}.rz-zaehler.ok{background:#22A565}',
-'.rz-wischhilfe{position:absolute;z-index:34;width:11%;aspect-ratio:1.6;margin:-3.4% 0 0 -5.5%;border-radius:6px;background:rgba(30,120,230,.35);border:2px dashed rgba(30,120,230,.8);pointer-events:none;animation:rzWisch 1.1s ease-in-out infinite alternate}',
-'.rz-wisch-schraeg{animation-name:rzWischS}',
-'@keyframes rzWisch{from{transform:translateX(-70%)}to{transform:translateX(70%)}}',
-'@keyframes rzWischS{from{transform:translate(-120%,70%) rotate(-30deg)}to{transform:translate(120%,-70%) rotate(-30deg)}}',
-'@media (prefers-reduced-motion: reduce){.rz-wischhilfe{animation:none}}',
+'',
 '.rz-ausschnitt{flex:1 1 0;min-height:120px;width:100%;max-width:600px;box-sizing:border-box;border-radius:14px;background-color:#EDE9E1;background-repeat:no-repeat;background-size:100% auto;background-position:50% 22%}',
 '.rz-wrap .rz-dock .rz-karte{position:relative;left:auto;right:auto;top:auto;bottom:auto;max-height:none!important;overflow:visible!important;box-shadow:0 3px 12px rgba(35,39,46,.10)}',
 '.rz-wrap .rz-dock .rz-rhinweis,.rz-wrap .rz-dock .rz-lupe{position:static;transform:none;left:auto;top:auto;bottom:auto;width:auto;max-height:none;margin:0}',
@@ -2435,7 +2357,7 @@ var STIL=[
 '.rz-feld{position:absolute;z-index:45}',
 '.rz-rlabel{position:absolute;z-index:21;transform:translate(-50%,0);width:22%;text-align:center;font:700 10.5px/1.15 Inter,sans-serif;color:#23272E;pointer-events:none}',
 '.rz-tablett{position:absolute;left:3%;right:3%;bottom:2%;height:21%;z-index:10;border-radius:16px;background:rgba(255,255,255,.55);border:1.5px solid rgba(0,0,0,.06)}',
-'.rz-buehne img.rz-tkruke{transform:translate(-50%,-80%);clip-path:inset(33% 0 0 0)}',
+'.rz-buehne img.rz-tkruke{transform:translate(-50%,-80%)}',
 '.rz-rhinweis{position:absolute;z-index:44;left:3%;right:3%;bottom:9%;background:rgba(255,255,255,.93);color:#23272E;border-radius:10px;padding:6px 10px;font:600 12px/1.35 Inter,sans-serif;text-align:center;pointer-events:none}',
 '.rz-displaykarte{position:absolute;left:5%;width:90%;top:14%;z-index:70;background:#2B3542;color:#E8EEF5;border-radius:16px;padding:14px 12px 12px;box-shadow:0 12px 30px rgba(0,0,0,.35);font:600 14px Inter,sans-serif}',
 '.rz-displaykarte h4{margin:0 0 8px;font:800 15px Inter,sans-serif;color:#fff}.rz-phase{border-top:1px solid #45515F;padding:9px 0 4px}.rz-phase b{display:block;margin-bottom:6px;color:#9FD8F0}',
@@ -2482,7 +2404,6 @@ window.PCRez={ open:open,
        ablegen:function(n,p){ WV.pos[n].x=p.x; WV.pos[n].y=p.y; ablegen(n); }, aufPfanne:function(n){ var c=cfg(); WV.pos[n].x=c.pfanne.x; WV.pos[n].y=c.pfanne.y; ablegen(n); },
        pos:function(){ return WV.pos; }, cfg:cfg, tara:tara, tuer:tuer, uebernehmen:uebernehmen, dosieren:dosieren, abnehmen:abnehmen, tropfen:tropfen,
        sitzungEnde:sitzungEnde, schaleAnsicht:schaleAnsicht, schiffLeeren:schiffLeeren, drehen:drehen,
-       schaben:function(){ var o=META.schale.oeffnung, bins={}; for(var i=0;i<12;i++){ var ph=Math.PI+(i+0.5)*Math.PI/12; karteSchaben({x:o.x+o.rx*Math.cos(ph),y:o.y+o.ry*Math.sin(ph)},bins); } },
        bankFertig:bankFertig, inhaltZustand:inhaltZustand, nachDreh:function(d){ R.nachDreh(d); },
        fuellen:function(g){ var S=FUELL.schale; for(var i=0;i<F.pruefen.ladungen;i++){ spatelAblegen({x:S.x0+S.w/2,y:S.y0+S.h*0.52}); spatelAblegen({x:FV.pos[g].x,y:FV.pos[g].y-60}); } zumachen(g); },
        ueberspringen:ueberspringen, entscheiden:entscheiden, s5R:s5R, s6R:s6R, herstellenEnde:herstellenEnde, salbeFertig:function(){ sitzungEnde(); }, s7Etikett:s7Etikett, s7Freigabe:s7Freigabe, auswertung:auswertung, start:start }
