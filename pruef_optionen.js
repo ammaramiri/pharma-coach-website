@@ -95,12 +95,16 @@ for (const f of dateien(/^(hv_|buero_|btm_|pruef_)/)) {
     for (const [l, feld] of Object.entries(STEPS)) {
       (t[feld] || []).forEach((s, i) => {
         const d = (s && s.data) || {};
-        const o = d.options || d.antworten || [];   /* antworten: persona-Schritt (pruef_engine), {l,t,ok} */
-        if (!Array.isArray(o) || o.length < 2 || !o.every(x => x && x.t != null)) return;
-        let ri;
-        if (o.some(x => x.ok === true)) ri = o.map((x, j) => x.ok === true ? j : -1).filter(j => j >= 0);
-        else { const pts = o.map(x => (typeof x.p === 'number' ? x.p : 0)); const best = Math.max(...pts); ri = pts.filter(p => p === best).length === 1 ? pts.indexOf(best) : -1; }
-        messen(thema, (s.mech || '?') + ' · Schritt ' + i, l, o.map(x => x.t), ri);
+        /* antworten: persona- und korrektur-Schritt (pruef_engine), {t,ok};
+           folge.antworten: Folgefrage der nachpruefung (07.12.2026) */
+        const gruppen = [[d.options || d.antworten || [], ''], [((d.folge || {}).antworten) || [], ' · Folgefrage']];
+        for (const [o, zusatz] of gruppen) {
+          if (!Array.isArray(o) || o.length < 2 || !o.every(x => x && x.t != null)) continue;
+          let ri;
+          if (o.some(x => x.ok === true)) ri = o.map((x, j) => x.ok === true ? j : -1).filter(j => j >= 0);
+          else { const pts = o.map(x => (typeof x.p === 'number' ? x.p : 0)); const best = Math.max(...pts); ri = pts.filter(p => p === best).length === 1 ? pts.indexOf(best) : -1; }
+          messen(thema, (s.mech || '?') + ' · Schritt ' + i + zusatz, l, o.map(x => x.t), ri);
+        }
       });
     }
   }

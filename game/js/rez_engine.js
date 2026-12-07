@@ -38,6 +38,10 @@ var WT={
   st:[['Rezept','Prescription','الوصفة'],['Plausibilität','Plausibility check','المعقولية'],['Rechnen','Calculation','الحساب'],
       ['Wiegen','Weighing','الوزن'],['Herstellen','Compounding','التحضير'],['Prüfen und Abfüllen','Check and fill','الفحص والتعبئة'],
       ['Etikett','Label','الملصق'],['Freigabe','Release','قرار الصرف']],
+  /* REZ_03 (07.12.2026): zehn Stationen */
+  st3:[['Rezept','Prescription','الوصفة'],['Plausibilität','Plausibility check','المعقولية'],['Dichte','Density','الكثافة'],
+      ['Rechnen','Calculation','الحساب'],['Wiegen','Weighing','الوزن'],['Mischen','Mixing','الخلط'],['Kapseln füllen','Filling capsules','تعبئة الكبسولات'],
+      ['Prüfen','Check','الفحص'],['Etikett','Label','الملصق'],['Freigabe','Release','قرار الصرف']],
   gefunden:['Gefunden','Found','وجدتُه'],
   blatt:['Arbeitsblatt','Worksheet','ورقة العمل'],
   waage:['Waage','Balance','الميزان'],
@@ -122,10 +126,18 @@ var WT={
 };
 function w(k){ var i=(state.lang==='en')?1:(state.lang==='ar'?2:0); var v=WT[k]; return v? v[i] : k; }
 function stName(n){ var i=(state.lang==='en')?1:(state.lang==='ar'?2:0);
+  if(kaps()) return WT.st3[n-1][i];
   if(F && F.stationen && F.stationen[n]) return tr(F.stationen[n]);
   return WT.st[n-1][i]; }
 /* REZ_02: Ruehrsystem statt Fantaschale (data/rez_02.js geraet:"ruehrsystem") */
 function ruehr(){ return !!(F && F.geraet==='ruehrsystem'); }
+/* REZ_03: Kapseln, zehn Stationen (data/rez_03.js geraet:"kapselbrett").
+   Interne Stationskennung -> angezeigte Nummer. Alte Stationen behalten
+   ihre Nummer im Code (1,2,3,4,7,8), neue heissen D, M, K, P. */
+function kaps(){ return !!(F && F.geraet==='kapselbrett'); }
+var NR3={0:0,1:1,2:2,D:3,3:4,4:5,5:5,M:6,K:7,P:8,6:8,7:9,8:10};
+function anzNr(nr){ return kaps()? (NR3[nr]!=null? NR3[nr] : nr) : nr; }
+function stZahl(){ return kaps()? 10 : 8; }
 function pulver(z){ var b=z&&zutatDef(z); return !!(b && b.art==='pulver'); }
 function tr(o){ return (o && (o[state.lang]||o.de)) || ''; }
 function pfad(p){ var o=F; p.split('.').forEach(function(k){ o=o&&o[k]; }); return o; }
@@ -139,7 +151,7 @@ function plusMonate(n){ var d=new Date(); var t=d.getDate(); d.setDate(1); d.set
 function ersetzen(s){
   var heute=new Date(), gestern=new Date(Date.now()-864e5);
   /* REZ_02: Monate und Wochen mit Einheit, vor @plus2/@plus6 ersetzen */
-  s=String(s).replace('@plus6m',datum(plusMonate(6))).replace('@plus2m',datum(plusMonate(2)))
+  s=String(s).replace('@plus1j',datum(plusMonate(12))).replace('@plus6m',datum(plusMonate(6))).replace('@plus2m',datum(plusMonate(2)))
     .replace('@plus4w',datum(new Date(Date.now()+28*864e5)));
   return String(s).replace('@heute',datum(heute)).replace('@gestern',datum(gestern))
     .replace('@plus2',datum(plusMonate(2))).replace('@plus6',datum(plusMonate(6)))
@@ -262,10 +274,11 @@ function kopfZeichnen(nr){
   var zu=knopf('✕',function(){ if(window.confirm(w('abbrechen'))) raus(); },kopf,'rz-zu');
   zu.setAttribute('aria-label','close');
   /* dir=auto: "1%" bleibt im arabischen Titel an seinem Platz */
-  el('span','rz-kopf-titel',kopf, nr? (nr+' · '+stName(nr)) : tr(R.fall.titel)).dir='auto';
+  var an=anzNr(nr);
+  el('span','rz-kopf-titel',kopf, nr? (an+' · '+stName(an)) : tr(R.fall.titel)).dir='auto';
   var p=el('span','rz-punkte',kopf);
-  for(var i=1;i<=8;i++){ el('span','rz-dot'+(i<nr?' fertig':'')+(i===nr?' jetzt':''),p); }
-  if(nr && nr>=1 && !R.uebersprungen[nr] && !R.fertig[nr]) knopf(w('ueberspringen'),function(){ ueberspringen(nr); },kopf,'rz-skip');
+  for(var i=1;i<=stZahl();i++){ el('span','rz-dot'+(i<an?' fertig':'')+(i===an?' jetzt':''),p); }
+  if(nr && (typeof nr==='string' || nr>=1) && !R.uebersprungen[nr] && !R.fertig[nr]) knopf(w('ueberspringen'),function(){ ueberspringen(nr); },kopf,'rz-skip');
 }
 function stFertig(n){ R.fertig[n]=true; var x=kopf&&kopf.querySelector('.rz-skip'); if(x) x.remove(); }
 function leeren(){
@@ -304,6 +317,7 @@ function fehler(id, wo, detail){
 function hatFehler(id){ return R.fehler.some(function(f){ return f.id===id; }); }
 function grundText(id){ var g=F.fehler[id].grund; return typeof g==='string'? tr(pfad(g)) : tr(g); }
 function stationsPunkte(){
+  if(kaps()) return stationsPunkte3();
   var P=F.punkte, a=META.abzug, out={};
   function minus(st,basis){
     var s=basis; R.fehler.forEach(function(f){ if(f.st===st) s-= (f.art==='leicht'?a.leicht:a.voll); });
@@ -386,7 +400,7 @@ function s1(){
   el('p','rz-frage',k,tr(rz.aufgabe));
   var host=el('div','rz-m16',k);
   var fb=el('div','rz-fb',k);
-  var punkte=25, fertig=false, daneben={};
+  var punkte=(F.punkte&&F.punkte.rezept)||25, fertig=false, daneben={};
   var I=M16.create(host,{gross:true});
   I.clear();
   I.set(M16.ausAlt(r));
@@ -436,24 +450,29 @@ function s2(){
       b.classList.add('gewaehlt');
       if(o.pfad==='falsch'){ R.falsch=true; R.p2=0; klack(520,0.08); return setTimeout(s3,260); }
       /* REZ_02 Option b: Fall endet nach der Weiche */
+      /* REZ_03 b, d: Fall endet sofort mit dem Text des falschen Wegs */
+      if(o.pfad==='ende' && o.weg){ R.p2=0; R.beendet=true; R.endeWeg=o.weg; return setTimeout(weicheEnde,260); }
       if(o.pfad==='ende'){ R.p2=0; R.beendet=true; schlecht(); return rueckmeldung(fb,false,'✕',tr(o.erkl),weicheEnde); }
       /* REZ_02 Option c: Antwort des Arztes, Erklaerung, dann normale Herstellung */
-      if(o.pfad==='arzt'){ R.p2=0; klack(520,0.08); return rueckmeldung(fb,false,'☎',tr(o.antwort)+'\n\n'+tr(o.erkl),s3); }
-      if(o.richtig){ R.p2=25; gut(); return rueckmeldung(fb,true,'✓',tr(o.erkl),s3); }
+      if(o.pfad==='arzt'){ R.p2=0; klack(520,0.08); return rueckmeldung(fb,false,'☎',tr(o.antwort)+'\n\n'+tr(o.erkl),nach2); }
+      if(o.richtig){ R.p2=(F.punkte&&F.punkte.plausi)||25; gut(); return rueckmeldung(fb,true,'✓',tr(o.erkl),nach2); }
       R.p2=0; schlecht();
       var d=P.optionen.filter(function(x){ return x.richtig; })[0];
-      rueckmeldung(fb,false,'✕',tr(o.erkl)+'\n\n'+tr(d.text),s3);
+      rueckmeldung(fb,false,'✕',tr(o.erkl)+'\n\n'+tr(d.text),nach2);
     },liste,'rz-option');
   });
   R.s2Loesen=function(){ if(fertig) return; fertig=true; R.p2=0;
     var d=P.optionen.filter(function(x){ return x.richtig; })[0];
-    rueckmeldung(fb,true,w('uebersprungen'),tr(d.text)+'\n\n'+tr(d.erkl),s3); };
+    rueckmeldung(fb,true,w('uebersprungen'),tr(d.text)+'\n\n'+tr(d.erkl),nach2); };
 }
+/* Nach der Weiche: REZ_03 zuerst die Dichte, sonst Rechnen */
+function nach2(){ if(kaps()) return sDichte(); s3(); }
 function weicheEnde(){
   /* Kein Arbeitsgang an der Werkbank: Text des falschen Wegs, dann Auswertung */
   for(var n=3;n<=8;n++) R.fertig[n]=true;
+  ['D','M','K','P'].forEach(function(x){ R.fertig[x]=true; });
   schlecht(); kopfZeichnen(8); leeren(); hintergrund(F.szenen.freigabe);
-  var k=karte('rz-unten'); el('p','rz-text',k,tr((F.falscherWeg&&F.falscherWeg.lotricomb)||F.falscherWeg));
+  var k=karte('rz-unten'); el('p','rz-text',k,tr(R.endeWeg? F.falscherWeg[R.endeWeg] : ((F.falscherWeg&&F.falscherWeg.lotricomb)||F.falscherWeg)));
   knopf(w('auswertung'),auswertung,k,'rz-btn rz-haupt');
 }
 function mischen(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
@@ -465,21 +484,26 @@ function mischen(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random
    angenommen und wird still als Fehler notiert.
 ===================================================================== */
 function zutaten(){ return F.bestandteile.filter(function(b){ return !(b.nurMitSaeure && R.falsch) && !(b.nurFalsch && !R.falsch); }); }
-function richtigerWert(b){ return (b.id==='creme' && R.falsch)? b.korrFalsch : b.korr; }
+function richtigerWert(b){
+  if(kaps() && b.id==='fm') return fmSoll(zutatDef('hc').korr);
+  return (b.id==='creme' && R.falsch)? b.korrFalsch : b.korr; }
+/* REZ_03: Fuellmittel folgt aus der eingegebenen Dichte und dem eingegebenen Hydrocortison */
+function fmSoll(hc){ var K=F.kapseln; return Math.round((K.anzahl*K.volumen*(R.dichte||0) - hc)*100)/100; }
+function rechenZutaten(){ return zutaten().filter(function(b){ return !b.fest; }); }
 function s3(){
   kopfZeichnen(3); leeren(); hintergrund(META.bilder.bank);
   var k=karte('rz-voll rz-papier');
   el('p','rz-frage',k,tr(F.rechnen.aufgabe));
   if(F.rechnen.hilfe) el('div','rz-hilfe',k,F.rechnen.hilfe);
   var tab=el('div','rz-rechnen',k), felder={}, aktiv=null;
-  zutaten().forEach(function(b){
+  rechenZutaten().forEach(function(b){
     var z=el('button','rz-rfeld',tab); z.type='button';
-    el('span','rz-rname',z,b.name+(b.ad?' (ad '+zahl(b.ad,2)+' g)':(b.faktor?' · '+zahl(b.soll,2)+' g':'')));
+    el('span','rz-rname',z,b.anzeige||(b.name+(b.ad?' (ad '+zahl(b.ad,2)+' g)':(b.faktor?' · '+zahl(b.soll,2)+' g':''))));
     var v=el('span','rz-rwert',z,''); el('span','rz-reinh',z,'g');
     felder[b.id]={b:b,el:z,v:v,text:''};
     z.addEventListener('click',function(){ aktiv=b.id; markieren(); });
   });
-  aktiv=zutaten()[0].id;
+  aktiv=rechenZutaten()[0].id;
   function markieren(){ Object.keys(felder).forEach(function(id){ felder[id].el.classList.toggle('aktiv',id===aktiv); }); }
   markieren();
   /* R2-02 (01.12.2026): Ziffernblock mit Grundrechenarten.
@@ -526,16 +550,21 @@ function s3(){
     if(!alle){ vib(20); return; }
     Object.keys(werte).forEach(function(id){
       var b=felder[id].b, soll=richtigerWert(b), v=werte[id];
+      /* REZ_03: Fuellmittel gegen die eigene Dichte und das eigene Hydrocortison */
+      if(kaps() && id==='fm') soll=fmSoll(isFinite(werte.hc)? werte.hc : zutatDef('hc').korr);
       if(Math.abs(v-soll)<=b.tol+1e-9) return;
+      if(b.fallen){ var fg=null; b.fallen.forEach(function(f){ var fv=f.ausDichte? Math.round(F.kapseln.anzahl*F.kapseln.volumen*(R.dichte||0)*100)/100 : f.v;
+          if(!fg && Math.abs(v-fv)<1e-9) fg=f.f; }); if(fg) return fehler(fg,id); }
       if(b.falle!=null && Math.abs(v-b.falle)<1e-9) return fehler('faktor',id);
       fehler('rechnen',id);
     });
+    if(kaps()) zutaten().forEach(function(b){ if(b.fest) werte[b.id]=b.korr; });
     R.werte=werte; ok.disabled=true; klack(900,0.1); stFertig(3);
     /* Nichts verraten: jeder Wert erscheint als uebernommen. */
     Object.keys(felder).forEach(function(id){ felder[id].el.classList.add('ok'); });
     setTimeout(s4,450);
   }
-  R.s3Loesen=function(){ var werte={}; zutaten().forEach(function(b){ werte[b.id]=richtigerWert(b); felder[b.id].text=zahl(werte[b.id],b.nk); felder[b.id].v.textContent=felder[b.id].text; });
+  R.s3Loesen=function(){ var werte={}; zutaten().forEach(function(b){ werte[b.id]=richtigerWert(b); if(!felder[b.id]) return; felder[b.id].text=zahl(werte[b.id],b.nk); felder[b.id].v.textContent=felder[b.id].text; });
     R.werte=werte; var fb=el('div','rz-fb',k); ok.disabled=true; okWeg(); rueckmeldung(fb,true,w('uebersprungen'),tr(F.rechnen.erkl),s4); };
 }
 
@@ -567,6 +596,7 @@ function bankNeu(){
 function s4(){
   bankNeu(); startSchleife();
   if(ruehr()) return s4R();
+  if(kaps()) return s4K();
   bilderVorladen([META.waagen.analyse.bild,META.waagen.analyse.bildZu,META.waagen.praezision.bild,
     META.bilder.schaleKlein,META.bilder.flasche,META.bilder.topf,META.bilder.spatelCreme,META.bilder.pistill,META.bilder.rand]
     .concat(Object.keys(META.bilder.schale).map(function(k){ return META.bilder.schale[k]; })));
@@ -581,6 +611,7 @@ function alleDrin(){ return zutaten().every(function(b){ return B.erledigt[b.id]
 /* ---------- Arbeitsblatt: Auswahl der Zutat ---------- */
 function blatt(){
   if(ruehr()) return blattR();
+  if(kaps()) return blattK();
   kopfZeichnen(R.wiegenAuto? 5 : (B.zutat? 4 : (B.inSchale.mct>0? 5:4)));
   B.ansicht='blatt'; leeren(); hintergrund(META.bilder.bank);
   var k=karte('rz-voll');
@@ -602,7 +633,8 @@ function zutatWaehlen(id){
   B.zutat=id; B.spatelUeber=false; B.flascheUeber=false;
   B.spatel={zustand:'leer',menge:0,rest:0,art:null};
   if(pulver(id)){ B.schiffOrt=B.schiffOrt||'bank'; }
-  if(ruehr() && pulver(id)){ B.schiff=(B.boot&&B.boot[id])||0; B.gefaessOffen=false; B.schiffOrt='bank'; }
+  if((ruehr()||kaps()) && pulver(id)){ B.schiff=(B.boot&&B.boot[id])||0; B.gefaessOffen=false; B.schiffOrt='bank'; }
+  if(kaps()) B.kapN=(id==='kap')? Math.round(B.schiff/zutatDef('kap').stueckMasse) : 0;
   /* Waage waehlen */
   leeren(); hintergrund(META.bilder.bank); kopfZeichnen(4);
   var k=karte('rz-voll');
@@ -655,7 +687,17 @@ function waageAnsicht(){
   WV={};
   WV.szene=bildEl(c.bildZu && B.tuerZu? c.bildZu : c.bild,'rz-szene',buehne);
   WV.pos={};
-  if(pulver(z)){
+  if(pulver(z) && zutatDef(z).kapseln){
+    /* REZ_03: zehn leere Kapseln. Antippen legt eine Kapsel auf das Schiffchen. */
+    WV.gefaess=teil(LAB+'PCG_LAB_KAPSEL_CLOSED_v001.webp','gefaess',{x:bank.gefaess.x,y:bank.gefaess.y+30},120,true);
+    WV.gefaessEt=el('div','rz-etik rz-etik-teil',buehne); WV.gefaessEt.innerHTML='<div class="rz-etik-in">'+esc(zutatDef(z).etikett)+'</div>';
+    WV.schiff=teil(META.bilder.schiff,'schiff',bank.schiff,c.schiffBreite,true);
+    WV.haufen=teil(META.bilder.haufen,'haufen',bank.schiff,60,false); WV.haufen.classList.add('rz-haufen');
+    WV.kapsel=el('div','rz-kapzahl',buehne);
+    WV.abfall=teil(META.bilder.abfall,'abfall',bank.abfall,112,false);
+    WV.kapMinus=el('button','rz-dos rz-dos-minus',buehne,'−'); WV.kapMinus.type='button';
+    WV.kapMinus.addEventListener('pointerdown',function(ev){ tonAn(); ev.preventDefault(); ev.stopPropagation(); kapselNehmen(); },{passive:false});
+  } else if(pulver(z)){
     WV.gefaess=teil(B.gefaessOffen?META.bilder.gefaessAuf:META.bilder.gefaessZu,'gefaess',bank.gefaess,147,true);
     WV.gefaessEt=el('div','rz-etik rz-etik-teil',buehne); WV.gefaessEt.innerHTML='<div class="rz-etik-in">'+esc(zutatDef(z).etikett||zutatDef(z).name)+'</div>';
     WV.deckel=teil(META.bilder.deckel,'deckel',bank.deckel,95,false); WV.deckel.style.display=B.gefaessOffen?'block':'none';
@@ -776,7 +818,9 @@ function zuviel(){ var soll=B.zutat==='creme'? cremeSoll() : sollVon(B.zutat); v
   return B.zutat==='creme'? ist > soll*1.02 : ist > soll*1.02; }
 function tippSetzen(){
   var t;
-  if(pulver(B.zutat)){
+  if(kaps() && zutatDef(B.zutat).kapseln){
+    t = !aufPfanne('schiff')? w('tBehaelter') : k3('tKapsel');
+  } else if(pulver(B.zutat)){
     if(!aufPfanne('schiff')) t=w('tBehaelter');
     else if(B.spatel.rest>0 && B.spatel.zustand!=='ueber') t=w('tRest');
     else if(B.spatel.zustand==='ueber' && zuviel()) t=w('tZuviel');
@@ -815,7 +859,15 @@ function waageZeichnen(){
     else if(cr>0){ WV.blob.style.display='block'; setze(WV.blob,{x:P.schale.x,y:P.schale.y-c.schaleBreite*0.06},Math.max(30,c.schaleBreite*0.62*Math.cbrt(cr/30))); }
     else WV.blob.style.display='none';
   }
-  if(WV.gefaess){ setze(WV.gefaess,P.gefaess,147); WV.gefaess.src=B.gefaessOffen?META.bilder.gefaessAuf:META.bilder.gefaessZu;
+  if(WV.kapsel){
+    /* Kapseln statt Pulverhaufen; Gefaess bleibt das Kapselbild */
+    WV.haufen.style.display='none';
+    setze(WV.gefaess,P.gefaess,120); etikettTeil(WV.gefaessEt,{x:P.gefaess.x,y:P.gefaess.y+95},150,0.05);
+    var ps2=WV.pos.schiff; setze(WV.kapsel,{x:ps2.x,y:ps2.y-8});
+    WV.kapsel.replaceChildren(); for(var ki=0;ki<(B.kapN||0);ki++) bildEl(LAB+'PCG_LAB_KAPSEL_CLOSED_v001.webp',null,WV.kapsel);
+    var py2=c.pfanne.y+(B.waage==='analyse'?300:330);
+    WV.kapMinus.style.display=(aufPfanne('schiff') && B.kapN>0)?'flex':'none'; setze(WV.kapMinus,{x:c.pfanne.x-90,y:py2});
+  } else if(WV.gefaess){ setze(WV.gefaess,P.gefaess,147); WV.gefaess.src=B.gefaessOffen?META.bilder.gefaessAuf:META.bilder.gefaessZu;
     WV.deckel.style.display=B.gefaessOffen?'block':'none';
     etikettTeil(WV.gefaessEt,P.gefaess,120,0.06); }
   if(WV.topfEt) etikettTeil(WV.topfEt,P.topf,150,0.06);
@@ -865,7 +917,7 @@ function uebernehmen(){
   if(B.tara[B.waage] < basis - 3*c.d) fehler('tara',z);
   var vorher=B.ist[z]||{};
   B.ist[z]={ masse:eigen, abgelesen:v, waage:B.waage, sitzungen:(vorher.sitzungen||0)+1 };
-  B.erledigt[z]= (!pulver(z) || ruehr()) ? true : B.erledigt[z];
+  B.erledigt[z]= (!pulver(z) || ruehr() || kaps()) ? true : B.erledigt[z];
   if(z==='ery') B.eryAngenommen=true;
   klack(900,0.1); vib(12);
   WV.ueber.classList.add('ok'); setTimeout(function(){ if(WV.ueber) WV.ueber.classList.remove('ok'); },600);
@@ -883,6 +935,7 @@ function sollStatus(){
 }
 function sitzungEnde(zurSchale){
   if(ruehr()) return sitzungEndeR();
+  if(kaps()) return sitzungEndeK();
   var z=B.zutat;
   if(z==='ery' && B.gefaessOffen){ fehler('offen','ery'); B.gefaessOffen=false; }
   if(z==='creme'){
@@ -912,6 +965,7 @@ var zieht=null, FANG=230, FINGER=null;
 function runter(ev){
   tonAn();
   var p=inBild(ev), e=ev.currentTarget, n=e.dataset.n;
+  if(n==='gefaess' && WV.kapsel){ kapselLegen(); ev.preventDefault(); return; }
   if(n==='gefaess'){ B.gefaessOffen=!B.gefaessOffen; klack(B.gefaessOffen?320:260,0.1); vib(10); waageZeichnen(); ev.preventDefault(); return; }
   if((n==='spatel' && B.spatel.zustand==='ueber') || (n==='flasche' && B.flascheUeber)){
     zieht={el:e,n:n,modus:'dosieren',start:p,zeit:performance.now(),bewegt:false,id:ev.pointerId};
@@ -962,7 +1016,7 @@ function ablegen(n){
   function treffer(q,r){ return nah(p,q,r) || (f? nah(f,q,r) : false); }
   if(n==='schiff' && WV.abfall && B.schiff>0 && treffer({x:WV.pos.abfall.x,y:WV.pos.abfall.y-40},FANG)){
     /* Fehlwaegung verwerfen: Pulver in den Abfall, Schiffchen zurueck */
-    if(ruehr()){ B.schiff=0; delete B.ist[B.zutat]; B.erledigt[B.zutat]=false; }
+    if(ruehr()||kaps()){ B.schiff=0; B.kapN=0; delete B.ist[B.zutat]; B.erledigt[B.zutat]=false; if(B.boot) B.boot[B.zutat]=0; }
     else { B.schiff=0; B.eryAngenommen=false; delete B.ist.ery; }
     B.schiffOrt='bank';
     WV.pos.schiff.x=bank.schiff.x; WV.pos.schiff.y=bank.schiff.y;
@@ -1397,6 +1451,7 @@ function fuellenEnde(){ stFertig(6); s7Protokoll(); }
 function fehlerBei(st,wo){ return R.fehler.some(function(f){ return f.st===st && (!wo || f.wo===wo); }); }
 function s7Protokoll(){
   if(ruehr()) return s7ProtokollR();
+  if(kaps()) return s7ProtokollK();
   stopSchleifeTicks(); kopfZeichnen(7); leeren(); hintergrund(META.bilder.bank);
   var k=karte('rz-voll rz-papier rz-protokoll'); k.dir='ltr';
   el('h3','rz-doc-titel',k,'Herstellungsprotokoll');
@@ -1462,7 +1517,7 @@ function s7Etikett(){
     bausteine.forEach(function(b){
       var drin=gesetzt.indexOf(b.id)>=0;
       if(b.falle && drin) fehler(b.fehler||'etikettFalle',b.id);
-      if(!b.falle && !drin) fehler('etikettFehlt',b.id);
+      if(!b.falle && !drin) fehler(b.fehlt||'etikettFehlt',b.id);
     });
     R.etikett=bausteine.filter(function(b){ return gesetzt.indexOf(b.id)>=0; }).map(bausteinText);
     var falle=hatFehler('etikettFalle');
@@ -1479,7 +1534,7 @@ function s7Etikett(){
       el('small',null,t,' · '+w(art==='ok'?'etRichtig':(art==='falsch'?'etFalle':(art==='weg'?'etKurzFalsch':'etFehlt'))));
       if(b.falle && b.warum) el('em',null,t,tr(b.warum)); });
   },k,'rz-btn rz-haupt');
-  R.s7Loesen=function(){ R.uebersprungen[7]=true; R.fehler=R.fehler.filter(function(f){ return f.st!==7; });
+  R.s7Loesen=function(){ R.uebersprungen[7]=true; R.fehler=R.fehler.filter(function(f){ return f.st!==anzNr(7); });
     gesetzt=bausteine.filter(function(b){ return !b.falle; }).map(function(b){ return b.id; }); malen(); fertig.disabled=true; fertig.style.display='none';
     R.etikett=bausteine.filter(function(b){ return !b.falle; }).map(bausteinText);
     rueckmeldung(fb,true,w('uebersprungen'),tr(F.etikett.erkl),s7Freigabe); };
@@ -1529,7 +1584,7 @@ function entscheiden(frei, skip){
   var mitFehler = R.fehler.length>0;
   if(R.falsch){ R.p8=0; return falscherWeg(); }
   var richtig = frei? !mitFehler : mitFehler;
-  R.p8 = richtig && !skip ? 25 : 0;
+  R.p8 = richtig && !skip ? ((F.punkte&&F.punkte.freigabe)||25) : 0;
   R.freigegeben=frei;
   if(frei && !mitFehler) return freigabeSzene();
   ergebnisListe(richtig, frei);
@@ -1560,6 +1615,9 @@ function ergebnisListe(richtig,frei){
   kopfZeichnen(8); leeren(); hintergrund(META.bilder.bank);
   var k=karte('rz-voll');
   el('h4','rz-h4',k,(frei?w('freigegeben'):w('gesperrt'))+' · '+(richtig?w('richtigEntschieden'):w('falschEntschieden')));
+  /* REZ_03: Folge, die erst bei der Freigabe sichtbar wird (Gehalt) */
+  if(frei && F.freigabeFehler) Object.keys(F.freigabeFehler).forEach(function(key){ var ff=F.freigabeFehler[key];
+    if((ff.wenn||[]).some(hatFehler)) el('p','rz-text rz-folge',k,tr(ff)); });
   if(!R.fehler.length) el('p','rz-text',k,w('keineFehler'));
   else { el('p','rz-klein',k,w('fehlerListe')); fehlerAusgeben(k); }
   knopf(w('auswertung'),auswertung,k,'rz-btn rz-haupt');
@@ -1587,7 +1645,7 @@ function woName(wo){
 /* ---------- Auswertung und Spielstand ---------- */
 function auswertung(){
   stopSchleife(); kopfZeichnen(0); leeren(); hintergrund(META.bilder.bank);
-  var p=stationsPunkte(), summe=0; for(var n=1;n<=8;n++) summe+=p[n]||0;
+  var p=stationsPunkte(), summe=0, N=stZahl(), MX=kaps()? 20 : 25; for(var n=1;n<=N;n++) summe+=p[n]||0;
   summe=Math.round(summe);
   var q=summe/200, S=META.sterne, sterne=q>=S[2]?3:q>=S[1]?2:q>=S[0]?1:0;
   var k=karte('rz-voll');
@@ -1595,9 +1653,9 @@ function auswertung(){
   el('h3','rz-doc-titel',k,w('auswertung')+' · '+summe+' / 200 '+w('punkte'));
   el('div','rz-sterne',k,'★★★'.slice(0,sterne)+'☆☆☆'.slice(0,3-sterne));
   var tab=el('table','rz-tab rz-auswertung',k), tb=el('tbody',null,tab);
-  for(n=1;n<=8;n++){ var z=el('tr',null,tb); el('td',null,z,n+' · '+stName(n)); el('td',null,z,(R.uebersprungen[n]?w('uebersprungen')+' · ':'')+(Math.round((p[n]||0)*2)/2)+' / 25'); }
+  for(n=1;n<=N;n++){ var z=el('tr',null,tb); el('td',null,z,n+' · '+stName(n)); el('td',null,z,(uebersprungenAnz(n)?w('uebersprungen')+' · ':'')+(Math.round((p[n]||0)*2)/2)+' / '+MX); }
   if(R.fehler.length){ el('p','rz-klein',k,w('fehlerListe')); fehlerAusgeben(k); }
-  [F.rechnen.erkl,F.wiegen.erkl,F.herstellen.anleitung].forEach(function(t){ el('p','rz-klein rz-lehre',k,tr(t)); });
+  [F.dichte&&F.dichte.erkl,F.rechnen.erkl,F.wiegen.erkl,F.herstellen.anleitung,F.fuellen&&F.fuellen.anleitung].filter(Boolean).forEach(function(t){ el('p','rz-klein rz-lehre',k,tr(t)); });
   var neu=sichern(summe,sterne);
   el('p','rz-klein',k,w('ersteMal'));
   var reihe=el('div','rz-reihe',k);
@@ -1623,11 +1681,14 @@ function sichern(summe,sterne){
 }
 
 /* ---------- Ueberspringen (PLAN §24): Station richtig ausgefuehrt, null Punkte ---------- */
+function uebersprungenAnz(n){ if(!kaps()) return !!R.uebersprungen[n];
+  return Object.keys(R.uebersprungen).some(function(k){ return R.uebersprungen[k] && anzNr(isNaN(k)? k : +k)===n; }); }
 function ueberspringen(nr){
   if(R.uebersprungen[nr] || R.fertig[nr]) return;
+  if(kaps() && R.skip3 && R.skip3[nr]){ R.uebersprungen[nr]=true; var fn=R.skip3[nr]; delete R.skip3[nr]; fn(); return; }
   if(nr===1 && R.s1Loesen){ R.uebersprungen[1]=true; R.p1=0; R.s1Loesen(); }
   else if(nr===2 && R.s2Loesen){ R.uebersprungen[2]=true; R.s2Loesen(); }
-  else if(nr===3 && R.s3Loesen){ R.uebersprungen[3]=true; R.fehler=R.fehler.filter(function(f){ return f.st!==3; }); R.s3Loesen(); }
+  else if(nr===3 && R.s3Loesen){ R.uebersprungen[3]=true; R.fehler=R.fehler.filter(function(f){ return f.st!==anzNr(3); }); R.s3Loesen(); }
   else if(ruehr() && (nr===4 || nr===5)){ ueberspringenR(nr); return; }
   else if(nr===4 && B && !R.fertig[4]){ wiegenUeberspringen(); return; }
   else if(nr===4 || nr===5){ bankUeberspringen(); }
@@ -2232,6 +2293,548 @@ function s7ProtokollR(){
   R.s7Loesen=s7Etikett;
 }
 
+/* =====================================================================
+   REZ_03 · KAPSELN (07.12.2026, Technik)
+   Brief REZ_03_TECHNIK_KOMPLETT.md §2-§9. Zehn Stationen zu je 20:
+   Rezept · Plausibilitaet · Dichte · Rechnen · Wiegen · Mischen ·
+   Kapseln fuellen · Pruefen · Etikett · Freigabe.
+   Keine blaue Karte (Ammar 04.12.2026); am Kapselfuellgeraet ein grauer
+   Abstreifer (Ammar 07.12.2026). Keine Meldung bei Fehlern: alles wird
+   still notiert und zeigt sich bei Pruefung, Protokoll oder Freigabe.
+===================================================================== */
+var KT={
+  dSoll:['Füllmittel · 10,0 bis 10,5 g','Filler · 10.0 to 10.5 g','المادة المالئة · من 10,0 إلى 10,5 g'],
+  dEinfuellen:['+ = Füllmittel einfüllen · halten = schneller · − = zurück','+ = add filler · hold = faster · − = take back','+ = أضيف المادة المالئة · اضغط باستمرار = أسرع · − = أعيد جزءاً'],
+  dFenster:['Die Einwaage muss zwischen 10,0 und 10,5 g liegen.','The amount must be between 10.0 and 10.5 g.','يجب أن يكون الوزن بين 10,0 و10,5 g.'],
+  dAblesen:['Messzylinder antippen, um die Skala aus der Nähe zu sehen.','Tap the measuring cylinder to see the scale close up.','اضغط على المخبار لترى التدريج عن قرب.'],
+  dVolumen:['Volumen am Pulverspiegel','Volume at the powder surface','الحجم عند سطح المسحوق'],
+  dRechnen:['Dichte = Masse ÷ Volumen. Gib die Dichte mit drei Nachkommastellen ein.','Density = mass ÷ volume. Enter the density to three decimal places.','الكثافة = الكتلة ÷ الحجم. أدخل الكثافة بثلاثة أرقام بعد الفاصلة.'],
+  dMasse:['Masse','Mass','الكتلة'],
+  tKapsel:['Leere Kapsel antippen = eine Kapsel auf das Schiffchen · − nimmt eine zurück','Tap the empty capsule = one capsule onto the boat · − takes one back','اضغط على الكبسولة الفارغة = كبسولة على وعاء الوزن · − يعيد واحدة'],
+  zumMischen:['Weiter zum Mischen','On to mixing','إلى الخلط'],
+  mSchiff:['Schiffchen über die Schale ziehen: Füllmittel portionsweise, Hydrocortison auf einmal','Drag a boat over the bowl: filler in portions, hydrocortisone all at once','اسحب وعاء الوزن فوق الطاسة: المادة المالئة على دفعات، والهيدروكورتيزون مرة واحدة'],
+  mPistill:['Pistill oben am Stiel fassen und kreisen','Hold the pestle at the top and move it in circles','أمسك المدقة من أعلى مقبضها وحرّكها حركة دائرية'],
+  mFertig:['Gemischt. Weiter zum Kapselfüllgerät.','Mixed. On to the capsule filler.','تمّ الخلط. إلى جهاز تعبئة الكبسولات.'],
+  mRest:['Füllmittel: noch {n} von 4 Portionen','Filler: {n} of 4 portions left','المادة المالئة: بقي {n} من 4 دفعات'],
+  kLaden:['Kapseln auf die Lochplatte ziehen','Drag the capsules onto the plate','اسحب الكبسولات إلى اللوح المثقّب'],
+  kKlemmen:['Beide Drehknöpfe vorn drehen: festklemmen','Turn both knobs at the front: clamp','أدر المقبضين في الأمام: تثبيت'],
+  kOeffnen:['Lochplatte mit den Oberteilen nach oben ziehen','Pull the plate with the caps upwards','اسحب اللوح مع الأنصاف العليا إلى أعلى'],
+  kSchuetten:['Schale über die Lochplatte ziehen','Drag the bowl over the plate','اسحب الطاسة فوق اللوح'],
+  kStreichen:['Mit dem Abstreifer über die Platte streichen · Gerät vorn an der Kante antippen = aufklopfen · Deckel nach unten ziehen = schließen','Sweep the plate with the scraper · tap the front edge = tap down · pull the lid down = close','امسح اللوح بالمكشطة · اضغط على الحافة الأمامية = دقّ · اسحب الغطاء إلى أسفل = إغلاق'],
+  kDruecken:['Deckel antippen und andrücken','Tap the lid and press down','اضغط على الغطاء لإحكامه'],
+  kLoesen:['Beide Drehknöpfe zurückdrehen: lösen','Turn both knobs back: release','أدر المقبضين للخلف: فكّ التثبيت'],
+  kAusstossen:['Vorn unten nach oben wischen: Kapseln ausstoßen','Swipe up at the front bottom: eject the capsules','اسحب من الأسفل في الأمام إلى أعلى: إخراج الكبسولات'],
+  kUmfuellen:['In das Abgabegefäß füllen','Fill into the container','عبّئها في وعاء الصرف'],
+  kKapseln:['60 Leerkapseln','60 empty capsules','60 كبسولة فارغة'],
+  kAbstreifer:['Abstreifer','Scraper','المكشطة'],
+  pLeer:['Leerkapsel','Empty capsule','الكبسولة الفارغة'],
+  pLeerFehlt:['Leerkapselgewicht nicht bestimmt: Der Inhalt lässt sich nicht berechnen. Nur Bruttogewichte.','Empty-capsule weight not determined: the content cannot be calculated. Gross weights only.','وزن الكبسولة الفارغة غير معروف: لا يمكن حساب المحتوى. الأوزان الإجمالية فقط.'],
+  pMittel:['Mittelwert Inhalt','Mean content','متوسط المحتوى'],
+  pGrenzen:['Grenzen','Limits','الحدود'],
+  pAnsatz:['Ansatz','Batch','الدفعة'],
+  pInhalt60:['Inhalt 60 Kapseln','Content of 60 capsules','محتوى 60 كبسولة'],
+  pVerlust:['Masseverlust','Mass loss','فقد الكتلة'],
+  pBrutto:['Brutto','Gross','الإجمالي'],
+  pNetto:['Inhalt','Content','المحتوى']
+};
+function k3(k){ var i=(state.lang==='en')?1:(state.lang==='ar'?2:0); return KT[k][i]; }
+function z3(v,nk){ return zahl(v,nk); }
+
+/* ---------- 3 · Dichte ---------- */
+function sDichte(){
+  kopfZeichnen('D'); leeren();
+  bilderVorladen([LAB+'PCG_LAB_MESSZYLINDER_PULVER_v001.webp',LAB+'PCG_LAB_KAPSEL_CLOSED_v001.webp']);
+  var D=F.dichte, hg=bildEl(LAB+'PCG_LAB_MESSZYLINDER_EMPTY_v001.webp','rz-szene',buehne); hg.dataset.k='EMPTY';
+  var masse=0, schritt=0.40, halt=null;
+  var anz=el('div','rz-anzeige',buehne); setze(anz,{x:640,y:150});
+  var wert=el('div','rz-wert',anz,'0,00 g'); var sm=el('small',null,anz); el('span','rz-stabil an',sm); el('span',null,sm,w('stabil'));
+  var soll=el('div','rz-soll',tippZeile); el('b',null,soll,k3('dSoll'));
+  tippEl(k3('dEinfuellen'));
+  function malen(){ wert.textContent=z3(masse,2)+' g';
+    var k=masse>=D.fenster[0]-1e-9? 'PULVER' : 'EMPTY'; if(hg.dataset.k!==k){ hg.src=LAB+'PCG_LAB_MESSZYLINDER_'+k+'_v001.webp'; hg.dataset.k=k; } }
+  function gabe(n){
+    for(var i=0;i<n;i++){
+      var fehlt=D.masse-masse;
+      /* letzter Tipp vor dem Soll gibt genau den Rest (wie an der Waage) */
+      var g=(n===1 && fehlt>0 && fehlt<schritt)? fehlt : schritt;
+      masse=Math.round((masse+g)*100)/100;
+    }
+    rauschen(0.1,2600); setTimeout(function(){ rauschen(0); },120); klack(1500,0.04); vib(5); malen();
+  }
+  function weg(){ masse=Math.max(0,Math.round((masse-schritt)*100)/100); klack(1100,0.05); malen(); }
+  var plus=el('button','rz-dos rz-dos-plus',buehne,'+'), minus=el('button','rz-dos rz-dos-minus',buehne,'−');
+  [plus,minus].forEach(function(b){ b.type='button'; b.style.display='flex'; });
+  setze(minus,{x:300,y:1290}); setze(plus,{x:560,y:1290});
+  plus.addEventListener('pointerdown',function(ev){ tonAn(); ev.preventDefault(); var t0=performance.now(), lief=false;
+    halt=setInterval(function(){ if(performance.now()-t0<320) return; lief=true; gabe(1+Math.floor((performance.now()-t0)/900)); },110);
+    plus._lief=function(){ return lief; }; });
+  function stopp(){ if(halt){ clearInterval(halt); halt=null; } }
+  plus.addEventListener('pointerup',function(){ var l=plus._lief&&plus._lief(); stopp(); if(!l) gabe(1); });
+  plus.addEventListener('pointercancel',stopp); plus.addEventListener('pointerleave',stopp);
+  minus.addEventListener('click',function(){ tonAn(); weg(); });
+  var leiste=el('div','rz-leiste',buehne); el('span',null,leiste);
+  knopf(w('uebernehmen'),function(){
+    if(masse<D.fenster[0]-1e-9 || masse>D.fenster[1]+1e-9){ klack(300,0.06); vib(20); tippEl(k3('dFenster')); return; }
+    R.dMasse=masse; klack(900,0.1); plus.remove(); minus.remove(); leiste.remove(); soll.remove(); stopp();
+    hg.src=LAB+'PCG_LAB_MESSZYLINDER_PULVER_v001.webp';
+    ablesen();
+  },leiste,'rz-btn rz-haupt');
+  function ablesen(){
+    tippEl(k3('dAblesen'));
+    var f=pFeld(30,70,4,88); f.style.pointerEvents='auto'; f.style.cursor='zoom-in';
+    var z=pZone(30,70,4,88,true);
+    f.addEventListener('click',function(){ tonAn(); f.remove(); z.remove(); skalaKarte(); });
+  }
+  function skalaKarte(){
+    var k=karte('rz-unten rz-skalakarte');
+    el('p','rz-frage',k,k3('dVolumen'));
+    k.appendChild(skalaSVG(D));
+    var v=15.0, reihe=el('div','rz-volreihe',k);
+    var mi=knopf('−',function(){ v=Math.max(0,v-0.5); zeig(); },reihe,'rz-taste');
+    var anz2=el('div','rz-volwert',reihe); anz2.dir='ltr';
+    var pl=knopf('+',function(){ v=Math.min(D.skala,v+0.5); zeig(); },reihe,'rz-taste');
+    function zeig(){ anz2.textContent=z3(v,1)+' ml'; klack(1200,0.03); }
+    zeig();
+    knopf(w('uebernehmen'),function(){
+      R.dVol=v; if(Math.abs(v-D.volumen)>0.01) fehler('ablesen');
+      klack(900,0.1); rechnenKarte();
+    },k,'rz-btn rz-haupt');
+  }
+  function rechnenKarte(){
+    untenDock.replaceChildren();
+    var k=karte('rz-unten');
+    el('p','rz-frage',k,k3('dRechnen'));
+    var g=el('div','rz-dichtezeile',k); g.dir='ltr';
+    g.textContent=k3('dMasse')+' '+z3(R.dMasse,2)+' g ÷ '+z3(R.dVol,1)+' ml =';
+    var fld=el('div','rz-rfeld aktiv rz-dichtefeld',k); fld.dir='ltr';
+    var v=el('span','rz-rwert',fld,''); el('span','rz-reinh',fld,'g/ml');
+    var text='';
+    var pad=el('div','rz-pad',k);
+    ['7','8','9','4','5','6','1','2','3',',','0','⌫'].forEach(function(t){
+      knopf(t,function(){
+        if(t==='⌫') text=text.slice(0,-1);
+        else if(t===','){ if(text.indexOf(',')<0) text+=(text?'':'0')+','; }
+        else if(text.replace(',','').length<6) text+=t;
+        v.textContent=text; klack(1200,0.03);
+      },pad,'rz-taste');
+    });
+    knopf(w('pruefen'),function(){
+      var d=parseFloat(text.replace(',','.'));
+      if(!isFinite(d)||d<=0||d>=10){ fld.classList.add('leer'); setTimeout(function(){ fld.classList.remove('leer'); },500); vib(20); return; }
+      var wahr=Math.round(R.dMasse/D.volumen*1000)/1000, eigen=Math.round(R.dMasse/R.dVol*1000)/1000;
+      if(Math.abs(d-wahr)>0.0005 && Math.abs(d-eigen)>0.0005) fehler('dichte');
+      R.dichte=d; klack(900,0.1); stFertig('D'); setTimeout(s3,350);
+    },k,'rz-btn rz-haupt');
+  }
+  R.skip3=R.skip3||{};
+  R.skip3.D=function(){ stopp(); R.dMasse=D.masse; R.dVol=D.volumen; R.dichte=Math.round(D.masse/D.volumen*1000)/1000;
+    R.fehler=R.fehler.filter(function(f){ return f.st!==3; }); stFertig('D'); s3(); };
+}
+/* Skala im Messzylinder, aus dem Code gezeichnet (Brief §3): 0 bis 25 ml,
+   lange Striche je 5 ml, kurze je 0,5 ml, Pulverspiegel bei 19,5 ml.
+   Gezeigt wird der Ausschnitt 12 bis 25 ml, so gross, dass man zaehlen kann. */
+function skalaSVG(D){
+  var NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg');
+  var lo=12, hi=D.skala, H=360, W=220, y=function(v){ return 20+(hi-v)/(hi-lo)*(H-40); };
+  svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('class','rz-skala');
+  function n(tag,at){ var e=document.createElementNS(NS,tag); Object.keys(at).forEach(function(k){ e.setAttribute(k,at[k]); }); svg.appendChild(e); return e; }
+  n('rect',{x:60,y:0,width:100,height:H,rx:6,fill:'#EEF3F5',stroke:'#B8C4CA','stroke-width':2});
+  n('rect',{x:62,y:y(D.volumen),width:96,height:H-y(D.volumen),fill:'#E3DDD0'});
+  n('line',{x1:62,x2:158,y1:y(D.volumen),y2:y(D.volumen),stroke:'#B9AE98','stroke-width':2});
+  for(var v=lo; v<=hi+1e-9; v+=0.5){
+    var lang=Math.abs(v/5-Math.round(v/5))<1e-9;
+    n('line',{x1:62,x2:62+(lang?46:22),y1:y(v),y2:y(v),stroke:'#2F3A40','stroke-width':lang?2:1.2});
+    if(lang){ var t=n('text',{x:116,y:y(v)+5,'font-size':15,'font-weight':700,fill:'#2F3A40','font-family':'Inter,sans-serif'}); t.textContent=String(v); }
+  }
+  var e=n('text',{x:150,y:16,'font-size':12,fill:'#5B6470','font-family':'Inter,sans-serif','text-anchor':'end'}); e.textContent='ml';
+  return svg;
+}
+
+/* ---------- 5 · Wiegen: drei Dinge auf Schiffchen ---------- */
+function s4K(){
+  B.boot={}; B.kapN=0;
+  bilderVorladen([META.waagen.analyse.bild,META.waagen.analyse.bildZu,META.waagen.praezision.bild,LAB+'PCG_LAB_KAPSEL_CLOSED_v001.webp']
+    .concat(Object.keys(F.herstellen.bilder).map(function(k){ return F.herstellen.bilder[k]; })));
+  R.skip3=R.skip3||{};
+  R.skip3[4]=function(){
+    zutaten().forEach(function(b){ var v=sollVon(b.id); B.boot[b.id]=v; B.ist[b.id]={masse:v,abgelesen:v,waage:b.id==='fm'?'praezision':'analyse',sitzungen:1}; B.erledigt[b.id]=true; });
+    R.fehler=R.fehler.filter(function(f){ return f.st!==5; }); stFertig(4); sMischen(); };
+  blattK();
+}
+function blattK(){
+  kopfZeichnen(4); B.ansicht='blatt'; leeren(); hintergrund(META.bilder.bank);
+  var k=karte('rz-voll');
+  el('p','rz-frage',k,tr(F.wiegen.aufgabe));
+  el('h4','rz-h4',k,w('welcheZutat'));
+  var liste=el('div','rz-optionen',k);
+  zutaten().forEach(function(b){
+    var t=b.name+' · '+w('sollIst')+' '+zahl(sollVon(b.id),b.nk)+' g';
+    knopf((B.erledigt[b.id]?'✓ ':'')+t,function(){ zutatWaehlen(b.id); },liste,'rz-option'+(B.erledigt[b.id]?' erledigt':''));
+  });
+  var reihe=el('div','rz-reihe',k);
+  /* Weiter, sobald die beiden Pulver uebernommen sind; die Leerkapseln
+     darf man vergessen (Fehler leerkapseln, Folge bei der Pruefung). */
+  var go=knopf(k3('zumMischen'),wiegenEndeK,reihe,'rz-btn rz-haupt');
+  if(!(B.erledigt.hc && B.erledigt.fm)) go.disabled=true;
+}
+function kapselLegen(){
+  if(!aufPfanne('schiff')){ klack(300,0.06); return; }
+  var m=zutatDef('kap').stueckMasse;
+  B.kapN=(B.kapN||0)+1; B.schiff=Math.round((B.schiff+m)*1e4)/1e4;
+  B.ruhigBis=performance.now()+600; klack(1300,0.05); vib(6); waageZeichnen();
+}
+function kapselNehmen(){
+  if(!(B.kapN>0)) return;
+  var m=zutatDef('kap').stueckMasse;
+  B.kapN--; B.schiff=Math.max(0,Math.round((B.schiff-m)*1e4)/1e4);
+  B.ruhigBis=performance.now()+600; klack(1000,0.05); waageZeichnen();
+}
+function sitzungEndeK(){
+  var z=B.zutat;
+  if(pulver(z) && !zutatDef(z).kapseln && B.gefaessOffen) fehler('offen',z);
+  B.boot[z]=B.schiff;
+  B.schiffOrt='bank'; B.zutat=null; B.waage=null; B.fliesst=false; B.gefaessOffen=false; rauschen(0);
+  blattK();
+}
+function wiegenEndeK(){
+  if(!B.ist.kap) fehler('leerkapseln');
+  zutaten().forEach(function(b){
+    var ist=B.ist[b.id]; if(!ist) return;
+    var soll=sollVon(b.id), m=B.boot[b.id]||0;
+    if(Math.abs(m-soll) > F.wiegen.toleranz*soll) fehler('toleranz',b.id);
+  });
+  stFertig(4); sMischen();
+}
+
+/* ---------- 6 · Mischen in der Fantaschale ---------- */
+var MV={};
+function sMischen(){
+  kopfZeichnen('M'); leeren(); stopSchleifeTicks();
+  var H=F.herstellen, BI=H.bilder;
+  B.m3=B.m3||{ fm:0, hc:false, hcErst:false, seit:0, phi:-Math.PI/2 };
+  var M=B.m3; MV={};
+  MV.hg=bildEl(BI.EMPTY,'rz-szene',buehne);
+  SV={};
+  SV.schatten=el('div','rz-pschatten',buehne);
+  SV.pistill=bildEl(META.bilder.pistill,'rz-pistill',buehne);
+  SV.pistill.style.width=(META.schale.pistill.w*META.schale.pistill.scale/META.W*100)+'%';
+  SV.griff=el('div','rz-griff',buehne);
+  SV.griff.style.width=(340/META.W*100)+'%'; SV.griff.style.height=(320/META.H*100)+'%';
+  bildEl(META.bilder.rand,'rz-szene rz-rand',buehne);
+  MV.ring=el('div','rz-ring',buehne); MV.ring.innerHTML='<svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="16"/><circle class="fg" cx="20" cy="20" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53" transform="rotate(-90 20 20)"/></svg>';
+  /* Schiffchen: Fuellmittel links, Hydrocortison rechts */
+  function boot(id,x){
+    var b=el('div','rz-boot',buehne); setze(b,{x:x,y:1300});
+    bildEl(META.bilder.schiff,'rz-boot-s',b); var h=bildEl(META.bilder.haufen,'rz-boot-h',b);
+    var et=el('div','rz-boot-et',b,zutatDef(id).name); et.dir='ltr';
+    b._h=h; return b;
+  }
+  MV.fm=boot('fm',230); MV.hc=boot('hc',630);
+  var o=META.schale.oeffnung;
+  function ueberSchale(x,y){ var dx=(x-o.x/META.W*100)/(o.rx/META.W*100*1.15), dy=(y-(o.y-40)/META.H*100)/(o.ry/META.H*100*1.6); return dx*dx+dy*dy<=1; }
+  pZiehbar(MV.fm,{ darf:function(){ return M.fm<4; }, abwurf:function(x,y){ if(!ueberSchale(x,y)) return false; fmDazu(); return false; } });
+  pZiehbar(MV.hc,{ darf:function(){ return !M.hc; }, abwurf:function(x,y){ if(!ueberSchale(x,y)) return false; hcDazu(); return true; } });
+  function fmDazu(){
+    M.fm++; M.seit=0; rauschen(0.14,2600); setTimeout(function(){ rauschen(0); },380); vib(15); malen();
+  }
+  function hcDazu(){
+    if(M.fm===0){ M.hcErst=true; fehler('sandwich'); }   /* still: Wirkstoff auf die leere Schale */
+    M.hc=true; M.seit=0; MV.hc.style.display='none'; rauschen(0.14,2600); setTimeout(function(){ rauschen(0); },380); vib(15); malen();
+  }
+  function noetig(){ var U=H.umdrehungen; return (U[Math.min(U.length-1,Math.max(0,M.fm-2))])*2*Math.PI; }
+  function zaehlt(){ return M.hc && M.fm>=2; }
+  function gemischt(){ return zaehlt() && M.seit>=noetig()-1e-6; }
+  function bild(){
+    if(zaehlt()) return gemischt()? 'MIXED' : 'COVERED';
+    if(M.hc && M.fm===1) return M.hcErst? 'LAYER' : 'API';
+    if(M.hc) return 'NUR_WIRKSTOFF';
+    return M.fm>=1? 'LAYER' : 'EMPTY';
+  }
+  var leiste=el('div','rz-leiste',buehne); el('span',null,leiste);
+  var weiter=knopf(w('weiter'),function(){ stFertig('M'); sFuellen(); },leiste,'rz-btn rz-haupt'); weiter.style.display='none';
+  function malen(){
+    var b=bild(); if(MV.hg.dataset.k!==b){ MV.hg.src=BI[b]; MV.hg.dataset.k=b; }
+    var aktiv=M.fm>0||M.hc;
+    SV.pistill.style.display=SV.schatten.style.display=aktiv?'block':'none';
+    SV.griff.style.display=aktiv && !MV.greift?'block':'none';
+    B.phi=M.phi; pistillMalen();
+    var rf=zaehlt()? Math.min(1,M.seit/noetig()) : 0;
+    MV.ring.querySelector('.fg').setAttribute('stroke-dashoffset',(100.53*(1-rf)).toFixed(2));
+    MV.ring.style.display=zaehlt()?'block':'none';
+    var rest=4-M.fm, H2=MV.fm._h;
+    if(rest<=0) MV.fm.style.display='none'; else H2.style.width=(40+60*rest/4)+'%';
+    var fertig=M.fm>=4 && M.hc && gemischt();
+    weiter.style.display=fertig?'inline-block':'none';
+    var t = fertig? k3('mFertig') : (aktiv && (zaehlt() && !gemischt())? k3('mPistill') : k3('mSchiff'));
+    tippEl(t+(M.fm<4 && !fertig? ' · '+k3('mRest').replace('{n}',String(4-M.fm)) : ''));
+  }
+  /* Pistill: wie REZ_01, ohne Kartenblatt */
+  buehne.addEventListener('pointerdown',function(ev){
+    if(!(M.fm>0||M.hc)) return;
+    var p=inBild(ev), g=griffPunkt(M.phi);
+    if(Math.abs(p.x-g.x)<=170 && p.y>=g.y-120 && p.y<=g.y+200){
+      tonAn(); MV.greift=true; MV.id=ev.pointerId; MV.letzt=neuerWinkel(p); fang(ev);
+    }
+  },{passive:false});
+  buehne.addEventListener('pointermove',function(ev){
+    if(!MV.greift||ev.pointerId!==MV.id) return;
+    var neu=neuerWinkel(inBild(ev)), d=neu-MV.letzt;
+    while(d>Math.PI) d-=2*Math.PI; while(d<-Math.PI) d+=2*Math.PI; MV.letzt=neu;
+    M.phi+=d; if(zaehlt()) M.seit+=Math.abs(d);
+    var st=Math.floor(M.seit/(Math.PI/2)); if(st!==MV.rast){ MV.rast=st; vib(6); }
+    rauschen(0.18,1100); malen(); ev.preventDefault();
+  },{passive:false});
+  function los(ev){ if(ev.pointerId!==MV.id) return; MV.greift=false; MV.id=null; rauschen(0); malen(); }
+  buehne.addEventListener('pointerup',los); buehne.addEventListener('pointercancel',los);
+  malen();
+  R.skip3=R.skip3||{};
+  R.skip3.M=function(){ M.fm=4; M.hc=true; M.hcErst=false; M.seit=99; R.fehler=R.fehler.filter(function(f){ return f.st!==6; }); stFertig('M'); sFuellen(); };
+  /* Pruefhilfe (jsdom/Playwright): Schritte ohne Gesten */
+  MV.t={ fm:fmDazu, hc:hcDazu, drehen:function(n){ if(zaehlt()) M.seit+=n*2*Math.PI; M.phi+=n*2*Math.PI; malen(); }, M:M };
+}
+
+/* ---------- 7 · Kapselfuellgeraet ---------- */
+var KV={};
+function sFuellen(){
+  kopfZeichnen('K'); leeren(); stopSchleifeTicks();
+  var FU=F.fuellen, G=FU.gitter, BI=FU.bilder;
+  var S={ phase:'laden', klemme:[0,0], striche:0, nach:0, klopf:0, geklopft:false, druck:false, sauber:false, zu:false };
+  KV={ S:S };
+  var hg=bildEl(LAB+BI.EMPTY,'rz-szene',buehne); KV.hg=hg;
+  function bild(k){ hg.src=LAB+BI[k]; hg.dataset.k=k; }
+  var weg=[];   /* Elemente der aktuellen Phase */
+  function aufraeumen(){ weg.forEach(function(e){ e.remove(); }); weg=[]; }
+  function tipp(k){ tippEl(k3(k)); }
+  function phase(p){ S.phase=p; aufraeumen(); PH[p](); }
+  var PH={};
+  PH.laden=function(){
+    tipp('kLaden'); weg.push(pZone(G.x0,G.x1,G.y0,G.y1,true));
+    var b=el('div','rz-kapbeutel',buehne); pSetze(b,22,86); weg.push(b);
+    for(var i=0;i<5;i++) bildEl(LAB+'PCG_LAB_KAPSEL_CLOSED_v001.webp',null,b);
+    var et=el('div','rz-boot-et',b,k3('kKapseln'));
+    pZiehbar(b,{abwurf:function(x,y){ if(x<G.x0-4||x>G.x1+4||y<G.y0-4||y>G.y1+4) return false;
+      klack(700,0.08); vib(10); bild('LOADED'); phase('klemmen'); return true; }});
+  };
+  function knoepfe(fertig){
+    var fertigN=0;
+    FU.griffe.forEach(function(g,i){
+      var z=pZone(g.x-9,g.x+9,g.y-5,g.y+5); weg.push(z);
+      var f=pFeld(g.x-12,g.x+12,g.y-7,g.y+7); weg.push(f);
+      var mk=el('div','rz-zaehler',buehne,'↻'); pSetze(mk,g.x,g.y-8); weg.push(mk);
+      var summe=0, ok=false;
+      pDrehung(f,{x:g.x,y:g.y},{ dreh:function(d){ summe+=d; if(!ok && Math.abs(summe)>=Math.PI){ ok=true; mk.textContent='✓'; mk.classList.add('ok'); z.remove(); klack(600,0.1); vib(15);
+        if(++fertigN===2) setTimeout(fertig,250); } } });
+    });
+  }
+  PH.klemmen=function(){ tipp('kKlemmen'); knoepfe(function(){ phase('oeffnen'); }); };
+  PH.oeffnen=function(){
+    tipp('kOeffnen'); var z=pZone(G.x0,G.x1,G.y0,G.y1,true); weg.push(z);
+    var f=pFeld(G.x0,G.x1,G.y0,G.y1); weg.push(f); wisch(f,function(dx,dy){ if(dy<-8){ klack(500,0.1); vib(10); bild('OPEN'); phase('schuetten'); return true; } });
+  };
+  PH.schuetten=function(){
+    tipp('kSchuetten'); weg.push(pZone(G.x0,G.x1,G.y0,G.y1,true));
+    var s=bildEl(META.bilder.schaleKlein,'rz-r',buehne); pSetze(s,78,86,24); weg.push(s);
+    pZiehbar(s,{abwurf:function(x,y){ if(x<G.x0-6||x>G.x1+6||y<G.y0-8||y>G.y1+6) return false;
+      rauschen(0.16,2600); setTimeout(function(){ rauschen(0); },500); vib(15); bild('RIDGES'); phase('streichen'); return true; }});
+  };
+  PH.streichen=function(){
+    tipp('kStreichen');
+    /* Abstreifer: grauer Kunststoffstreifen (keine blaue Karte) */
+    var a=el('div','rz-abstreifer',buehne); pSetze(a,50,84); weg.push(a);
+    var aet=el('div','rz-rlabel',buehne,k3('kAbstreifer')); pSetze(aet,50,86.5); weg.push(aet);
+    abstreiferGeste(a);
+    /* Kante vorn: aufklopfen */
+    var K=FU.kante, kf=pFeld(K.x0,K.x1,K.y0,K.y1); weg.push(kf); kf.style.pointerEvents='auto'; kf.style.cursor='pointer';
+    kf.addEventListener('pointerdown',function(ev){ tonAn(); ev.preventDefault();
+      klack(90,0.16,'triangle'); rauschen(0.2,500); setTimeout(function(){ rauschen(0); },90); vib([30,20,30]);
+      hg.classList.remove('rz-klopf'); void hg.offsetWidth; hg.classList.add('rz-klopf');
+      if(S.striche>=FU.mindestStriche){ S.klopf++; if(S.klopf>=FU.klopfen && !S.geklopft){ S.geklopft=true; S.nach=0; S.sauber=false; if(hg.dataset.k!=='SPREAD') bild('SPREAD'); } } });
+    /* Deckel nach unten: schliessen */
+    var D=FU.deckel, df=pFeld(D.x0,D.x1,D.y0,D.y1); weg.push(df);
+    wisch(df,function(dx,dy){ if(dy>8){ schliessen(); return true; } });
+  };
+  function strich(){
+    S.striche++; klack(700+S.striche*20,0.04); rauschen(0.12,1800); setTimeout(function(){ rauschen(0); },120);
+    if(S.striche===FU.mindestStriche){ bild('SPREAD'); return; }
+    if(S.striche>FU.mindestStriche){ S.nach++;
+      if(S.nach>=FU.nachStriche && !S.sauber){ S.sauber=true; bild((S.druck||!S.geklopft)? 'UNEVEN' : 'FILLED'); } }
+  }
+  function abstreiferGeste(a){
+    a.style.pointerEvents='auto'; a.style.touchAction='none';
+    var ab=null, heim={x:50,y:84}, weg2=0, letzt=null, ruhe=0, tick=null;
+    a.addEventListener('pointerdown',function(ev){ tonAn(); ab=ev.pointerId; try{ a.setPointerCapture(ab); }catch(e){} letzt=pz(ev); weg2=0; ruhe=performance.now(); ev.preventDefault();
+      clearInterval(tick); tick=setInterval(function(){
+        /* Druck: der Abstreifer ruht laenger als druckMs auf dem Gitter */
+        if(ab==null||!letzt) return; var auf=letzt.x>=G.x0&&letzt.x<=G.x1&&letzt.y>=G.y0&&letzt.y<=G.y1;
+        if(auf && performance.now()-ruhe>FU.druckMs && !S.druck){ S.druck=true; fehler('druck'); }
+      },100); });
+    a.addEventListener('pointermove',function(ev){ if(ev.pointerId!==ab) return; var p=pz(ev);
+      var d=Math.hypot(p.x-letzt.x,(p.y-letzt.y)*0.56);
+      if(d>0.8) ruhe=performance.now();
+      var auf=p.x>=G.x0&&p.x<=G.x1&&p.y>=G.y0-2&&p.y<=G.y1+2;
+      if(auf){ weg2+=d; if(weg2>=22){ weg2=0; strich(); } }
+      letzt=p; pSetze(a,p.x,p.y); ev.preventDefault(); });
+    function los(ev){ if(ev.pointerId!==ab) return; ab=null; clearInterval(tick); pSetze(a,heim.x,heim.y); }
+    a.addEventListener('pointerup',los); a.addEventListener('pointercancel',los);
+    KV.strich=strich;
+  }
+  function schliessen(){
+    if(S.zu) return; S.zu=true;
+    if(!S.sauber) fehler('rest');
+    if(!S.geklopft) fehler('klopfen');
+    klack(400,0.12); vib(15); bild('CLOSED'); phase('druecken');
+  }
+  PH.druecken=function(){
+    tipp('kDruecken'); var z=pZone(G.x0,G.x1,G.y0,G.y1,true); weg.push(z);
+    var f=pFeld(G.x0,G.x1,G.y0,G.y1); weg.push(f); f.style.pointerEvents='auto';
+    f.addEventListener('pointerdown',function(ev){ tonAn(); ev.preventDefault(); klack(200,0.15); vib(25); phase('loesen'); });
+  };
+  PH.loesen=function(){ tipp('kLoesen'); knoepfe(function(){ phase('ausstossen'); }); };
+  PH.ausstossen=function(){
+    tipp('kAusstossen'); var z=pZone(30,70,64,78,true); weg.push(z);
+    var f=pFeld(25,75,62,82); weg.push(f); wisch(f,function(dx,dy){ if(dy<-6){ klack(800,0.1); vib(15); bild('EJECTED'); phase('umfuellen'); return true; } });
+  };
+  PH.umfuellen=function(){
+    tippEl(''); var l=el('div','rz-leiste',buehne); weg.push(l); el('span',null,l);
+    knopf(k3('kUmfuellen'),function(){ rauschen(0.1,2200); setTimeout(function(){ rauschen(0); },300); stFertig('K'); sPruefenK(); },l,'rz-btn rz-haupt');
+  };
+  /* Wischgeste auf einem Feld: fn(dx,dy) in Prozent, true = erledigt */
+  function wisch(f,fn){
+    f.style.pointerEvents='auto'; f.style.touchAction='none';
+    var st=null, ab=null;
+    f.addEventListener('pointerdown',function(ev){ tonAn(); ab=ev.pointerId; st=pz(ev); try{ f.setPointerCapture(ab); }catch(e){} ev.preventDefault(); });
+    f.addEventListener('pointermove',function(ev){ if(ev.pointerId!==ab||!st) return; var p=pz(ev);
+      if(fn(p.x-st.x,p.y-st.y)){ st=null; ab=null; } ev.preventDefault(); });
+    f.addEventListener('pointerup',function(){ st=null; ab=null; });
+  }
+  phase('laden');
+  KV.t={ phase:function(){ return S.phase; }, weiter:function(){ var p=S.phase;
+      if(p==='laden'){ bild('LOADED'); phase('klemmen'); } else if(p==='klemmen'){ phase('oeffnen'); } else if(p==='oeffnen'){ bild('OPEN'); phase('schuetten'); }
+      else if(p==='schuetten'){ bild('RIDGES'); phase('streichen'); } else if(p==='druecken'){ phase('loesen'); } else if(p==='loesen'){ phase('ausstossen'); }
+      else if(p==='ausstossen'){ bild('EJECTED'); phase('umfuellen'); } },
+    strich:function(){ strich(); }, klopfen:function(){ if(S.striche>=FU.mindestStriche){ S.klopf++; if(S.klopf>=FU.klopfen && !S.geklopft){ S.geklopft=true; S.nach=0; S.sauber=false; } } },
+    druck:function(){ if(!S.druck){ S.druck=true; fehler('druck'); } }, schliessen:schliessen, S:S, bild:function(){ return hg.dataset.k; } };
+  R.skip3=R.skip3||{};
+  R.skip3.K=function(){ R.fehler=R.fehler.filter(function(f){ return f.st!==7; }); stFertig('K'); sPruefenK(); };
+}
+
+/* ---------- 8 · Pruefen: Gleichfoermigkeit der Masse, Masseverlust ---------- */
+function zufall(seed){ var x=seed||1; return function(){ x=(x*16807)%2147483647; return (x-1)/2147483646; }; }
+function pruefDaten(){
+  var P=F.pruefen, n=P.stichprobe, rnd=zufall(20261207);
+  var ansatz=(B&&B.boot? (B.boot.hc||0)+(B.boot.fm||0) : 0) || (zutatDef('hc').korr+zutatDef('fm').korr);
+  var verlust= hatFehler('rest')? P.verlust.rest : P.verlust.normal;
+  var inhalt60=ansatz*(1-verlust), nenn=inhalt60/F.kapseln.anzahl*1000;   /* mg je Kapsel */
+  var ungleich=hatFehler('druck')||hatFehler('klopfen');
+  var f=[]; for(var i=0;i<n;i++) f.push(1+(rnd()*2-1)*0.04);
+  if(ungleich){
+    /* fuenf leichte Kapseln, -12 bis -18 % gegen den Mittelwert der Stichprobe */
+    var idx=[2,6,9,13,17], soll=idx.map(function(){ return -0.12-rnd()*0.06; });
+    for(var it=0;it<6;it++){
+      var mN=f.filter(function(_,i){ return idx.indexOf(i)<0; }).reduce(function(a,b){ return a+b; },0);
+      var mL=idx.reduce(function(a,i){ return a+f[i]; },0), mean=(mN+mL)/n;
+      idx.forEach(function(i,j){ f[i]=mean*(1+soll[j]); });
+    }
+  }
+  var inhalt=f.map(function(x){ return Math.round(nenn*x*10)/10; });
+  var mittel=inhalt.reduce(function(a,b){ return a+b; },0)/n;
+  var aus=inhalt.filter(function(v){ return Math.abs(v-mittel)>P.grenze*mittel+1e-9; }).length;
+  var leer=P.leerMg;
+  return { ansatz:ansatz, inhalt60:inhalt60, verlust:verlust, inhalt:inhalt, brutto:inhalt.map(function(v){ return Math.round((v+leer)*10)/10; }),
+           mittel:mittel, aus:aus, leer:leer, leerBekannt:!!(B&&B.ist&&B.ist.kap) };
+}
+function sPruefenK(){
+  kopfZeichnen('P'); leeren(); hintergrund(META.bilder.bank);
+  var P=F.pruefen, d=pruefDaten(); R.pruefDaten=d;
+  var k=karte('rz-voll rz-papier');
+  el('p','rz-frage',k,tr(P.frage));
+  var t=el('div','rz-prueftab',k);
+  /* Zeile: Text in der Sprache, Zahlen immer links nach rechts (bdi) */
+  function zeile(teile,cls){ var z=el('div','rz-pz'+(cls?' '+cls:''),t);
+    teile.forEach(function(x){ if(typeof x==='string') z.appendChild(document.createTextNode(x)); else { var b=el('bdi',null,z,x.n); b.dir='ltr'; } }); return z; }
+  function gitter(werte){ var g=el('div','rz-pgitter',t); g.dir='ltr';
+    werte.forEach(function(v,i){ var c=el('div',null,g); el('small',null,c,String(i+1)); el('span',null,c,z3(v,1)); }); }
+  if(d.leerBekannt){
+    zeile([k3('pLeer')+': ',{n:z3(d.leer,1)+' mg'},' (10 × = ',{n:z3(d.leer*10/1000,3)+' g'},')']);
+    zeile([k3('pNetto')+' (mg)']);
+    gitter(d.inhalt);
+    zeile([k3('pMittel')+': ',{n:z3(d.mittel,1)+' mg'}]);
+    zeile([k3('pGrenzen')+' ',{n:'±10 %'},': ',{n:z3(d.mittel*0.9,1)+' – '+z3(d.mittel*1.1,1)+' mg'}]);
+  } else {
+    zeile([k3('pLeerFehlt')],'rz-abw');
+    zeile([k3('pBrutto')+' (mg)']);
+    gitter(d.brutto);
+  }
+  zeile([k3('pAnsatz')+': ',{n:z3(d.ansatz,2)+' g'}]);
+  zeile([k3('pInhalt60')+': ',{n:z3(d.inhalt60,2)+' g'}]);
+  zeile([k3('pVerlust')+': ',{n:z3(d.verlust*100,1)+' %'}]);
+  var liste=el('div','rz-optionen',k), fertig=false;
+  var ungleich=d.aus>P.maxAusreisser, verl=d.verlust>P.verlustMax;
+  P.antworten.forEach(function(a){
+    knopf(tr(a),function(){
+      if(fertig) return; fertig=true; R.pruefung=a.id; klack(700,0.1);
+      liste.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+      var richtig = !d.leerBekannt? false :
+        (a.id==='ok'? (!ungleich && !verl) : (a.id==='abweichung'? ungleich : verl));
+      if(!richtig) fehler('pruefung');
+      stFertig('P'); setTimeout(s7Protokoll,300);
+    },liste,'rz-option');
+  });
+  R.skip3=R.skip3||{};
+  R.skip3.P=function(){ R.fehler=R.fehler.filter(function(f){ return f.st!==8; }); R.pruefung='uebersprungen'; stFertig('P'); s7Protokoll(); };
+}
+
+/* ---------- Protokoll REZ_03 ---------- */
+function s7ProtokollK(){
+  stopSchleifeTicks(); kopfZeichnen(7); leeren(); hintergrund(META.bilder.bank);
+  var k=karte('rz-voll rz-papier rz-protokoll'); k.dir='ltr';
+  el('h3','rz-doc-titel',k,'Herstellungsprotokoll');
+  var kopfZ=el('div','rz-doc-zeile',k);
+  kopfZ.innerHTML='<span>'+esc(F.protokoll.titel)+'</span><span>Charge '+esc(ersetzen(F.protokoll.charge))+'</span>';
+  function zeile(txt,abw){ var z=el('div','rz-doc-zeile',k); el('span',abw?'rz-abw':null,z,txt); return z; }
+  zeile('Schüttdichte Füllmittel: '+z3(R.dMasse||0,2)+' g / '+z3(R.dVol||0,1)+' ml = '+z3(R.dichte||0,3)+' g/ml', hatFehler('ablesen')||hatFehler('dichte'));
+  var tab=el('table','rz-tab',k);
+  tab.innerHTML='<thead><tr><th>Bestand­teil</th><th>Soll</th><th>Ist</th><th>Waage</th></tr></thead>'; tab.classList.add('rz-tab4');
+  var tb=el('tbody',null,tab);
+  zutaten().forEach(function(b){
+    var ist=B&&B.ist[b.id], tr_=el('tr',null,tb);
+    var rechenF=fehlerBei(4,b.id), wiegeF=fehlerBei(5,b.id)||(b.id==='kap'&&hatFehler('leerkapseln'));
+    var masse=ist? (B.boot[b.id]!=null? B.boot[b.id] : ist.masse) : null;
+    var zellen=[b.name, R.werte[b.id]!=null? zahl(R.werte[b.id],b.nk) : '—', masse!=null? zahl(masse,b.nk) : '—',
+      ist? (ist.waage==='analyse'?'Analysen­waage':'Präzisions­waage') : '—'];
+    zellen.forEach(function(z,i){ var td=el('td',null,tr_,z);
+      if((i===1 && rechenF) || ((i===2||i===3) && wiegeF)) td.className='rz-abw'; });
+  });
+  var M=B.m3||{};
+  zeile('Mischen: Fantaschale, Pistill · '+(M.hcErst? 'Hydrocortison auf die leere Schale' : 'Füllmittel · Hydrocortison · Füllmittel')+' · Rest in 2 Portionen', hatFehler('sandwich'));
+  var S=(KV&&KV.S)||{};
+  zeile('Kapselfüllgerät: '+(S.druck?'mit Druck eingestrichen':'ohne Druck eingestrichen')+' · '+(S.geklopft?'aufgeklopft':'nicht aufgeklopft')+' · '+(S.sauber?'Platte sauber':'Pulverrest auf der Platte'),
+    hatFehler('druck')||hatFehler('klopfen')||hatFehler('rest'));
+  var d=R.pruefDaten, pr=d? ('20 Kapseln · '+(d.leerBekannt? 'außerhalb ±10 %: '+d.aus : 'Leerkapselgewicht fehlt')+' · Masseverlust '+z3(d.verlust*100,1)+' %') : '—';
+  var gz=zeile('Prüfung: '+pr, fehlerBei(8,null)||hatFehler('leerkapseln'));
+  el('span',null,gz,datum(new Date()));
+  var leiste=el('div','rz-reihe',k);
+  knopf(w('weiter'),s7Etikett,leiste,'rz-btn rz-haupt');
+  R.s7Loesen=s7Etikett;
+}
+
+/* ---------- Punkte REZ_03: zehn Stationen ---------- */
+function stationsPunkte3(){
+  var P=F.punkte, a=META.abzug, o={};
+  function minus(st,basis){ var s=basis; R.fehler.forEach(function(f){ if(f.st===st) s-=(f.art==='leicht'?a.leicht:a.voll); }); return Math.max(0,s); }
+  o[1]=R.p1; o[2]=R.p2;
+  o[3]=minus(3,P.dichte); o[4]=minus(4,P.rechnen); o[5]=minus(5,P.wiegen);
+  o[6]=minus(6,P.herstellen); o[7]=minus(7,P.fuellen);
+  /* Ohne Leerkapselgewicht ist die richtige Antwort nicht moeglich (Brief §6) */
+  o[8]=hatFehler('leerkapseln')? 0 : minus(8,P.pruefen);
+  o[9]=minus(9,P.etikett); o[10]=R.p8;
+  if(R.beendet){ for(var m=2;m<=10;m++) o[m]=0; }
+  for(var n=1;n<=10;n++) if(uebersprungenAnz(n)) o[n]=0;
+  /* Stationen, die nicht erreicht wurden, zaehlen nicht */
+  ['D',3,4,'M','K','P',7].forEach(function(x){ if(!R.fertig[x] && !R.uebersprungen[x] && !R.beendet) o[anzNr(x)]=0; });
+  return o;
+}
+
 /* ---------- Stil ---------- */
 var STIL=[
 '#rezScreen{position:fixed;inset:0;z-index:60;background:#F6F3EC;color:#23272E;overflow:hidden}',
@@ -2352,6 +2955,25 @@ var STIL=[
 '.rz-debug{position:fixed;z-index:9998;right:4px;top:48px;max-width:58vw;max-height:40vh;overflow:auto;margin:0;background:rgba(0,0,0,.72);color:#9BE7C8;font:10px/1.35 ui-monospace,monospace;padding:6px;border-radius:6px;pointer-events:none;white-space:pre-wrap}',
 /* REZ_02 · Ruehrsystem */
 '.rz-buehne img.rz-r{transform:translate(-50%,-50%);z-index:20;transition:opacity .25s}.rz-buehne img.rz-r.zieht{filter:drop-shadow(0 8px 10px rgba(0,0,0,.25));z-index:60}.rz-buehne img.weg{opacity:0!important;pointer-events:none!important}',
+'/* REZ_03 · Kapseln (07.12.2026) */',
+'.rz-skalakarte{text-align:center}.rz-skala{display:block;width:150px;height:auto;margin:4px auto 8px}',
+'.rz-volreihe{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 8px}.rz-volreihe .rz-taste{min-width:52px}',
+'.rz-volwert{min-width:96px;text-align:center;font:800 20px Inter,sans-serif}',
+'.rz-dichtezeile{font:700 15px Inter,sans-serif;margin:4px 0 8px;text-align:center}.rz-dichtefeld{width:100%;box-sizing:border-box;margin-bottom:8px}',
+'.rz-kapzahl{position:absolute;z-index:22;transform:translate(-50%,-50%);width:20%;display:flex;flex-wrap:wrap;justify-content:center;gap:0;pointer-events:none}.rz-kapzahl img{width:19%;height:auto}',
+'.rz-boot{position:absolute;z-index:30;width:24%;transform:translate(-50%,-50%);touch-action:none}.rz-boot.zieht{z-index:60;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}',
+'.rz-buehne .rz-boot img.rz-boot-s{position:static;display:block;width:100%;height:auto;transform:none;pointer-events:none}.rz-buehne .rz-boot img.rz-boot-h{position:absolute;left:50%;top:38%;width:70%;height:auto;transform:translate(-50%,-50%);pointer-events:none}',
+'.rz-buehne .rz-kapbeutel img,.rz-buehne .rz-kapzahl img{position:static;transform:none}',
+'.rz-boot-et{text-align:center;font:700 10.5px/1.15 Inter,sans-serif;color:#23272E;margin-top:2px;pointer-events:none}',
+'.rz-kapbeutel{position:absolute;z-index:30;width:20%;transform:translate(-50%,-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:6px;border-radius:10px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.1);touch-action:none}.rz-kapbeutel img{width:28%;height:auto;pointer-events:none}.rz-kapbeutel .rz-boot-et{width:100%}',
+'.rz-abstreifer{position:absolute;z-index:50;width:30%;height:2.6%;transform:translate(-50%,-50%);border-radius:6px;background:linear-gradient(#C3C8CE,#8F969E);box-shadow:0 3px 6px rgba(0,0,0,.25);cursor:grab;touch-action:none}',
+'.rz-zaehler.ok{background:#16B8A6;color:#fff}',
+'.rz-klopf{animation:rzKlopf .22s ease-out}',
+'@keyframes rzKlopf{0%{transform:translateY(0)}30%{transform:translateY(-1.2%)}60%{transform:translateY(.6%)}100%{transform:translateY(0)}}',
+'.rz-prueftab{font:600 12px/1.35 Inter,sans-serif;margin:6px 0}.rz-pz{margin:6px 0}',
+'.rz-pgitter{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.rz-pgitter div{background:#fff;border:1px solid #E4DED3;border-radius:6px;padding:2px 4px;display:flex;justify-content:space-between;align-items:baseline}.rz-pgitter small{color:#8A9098;font-size:9.5px}.rz-pgitter span{font-weight:700}',
+'.rz-folge{background:#FDECEC;border-radius:8px;padding:8px 10px}',
+'.rz-tab4{table-layout:auto}.rz-tab4 td,.rz-tab4 th{word-break:normal;overflow-wrap:normal;hyphens:manual}',
 '.rz-zone{position:absolute;z-index:44;border:2px dashed rgba(14,124,107,.55);background:rgba(14,124,107,.07);border-radius:999px;pointer-events:none;animation:rzPuls 1.6s ease-in-out infinite}.rz-zone.eckig{border-radius:10px}.rz-zone.ok{border-color:#16B8A6;background:rgba(22,184,166,.22);animation:none}',
 '@keyframes rzPuls{50%{opacity:.35}}',
 '.rz-feld{position:absolute;z-index:45}',
@@ -2406,6 +3028,8 @@ window.PCRez={ open:open,
        sitzungEnde:sitzungEnde, schaleAnsicht:schaleAnsicht, schiffLeeren:schiffLeeren, drehen:drehen,
        bankFertig:bankFertig, inhaltZustand:inhaltZustand, nachDreh:function(d){ R.nachDreh(d); },
        fuellen:function(g){ var S=FUELL.schale; for(var i=0;i<F.pruefen.ladungen;i++){ spatelAblegen({x:S.x0+S.w/2,y:S.y0+S.h*0.52}); spatelAblegen({x:FV.pos[g].x,y:FV.pos[g].y-60}); } zumachen(g); },
-       ueberspringen:ueberspringen, entscheiden:entscheiden, s5R:s5R, s6R:s6R, herstellenEnde:herstellenEnde, salbeFertig:function(){ sitzungEnde(); }, s7Etikett:s7Etikett, s7Freigabe:s7Freigabe, auswertung:auswertung, start:start }
+       ueberspringen:ueberspringen, entscheiden:entscheiden,
+       /* REZ_03 */ sDichte:sDichte, sMischen:sMischen, sFuellen:sFuellen, sPruefenK:sPruefenK, mischen3:function(){ return MV.t; }, fuellen3:function(){ return KV.t; },
+       pruefDaten:function(){ return R.pruefDaten; }, kapselLegen:kapselLegen, wiegenEndeK:wiegenEndeK, s7Protokoll:s7Protokoll, s5R:s5R, s6R:s6R, herstellenEnde:herstellenEnde, salbeFertig:function(){ sitzungEnde(); }, s7Etikett:s7Etikett, s7Freigabe:s7Freigabe, auswertung:auswertung, start:start }
 };
 })();

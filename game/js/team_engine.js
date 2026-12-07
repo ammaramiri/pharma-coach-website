@@ -57,6 +57,12 @@ var WT={
   abwaehlen:['Abwählen','Deselect','إلغاء الاختيار'],
   schliessen:['Schließen','Close','إغلاق'],
   fertig:['Fertig','Done','انتهيت'],
+  /* PLAN02 · Urlaubskalender (Bedienung, kein Fachtext) */
+  ukHilfe:['Tag antippen = Urlaub geben oder nehmen. Roter Kopf = zu wenige Apotheker, antippen für den Hinweis.',
+           'Tap a day to grant or remove leave. Red header = too few pharmacists; tap it for the note.',
+           'اضغط على اليوم لتمنح الإجازة أو تسحبها. رأس العمود الأحمر = عدد الصيادلة لا يكفي، اضغط عليه لترى التنبيه.'],
+  ukLegende:['Balken = Urlaub · Rahmen = gewünscht · schmal = halber Tag','Bar = leave · outline = requested · narrow = half day','الشريط = إجازة · الإطار = طلب · العمود الضيق = نصف يوم'],
+  ukUrlaub:['Urlaub','Leave','إجازة'],
   offen:['Offen','Open','لم تُوزَّع بعد'],
   hierAblegen:['hier antippen, um die Karte abzulegen','tap here to put the card back','اضغط هنا لإعادة البطاقة'],
   vertretung:['Vertretung','Deputy','البديل'],
@@ -127,6 +133,7 @@ function raus(){
 /* ---------- Ablauf ---------- */
 function weiterSchritt(){
   L.idx++; fortschritt();
+  var alt=bild && bild.querySelector('.tm-zettel'); if(alt) alt.remove();
   var s=T.steps[L.idx-1];
   if(!s) return epilog();
   if(s.type==='intro' || s.type==='story') return introSchritt(s);
@@ -135,6 +142,7 @@ function weiterSchritt(){
   if(s.type==='aufgabentafel') return aufgabenTafel(s);
   if(s.type==='evidence') return evidenceSchritt(s);
   if(s.type==='timeskip') return zeitsprungSchritt(s);
+  if(s.type==='urlaubskalender') return urlaubsKalender(s);
   if(s.type==='timer') return wahlSchritt(s,true);
   if(s.type==='choice') return wahlSchritt(s,false);
   if(s.type==='dialog') return dialogSchritt(s);
@@ -144,6 +152,7 @@ function weiterSchritt(){
 function introSchritt(s){
   textLeeren(); bild.classList.remove('flach');
   bildSetzen(s.img,0);
+  if(s.notes) zettelZeigen(s.notes);
   absatz(text,tr(s.text));
   knopf(w('weiter'),weiterSchritt,text,'tm-btn tm-haupt');
 }
@@ -831,6 +840,125 @@ function zeitsprungSchritt(s){
   L.aktuell={ ende:ende, bis:bis, weiter:zeigeEnde };
 }
 
+
+/* =====================================================================
+   Zettel als HTML ueber dem Bild (PLAN02 §2, wunsch_michael.notes).
+   Lage und Neigung am Bild PCG_CU_PLAN02_B_ZETTEL gemessen (07.12.2026):
+   gelb, blau, gruen von links nach rechts. Datum immer LTR.
+===================================================================== */
+var ZETTEL_LAGE=[{x:30.5,y:40,r:-5},{x:49,y:40,r:1},{x:67,y:42.5,r:6}];
+function zettelZeigen(notes){
+  var box=el('div','tm-zettel',bild);
+  notes.forEach(function(n,i){
+    var lg=ZETTEL_LAGE[i]; if(!lg) return;
+    var z=el('div','tm-zt',box);
+    z.style.left=lg.x+'%'; z.style.top=lg.y+'%'; z.style.transform='translate(-50%,-50%) rotate('+lg.r+'deg)';
+    var t=tr(n), teil=t.split(' · ');
+    el('b',null,z,teil[0]);
+    var d=el('span',null,z,teil.slice(1).join(' · ')); d.dir='ltr';
+  });
+}
+
+/* =====================================================================
+   urlaubskalender (PLAN02 §3, Brief v001 07.12.2026)
+   Raster: Spalten = Oeffnungstage, Zeilen = Personen. Tippen schaltet
+   Urlaub/Arbeit. Nichts wird verweigert; Fehler erst bei Fertig.
+   Eine Woche je Block untereinander, ohne Wischen. Alle vier zaehlen als
+   Apotheker. Michael-Zaehler und Pruefung zaehlen nur Tage dieses
+   Jahres (der 2.1. liegt im neuen Jahr).
+===================================================================== */
+function urlaubsKalender(s){
+  textLeeren(); bild.classList.add('flach');
+  bildSetzen(s.img,0);
+  absatz(text,tr(s.text),'tm-p tm-rede');
+  el('p','tm-hinweis',text,w('ukHilfe'));
+  var url={}, fertig=false;
+  s.people.forEach(function(p){ url[p.id]={}; if(s.startGranted) (p.request||[]).forEach(function(d){ url[p.id][d]=true; }); });
+  function wunsch(p,d){ return (p.request||[]).indexOf(d)>=0; }
+  function diesesJahr(d){ return !/\.01$/.test(d.id); }
+  function arbeitende(d){ return s.people.filter(function(p){ return !url[p.id][d.id]; }).length; }
+  function zuWenig(d){ return arbeitende(d) < s.dayTypes[d.type].minPharm; }
+  function tageJahr(pid){ return s.days.filter(function(d){ return diesesJahr(d) && url[pid][d.id]; }).length; }
+  var info=el('div','tb-info',text);
+  function sag(t){ info.textContent=t||''; info.classList.toggle('an',!!t); }
+  /* Eine Woche je Block, untereinander: auf dem Telefon ist alles ohne
+     seitliches Wischen sichtbar (Brief §3, Alternative; Technik 07.12.2026). */
+  var wochen=[];
+  s.days.forEach(function(d,i){ if(i===0 || d.wd==='mo') wochen.push([]); wochen[wochen.length-1].push(d); });
+  var huelle=el('div','uk-huelle',text);
+  var koepfe=[], zellen=[], zaehler=[];
+  wochen.forEach(function(woche){
+    var gitter=el('div','uk-gitter',huelle);
+    gitter.style.gridTemplateColumns='var(--uk-name) '+woche.map(function(d){ return d.type==='halb'?'minmax(0,.72fr)':'minmax(0,1fr)'; }).join(' ')
+      + (woche.length<6 ? ' '+Array(6-woche.length+1).join('minmax(0,1fr) ') : '');
+    el('div','uk-ecke',gitter);
+    woche.forEach(function(d){
+      var k=el('button','uk-kopf '+d.type,gitter); k.type='button';
+      el('span','uk-wt',k,tr(s.weekdays[d.wd]));
+      var dt=el('span','uk-dt',k,d.id); dt.dir='ltr';
+      k.addEventListener('click',function(){ if(zuWenig(d)) sag(tr(s.alarm)+' ('+d.id+')'); else sag(''); });
+      k._d=d; koepfe.push(k);
+    });
+    for(var f=woche.length; f<6; f++) el('div','uk-leer',gitter);
+    s.people.forEach(function(p){
+      var n=el('div','uk-name',gitter);
+      el('b',null,n,tr(p.name));
+      if(p.restTage){ var zz=el('span','uk-zahl',n); zz._p=p; zaehler.push(zz); }
+      woche.forEach(function(d){
+        var z=el('button','uk-z '+d.type+(wunsch(p,d.id)?' wunsch':''),gitter); z.type='button';
+        z.setAttribute('aria-label',tr(p.name)+' '+d.id);
+        z._p=p; z._d=d;
+        z.addEventListener('click',function(){
+          if(fertig) return;
+          url[p.id][d.id]=!url[p.id][d.id]; malen();
+          if(zuWenig(d)) sag(tr(s.alarm)+' ('+d.id+')'); else sag('');
+        });
+        zellen.push(z);
+      });
+      for(var f2=woche.length; f2<6; f2++) el('div','uk-leer',gitter);
+    });
+  });
+  el('p','tm-klein',text,w('ukLegende'));
+  function malen(){
+    zellen.forEach(function(z){ z.classList.toggle('an',!!url[z._p.id][z._d.id]); });
+    koepfe.forEach(function(k){ k.classList.toggle('alarm',zuWenig(k._d)); });
+    zaehler.forEach(function(zz){ zz.replaceChildren(); zz.appendChild(document.createTextNode(w('ukUrlaub')+' '));
+      var b=el('bdi',null,zz,tageJahr(zz._p.id)+' / '+zz._p.restTage); b.dir='ltr'; });
+  }
+  malen();
+  var erg=el('div',null,text);
+  var fert=knopf(w('fertig'),auswerten,text,'tm-btn tm-haupt');
+  function auswerten(){
+    if(fertig) return; fertig=true; fert.remove(); sag(''); huelle.classList.add('fest');
+    function hat(pid,ids){ return ids.every(function(id){ return !!url[pid][id]; }); }
+    var emre=person2('emre'), karim=person2('karim'), mich=person2('michael');
+    var E={
+      abdeckung: s.days.every(function(d){ return !zuWenig(d); }),
+      emre_sozial: hat('emre', emre? emre.request : []),
+      michael_rest: tageJahr('michael') >= ((mich&&mich.restTage)||9),
+      karim_nicht_grundlos: hat('karim', karim? karim.request : [])
+    };
+    var ul=el('ul','at-checks',erg), p=0;
+    s.checks.forEach(function(c){
+      var ok=!!E[c.id], pk=ok?(c.points||0):0; p+=pk;
+      var li=el('li',ok?'ok':'fail',ul); el('span','at-cp',li,'+'+pk); el('span',null,li,tr(ok?c.ok:c.fail));
+    });
+    L.punkte[s.id]=p; L.kalender={ergebnis:E, url:url};
+    var max=s.points || s.checks.reduce(function(a,c){ return a+(c.points||0); },0);
+    var k=el('div','tm-folge '+(p>=max?'gruen':(p>=max/2?'gelb':'rot')),erg);
+    el('div','tm-pkt',k,'+'+p+' '+w('punkte'));
+    var nx=el('div','tm-reihe',erg);
+    knopf(w('weiter'),function(){ bild.classList.remove('flach'); weiterSchritt(); },nx,'tm-btn tm-haupt');
+    try{ ul.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){}
+  }
+  function person2(id){ return s.people.filter(function(p){ return p.id===id; })[0]; }
+  L.aktuell={
+    setzen:function(pid,did,an){ url[pid][did]=!!an; malen(); },
+    tippen:function(pid,did){ var z=zellen.filter(function(x){ return x._p.id===pid && x._d.id===did; })[0]; if(z) z.click(); },
+    fertig:auswerten, url:url, zuWenig:function(id){ return zuWenig(s.days.filter(function(d){ return d.id===id; })[0]); },
+    tageJahr:tageJahr };
+}
+
 /* ---------- Abschluss ---------- */
 function epilog(){
   if(!T.epilogue) return zusammenfassung();
@@ -1007,6 +1135,25 @@ var STIL=[
 '.at-vfeld.scharf{box-shadow:0 0 0 3px #E8192B;border-color:#E8192B;color:#B3121F}',
 '.at-leer{color:#8A8F98}',
 '.at-gitter.fest .at-chip,.at-offen.fest .at-chip{cursor:default}',
+'/* PLAN02 · Zettel und Urlaubskalender (07.12.2026) */',
+'.tm-zettel{position:absolute;inset:0;z-index:3;pointer-events:none;container-type:inline-size}',
+'.tm-zt{position:absolute;width:17cqw;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.3cqw;font:600 2.3cqw/1.2 Inter,sans-serif;color:#23272E}',
+'.tm-zt b{font:800 2.8cqw/1.1 Montserrat,Inter,sans-serif}',
+'.tm-zt span{white-space:nowrap;font-size:1.95cqw}',
+'.uk-huelle{display:flex;flex-direction:column;gap:10px;margin:6px 0 6px;--uk-name:68px}',
+'.uk-gitter{display:grid;gap:3px;font:600 11px Inter,sans-serif}',
+'.uk-name{display:flex;flex-direction:column;justify-content:center;padding-inline-end:4px;min-height:36px;min-width:0}',
+'.uk-name b{font:800 12.5px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+'.uk-zahl{font:700 10px Inter,sans-serif;color:#5B6470;white-space:nowrap}',
+'.uk-kopf{border:0;border-radius:7px;background:#fff;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font:inherit;color:#23272E;min-width:0;overflow:hidden}',
+'.uk-kopf.halb{background:#EFEBE3;color:#5B6470}',
+'.uk-kopf.alarm{background:#E8192B;color:#fff}',
+'.uk-wt{font:700 10px Inter,sans-serif;white-space:nowrap}.uk-dt{font:600 9.5px Inter,sans-serif;white-space:nowrap}',
+'.uk-z{position:relative;border:0;border-radius:7px;background:#fff;min-height:36px;padding:0;cursor:pointer;min-width:0}',
+'.uk-z.halb{background:#F2EEE6}',
+'.uk-z.wunsch{box-shadow:inset 0 0 0 2px #9AA3AE}',
+'.uk-z.an::after{content:"";position:absolute;left:4px;right:4px;top:30%;bottom:30%;border-radius:5px;background:#16B8A6}',
+'.uk-huelle.fest .uk-z{cursor:default}',
 '.at-checks{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}',
 '.at-checks li{display:flex;gap:8px;border-radius:10px;padding:8px 10px;font:600 13px/1.4 Inter,sans-serif;border:2px solid}',
 '.at-checks li.ok{border-color:#16B8A6;background:#E9FBF8}.at-checks li.teil{border-color:#F2B33D;background:#FFF7E3}.at-checks li.fail{border-color:#E8192B;background:#FDECEE}',

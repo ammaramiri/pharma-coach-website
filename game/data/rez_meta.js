@@ -19,7 +19,11 @@ window.REZ_META = {
        Karte: die Einstiegsszene, beschnitten wie eine Karte. */
     { id:"02", level:"R2", src:"data/rez_02.js",
       karte:"assets/rezeptur/PCG_REZ02_SCENE_INTRO_v002.webp",
-      titel:{ de:"Clotrimazol + Triamcinolonacetonid in Emulgierender Salbe", en:"Clotrimazole + triamcinolone acetonide in emulsifying ointment", ar:"Clotrimazol مع Triamcinolonacetonid في مرهم مستحلب (Emulgierende Salbe)" } }
+      titel:{ de:"Clotrimazol + Triamcinolonacetonid in Emulgierender Salbe", en:"Clotrimazole + triamcinolone acetonide in emulsifying ointment", ar:"Clotrimazol مع Triamcinolonacetonid في مرهم مستحلب (Emulgierende Salbe)" } },
+    /* REZ_03 (07.12.2026): Kapseln. Karte = Einstiegsszene, beschnitten wie bei REZ_02. */
+    { id:"03", level:"R3", src:"data/rez_03.js",
+      karte:"assets/rezeptur/PCG_REZ03_SCENE_INTRO_v002.webp",
+      titel:{ de:"Hydrocortison-Kapseln 2 mg", en:"Hydrocortisone capsules 2 mg", ar:"كبسولات Hydrocortison 2 mg" } }
   ],
 
   /* Sterne wie bei allen Faellen (finishLevel in index.html). */

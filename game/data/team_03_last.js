@@ -38,24 +38,24 @@ window.PC_TEAM["team_03"] = {
       rounds: [
         { options: [
           { id: "a", grade: "green", points: 10, face: "offen",
-            line:  { de: "„Bevor wir über das Angebot reden: Ich will verstehen, was dich dahin gebracht hat.“", en: "\"Before we talk about the offer: I want to understand what brought you to this point.\"", ar: "«قبل أن نتكلم عن العرض، أريد أن أفهم ما الذي أوصلك إلى هذه النقطة.»" },
+            line:  { de: "„Erst will ich verstehen, was dich so weit gebracht hat.“", en: "\"First I want to understand what brought you to this point.\"", ar: "«أريد أولاً أن أفهم ما الذي أوصلك إلى هنا.»" },
             reply: { de: "Er atmet aus. „Seit Monaten bin ich der Einzige für die Rezeptur und das QMS. Dazu die Touren, die Notdienst-Tausche, die Retax-Einsprüche. Freitags gehe ich um halb acht. Niemand fragt.“", en: "He breathes out. \"For months I've been the only one doing compounding and the QMS. Plus the delivery routes, the on-call swaps, the claw-back appeals. On Fridays I leave at half past seven. Nobody asks.\"", ar: "يتنهد ويقول: «منذ أشهر وأنا وحدي المسؤول عن مكان التحضير (Rezeptur) ونظام إدارة الجودة (QMS). وفوق ذلك جولات التوصيل، وتبديل دوامات المناوبة، والاعتراضات على خصومات التأمين (Retax). يوم الجمعة أخرج في السابعة والنصف مساءً. ولا أحد يسأل عني.»" } },
           { id: "b", grade: "red", points: 0, face: "zu",
-            line:  { de: "„Wie viel bieten sie dir?“", en: "\"How much are they offering you?\"", ar: "«كم يعرضون عليك؟»" },
+            line:  { de: "„Wie viel bieten sie? Ich rede mit dem Chef über Gehalt.“", en: "\"How much are they offering? I'll talk to the owner about pay.\"", ar: "«كم يعرضون عليك؟ سأكلّم المالك بخصوص راتبك.»" },
             reply: { de: "„Darum geht es nicht.“ Er verschränkt die Arme. Über das Gehalt entscheidet ohnehin der Inhaber, nicht ich, und das weiß er.", en: "\"That's not the point.\" He crosses his arms. Pay is decided by the owner anyway, not by me, and he knows it.", ar: "«المسألة ليست مسألة مال.» ويعقد ذراعيه. ثم إن الراتب يقرره صاحب الصيدلية لا أنا، وهو يعرف ذلك." } },
           { id: "c", grade: "yellow", points: 5, face: "zu",
-            line:  { de: "„Du kannst uns jetzt nicht hängen lassen, ohne dich läuft hier nichts.“", en: "\"You can't let us down now, nothing works here without you.\"", ar: "«لا يمكنك أن تتركنا الآن، فبدونك لا يسير أي شيء هنا.»" },
+            line:  { de: "„Ohne dich läuft hier nichts, du kannst jetzt nicht gehen.“", en: "\"Nothing works here without you, you can't leave now.\"", ar: "«بدونك لا يسير شيء هنا، لا يمكنك أن تذهب الآن.»" },
             reply: { de: "„Genau das ist das Problem.“", en: "\"That's exactly the problem.\"", ar: "«وهذه بالضبط هي المشكلة.»" } }
         ]},
         { options: [
           { id: "a", grade: "green", points: 10, face: "erleichtert",
-            line:  { de: "„Du hast recht, und das ist mein Fehler, nicht deiner. Ich habe es zugelassen. Gib mir eine Woche: Ich verteile neu, und dann entscheidest du.“", en: "\"You're right, and that's my mistake, not yours. I allowed it. Give me a week: I'll redistribute the work, and then you decide.\"", ar: "«معك حق، وهذا خطئي أنا لا خطؤك، فأنا الذي سمحت بأن يصل الأمر إلى هنا. أعطني أسبوعاً واحداً: أعيد توزيع المهام، ثم تقرر أنت.»" },
+            line:  { de: "„Das ist mein Fehler. Gib mir eine Woche, ich verteile neu.“", en: "\"My mistake. Give me a week, I'll redistribute the work.\"", ar: "«هذا خطئي أنا. أعطني أسبوعاً وأعيد توزيع العمل.»" },
             reply: { de: "„Eine Woche. Okay.“ Zum ersten Mal lehnt er sich zurück.", en: "\"A week. Okay.\" For the first time he leans back.", ar: "«أسبوع. حسناً.» ولأول مرة يرجع بظهره إلى الكرسي مرتاحاً." } },
           { id: "b", grade: "yellow", points: 5, face: "zu",
-            line:  { de: "„Warum hast du nie Nein gesagt?“", en: "\"Why did you never say no?\"", ar: "«ولماذا لم تقل لا ولو مرة واحدة؟»" },
+            line:  { de: "„Warum hast du nie Nein gesagt? Du hättest es mir sagen müssen.“", en: "\"Why did you never say no? You should have told me earlier.\"", ar: "«لماذا لم تقل لا أبداً؟ كان عليك أن تخبرني.»" },
             reply: { de: "„Weil sonst niemand da war. Jetzt bin ich schuld?“", en: "\"Because there was nobody else. So now it's my fault?\"", ar: "«لأنه لم يكن هناك أحد غيري. والآن صار الذنب ذنبي؟»" } },
           { id: "c", grade: "red", points: 0, face: "zu",
-            line:  { de: "„So ist Apotheke eben, das geht allen so.“", en: "\"That's just pharmacy, it's the same for everyone.\"", ar: "«هكذا هو العمل في الصيدلية، والكل يعاني مثلك.»" },
+            line:  { de: "„So ist Apotheke eben, Überstunden gehören bei uns dazu.“", en: "\"That's pharmacy, overtime just comes with the job here.\"", ar: "«هكذا هي الصيدلية، الساعات الإضافية جزء من عملنا.»" },
             reply: { de: "Er nickt langsam und schaut wieder auf sein Handy.", en: "He nods slowly and looks back down at his phone.", ar: "يهز رأسه ببطء، ويعود ينظر إلى هاتفه." } }
         ]}
       ]
@@ -73,19 +73,19 @@ window.PC_TEAM["team_03"] = {
         { id: 1, good: true, points: 10,
           img: "assets/Team/PCG_CU_TEAM03_B_ZEITERFASSUNG_v001.webp",
           overlay: "zeiterfassung",
-          label: { de: "Zeiterfassung der letzten vier Wochen", en: "Time records for the last four weeks", ar: "سجل ساعات العمل في الأسابيع الأربعة الأخيرة" },
+          label: { de: "Zeiterfassung der letzten vier Wochen", en: "Time records for the last four weeks", ar: "سجل ساعات العمل في آخر أربعة أسابيع" },
           why: { de: "An zwei Freitagen je 10,5 Stunden. Über zehn Stunden pro Werktag ist auch mit Ausgleich nicht erlaubt (§ 3 ArbZG). Und die Stunden über acht muss der Arbeitgeber aufzeichnen (§ 16 Abs. 2 ArbZG).", en: "10.5 hours on each of two Fridays. More than ten hours per working day is not allowed even with compensation (§ 3 ArbZG). And the employer must record the hours above eight (§ 16(2) ArbZG).", ar: "عمل 10,5 ساعة في يومَي جمعة. والعمل أكثر من عشر ساعات في اليوم ممنوع، حتى لو عُوِّض لاحقاً (§ 3 ArbZG). والساعات التي تزيد على ثماني ساعات يجب على صاحب العمل أن يسجلها (§ 16 Abs. 2 ArbZG)." } },
         { id: 2, good: true, points: 10,
           img: "assets/Team/PCG_SCN_TEAM03_C_EMRE_STEHEND_v001.webp",
-          label: { de: "Mittagspause im Stehen an der Rezeptur", en: "Lunch break standing at the compounding bench", ar: "يأكل غداءه واقفاً عند طاولة التحضير" },
+          label: { de: "Mittagspause im Stehen an der Rezeptur", en: "Lunch standing at the compounding bench", ar: "يأكل غداءه واقفاً عند طاولة التحضير" },
           why: { de: "Essen und gleichzeitig dokumentieren ist keine Pause. Ab mehr als sechs Stunden Arbeit sind mindestens 30 Minuten im Voraus feststehende Ruhepause Pflicht (§ 4 ArbZG).", en: "Eating while documenting is not a break. For more than six hours of work, a rest break of at least 30 minutes, fixed in advance, is mandatory (§ 4 ArbZG).", ar: "أن يأكل ويكتب التوثيق في الوقت نفسه ليس استراحة. فمن يعمل أكثر من ست ساعات تجب له استراحة لا تقل عن 30 دقيقة، ويُحدَّد وقتها مسبقاً (§ 4 ArbZG)." } },
         { id: 3, good: false, points: 5,
           img: "assets/Team/PCG_SCN_TEAM03_D_EMRE_ABEND_v001.webp",
-          label: { de: "Emre abends allein in der Rezeptur", en: "Emre alone in the compounding room in the evening", ar: "Emre يعمل وحده في مكان التحضير مساءً" },
+          label: { de: "Emre abends allein in der Rezeptur", en: "Emre alone in compounding in the evening", ar: "Emre يعمل وحده في مكان التحضير مساءً" },
           why: { de: "Ein Alarmzeichen, aber für sich allein kein Gesetzesverstoß. Der Verstoß steckt in den Stunden, die dieser Abend auf der Zeiterfassung ergibt.", en: "A warning sign, but not a breach of law on its own. The breach lies in the hours this evening adds to the time records.", ar: "هذه علامة خطر، لكنها وحدها ليست مخالفة للقانون. المخالفة في عدد الساعات التي يصل إليها يوم عمله بسبب هذا المساء." } },
         { id: 4, good: false, points: 0,
           img: "assets/Team/PCG_CU_TEAM03_K_BESTELLFEHLER_v001.webp",
-          label: { de: "Emres Bestellfehler von letzter Woche", en: "Emre's ordering mistake last week", ar: "خطأ Emre في طلبية الأسبوع الماضي" },
+          label: { de: "Emres Bestellfehler von letzter Woche", en: "Emre's ordering mistake from last week", ar: "خطأ Emre في طلبية الأسبوع الماضي" },
           why: { de: "Kein Gesetzesverstoß, und vor allem keine Ursache: Der Fehler ist die Folge der Überlastung. Wer ihn als Beleg gegen Emre nimmt, dreht Ursache und Wirkung um.", en: "Not a breach of law, and above all not a cause: the mistake is a result of the overload. Using it as evidence against Emre turns cause and effect upside down.", ar: "هذا ليس مخالفة للقانون، والأهم أنه ليس سبب المشكلة: الخطأ نتيجة لكثرة العمل عليه. ومن يستعمله دليلاً ضد Emre يخلط بين السبب والنتيجة." } }
       ],
       overlays: {
@@ -119,24 +119,24 @@ window.PC_TEAM["team_03"] = {
       rounds: [
         { options: [
           { id: "a", grade: "green", points: 10, face: "nachdenklich",
-            line:  { de: "„Keine Zusatzarbeit. Ich brauche deine Erfahrung: Außer Emre kennt niemand die Rezeptur so wie du. Bring sie Michael bei.“", en: "\"Not extra work. I need your experience: apart from Emre, nobody knows compounding like you. Teach it to Michael.\"", ar: "«ليس عملاً إضافياً. أنا أحتاج خبرتك: لا أحد غير Emre يعرف مكان التحضير كما تعرفه أنت. علّمه لMichael.»" },
+            line:  { de: "„Keine Zusatzarbeit: Ich brauche dich, um Michael anzulernen.“", en: "\"Not extra work: I need you to train Michael in compounding.\"", ar: "«ليس عملاً إضافياً: أحتاجك لتدرّب Michael على التحضير.»" },
             reply: { de: "„Michael beibringen …“ Er reibt sich das Kinn. „Das ist etwas anderes.“", en: "\"Teach Michael ...\" He rubs his chin. \"That's something else.\"", ar: "«أعلّم Michael...» يفرك ذقنه. «هذا أمر مختلف.»" } },
           { id: "b", grade: "red", points: 0, face: "gekraenkt",
-            line:  { de: "„Jeder muss mitziehen, auch du.“", en: "\"Everyone has to pull their weight, you too.\"", ar: "«الكل يجب أن يساعد، وأنت منهم.»" },
+            line:  { de: "„Jeder muss jetzt mitziehen, auch du mit deinen vielen Jahren.“", en: "\"Everyone has to pull their weight now, you included.\"", ar: "«الكل يجب أن يساعد الآن، وأنت منهم مهما كانت سنواتك هنا.»" },
             reply: { de: "„Ich ziehe seit sechsundzwanzig Jahren mit.“ Er steht auf.", en: "\"I've been pulling my weight for twenty-six years.\" He stands up.", ar: "«أنا أساعد منذ ست وعشرين سنة.» ثم يقف." } },
           { id: "c", grade: "yellow", points: 5, face: "gekraenkt",
-            line:  { de: "„Dann übernimm wenigstens die Retax-Einsprüche.“", en: "\"Then at least take over the claw-back appeals.\"", ar: "«إذن تولَّ على الأقل الاعتراضات على خصومات التأمين (Retax).»" },
+            line:  { de: "„Dann übernimm wenigstens die Retax-Einsprüche von Emre.“", en: "\"Then at least take Emre's claw-back appeals off his desk now.\"", ar: "«إذن تولَّ على الأقل اعتراضات خصومات التأمين عن Emre.»" },
             reply: { de: "„Den Papierkram, den keiner will. Danke.“", en: "\"The paperwork nobody wants. Thanks.\"", ar: "«الأوراق التي لا يريدها أحد. شكراً لك.»" } }
         ]},
         { options: [
           { id: "a", grade: "green", points: 10, face: "nachdenklich",
-            line:  { de: "„Wenn Michael Fehler macht, siehst du sie, bevor ein Patient sie sieht. Genau deshalb du.“", en: "\"If Michael makes mistakes, you'll see them before a patient does. That's exactly why it's you.\"", ar: "«إذا أخطأ Michael، فأنت ترى خطأه قبل أن يصل إلى المريض. ولهذا اخترتك أنت بالذات.»" },
+            line:  { de: "„Dann siehst du seine Fehler, bevor ein Patient sie sieht.“", en: "\"Then you'll see his mistakes before a patient does.\"", ar: "«إذن ترى أنت أخطاءه قبل أن تصل إلى المريض.»" },
             reply: { de: "„Gut. Aber in meinem Tempo, nicht im Tempo vom Freitag.“ Er lächelt fast.", en: "\"Fine. But at my pace, not at Friday pace.\" He almost smiles.", ar: "«حسناً. لكن على مهلي، لا بسرعة يوم الجمعة.» ويكاد يبتسم." } },
           { id: "b", grade: "yellow", points: 5, face: "nachdenklich",
-            line:  { de: "„Er macht schon keine, er ist schnell.“", en: "\"He won't make any, he's quick.\"", ar: "«لن يخطئ، هو سريع.»" },
+            line:  { de: "„Er macht keine Fehler, er ist schnell und lernt alles sofort.“", en: "\"He won't make mistakes, he's quick and learns fast.\"", ar: "«لن يخطئ، فهو سريع ويتعلّم كل شيء بسرعة.»" },
             reply: { de: "„Schnell ist nicht das Wort, das ich in der Rezeptur hören will.“", en: "\"Quick isn't the word I want to hear in compounding.\"", ar: "«سريع؟ هذه آخر كلمة أريد سماعها في مكان التحضير.»" } },
           { id: "c", grade: "red", points: 0, face: "gekraenkt",
-            line:  { de: "„Dann ist das seine Verantwortung, nicht deine.“", en: "\"Then that's his responsibility, not yours.\"", ar: "«إذا أخطأ فهي مسؤوليته هو، لا مسؤوليتك.»" },
+            line:  { de: "„Seine Fehler sind dann seine Verantwortung, nicht deine.“", en: "\"His mistakes are then his responsibility, not yours.\"", ar: "«أخطاؤه عندها مسؤوليته هو، لا مسؤوليتك أنت.»" },
             reply: { de: "„Dann brauchst du mich ja nicht.“", en: "\"Then you don't need me.\"", ar: "«إذن أنت لا تحتاجني.»" } }
         ]}
       ]
@@ -159,24 +159,24 @@ window.PC_TEAM["team_03"] = {
       rounds: [
         { options: [
           { id: "a", grade: "green", points: 10, face: "begeistert",
-            line:  { de: "„Eine Sache zuerst: die Rezeptur, mit Karim als Einarbeiter. In vier Wochen schauen wir gemeinsam, wie es läuft.“", en: "\"One thing first: compounding, with Karim training you. In four weeks we'll look together at how it's going.\"", ar: "«شيء واحد في البداية: مكان التحضير، وKarim هو الذي يدربك. وبعد أربعة أسابيع نجلس معاً ونرى كيف تسير الأمور.»" },
+            line:  { de: "„Erst nur die Rezeptur, mit Karim. In vier Wochen schauen wir.“", en: "\"Compounding only for now, with Karim. We review in four weeks.\"", ar: "«مكان التحضير فقط الآن، مع Karim. ونراجع بعد أربعة أسابيع.»" },
             reply: { de: "„Vier Wochen. Deal.“", en: "\"Four weeks. Deal.\"", ar: "«أربعة أسابيع. اتفقنا.»" } },
           { id: "b", grade: "red", points: 0, face: "ueberfordert",
-            line:  { de: "„Gut, dann nimmst du die Rezeptur, das QMS und die Touren.“", en: "\"Good, then you take compounding, the QMS and the routes.\"", ar: "«ممتاز، إذن تتولى مكان التحضير ونظام الجودة وجولات التوصيل.»" },
+            line:  { de: "„Gut, dann übernimmst du ab Montag Rezeptur, QMS und die Touren.“", en: "\"Fine, from Monday you take compounding, the QMS and the routes.\"", ar: "«ممتاز، من الإثنين تتولى التحضير ونظام الجودة وجولات التوصيل.»" },
             reply: { de: "„Alles … ab Montag?“ Sein Lächeln wird starr.", en: "\"All of it ... from Monday?\" His smile freezes.", ar: "«كل هذا... من يوم الاثنين؟» وتتجمد ابتسامته." } },
           { id: "c", grade: "yellow", points: 5, face: "gekraenkt",
-            line:  { de: "„Du bist noch zu neu für Verantwortung.“", en: "\"You're still too new for responsibility.\"", ar: "«ما زلت جديداً على تحمّل المسؤولية.»" },
+            line:  { de: "„Du bist noch zu neu, Verantwortung gibt es später.“", en: "\"You're still too new, responsibility comes later on.\"", ar: "«ما زلت جديداً، والمسؤولية تأتيك لاحقاً حين تتعلم.»" },
             reply: { de: "„Wann bin ich denn nicht mehr neu?“", en: "\"So when am I not new any more?\"", ar: "«ومتى لن أكون جديداً؟»" } }
         ]},
         { options: [
           { id: "a", grade: "green", points: 10, face: "begeistert",
-            line:  { de: "„Wenn du in der Rezeptur steckst und vorne eine Schlange ist, springe ich vorne ein. Das schreiben wir in den Plan, damit du nicht jedes Mal fragen musst.“", en: "\"If you're in the middle of compounding and there's a queue out front, I step in at the counter. We'll put that in the plan so you don't have to ask every time.\"", ar: "«إذا كنت تعمل في مكان التحضير وصار عند الكاونتر طابور، أنا أنزل وأخدم الزبائن. وسنكتب هذا في خطة العمل، حتى لا تحتاج أن تسأل في كل مرة.»" },
+            line:  { de: "„Ist vorne eine Schlange, springe ich ein. Das kommt in den Plan.“", en: "\"If there's a queue, I step in at the counter. It's in the plan.\"", ar: "«إن صار طابور أنزل أنا إلى الطاولة، ونكتبها في الخطة.»" },
             reply: { de: "„Das hilft wirklich.“", en: "\"That really helps.\"", ar: "«هذا يساعدني فعلاً.»" } },
           { id: "b", grade: "yellow", points: 5, face: "ueberfordert",
-            line:  { de: "„Dann musst du eben schneller werden.“", en: "\"Then you'll just have to get faster.\"", ar: "«إذن عليك أن تصبح أسرع.»" },
+            line:  { de: "„Dann musst du eben schneller werden, das lernst du schon.“", en: "\"Then you'll just have to get faster, you'll learn that.\"", ar: "«إذن عليك أن تصبح أسرع، وستتعلم ذلك مع الوقت.»" },
             reply: { de: "„Schneller. In der Rezeptur.“ Er schaut zu Karim hinüber.", en: "\"Faster. In compounding.\" He glances over at Karim.", ar: "«أسرع؟ في مكان التحضير؟» وينظر نحو Karim." } },
           { id: "c", grade: "red", points: 0, face: "ueberfordert",
-            line:  { de: "„Dann lässt du die Rezeptur halt liegen.“", en: "\"Then just leave the compounding.\"", ar: "«إذا صار طابور فاترك التحضير وانزل.»" },
+            line:  { de: "„Dann lässt du die Rezeptur eben liegen und gehst sofort nach vorne.“", en: "\"Then you just leave the compounding and go straight to the counter.\"", ar: "«إذا صار طابور فاترك التحضير فوراً وانزل إلى الطاولة.»" },
             reply: { de: "„Mitten in der Herstellung?“", en: "\"In the middle of preparing it?\"", ar: "«وأترك التحضير في منتصفه؟»" } }
         ]}
       ]
@@ -291,25 +291,25 @@ window.PC_TEAM["team_03"] = {
       },
       cards: [
         { id: 1, good: true, points: 10,
-          text: { de: "Regelmäßiges Einzelgespräch mit jedem im Team.", en: "Regular one-to-one talks with everyone in the team.", ar: "جلسة فردية منتظمة مع كل واحد في الفريق." },
+          text: { de: "Regelmäßiges Einzelgespräch mit jedem im Team.", en: "Regular one-to-one talks with everyone.", ar: "جلسة فردية منتظمة مع كل واحد في الفريق." },
           why:  { de: "Emre hat monatelang geschwiegen, weil niemand gefragt hat.", en: "Emre stayed silent for months because nobody asked.", ar: "Emre بقي صامتاً أشهراً، لأن أحداً لم يسأله." } },
         { id: 2, good: true, points: 10,
-          text: { de: "Monatlicher Blick auf die Zeiterfassung.", en: "A monthly look at the time records.", ar: "مراجعة سجل ساعات العمل كل شهر." },
+          text: { de: "Monatlich die Zeiterfassung jedes Mitarbeiters prüfen.", en: "Check everyone's time records every month.", ar: "مراجعة سجل ساعات كل موظف مرة كل شهر." },
           why:  { de: "Die zwei Freitage mit 10,5 Stunden standen schwarz auf weiß da. Gesehen hat sie niemand.", en: "The two 10.5-hour Fridays were there in black and white. Nobody saw them.", ar: "يوما الجمعة بعشر ساعات ونصف كانا مسجلين بوضوح، ولم ينتبه لهما أحد." } },
         { id: 3, good: true, points: 10,
-          text: { de: "Aufgabenmatrix mit Vertretung für jede kritische Aufgabe, festgehalten im QMS.", en: "A task matrix with a deputy for every critical task, recorded in the QMS.", ar: "جدول مهام فيه شخص بديل لكل مهمة مهمة، ومحفوظ في نظام إدارة الجودة (QMS)." },
+          text: { de: "Vertretung für jede kritische Aufgabe, im QMS.", en: "A deputy for every critical task, in the QMS.", ar: "نائب لكل مهمة حرجة، موثّق في نظام الجودة." },
           why:  { de: "Eine Apotheke, die von einer Person abhängt, steht still, sobald diese Person fehlt.", en: "A pharmacy that depends on one person stops the moment that person is missing.", ar: "الصيدلية التي تعتمد على شخص واحد يتوقف العمل فيها بمجرد أن يغيب." } },
         { id: 4, good: true, points: 10,
-          text: { de: "Gefährdungsbeurteilung, die auch psychische Belastung erfasst.", en: "A risk assessment that also covers psychological strain.", ar: "تقييم لمخاطر العمل يشمل الضغط النفسي أيضاً (Gefährdungsbeurteilung)." },
+          text: { de: "Gefährdungsbeurteilung mit psychischer Belastung.", en: "A risk assessment including mental strain.", ar: "تقييم مخاطر العمل يشمل الضغط النفسي أيضاً." },
           why:  { de: "Keine freiwillige Maßnahme: § 5 ArbSchG nennt psychische Belastungen bei der Arbeit ausdrücklich als Gefährdung, die beurteilt werden muss.", en: "Not optional: § 5 ArbSchG explicitly names psychological strain at work as a hazard that must be assessed.", ar: "هذا ليس اختيارياً: القانون § 5 ArbSchG يذكر الضغط النفسي في العمل صراحة على أنه خطر يجب تقييمه." } },
         { id: 5, good: false, points: 0,
-          text: { de: "Emre eine Gehaltserhöhung zusagen.", en: "Promise Emre a pay rise.", ar: "أعد Emre بزيادة في الراتب." },
+          text: { de: "Emre beim Inhaber eine Gehaltserhöhung zusagen.", en: "Promise Emre a pay rise from the owner.", ar: "أعد Emre بزيادة في الراتب من المالك." },
           why:  { de: "Über das Gehalt entscheidet der Inhaber. Und mehr Geld hätte keine einzige Stunde von Emres Last genommen.", en: "Pay is the owner's decision. And more money wouldn't have taken a single hour off Emre's load.", ar: "الراتب يقرره صاحب الصيدلية. ثم إن المال لم يكن ليخفف ساعة واحدة من عمل Emre." } },
         { id: 6, good: false, points: 0,
-          text: { de: "„Wer Hilfe braucht, soll sich melden.“", en: "\"Anyone who needs help should speak up.\"", ar: "«من يحتاج مساعدة فليقل.»" },
+          text: { de: "„Wer Hilfe braucht, soll sich bei mir melden.“", en: "\"Anyone who needs help should tell me.\"", ar: "«من يحتاج مساعدة فليأتِ ويخبرني.»" },
           why:  { de: "Genau die, die nie Nein sagen, melden sich nie.", en: "The very people who never say no never speak up.", ar: "الذين لا يقولون لا أبداً هم بالضبط الذين لا يطلبون المساعدة أبداً." } },
         { id: 7, good: false, points: 0,
-          text: { de: "Emres Aufgaben komplett an Karim übergeben.", en: "Hand all of Emre's tasks over to Karim.", ar: "أنقل كل مهام Emre إلى Karim." },
+          text: { de: "Emres Aufgaben komplett an Karim übergeben.", en: "Hand all of Emre's tasks over to Karim.", ar: "أنقل كل مهام Emre إلى Karim دفعة واحدة." },
           why:  { de: "Damit wechselt nur der Name des Unersetzlichen.", en: "That only changes the name of the indispensable one.", ar: "بهذا يتغير فقط اسم الموظف الذي لا غنى عنه." } }
       ]
     }

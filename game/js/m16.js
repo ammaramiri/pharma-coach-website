@@ -28,6 +28,12 @@
        datum · hilfsmittel · impfstoff · kasse · kassen_nr · lanr ·
        rx1 · rx2 · rx3 · rx4 · ssb · status · stempel · versicherter ·
        vnr · zuzahlung
+   Erweiterung 07.12.2026 (Technik, Stufe pruef_abgaberang_01):
+     taxe({zeilen:[{pzn,fak,taxe}], brutto, zuzahlung, abgabe})
+     baut den Apothekendruck mit bis zu vier Taxzeilen neu auf.
+     Neue antippbare Felder danach: pzn1..4 · fak1..4 · taxe1..4.
+     abgabe = sechs Ziffern ins Feld Abgabedatum (z.B. "041226").
+     Ohne Aufruf bleibt das Blatt wie bisher (drei leere Zeilen).
 ===================================================================== */
 (function(){
 'use strict';
@@ -57,6 +63,11 @@ var CSS_SPIEL=[
 '.m16r-gross .m16r .stempel .box span{font-size:2cqw}',
 '.m16r-gross .m16r .f1 .num,.m16r-gross .m16r .bar{font-size:2.2cqw}',
 '.m16r-gross .m16r .rpline b{font-size:2.6cqw}',
+'.m16r .vorow.tz>span{flex:1;color:#111;font-size:1.5cqw;font-family:"Courier New",Courier,monospace;font-weight:700;white-space:nowrap;overflow:hidden}',
+'.m16r .vorow.tz>i{display:flex;align-items:center;justify-content:center;font-style:normal;color:#111;font-size:1.5cqw;font-family:"Courier New",Courier,monospace;font-weight:700;white-space:nowrap}',
+'.m16r .zz .b.tzw{color:#111;font-family:"Courier New",Courier,monospace;font-weight:700;font-size:1.5cqw}',
+'.m16r .grid6 i.tzw{display:flex;align-items:center;justify-content:center;font-style:normal;font-family:"Courier New",Courier,monospace;font-weight:700;color:#111;font-size:1.5cqw}',
+'.m16r-gross .m16r .vorow.tz>span,.m16r-gross .m16r .vorow.tz>i,.m16r-gross .m16r .zz .b.tzw,.m16r-gross .m16r .grid6 i.tzw{font-size:2.3cqw}',
 '.m16r-gelb.m16r{--red:#C4566A;--paper:#F3E4C8}.m16r-gelb.m16r .bx,.m16r-gelb.m16r .ck,.m16r-gelb.m16r .b,.m16r-gelb.m16r .apo,.m16r-gelb.m16r .vorow,.m16r-gelb.m16r .grid6 i,.m16r-gelb.m16r .unfall{background:#F8ECE2}'
 ].join('\n');
 function stil(){
@@ -100,6 +111,27 @@ function erzeugen(el, opt){
   I.zoom=function(z){ z=z||1; r.style.setProperty('--m16z',z); lupe.textContent=z>1?'1×':'2×'; I._z=z; };
   /* Neu: Lehrblick, die gefundenen Felder leuchten, der Rest tritt zurueck */
   I.lehre=function(an){ r.classList.toggle('lehre',an!==false); };
+  /* Neu 07.12.2026: Apothekendruck mit bis zu vier Taxzeilen. Die Zeilen
+     werden neu gebaut, jede Zelle ist ein eigenes Feld (pzn1 · fak1 · taxe1 …). */
+  I.taxe=function(o){
+    o=o||{}; var z=o.zeilen||[], n=Math.max(3, Math.min(4, z.length));
+    var vo=r.querySelector('.vo'); if(!vo) return;
+    vo.querySelectorAll('.vorow').forEach(function(x){ x.remove(); });
+    function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+    for(var k=1;k<=n;k++){
+      var q=z[k-1]||{}, row=document.createElement('div');
+      row.className='vorow tz';
+      row.innerHTML='<span class="tap" data-field="pzn'+k+'">'+esc(q.pzn)+'</span>'+
+        '<i class="tap" data-field="fak'+k+'" style="width:18%">'+esc(q.fak)+'</i>'+
+        '<i class="tap" data-field="taxe'+k+'" style="width:22%">'+esc(q.taxe)+'</i>';
+      vo.appendChild(row);
+    }
+    var b=r.querySelector('[data-field="brutto"]'); if(b){ b.textContent=o.brutto||''; b.classList.add('tzw'); }
+    var zu=r.querySelector('[data-field="zuzahlung"]'); if(zu){ zu.textContent=o.zuzahlung||''; zu.classList.add('tzw'); }
+    if(o.abgabe){ var g=r.querySelectorAll('.grid6 i'); String(o.abgabe).split('').forEach(function(c,i){ if(g[i]){ g[i].textContent=c; g[i].classList.add('tzw'); } }); }
+  };
+  /* Ein Taxfeld nachtraeglich umschreiben (Korrekturetikett) */
+  I.taxFeld=function(f, t){ var e=r.querySelector('[data-field="'+f+'"]'); if(e) e.textContent=t; return e; };
   lupe.addEventListener('click',function(){ I.zoom(I._z>1?1:2); });
   r.addEventListener('click',function(e){
     var t=e.target.closest('[data-field]'); if(!t||lock) return;

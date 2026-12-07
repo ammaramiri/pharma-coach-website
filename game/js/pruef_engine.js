@@ -17,6 +17,9 @@
      bilanz        beide Entscheidungen nebeneinander, Text nach Kombination,
                    fester Schluss.
 
+   Ab 07.12.2026 auch: nachpruefung · korrektur (unten, Stufe
+   pruef_abgaberang_01) und Erweiterungen von rezept, euro, bilanz.
+
    Gemeinsamer Zustand der Runde: run.pf[rezeptKey]
      {befunde:{id:klasse}, hinweise:n, papier:{feld:true}, praxis:bool,
       anklage:bool, fragen:n, entscheid:'verweigert'|'abgegeben'|null,
@@ -467,5 +470,291 @@ Mech.bilanz=function(host, d, done){
     function(){ done(p, 0); });
 };
 
-window.PF_ENGINE=1;
+
+/* =====================================================================
+   Stufe pruef_abgaberang_01 · «111 oder 128?» · Technik 07.12.2026
+   Neue Mechaniken: nachpruefung · korrektur. Erweiterungen, die nur
+   greifen, wenn die Daten es verlangen (andere Stufen unveraendert):
+     rezept   d.doc.type==='m16r4'  rotes Muster 16 mit vier Taxzeilen,
+                                    -5 je falschem Feld, Boden 0
+     euro     d.ledgerVon(run)       Abrechnung aus dem Zustand der Runde
+     bilanz   d.art==='abgaberang'   eigene Zahlen, dann die Korrektur
+   Gemeinsamer Zustand: run.pa = {z:{1:'1',2:'2',3:'8'}, korr:'A'}
+   Gespeichert wird die ERSTE Wahl (das Urteil des Spielers). Weitere
+   Versuche bis zum Richtigen kosten je 5 Punkte, Boden 0 je Schritt.
+   Belege (Patientenakte, Ordner Nichtverfuegbarkeit, Software) sind
+   Textebenen ueber leeren Bildern, ausgeschnitten mit lupe().
+===================================================================== */
+var UI2={
+  de:{beleg:'Beleg öffnen', zu:'Schließen', faktor:'Faktor', gedruckt:'gedruckt', ich:'meine Zahl', richtig:'richtig',
+      bleibt:'bleibt', aendern:'ändern auf', abzug:'−5', zeile:'Zeile', fehlt:'—', korr:'Korrektur'},
+  en:{beleg:'Open record', zu:'Close', faktor:'Factor', gedruckt:'printed', ich:'my number', richtig:'correct',
+      bleibt:'stays', aendern:'change to', abzug:'−5', zeile:'Line', fehlt:'—', korr:'Correction'},
+  ar:{beleg:'افتح المستند', zu:'إغلاق', faktor:'العامل', gedruckt:'المطبوع', ich:'رقمي', richtig:'الصحيح',
+      bleibt:'يبقى', aendern:'أغيّره إلى', abzug:'−5', zeile:'السطر', fehlt:'—', korr:'التصحيح'}
+};
+function U2(k){ var L=UI2[state.lang]||UI2.de; return L[k]!=null?L[k]:UI2.de[k]; }
+var CSS2=[
+'.pa-lupe{position:relative;overflow:hidden;border-radius:12px;border:2px solid var(--ink);margin:8px 0;container-type:inline-size;background:#c99a63}',
+'.pa-lupe>img{position:absolute;max-width:none;display:block}',
+'.pa-l{position:absolute;color:#23272E;font-family:Inter,Arial,sans-serif;line-height:1.32;white-space:nowrap;overflow:hidden}',
+'.pa-l b{font-weight:800}',
+'.pa-l .gr{color:#1f7a3a;font-weight:800}',
+'.pa-l .rt{color:#b3121f;font-weight:800}',
+'.pa-bilder{display:grid;grid-template-columns:1fr 1fr;gap:8px}',
+'.pa-bilder .pf-bild{margin:8px 0 0}',
+'.pa-fakt{direction:ltr;text-align:left;background:#fff;border:1px solid var(--line);border-left:4px solid #23272E;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13px;line-height:1.5;font-family:"Courier New",Courier,monospace}',
+'.pa-fakt b{font-family:Inter,Arial,sans-serif}',
+'.pa-key{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;direction:ltr}',
+'.pa-key small{font-size:11px;color:var(--soft);font-family:"Courier New",Courier,monospace}',
+'.pa-key .pa-d{width:34px;height:40px;border:2px solid #e3000f;background:#fff;display:flex;align-items:center;justify-content:center;font:700 22px "Courier New",Courier,monospace;color:#111;border-radius:4px}',
+'.pa-key .pa-d.an{outline:3px solid #F29E1F;outline-offset:2px}',
+'.pa-key .pa-d.neu{color:#1d3b8f}',
+'.pa-belege{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}',
+'.pa-belege button{flex:1 1 140px;border:2px solid var(--ink);background:#fff;border-radius:12px;padding:9px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}',
+'.pa-belege button.gesehen{background:#eef6f4}',
+'.pa-modal{position:fixed;inset:0;z-index:80;background:rgba(20,20,20,.72);display:flex;align-items:center;justify-content:center;padding:14px}',
+'.pa-modal .pa-mi{width:min(100%,720px);background:var(--bg,#fff);border-radius:14px;padding:12px}',
+'.pa-modal .pa-mi h4{margin:0 0 4px;font-size:14px}',
+'.pa-modal .pa-zu{width:100%;margin-top:8px;padding:11px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:inherit;font-weight:700;cursor:pointer}',
+'.pa-ziff{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0;direction:ltr}',
+'.pa-ziff button{padding:10px 4px;border-radius:12px;border:2px solid var(--line);background:#fff;font:inherit;cursor:pointer;color:var(--ink)}',
+'.pa-ziff button b{display:block;font:700 24px "Courier New",Courier,monospace}',
+'.pa-ziff button span{display:block;font-size:11px;color:var(--soft)}',
+'.pa-ziff button.correct{border-color:#2C7A78;background:#dff3ef}',
+'.pa-ziff button.wrong{border-color:#E63946;background:#fde2e4}',
+'.pa-ziff button:disabled{cursor:default}',
+'.pa-tab td{text-align:center}',
+'.pa-tab td:first-child{text-align:start}',
+'.pa-tab th{font-size:11px;color:var(--soft);font-weight:700;padding:4px;text-align:center}',
+'.pa-tab th:first-child{text-align:start}',
+'.pa-code{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;direction:ltr;font:700 22px "Courier New",Courier,monospace;margin:4px 0 12px}',
+'.pa-code s{color:#999}',
+'.pa-code .gut{color:#1f6b5c}.pa-code .schlecht{color:#b3121f}',
+'.pa-folge{font-weight:700;font-size:14px;margin:12px 0 6px}',
+'.eu-line.verlust b{color:#b3121f}'
+].join('\n');
+function stil2(){
+  stil();
+  if(document.getElementById('paStil')) return;
+  var s=document.createElement('style'); s.id='paStil'; s.textContent=CSS2; document.head.appendChild(s);
+}
+function paZustand(){ run.pa=run.pa||{z:{}, korr:null}; return run.pa; }
+function mischen(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+/* Ausschnitt eines Bildes mit Textebenen. c = Ausschnitt in Prozent des
+   Bildes {x0,y0,x1,y1}; L = [{x,y,w,fs,h}] ebenfalls in Bildprozent, fs in cqw. */
+function lupe(src, c, L, bildW, bildH){
+  bildW=bildW||16; bildH=bildH||9;
+  var bw=c.x1-c.x0, bh=c.y1-c.y0;
+  var html='<div class="pa-lupe" style="aspect-ratio:'+(bw*bildW).toFixed(1)+'/'+(bh*bildH).toFixed(1)+'">'+
+    '<img src="'+src+'" alt="" style="width:'+(10000/bw).toFixed(3)+'%;height:'+(10000/bh).toFixed(3)+'%;left:'+(-c.x0*100/bw).toFixed(3)+'%;top:'+(-c.y0*100/bh).toFixed(3)+'%">';
+  (L||[]).forEach(function(l){
+    html+='<div class="pa-l" dir="ltr" style="left:'+((l.x-c.x0)*100/bw).toFixed(2)+'%;top:'+((l.y-c.y0)*100/bh).toFixed(2)+'%;width:'+(l.w*100/bw).toFixed(2)+'%;font-size:'+(l.fs||3.2)+'cqw">'+l.h+'</div>';
+  });
+  return html+'</div>';
+}
+function fakten(z){ return z&&z.length ? '<div class="pa-fakt">'+z.join('<br>')+'</div>' : ''; }
+function schluessel(pa, pos){
+  var d=[1,2,3].map(function(k){
+    var v=pa.z[k]!=null ? pa.z[k] : '1';
+    return '<span class="pa-d'+(k===pos?' an':'')+(pa.z[k]!=null&&pa.z[k]!=='1'?' neu':'')+'">'+v+'</span>';
+  }).join('');
+  return '<div class="pa-key"><small>02567024</small><small>'+U2('faktor')+'</small>'+d+'<small>0,00</small></div>';
+}
+/* Belege als Fenster: ueber der Buehne, schliessbar, beliebig oft */
+function belegeLeiste(host, belege){
+  if(!belege || !belege.length) return '';
+  setTimeout(function(){
+    host.querySelectorAll('.pa-belege button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var B=belege[+b.dataset.i]; b.classList.add('gesehen');
+        var m=document.createElement('div'); m.className='pa-modal'; m.id='paModal';
+        m.innerHTML='<div class="pa-mi"><h4>'+B.name+'</h4>'+lupe(B.img, B.c, B.layer)+
+          '<button type="button" class="pa-zu">'+U2('zu')+'</button></div>';
+        document.body.appendChild(m);
+        function zu(){ m.remove(); }
+        m.querySelector('.pa-zu').addEventListener('click', zu);
+        m.addEventListener('click', function(e){ if(e.target===m) zu(); });
+        var w=setInterval(function(){ if(!document.body.contains(b)){ clearInterval(w); zu(); } }, 400);
+      });
+    });
+  },0);
+  return '<div class="pa-belege">'+belege.map(function(B,i){
+    return '<button type="button" data-i="'+i+'">'+B.name+'</button>'; }).join('')+'</div>';
+}
+function kopf(d, inhalt){
+  return '<div class="stage"><div class="stage-head"><div class="kicker">'+d.kicker+'</div>'+
+    '<div class="stage-title">'+d.title+'</div></div><div class="stage-body">'+inhalt+'<div id="fbz"></div></div></div>';
+}
+
+/* ---------------------------------------------------------------------
+   rezept · m16r4 · Apothekendruck mit vier Taxzeilen
+   d = {p, doc:{type:'m16r4', set, checks, taxe:{zeilen,brutto,abgabe}, sig},
+        text, answer:'fak1', wrong:{feld:text}, okH, expl}
+--------------------------------------------------------------------- */
+var rezeptAlt=Mech.rezept;
+Mech.rezept=function(host, d, done){
+  if(!(d.doc && d.doc.type==='m16r4')) return rezeptAlt(host, d, done);
+  stil2();
+  host.innerHTML=kopf(d, (d.text?'<p class="pf-text">'+d.text+'</p>':'')+'<div class="pf-m16"></div>');
+  var p=d.p||25, falsch={}, fin=false;
+  pcM16Laden(function(fehler){
+    var wrap=host.querySelector('.pf-m16'); if(!wrap || !document.body.contains(wrap)) return;
+    if(fehler || !(window.M16 && M16.rot)) return fbBlock(host.querySelector('#fbz'), false, '—', '', function(){ done(0,0); });
+    var I=M16.rot.create(wrap);
+    I.clear(); I.set(d.doc.set||{});
+    (d.doc.checks||[]).forEach(function(c){ I.check(c,true); });
+    I.taxe(d.doc.taxe);
+    if(d.doc.sig){ var sig=I.el.querySelector('.sig');
+      if(sig){ var s=document.createElement('span'); s.className='pf-sig'; s.textContent=d.doc.sig; sig.insertBefore(s, sig.lastElementChild); } }
+    I.target(d.answer);
+    I.onTap(function(f, ok){
+      if(fin) return;
+      if(!ok){
+        var n=f.replace(/\d$/,'');
+        var note=(d.wrong && (d.wrong[f] || d.wrong[n])) || '';
+        if(!falsch[f]){ falsch[f]=true; p=Math.max(0, p-5); try{ SND.bad(); }catch(e){} note=(note?note+' ':'')+'<b>'+U2('abzug')+'</b>'; }
+        if(note) fbNote(host, note);
+        return;
+      }
+      fin=true; if(I.lehre) I.lehre(true);
+      fbBlock(host.querySelector('#fbz'), p>=(d.p||25), d.okH+' · +'+p, d.expl, function(){ done(p, 0); });
+      try{ host.querySelector('#fbz').scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
+    });
+  });
+};
+
+/* ---------------------------------------------------------------------
+   nachpruefung · eine gedruckte Ziffer pruefen und berichtigen
+   d = {kicker,title,p, pos:1..3, bilder:[..], lupe:{img,c,layer}, fakten:[..],
+        belege:[{name,img,c,layer}], ziffern:[{z,ok,fb}],
+        folge:{frage, antworten:[{t,ok,fb}]}, okH, expl, imgNach}
+--------------------------------------------------------------------- */
+Mech.nachpruefung=function(host, d, done){
+  stil2();
+  var pa=paZustand(), p=d.p||25, fin=false;
+  var bilder=(d.bilder||[]).length>1 ? '<div class="pa-bilder">'+d.bilder.map(bild).join('')+'</div>' : (d.bilder||[]).map(bild).join('');
+  host.innerHTML=kopf(d,
+    bilder+(d.lupe?lupe(d.lupe.img, d.lupe.c, d.lupe.layer):'')+fakten(d.fakten)+
+    belegeLeiste(host, d.belege)+'<div id="paKey">'+schluessel(pa, d.pos)+'</div>'+
+    '<div class="pa-ziff"></div><div id="paFolge"></div><div id="paNach"></div>');
+  var box=host.querySelector('.pa-ziff');
+  function abzug(note){ p=Math.max(0, p-5); try{ SND.bad(); }catch(e){} fbNote(host, (note||'')+' <b>'+U2('abzug')+'</b>'); }
+  d.ziffern.forEach(function(o){
+    var b=document.createElement('button'); b.type='button';
+    b.innerHTML='<b>'+o.z+'</b><span>'+(o.z===d.gedruckt?U2('bleibt'):U2('aendern'))+'</span>';
+    b.addEventListener('click', function(){
+      if(fin || b.disabled) return;
+      if(pa.z[d.pos]==null){ pa.z[d.pos]=o.z; }
+      if(!o.ok){ b.classList.add('wrong'); b.disabled=true; return abzug(o.fb); }
+      box.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+      b.classList.add('correct'); try{ SND.good(); }catch(e){}
+      var k=host.querySelector('#paKey .pa-d:nth-of-type('+d.pos+')');
+      if(k){ k.textContent=o.z; if(o.z!=='1') k.classList.add('neu'); k.classList.remove('an'); }
+      if(d.folge) folge(); else ende();
+    });
+    box.appendChild(b);
+  });
+  function folge(){
+    var F=d.folge, z=host.querySelector('#paFolge');
+    z.innerHTML='<div class="pa-folge">'+F.frage+'</div><div class="pf-fr"></div>';
+    var fr=z.querySelector('.pf-fr');
+    mischen(F.antworten).forEach(function(a){
+      var b=document.createElement('button'); b.type='button'; b.innerHTML=a.t;
+      b.addEventListener('click', function(){
+        if(fin || b.disabled) return;
+        if(!a.ok){ b.classList.add('wrong'); b.disabled=true; return abzug(a.fb); }
+        fr.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+        b.classList.add('correct'); try{ SND.good(); }catch(e){}
+        ende();
+      });
+      fr.appendChild(b);
+    });
+    try{ z.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
+  }
+  function ende(){
+    fin=true;
+    if(d.imgNach) host.querySelector('#paNach').innerHTML=bild(d.imgNach);
+    fbBlock(host.querySelector('#fbz'), p>=(d.p||25), d.okH+' · +'+p, d.expl, function(){ done(p, 0); });
+    try{ host.querySelector('#fbz').scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
+  }
+};
+
+/* ---------------------------------------------------------------------
+   korrektur · eine von vier, mit Folgen verschiedener Schwere
+   d = {kicker,title,p, bilder, text, antworten:[{id,t,ok,fb,bild}], okH, expl, imgNach}
+   run.pa.korr = id der ersten Wahl. B/C (folge:'zerstoert') machen die
+   Zeile abrechnungsunfaehig; das zeigen euro und bilanz.
+--------------------------------------------------------------------- */
+Mech.korrektur=function(host, d, done){
+  stil2();
+  var pa=paZustand(), p=d.p||30, fin=false;
+  host.innerHTML=kopf(d, (d.bilder||[]).map(bild).join('')+(d.text?'<p class="pf-text">'+d.text+'</p>':'')+
+    '<div class="pf-fr"></div><div id="paNach"></div>');
+  var fr=host.querySelector('.pf-fr'), nach=host.querySelector('#paNach');
+  mischen(d.antworten).forEach(function(a){
+    var b=document.createElement('button'); b.type='button'; b.innerHTML=a.t;
+    b.addEventListener('click', function(){
+      if(fin || b.disabled) return;
+      if(pa.korr==null) pa.korr=a.id;
+      if(a.bild) nach.innerHTML=bild(a.bild);
+      if(!a.ok){ b.classList.add('wrong'); b.disabled=true; p=Math.max(0,p-5); try{ SND.bad(); }catch(e){}
+        return fbNote(host, a.fb+' <b>'+U2('abzug')+'</b>'); }
+      fin=true; fr.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+      b.classList.add('correct'); try{ SND.good(); }catch(e){}
+      nach.innerHTML=bild(d.imgNach);
+      var zus=(d.folgeText && d.folgeText[pa.korr]) ? '<p class="pf-text"><b>'+d.folgeText[pa.korr]+'</b></p>' : '';
+      fbBlock(host.querySelector('#fbz'), p>=(d.p||30), d.okH+' · +'+p, zus+d.expl, function(){ done(p, 0); });
+      try{ host.querySelector('#fbz').scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
+    });
+    fr.appendChild(b);
+  });
+};
+
+/* euro mit Abrechnung aus dem Zustand: d.ledgerVon(run) -> {ledger, vorText} */
+var euroAlt=Mech.euro;
+Mech.euro=function(host, d, done){
+  if(typeof d.ledgerVon!=='function') return euroAlt(host, d, done);
+  stil2();
+  var r=d.ledgerVon(run)||{}, c={}, k;
+  for(k in d) c[k]=d[k];
+  c.ledger=r.ledger; c.expl=(r.vorText?'<p class="pf-text"><b>'+r.vorText+'</b></p>':'')+d.expl;
+  euroAlt(host, c, done);
+  if(d.bilder){ var b=host.querySelector('.stage-body'); if(b) b.insertAdjacentHTML('afterbegin', '<div class="pa-bilder">'+d.bilder.map(bild).join('')+'</div>'); }
+};
+
+/* bilanz · art 'abgaberang': drei eigene Ziffern, dann die Korrektur */
+var bilanzAlt=Mech.bilanz;
+Mech.bilanz=function(host, d, done){
+  if(d.art!=='abgaberang') return bilanzAlt(host, d, done);
+  stil2();
+  var pa=paZustand(), alleRichtig=true, zeilen='';
+  d.zeilen.forEach(function(z, i){
+    var k=i+1, ich=pa.z[k], ok=(ich===z.soll); if(!ok) alleRichtig=false;
+    zeilen+='<tr><td>'+z.label+'</td><td>1</td><td class="'+(ok?'gut':'schlecht')+'">'+(ich==null?U2('fehlt'):ich)+'</td><td>'+z.soll+'</td></tr>';
+  });
+  var mein=[1,2,3].map(function(k){ return pa.z[k]==null?'?':pa.z[k]; }).join('');
+  var soll=d.zeilen.map(function(z){ return z.soll; }).join('');
+  var korr=pa.korr, korrOk=(korr==='A');
+  var fall = !alleRichtig ? 'falsch' : (korr==='B'||korr==='C') ? 'zerstoert' : korr==='A' ? 'ok' : 'falsch';
+  var pt=(alleRichtig && korrOk) ? (d.p||20) : 0;
+  var raus = korr==='A' ? mein : (korr==='D' || korr==null) ? '111' : mein;
+  var layer=[0,1,2].map(function(i){
+    var z=d.zeilen[i], ich=pa.z[i+1], ok=(ich===z.soll);
+    return {x:29, y:[36.3,50.5,64.7][i], w:43, fs:4.6,
+      h:'<b>'+(i+1)+'</b> · '+z.kurz+' &nbsp; 1 → <span class="'+(ok?'gr':'rt')+'">'+(ich==null?'?':ich)+'</span>'};
+  });
+  host.innerHTML=kopf(d,
+    lupe(d.img, {x0:18,y0:28,x1:82,y1:82}, layer)+
+    '<table class="pf-tab pa-tab"><tr><th>'+U2('zeile')+'</th><th>'+U2('gedruckt')+'</th><th>'+U2('ich')+'</th><th>'+U2('richtig')+'</th></tr>'+zeilen+'</table>'+
+    '<div class="pa-code"><s>111</s><span>→</span><span class="'+(mein===soll?'gut':'schlecht')+'">'+mein+'</span>'+
+      (mein!==soll?'<span>→</span><span class="gut">'+soll+'</span>':'')+'</div>'+
+    '<div class="pf-sum"><h4>'+U2('korr')+'</h4><div>'+(d.korrLabel[korr]||U2('fehlt'))+'</div>'+
+      '<div class="pf-zl">'+d.rausLabel.replace('{c}', raus)+'</div></div>'+
+    '<p class="pf-text">'+d.texte[fall]+'</p>'+bild(d.imgSchluss));
+  fbBlock(host.querySelector('#fbz'), pt>0, (pt>0?d.okH:d.badH)+' · +'+pt, d.schluss, function(){ done(pt, 0); });
+};
+
+window.PF_ENGINE=2;
 })();
