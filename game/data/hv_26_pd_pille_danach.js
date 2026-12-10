@@ -1,7 +1,9 @@
-/* =====================================================================
+/* 08.12.2026 (Ammar): keine Empfehlung der Kupferspirale durch die Apotheke, das ist aerztliche Aufgabe;
+   richtig ist Levonorgestrel doppelt dosiert. AR: "Pille danach" steht neben jeder Nennung.
+   =====================================================================
    HV-TISCH · CUS026 · pd_pille_danach · Der späte Kunde
    Pille danach, verlangt vom Partner (Abgabe an Dritte). Telefonat mit
-   der Frau, CYP3A4-Induktor Johanniskraut, Kupferspirale oder
+   der Frau, CYP3A4-Induktor Johanniskraut,
    Levonorgestrel in doppelter Dosis, kein Vorrat.
    Inhalt: 02_Fallsammlungen/FALL_HV_26_pille_danach_v2.md,
    von Ammar am 05.12.2026 abgenommen.
@@ -114,10 +116,10 @@ TOPICS.pd_pille_danach = {
  {mech:"mcq",data:{kicker:"Szene 6 · Vor 21 Stunden · Zyklustag 16 · Johanniskraut seit drei Wochen",
   title:"Was empfehle ich?",
   scene:PC26_IMG.packungen, seconds:60,
-  timeoutH:"Zeit abgelaufen", timeoutX:"Johanniskraut ist ein Enzyminduktor: Kupferspirale, sonst Levonorgestrel in doppelter Dosis.",
+  timeoutH:"Zeit abgelaufen", timeoutX:"Johanniskraut ist ein Enzyminduktor: Levonorgestrel in doppelter Dosis, also 3 mg.",
   options:[
-   {t:"Kupferspirale anraten, sonst Levonorgestrel doppelt.",p:50,tr:8,ok:true,h:"Wechselwirkung erkannt",
-    x:"Johanniskraut induziert CYP3A4 und kann die Wirkung von Levonorgestrel und Ulipristalacetat senken, noch bis vier Wochen nach dem Absetzen. Die BAK nennt dann die Kupferspirale als sicherste Notfallverhütung; eine Frauenärztin kann sie bis fünf Tage danach einsetzen. Will sie das nicht oder geht es am Wochenende nicht, nimmt sie Levonorgestrel in doppelter Dosis: zwei Tabletten zu 1,5 mg zusammen, innerhalb von 72 Stunden. Ulipristalacetat wird bei Enzyminduktoren nicht empfohlen."},
+   {t:"Levonorgestrel doppelt dosiert: zwei Tabletten zusammen.",p:50,tr:8,ok:true,h:"Wechselwirkung erkannt",
+    x:"Johanniskraut induziert CYP3A4 und kann die Wirkung von Levonorgestrel und Ulipristalacetat senken, noch bis vier Wochen nach dem Absetzen. Für diesen Fall ist die doppelte Dosis Levonorgestrel vorgesehen: zwei Tabletten zu 1,5 mg zusammen, also 3 mg, innerhalb von 72 Stunden. Ulipristalacetat wird bei Enzyminduktoren nicht empfohlen. Ob für sie eine andere Methode in Frage kommt, entscheidet die Frauenärztin, nicht die Apotheke."},
    {t:"Ulipristalacetat, weil es kurz vor dem Eisprung am besten wirkt.",p:10,tr:0,h:"Ohne Johanniskraut richtig",
     x:"Kurz vor dem Eisprung wirkt Ulipristalacetat tatsächlich zuverlässiger als Levonorgestrel. Mit einem Enzyminduktor sinkt aber gerade seine Wirkung, und eine höhere Dosis ist dafür nicht vorgesehen."},
    {t:"Levonorgestrel 1,5 mg; Johanniskraut ist ja nur pflanzlich.",p:0,tr:-4,h:"Pflanzlich ist nicht harmlos",
@@ -264,10 +266,10 @@ TOPICS.pd_pille_danach = {
  {mech:"mcq",data:{kicker:"Scene 6 · 21 hours ago · cycle day 16 · St John's wort for three weeks",
   title:"What do I recommend?",
   scene:PC26_IMG.packungen, seconds:60,
-  timeoutH:"Time's up", timeoutX:"St John's wort is an enzyme inducer: copper IUD, otherwise a double dose of levonorgestrel.",
+  timeoutH:"Time's up", timeoutX:"St John's wort is an enzyme inducer: a double dose of levonorgestrel, i.e. 3 mg.",
   options:[
-   {t:"Copper IUD as the safest option, else double-dose levonorgestrel.",p:50,tr:8,ok:true,h:"Interaction spotted",
-    x:"St John's wort induces CYP3A4 and can reduce the effect of levonorgestrel and ulipristal acetate, for up to four weeks after stopping. The Federal Chamber of Pharmacists then names the copper IUD as the safest emergency contraception; a gynaecologist can fit it up to five days afterwards. If she doesn't want that, or it can't be done at the weekend, she takes a double dose of levonorgestrel: two 1.5 mg tablets together, within 72 hours. Ulipristal acetate is not recommended with enzyme inducers."},
+   {t:"Double-dose levonorgestrel: two tablets taken together.",p:50,tr:8,ok:true,h:"Interaction spotted",
+    x:"St John's wort induces CYP3A4 and can reduce the effect of levonorgestrel and ulipristal acetate, for up to four weeks after stopping. For exactly this case a double dose of levonorgestrel is intended: two 1.5 mg tablets together, i.e. 3 mg, within 72 hours. Ulipristal acetate is not recommended with enzyme inducers. Whether another method is an option for her is for the gynaecologist to decide, not the pharmacy."},
    {t:"Ulipristal acetate, because it works best just before ovulation.",p:10,tr:0,h:"Right without St John's wort",
     x:"Just before ovulation, ulipristal acetate really is more reliable than levonorgestrel. But an enzyme inducer lowers exactly its effect, and a higher dose isn't intended for that."},
    {t:"Levonorgestrel 1.5 mg; St John's wort is only herbal anyway.",p:0,tr:-4,h:"Herbal isn't harmless",
@@ -341,7 +343,7 @@ TOPICS.pd_pille_danach = {
  {mech:"comic",data:{kicker:"المشهد 1 · السبت، 19:40، مناوبة ليلية",
   title:"شاب ينتظر حتى يخرج الزبائن الآخرون", cta:"أتصرّف ←",
   visual:{seq:[{img:PC26_IMG.a, ms:1800},{img:PC26_IMG.b, ms:1800}]},
-  bubbles:[{who:"الزبون",txt:"أممم… أحتاج حبة الصباح التالي."},
+  bubbles:[{who:"الزبون",txt:"أممم… أحتاج حبة الصباح التالي (Pille danach)."},
            {who:"الزبون",txt:"أقصد، ليست لي. لصديقتي."},
            {who:"أنا",txt:"يتكلّم بصوت منخفض، ويلتفت إلى الباب مرة بعد مرة."}]}},
 
@@ -352,7 +354,7 @@ TOPICS.pd_pille_danach = {
    {t:"«بكل سرور. تفضّل معي إلى ركن الاستشارة، فلا أحد يسمعنا.»",p:25,tr:6,ok:true,img:PC26_IMG.happy,
     a:"«حسناً… شكراً. عمرها 21، إن كان هذا مهماً.»",
     h:"بتكتّم وبلا حكم",x:"أزيل عنه الحرج، وأوفّر مكاناً نتكلّم فيه بصراحة. أما هل أصرف وماذا أصرف، فأقرّره بعد الأسئلة، وبعضها لا تجيب عنه إلا صديقته."},
-   {t:"«لا أصرف حبة الصباح التالي إلا للمرأة نفسها، أياً كان السبب.»",p:0,tr:-10,img:PC26_IMG.upset,
+   {t:"«لا أصرف حبة الصباح التالي (Pille danach) إلا للمرأة نفسها.»",p:0,tr:-10,img:PC26_IMG.upset,
     a:"«إنها في البيت وتخجل جداً. إذن لا داعي.»",
     h:"تشدّد زائد",x:"توصي نقابة الصيادلة الاتحادية بأن تُستشار المرأة نفسها وتُعطى العلبة شخصياً، لكنها لا تمنع الصرف لطرف ثالث، ولا يوجد قانون يمنعه. والرفض المطلق يضيّع وقت المرأة، والفعالية تقلّ مع كل ساعة."},
    {t:"«بكل سرور، لحظة من فضلك. أحضر لك علبة الآن من الرف.»",p:0,tr:0,img:PC26_IMG.happy,
@@ -361,7 +363,7 @@ TOPICS.pd_pille_danach = {
    {t:"«بكل سرور. هل أرى بطاقة هويتك أولاً قبل أن أحضرها؟»",p:0,tr:-6,img:PC26_IMG.upset,
     a:"«هويتي؟ ولماذا؟»",
     h:"تدقيق في غير محلّه",x:"الصيدلية لا تطلب هوية. الأمر يخصّ المرأة لا الرجل الواقف على الكاونتر، وأسأل عن عمرها دون أن أطلب إثباتاً."}],
-  expl:"مع حبة الصباح التالي كل ساعة مهمة. والتكتّم والاستشارة السريعة الواضحة يفيدان المرأة أكثر من أي عائق على الكاونتر."}},
+  expl:"مع حبة الصباح التالي (Pille danach) كل ساعة مهمة. والتكتّم والاستشارة السريعة الواضحة يفيدان المرأة أكثر من أي عائق على الكاونتر."}},
 
  {mech:"triage",data:{kicker:"المشهد 3 · في ركن الاستشارة",
   title:"ستة أسئلة قبل الصرف. أيّها يستطيع هو أن يجيب عنه، وأيّها هي وحدها؟",
@@ -372,8 +374,8 @@ TOPICS.pd_pille_danach = {
    {n:"متى حدث الجماع غير المحمي؟",tray:0,why:"كان حاضراً: ليلة الجمعة قرابة الحادية عشرة، أي قبل نحو 21 ساعة."},
    {n:"ماذا حدث؟",tray:0,why:"تمزّق الواقي الذكري. وهذا يعرفه هو بنفسه أيضاً."},
    {n:"متى بدأت دورتها الأخيرة، وهل كانت طبيعية؟",tray:1,why:"على هذا يتوقّف قرب الإباضة، واحتمال وجود حمل قائم."},
-   {n:"هل تأخذ أدوية، ولو عشبية؟",tray:1,why:"بعض الأدوية يُضعف حبة الصباح التالي، والشريك كثيراً ما لا يعرفها كلها."},
-   {n:"هل أخذت حبة الصباح التالي من قبل في هذه الدورة؟",tray:1,why:"هي وحدها تعرف، وهذا يؤثّر في اختيار المستحضر."},
+   {n:"هل تأخذ أدوية، ولو عشبية؟",tray:1,why:"بعض الأدوية يُضعف حبة الصباح التالي (Pille danach)، والشريك كثيراً ما لا يعرفها كلها."},
+   {n:"هل أخذت حبة الصباح التالي (Pille danach) من قبل في هذه الدورة؟",tray:1,why:"هي وحدها تعرف، وهذا يؤثّر في اختيار المستحضر."},
    {n:"هل عندها مرض معوي مثل داء كرون، أو مرض كبدي شديد؟",tray:1,why:"قد يؤثّر هذا في الامتصاص وفي مناسبة الدواء، وهي وحدها تعرفه بيقين."}],
   expl:"سؤالان يجيب عنهما هو، وأربعة لا تجيب عنها إلا هي. لهذا توصي نقابة الصيادلة الاتحادية باستشارة المرأة نفسها. ومكالمة قصيرة تحلّ هذا غالباً في دقيقتين."}},
 
@@ -386,7 +388,7 @@ TOPICS.pd_pille_danach = {
     h:"وصلت إلى المرأة",x:"هكذا أكلّم المرأة المعنية دون أن تضطر إلى المجيء، وهي تقرّر ماذا تقول لي. أطلب منه ألا يشغّل مكبّر الصوت، ولا أحد يسمعنا في ركن الاستشارة."},
    {t:"«إذن يجب أن تأتي صديقتك بنفسها صباح الغد.»",p:5,tr:-4,img:PC26_IMG.upset,
     a:"«غداً الأحد. وهي تخجل جداً.»",
-    h:"أضعت الوقت",x:"كلما أُخذت حبة الصباح التالي أبكر كانت أنجع. وانتظار ليلة كاملة بلا داعٍ خسارة حقيقية، ما دامت مكالمة تكفي."},
+    h:"أضعت الوقت",x:"كلما أُخذت حبة الصباح التالي (Pille danach) أبكر كانت أنجع. وانتظار ليلة كاملة بلا داعٍ خسارة حقيقية، ما دامت مكالمة تكفي."},
    {t:"«أسبوعان كافيان، نعتمد على هذا وننتهي.»",p:0,tr:-2,img:PC26_IMG.neutral,
     a:"«حسناً، كما تقول.»",
     h:"خمّنت بدل أن أسأل",x:"تخمين الشريك لا يغني عن جواب المرأة نفسها، فيوم الدورة والأدوية بالذات يحدّدان المستحضر."},
@@ -402,7 +404,7 @@ TOPICS.pd_pille_danach = {
   questions:[
    {q:"متى بدأت دورتك الأخيرة، وهل كانت كالمعتاد؟",a:"قبل 16 يوماً، طبيعية تماماً. دورتي في الغالب 28 يوماً.",val:5},
    {q:"هل تأخذين أدوية، ولو عشبية أو بلا وصفة؟",a:"فقط نبتة سانت جون (Johanniskraut)، منذ ثلاثة أسابيع، بسبب الامتحانات.",val:5},
-   {q:"هل أخذتِ حبة الصباح التالي من قبل في هذه الدورة؟",a:"لا، أبداً.",val:5},
+   {q:"هل أخذتِ حبة الصباح التالي (Pille danach) من قبل في هذه الدورة؟",a:"لا، أبداً.",val:5},
    {q:"هل عندك مرض معوي أو مرض كبدي شديد؟",a:"لا.",val:5},
    {q:"لماذا لم تنتبها أكثر؟",a:"تصمت لحظة. «تمزّق الواقي. لقد قال لك ذلك.»",val:0},
    {q:"منذ متى أنتما معاً؟",a:"منذ نصف سنة. لماذا؟",val:0},
@@ -414,10 +416,10 @@ TOPICS.pd_pille_danach = {
  {mech:"mcq",data:{kicker:"المشهد 6 · قبل 21 ساعة · اليوم 16 من الدورة · نبتة سانت جون منذ ثلاثة أسابيع",
   title:"بماذا أنصح؟",
   scene:PC26_IMG.packungen, seconds:60,
-  timeoutH:"انتهى الوقت", timeoutX:"نبتة سانت جون محرّض للإنزيمات: اللولب النحاسي، وإلا ليفونورجستريل بجرعة مضاعفة.",
+  timeoutH:"انتهى الوقت", timeoutX:"نبتة سانت جون محرّض للإنزيمات: ليفونورجستريل بجرعة مضاعفة، أي 3 ملغ.",
   options:[
-   {t:"اللولب النحاسي أولاً، وإلا ليفونورجستريل مضاعفاً.",p:50,tr:8,ok:true,h:"عرفت التداخل",
-    x:"نبتة سانت جون (Johanniskraut) تحرّض CYP3A4، وقد تُضعف مفعول الليفونورجستريل والأوليبريستال أسيتات، حتى أربعة أسابيع بعد التوقّف عنها. وتذكر نقابة الصيادلة الاتحادية عندها اللولب النحاسي (Kupferspirale) بوصفه أضمن وسيلة لمنع الحمل الطارئ، وتستطيع طبيبة النساء تركيبه حتى خمسة أيام بعد الجماع. فإن لم ترده، أو لم يكن ممكناً في عطلة نهاية الأسبوع، تأخذ ليفونورجستريل بجرعة مضاعفة: حبتين من 1.5 ملغ معاً، خلال 72 ساعة. أما الأوليبريستال أسيتات فلا يُنصح به مع محرّضات الإنزيمات."},
+   {t:"ليفونورجستريل بجرعة مضاعفة: حبتان تُؤخذان معاً.",p:50,tr:8,ok:true,h:"عرفت التداخل",
+    x:"نبتة سانت جون (Johanniskraut) تحرّض CYP3A4، وقد تُضعف مفعول الليفونورجستريل والأوليبريستال أسيتات، حتى أربعة أسابيع بعد التوقّف عنها. ولهذه الحالة بالذات تُعتمد الجرعة المضاعفة من الليفونورجستريل: حبتان من 1.5 ملغ معاً، أي 3 ملغ، خلال 72 ساعة. أما الأوليبريستال أسيتات فلا يُنصح به مع محرّضات الإنزيمات. وهل تناسبها وسيلة أخرى؟ هذا تقرّره طبيبة النساء لا الصيدلية."},
    {t:"أوليبريستال أسيتات، لأنه الأنجع قبيل الإباضة مباشرة.",p:10,tr:0,h:"صحيح لولا نبتة سانت جون",
     x:"قبيل الإباضة يكون الأوليبريستال أسيتات فعلاً أوثق من الليفونورجستريل. لكن محرّض الإنزيمات يُضعف مفعوله هو بالذات، وزيادة جرعته غير معتمدة."},
    {t:"ليفونورجستريل 1.5 ملغ، فنبتة سانت جون عشبية في النهاية.",p:0,tr:-4,h:"العشبي ليس بريئاً",
@@ -441,7 +443,7 @@ TOPICS.pd_pille_danach = {
    {t:"«الأفضل أن تسألي عن هذا طبيبتك غداً.»",p:5,tr:-4,img:PC26_IMG.neutral,
     a:"«غداً؟ ظننت أن الأمر يجب أن يكون سريعاً.»",
     h:"أجّلت",x:"أعرف الجواب، والوقت هنا أهمّ شيء."}],
-  expl:"كثير من النساء يخلطن بين حبة الصباح التالي وحبة الإجهاض. وجواب واضح في جملة واحدة يزيل الخوف."}},
+  expl:"كثير من النساء يخلطن بين حبة الصباح التالي (Pille danach) وحبة الإجهاض. وجواب واضح في جملة واحدة يزيل الخوف."}},
 
  {mech:"truefalse",data:{kicker:"المشهد 8 · حبتا ليفونورجستريل 1.5 ملغ · اليوم 16 · نبتة سانت جون",
   title:"ماذا أقول لها عن طريقة الأخذ؟ صحيح أم خطأ؟",
@@ -461,7 +463,7 @@ TOPICS.pd_pille_danach = {
   options:[
    {t:"«للتخزين لا. وللمرة القادمة طرق أفضل.»",p:25,tr:6,ok:true,img:PC26_IMG.happy,
     a:"«حسناً. فهمت.» ويأخذ علبة واقيات.",
-    h:"لا تخزين، بل خطة",x:"توصي نقابة الصيادلة الاتحادية بألا تُصرف حبة الصباح التالي للتخزين في العادة. وأذكر له ما يحمي فعلاً: استعمال الواقي استعمالاً صحيحاً، ولصديقته حديث عن وسائل منع الحمل مع طبيبة النساء، ولا سيما بسبب نبتة سانت جون."},
+    h:"لا تخزين، بل خطة",x:"توصي نقابة الصيادلة الاتحادية بألا تُصرف حبة الصباح التالي (Pille danach) للتخزين في العادة. وأذكر له ما يحمي فعلاً: استعمال الواقي استعمالاً صحيحاً، ولصديقته حديث عن وسائل منع الحمل مع طبيبة النساء، ولا سيما بسبب نبتة سانت جون."},
    {t:"«طبعاً، فتكون عندك واحدة في البيت للطوارئ.»",p:0,tr:0,img:PC26_IMG.happy,
     a:"«عملي.»",
     h:"صرفت للتخزين",x:"العلبة في الخزانة تؤخذ بلا استشارة، ودون نظر إلى الدورة والأدوية. واليوم بالذات ما كانت الجرعة العادية لتكفي."},
@@ -470,7 +472,7 @@ TOPICS.pd_pille_danach = {
     h:"وعظت بدل أن أساعد",x:"المضمون صحيح، لكن النبرة توبيخ. فيخرج بالخجل لا بخطة."},
    {t:"«الثانية لا أصرفها إلا بوصفة طبية.»",p:0,tr:-4,img:PC26_IMG.upset,
     a:"«لكن الأولى لم تحتج وصفة.»",
-    h:"سبب خاطئ",x:"حبة الصباح التالي تُصرف بلا وصفة، والسبب الكاذب يكلّف المصداقية."}],
+    h:"سبب خاطئ",x:"حبة الصباح التالي (Pille danach) تُصرف بلا وصفة، والسبب الكاذب يكلّف المصداقية."}],
   expl:"من استُشير جيداً اليوم يعود إلى الصيدلية في المرة القادمة، بدل أن يكتفي بعلبة قديمة من الخزانة."}},
 
  {mech:"truefalse",data:{kicker:"المشهد 10 · خرج",
@@ -478,11 +480,11 @@ TOPICS.pd_pille_danach = {
   scene:PC26_IMG.d, trueLabel:"صحيح", falseLabel:"خطأ",
   okH:"القواعد واضحة عندي", badH:"ثغرات",
   items:[
-   {t:"يوجد قانون يمنع صرف حبة الصباح التالي للرجال.",ok:false,why:"لا قاعدة قانونية في ذلك. توصي نقابة الصيادلة الاتحادية باستشارة المرأة نفسها، لكنها لا تستبعد الطرف الثالث."},
+   {t:"يوجد قانون يمنع صرف حبة الصباح التالي (Pille danach) للرجال.",ok:false,why:"لا قاعدة قانونية في ذلك. توصي نقابة الصيادلة الاتحادية باستشارة المرأة نفسها، لكنها لا تستبعد الطرف الثالث."},
    {t:"توصي نقابة الصيادلة الاتحادية باستشارة المرأة نفسها وإعطائها العلبة شخصياً.",ok:true,why:"هذه هي القاعدة المعتادة، وإن لم تستطع المجيء فالمكالمة هي الطريق العملي."},
    {t:"يحقّ لي طلب الهوية للتحقق من العمر.",ok:false,why:"المعتبر ما تقوله هي. وإن شككت في قدرتها على الإدراك فلي أن أرفض الصرف، لكن الصيدلية لا تطلب هوية."},
    {t:"لا أصرف للفتيات دون 14 عاماً بلا وليّ أمر.",ok:true,why:"هكذا توصي النقابة، وأنصح أيضاً بزيارة الطبيب."},
    {t:"مع القاصرات أدوّن كتابةً التاريخ والساعة والاستشارة والصرف.",ok:true,why:"توصي النقابة بذلك، وقائمة التحقق تساعد."}],
-  expl:"حبة الصباح التالي تُصرف بلا وصفة منذ 2015. والمسؤولية في الاستشارة، لا في وضع العوائق.<br><br><i>بعد ثلاثة أسابيع يشتري واقيات ويقول بصوت خافت: «كل شيء بخير. شكراً على تلك المكالمة.»</i>"}}
+  expl:"حبة الصباح التالي (Pille danach) تُصرف بلا وصفة منذ 2015. والمسؤولية في الاستشارة، لا في وضع العوائق.<br><br><i>بعد ثلاثة أسابيع يشتري واقيات ويقول بصوت خافت: «كل شيء بخير. شكراً على تلك المكالمة.»</i>"}}
   ]
 };

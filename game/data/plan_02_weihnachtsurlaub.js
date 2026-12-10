@@ -79,7 +79,7 @@ window.PC_PLAN["plan_02"] = {
     /* ---------- Teil 3 · Urlaubskalender (neuer Typ) ---------- */
     {
       id: "kalender", type: "urlaubskalender", points: 40,
-      img: "assets/Team/PCG_SCN_PLAN02_C_TAFEL_v001.webp",
+      img: "assets/Team/PCG_SCN_PLAN02_C_TAFEL_v002.webp",
       text: {
         de: "Die Plantafel. Ich tippe auf einen Tag, um Urlaub zu geben oder zu nehmen. An vollen Tagen brauche ich zwei Apotheker, an halben einen.",
         en: "The planning board. I tap a day to grant or remove leave. On full days I need two pharmacists, on half days one.",
@@ -241,7 +241,7 @@ window.PC_PLAN["plan_02"] = {
     /* ---------- Teil 7 · Die Tage selbst (Erzählung) ---------- */
     {
       id: "heiligabend", type: "story",
-      img: "assets/Team/PCG_SCN_PLAN02_G_HEILIGABEND_v001.webp",
+      img: "assets/Team/PCG_SCN_PLAN02_G_HEILIGABEND_v002.webp",
       text: {
         de: "24. Dezember, 14:00 Uhr. Wir schließen. In der Küche heben vier Becher Tee. Emre muss los, die Kinder warten.",
         en: "24 December, 2 p.m. We close. In the kitchen four mugs of tea are raised. Emre has to go, the kids are waiting.",

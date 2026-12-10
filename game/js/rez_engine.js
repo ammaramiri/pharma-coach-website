@@ -279,6 +279,26 @@ function kopfZeichnen(nr){
   var p=el('span','rz-punkte',kopf);
   for(var i=1;i<=stZahl();i++){ el('span','rz-dot'+(i<an?' fertig':'')+(i===an?' jetzt':''),p); }
   if(nr && (typeof nr==='string' || nr>=1) && !R.uebersprungen[nr] && !R.fertig[nr]) knopf(w('ueberspringen'),function(){ ueberspringen(nr); },kopf,'rz-skip');
+  /* 08.12.2026: Rezept und eigene Werte jederzeit einsehbar (ab Station 2) */
+  if(nr && an>=2 && F && F.rezept && F.rezept.r){ var mk=knopf('📋',merkZeigen,kopf,'rz-skip rz-merkk'); mk.setAttribute('aria-label',k3('merkK')); mk.title=k3('merkK'); }
+}
+function merkZeilen(ziel){
+  var r=F.rezept.r, d=el('div','rz-merk',ziel);
+  function z(l,v){ var p=el('p',null,d); el('b',null,p,l+': '); el('bdi',null,p,v).dir='ltr'; }
+  if(r.name) z(k3('merkPat'), r.name+(r.geb?' · '+r.geb:''));
+  if(r.verordnung) z(k3('merkVo'), r.verordnung);
+  if(r.dosis) z(k3('merkDos'), r.dosis);
+  if(kaps() && R.dichte) z(k3('merkDichte'), z3(R.dichte,3)+' g/ml');
+  if(R.werte){ var t=[]; zutaten().forEach(function(b){ if(R.werte[b.id]!=null) t.push(b.name+' '+zahl(R.werte[b.id],b.nk)+' g'); }); if(t.length) z(k3('merkWerte'), t.join(' · ')); }
+  return d;
+}
+function merkZeigen(){
+  var alt=document.getElementById('rzMerk'); if(alt){ alt.remove(); return; }
+  var m=el('div','rz-merkfenster',root); m.id='rzMerk';
+  var k=el('div','rz-karte',m); k.dir=state.lang==='ar'?'rtl':'ltr';
+  el('p','rz-frage',k,k3('merkTitel')); merkZeilen(k);
+  knopf(k3('merkZu'),function(){ m.remove(); },k,'rz-btn rz-haupt');
+  m.addEventListener('click',function(e){ if(e.target===m) m.remove(); });
 }
 function stFertig(n){ R.fertig[n]=true; var x=kopf&&kopf.querySelector('.rz-skip'); if(x) x.remove(); }
 function leeren(){
@@ -287,6 +307,7 @@ function leeren(){
   var neu=buehne.cloneNode(false); buehne.parentNode.replaceChild(neu,buehne); buehne=neu;
   neu.classList.remove('rz-nurtext'); neu.style.display='';
   var alt=wrapEl&&wrapEl.querySelector('.rz-ausschnitt'); if(alt) alt.remove();
+  var mf=document.getElementById('rzMerk'); if(mf) mf.remove();
   if(tippZeile){ tippZeile.replaceChildren(); obenDock.replaceChildren(); untenDock.replaceChildren(); }
   if(window.MutationObserver){ new MutationObserver(function(){ masse(); }).observe(neu,{childList:true}); }
   rauschen(0); R.ticks=[]; zieht=null; sZieht=null;
@@ -438,6 +459,7 @@ function s2(){
   var P=F.plausi, k=karte('rz-voll');
   var mon=el('div','rz-monitor',k);
   el('div','rz-monitor-kopf',mon,'Plausibilitätsprüfung · Rezeptur');
+  if(F.rezept && F.rezept.r) merkZeilen(mon).classList.add('rz-merk-mon');
   el('p','rz-cave',mon,tr(P.cave));
   el('p','rz-frage',k,tr(P.frage));
   var liste=el('div','rz-optionen',k), fb=el('div','rz-fb',k);
@@ -494,6 +516,7 @@ function s3(){
   kopfZeichnen(3); leeren(); hintergrund(META.bilder.bank);
   var k=karte('rz-voll rz-papier');
   el('p','rz-frage',k,tr(F.rechnen.aufgabe));
+  if(F.rezept && F.rezept.r) merkZeilen(k);
   if(F.rechnen.hilfe) el('div','rz-hilfe',k,F.rechnen.hilfe);
   var tab=el('div','rz-rechnen',k), felder={}, aktiv=null;
   rechenZutaten().forEach(function(b){
@@ -2317,12 +2340,26 @@ var KT={
   mFertig:['Gemischt. Weiter zum Kapselfüllgerät.','Mixed. On to the capsule filler.','تمّ الخلط. إلى جهاز تعبئة الكبسولات.'],
   mRest:['Füllmittel: noch {n} von 4 Portionen','Filler: {n} of 4 portions left','المادة المالئة: بقي {n} من 4 دفعات'],
   kLaden:['Kapseln auf die Lochplatte ziehen','Drag the capsules onto the plate','اسحب الكبسولات إلى اللوح المثقّب'],
-  kKlemmen:['Beide Drehknöpfe vorn drehen: festklemmen','Turn both knobs at the front: clamp','أدر المقبضين في الأمام: تثبيت'],
+  kKlemmen:['Beide Drehknöpfe vorn antippen: festklemmen','Tap both knobs at the front: clamp','اضغط على المقبضين في الأمام: تثبيت'],
   kOeffnen:['Lochplatte mit den Oberteilen nach oben ziehen','Pull the plate with the caps upwards','اسحب اللوح مع الأنصاف العليا إلى أعلى'],
   kSchuetten:['Schale über die Lochplatte ziehen','Drag the bowl over the plate','اسحب الطاسة فوق اللوح'],
   kStreichen:['Mit dem Abstreifer über die Platte streichen · Gerät vorn an der Kante antippen = aufklopfen · Deckel nach unten ziehen = schließen','Sweep the plate with the scraper · tap the front edge = tap down · pull the lid down = close','امسح اللوح بالمكشطة · اضغط على الحافة الأمامية = دقّ · اسحب الغطاء إلى أسفل = إغلاق'],
   kDruecken:['Deckel antippen und andrücken','Tap the lid and press down','اضغط على الغطاء لإحكامه'],
-  kLoesen:['Beide Drehknöpfe zurückdrehen: lösen','Turn both knobs back: release','أدر المقبضين للخلف: فكّ التثبيت'],
+  kLoesen:['Beide Drehknöpfe antippen: lösen','Tap both knobs: release','اضغط على المقبضين: فكّ التثبيت'],
+  /* 08.12.2026 · Ammar: jede noetige Angabe auf dem Bildschirm (TECHNIK) */
+  merkK:['Rezept','Prescription','الوصفة'],
+  merkTitel:['Rezept und meine Werte','Prescription and my values','الوصفة وقيمي'],
+  merkPat:['Patient','Patient','المريض'],
+  merkVo:['Verordnung','Prescription line','الوصف'],
+  merkDos:['Dosierung','Dosage','الجرعة'],
+  merkDichte:['Dichte (Station 3)','Density (station 3)','الكثافة (المحطة 3)'],
+  merkWerte:['Meine Einwaagen','My quantities','أوزاني'],
+  merkZu:['Schließen','Close','إغلاق'],
+  dMasseIst:['Masse im Zylinder','Mass in the cylinder','الكتلة في المخبار'],
+  dFormel:['Dichte = Masse ÷ Volumen','Density = mass ÷ volume','الكثافة = الكتلة ÷ الحجم'],
+  dTippSkala:['Tippe auf die Skala in Höhe der Pulveroberfläche. Mit + und − feinstellen.','Tap the scale at the height of the powder surface. Fine-tune with + and −.','اضغط على التدريج عند مستوى سطح المسحوق. واضبط بـ + و −.'],
+  dRechner:['Rechne mit den Tasten: Masse ÷ Volumen, dann =. Runden auf drei Nachkommastellen.','Calculate with the keys: mass ÷ volume, then =. Round to three decimal places.','احسب بالأزرار: الكتلة ÷ الحجم ثم =. قرّب إلى ثلاثة أرقام بعد الفاصلة.'],
+  dFuellmittel:['Füllmittel','Filler','المادة المالئة'],
   kAusstossen:['Vorn unten nach oben wischen: Kapseln ausstoßen','Swipe up at the front bottom: eject the capsules','اسحب من الأسفل في الأمام إلى أعلى: إخراج الكبسولات'],
   kUmfuellen:['In das Abgabegefäß füllen','Fill into the container','عبّئها في وعاء الصرف'],
   kKapseln:['60 Leerkapseln','60 empty capsules','60 كبسولة فارغة'],
@@ -2346,12 +2383,23 @@ function sDichte(){
   bilderVorladen([LAB+'PCG_LAB_MESSZYLINDER_PULVER_v001.webp',LAB+'PCG_LAB_KAPSEL_CLOSED_v001.webp']);
   var D=F.dichte, hg=bildEl(LAB+'PCG_LAB_MESSZYLINDER_EMPTY_v001.webp','rz-szene',buehne); hg.dataset.k='EMPTY';
   var masse=0, schritt=0.40, halt=null;
-  var anz=el('div','rz-anzeige',buehne); setze(anz,{x:640,y:150});
+  var anz=el('div','rz-anzeige',buehne); setze(anz,{x:690,y:330});
+  /* 08.12.2026: sichtbares Einfuellen. Pulversaeule im Zylinder (innen
+     41,6 bis 59,6 % breit, Boden 80 %, Spiegel bei Sollmasse 31,3 %),
+     Pulverstrahl von oben bei jeder Gabe, Etikett der Dose. */
+  var ZY={x0:41.6,x1:59.6,boden:80,voll:31.3,rand:11.5};
+  var saeule=el('div','rz-zylpulver',buehne); saeule.style.left=ZY.x0+'%'; saeule.style.width=(ZY.x1-ZY.x0)+'%';
+  var strahl=el('div','rz-zylstrahl',buehne); strahl.style.left='50%'; strahl.style.top='2%';
+  var dose=el('div','rz-zyldose',buehne); pSetze(dose,50,3.5); el('span',null,dose,k3('dFuellmittel'));
   var wert=el('div','rz-wert',anz,'0,00 g'); var sm=el('small',null,anz); el('span','rz-stabil an',sm); el('span',null,sm,w('stabil'));
   var soll=el('div','rz-soll',tippZeile); el('b',null,soll,k3('dSoll'));
   tippEl(k3('dEinfuellen'));
   function malen(){ wert.textContent=z3(masse,2)+' g';
-    var k=masse>=D.fenster[0]-1e-9? 'PULVER' : 'EMPTY'; if(hg.dataset.k!==k){ hg.src=LAB+'PCG_LAB_MESSZYLINDER_'+k+'_v001.webp'; hg.dataset.k=k; } }
+    var h=(ZY.boden-ZY.voll)*masse/D.masse; saeule.style.top=(ZY.boden-h)+'%'; saeule.style.height=h+'%';
+    strahl.style.height=Math.max(0,ZY.boden-h-2)+'%'; }
+  malen();
+  var strahlZeit=null;
+  function giessen(){ strahl.classList.add('an'); clearTimeout(strahlZeit); strahlZeit=setTimeout(function(){ strahl.classList.remove('an'); },380); }
   function gabe(n){
     for(var i=0;i<n;i++){
       var fehlt=D.masse-masse;
@@ -2359,7 +2407,7 @@ function sDichte(){
       var g=(n===1 && fehlt>0 && fehlt<schritt)? fehlt : schritt;
       masse=Math.round((masse+g)*100)/100;
     }
-    rauschen(0.1,2600); setTimeout(function(){ rauschen(0); },120); klack(1500,0.04); vib(5); malen();
+    rauschen(0.1,2600); setTimeout(function(){ rauschen(0); },120); klack(1500,0.04); vib(5); giessen(); malen();
   }
   function weg(){ masse=Math.max(0,Math.round((masse-schritt)*100)/100); klack(1100,0.05); malen(); }
   var plus=el('button','rz-dos rz-dos-plus',buehne,'+'), minus=el('button','rz-dos rz-dos-minus',buehne,'−');
@@ -2376,7 +2424,7 @@ function sDichte(){
   knopf(w('uebernehmen'),function(){
     if(masse<D.fenster[0]-1e-9 || masse>D.fenster[1]+1e-9){ klack(300,0.06); vib(20); tippEl(k3('dFenster')); return; }
     R.dMasse=masse; klack(900,0.1); plus.remove(); minus.remove(); leiste.remove(); soll.remove(); stopp();
-    hg.src=LAB+'PCG_LAB_MESSZYLINDER_PULVER_v001.webp';
+    strahl.remove(); dose.remove();
     ablesen();
   },leiste,'rz-btn rz-haupt');
   function ablesen(){
@@ -2386,16 +2434,24 @@ function sDichte(){
     f.addEventListener('click',function(){ tonAn(); f.remove(); z.remove(); skalaKarte(); });
   }
   function skalaKarte(){
+    anz.remove();
     var k=karte('rz-unten rz-skalakarte');
+    var mz=el('p','rz-dmasse',k); el('span',null,mz,k3('dMasseIst')+': '); el('bdi',null,mz,z3(R.dMasse,2)+' g').dir='ltr';
     el('p','rz-frage',k,k3('dVolumen'));
-    k.appendChild(skalaSVG(D));
-    var v=15.0, reihe=el('div','rz-volreihe',k);
-    var mi=knopf('−',function(){ v=Math.max(0,v-0.5); zeig(); },reihe,'rz-taste');
+    el('p','rz-klein',k,k3('dTippSkala'));
+    var sk=skalaSVG(D); k.appendChild(sk); sk.style.cursor='pointer';
+    var v=null, reihe=el('div','rz-volreihe',k); reihe.dir='ltr';
+    var mi=knopf('−',function(){ v=Math.max(0,(v==null?15:v)-0.5); zeig(); },reihe,'rz-taste');
     var anz2=el('div','rz-volwert',reihe); anz2.dir='ltr';
-    var pl=knopf('+',function(){ v=Math.min(D.skala,v+0.5); zeig(); },reihe,'rz-taste');
-    function zeig(){ anz2.textContent=z3(v,1)+' ml'; klack(1200,0.03); }
+    var pl=knopf('+',function(){ v=Math.min(D.skala,(v==null?15:v)+0.5); zeig(); },reihe,'rz-taste');
+    var mark=document.createElementNS('http://www.w3.org/2000/svg','line'); mark.setAttribute('x1',40); mark.setAttribute('x2',180);
+    mark.setAttribute('stroke','#E30613'); mark.setAttribute('stroke-width',3); mark.style.display='none'; sk.appendChild(mark);
+    function zeig(){ anz2.textContent=v==null? '— ml' : z3(v,1)+' ml'; if(v!=null){ var yy=skalaY(D,v); mark.setAttribute('y1',yy); mark.setAttribute('y2',yy); mark.style.display=''; } klack(1200,0.03); }
+    sk.addEventListener('click',function(ev){ var r=sk.getBoundingClientRect(); var vy=(ev.clientY-r.top)/r.height*360;
+      v=Math.round(skalaWert(D,vy)*2)/2; v=Math.max(12,Math.min(D.skala,v)); zeig(); });
     zeig();
     knopf(w('uebernehmen'),function(){
+      if(v==null){ anz2.classList.add('leer'); setTimeout(function(){ anz2.classList.remove('leer'); },500); vib(20); return; }
       R.dVol=v; if(Math.abs(v-D.volumen)>0.01) fehler('ablesen');
       klack(900,0.1); rechnenKarte();
     },k,'rz-btn rz-haupt');
@@ -2404,21 +2460,40 @@ function sDichte(){
     untenDock.replaceChildren();
     var k=karte('rz-unten');
     el('p','rz-frage',k,k3('dRechnen'));
-    var g=el('div','rz-dichtezeile',k); g.dir='ltr';
-    g.textContent=k3('dMasse')+' '+z3(R.dMasse,2)+' g ÷ '+z3(R.dVol,1)+' ml =';
+    /* 08.12.2026: Formel in eigener Zeile (Bidi), Zahlen links nach rechts,
+       echter Rechner wie in Station 4 */
+    el('div','rz-dichtezeile',k,k3('dFormel')).dir='auto';
+    var g=el('div','rz-dichtezeile rz-dichtezahlen',k); g.dir='ltr';
+    g.textContent=z3(R.dMasse,2)+' g ÷ '+z3(R.dVol,1)+' ml =';
+    el('p','rz-klein',k,k3('dRechner'));
     var fld=el('div','rz-rfeld aktiv rz-dichtefeld',k); fld.dir='ltr';
     var v=el('span','rz-rwert',fld,''); el('span','rz-reinh',fld,'g/ml');
-    var text='';
-    var pad=el('div','rz-pad',k);
-    ['7','8','9','4','5','6','1','2','3',',','0','⌫'].forEach(function(t){
+    var text='', OPS='+−×÷';
+    function letzteZahl(t){ var m=t.split(/[+−×÷]/); return m[m.length-1]; }
+    function rechne(t){
+      var tok=t.match(/(\d+(?:,\d*)?|,\d+|[+−×÷])/g); if(!tok||tok.join('')!==t) return null;
+      var zz=[],o=[]; tok.forEach(function(x){ if(OPS.indexOf(x)>=0) o.push(x); else zz.push(parseFloat(x.replace(',','.'))); });
+      if(zz.length!==o.length+1) return null;
+      for(var i=0;i<o.length;){ if(o[i]==='×'||o[i]==='÷'){ var r=o[i]==='×'? zz[i]*zz[i+1] : (zz[i+1]===0? NaN : zz[i]/zz[i+1]); zz.splice(i,2,r); o.splice(i,1); } else i++; }
+      var r2=zz[0]; for(var j=0;j<o.length;j++) r2= o[j]==='+'? r2+zz[j+1] : r2-zz[j+1];
+      return isFinite(r2)? String(Math.round(r2*1e5)/1e5).replace('.',',') : null;
+    }
+    function ausrechnen(){ if(!/[+−×÷]/.test(text.slice(1))) return; var r=rechne(text); if(r!=null) text=r; v.textContent=text; }
+    var pad=el('div','rz-pad rz-pad-rechner',k);
+    ['7','8','9','÷','4','5','6','×','1','2','3','−',',','0','⌫','+','C','='].forEach(function(t){
       knopf(t,function(){
+        var letzt=text.slice(-1);
         if(t==='⌫') text=text.slice(0,-1);
-        else if(t===','){ if(text.indexOf(',')<0) text+=(text?'':'0')+','; }
-        else if(text.replace(',','').length<6) text+=t;
+        else if(t==='C') text='';
+        else if(t==='='){ ausrechnen(); }
+        else if(OPS.indexOf(t)>=0){ if(!text) return; if(OPS.indexOf(letzt)>=0||letzt===',') text=text.slice(0,-1); if(text.length<20) text+=t; }
+        else if(t===','){ if(letzteZahl(text).indexOf(',')<0 && text.length<20) text+=(!text||OPS.indexOf(letzt)>=0?'0':'')+','; }
+        else if(letzteZahl(text).replace(',','').length<7 && text.length<20) text+=t;
         v.textContent=text; klack(1200,0.03);
-      },pad,'rz-taste');
+      },pad,'rz-taste'+(OPS.indexOf(t)>=0?' rz-op':'')+(t==='='?' rz-gleich':'')+(t==='C'||t==='='?' rz-breit':''));
     });
     knopf(w('pruefen'),function(){
+      ausrechnen();
       var d=parseFloat(text.replace(',','.'));
       if(!isFinite(d)||d<=0||d>=10){ fld.classList.add('leer'); setTimeout(function(){ fld.classList.remove('leer'); },500); vib(20); return; }
       var wahr=Math.round(R.dMasse/D.volumen*1000)/1000, eigen=Math.round(R.dMasse/R.dVol*1000)/1000;
@@ -2433,6 +2508,8 @@ function sDichte(){
 /* Skala im Messzylinder, aus dem Code gezeichnet (Brief §3): 0 bis 25 ml,
    lange Striche je 5 ml, kurze je 0,5 ml, Pulverspiegel bei 19,5 ml.
    Gezeigt wird der Ausschnitt 12 bis 25 ml, so gross, dass man zaehlen kann. */
+function skalaY(D,v){ var lo=12, hi=D.skala, H=360; return 20+(hi-v)/(hi-lo)*(H-40); }
+function skalaWert(D,y){ var lo=12, hi=D.skala, H=360; return hi-(y-20)/(H-40)*(hi-lo); }
 function skalaSVG(D){
   var NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg');
   var lo=12, hi=D.skala, H=360, W=220, y=function(v){ return 20+(hi-v)/(hi-lo)*(H-40); };
@@ -2622,8 +2699,11 @@ function sFuellen(){
       var f=pFeld(g.x-12,g.x+12,g.y-7,g.y+7); weg.push(f);
       var mk=el('div','rz-zaehler',buehne,'↻'); pSetze(mk,g.x,g.y-8); weg.push(mk);
       var summe=0, ok=false;
-      pDrehung(f,{x:g.x,y:g.y},{ dreh:function(d){ summe+=d; if(!ok && Math.abs(summe)>=Math.PI){ ok=true; mk.textContent='✓'; mk.classList.add('ok'); z.remove(); klack(600,0.1); vib(15);
-        if(++fertigN===2) setTimeout(fertig,250); } } });
+      function gedreht(){ if(ok) return; ok=true; mk.textContent='✓'; mk.classList.add('ok'); z.remove(); klack(600,0.1); vib(15);
+        if(++fertigN===2) setTimeout(fertig,250); }
+      pDrehung(f,{x:g.x,y:g.y},{ dreh:function(d){ summe+=d; if(Math.abs(summe)>=Math.PI) gedreht(); } });
+      /* 08.12.2026 (Ammar: einfacher): Antippen genuegt */
+      f.addEventListener('click',function(){ tonAn(); mk.classList.add('dreht'); gedreht(); });
     });
   }
   PH.klemmen=function(){ tipp('kKlemmen'); knoepfe(function(){ phase('oeffnen'); }); };
@@ -2635,12 +2715,19 @@ function sFuellen(){
     tipp('kSchuetten'); weg.push(pZone(G.x0,G.x1,G.y0,G.y1,true));
     var s=bildEl(META.bilder.schaleKlein,'rz-r',buehne); pSetze(s,78,86,24); weg.push(s);
     pZiehbar(s,{abwurf:function(x,y){ if(x<G.x0-6||x>G.x1+6||y<G.y0-8||y>G.y1+6) return false;
-      rauschen(0.16,2600); setTimeout(function(){ rauschen(0); },500); vib(15); bild('RIDGES'); phase('streichen'); return true; }});
+      /* 08.12.2026: sichtbar ausschuetten. Schale kippt ueber der Platte,
+         das Pulverbild blendet ueber 0,9 s ein. */
+      pSetze(s,(G.x0+G.x1)/2,G.y0+4,24); s.classList.add('rz-kippt'); s.style.pointerEvents='none';
+      var ov=bildEl(LAB+BI.RIDGES,'rz-szene rz-einblenden',buehne); weg.push(ov);
+      rauschen(0.16,2600); setTimeout(function(){ rauschen(0); },800); vib(15);
+      setTimeout(function(){ bild('RIDGES'); phase('streichen'); },950); return true; }});
   };
   PH.streichen=function(){
     tipp('kStreichen');
     /* Abstreifer: grauer Kunststoffstreifen (keine blaue Karte) */
     var a=el('div','rz-abstreifer',buehne); pSetze(a,50,84); weg.push(a);
+    el('div','rz-pulverwelle',a);
+    aufdeckenBauen();
     var aet=el('div','rz-rlabel',buehne,k3('kAbstreifer')); pSetze(aet,50,86.5); weg.push(aet);
     abstreiferGeste(a);
     /* Kante vorn: aufklopfen */
@@ -2648,16 +2735,44 @@ function sFuellen(){
     kf.addEventListener('pointerdown',function(ev){ tonAn(); ev.preventDefault();
       klack(90,0.16,'triangle'); rauschen(0.2,500); setTimeout(function(){ rauschen(0); },90); vib([30,20,30]);
       hg.classList.remove('rz-klopf'); void hg.offsetWidth; hg.classList.add('rz-klopf');
-      if(S.striche>=FU.mindestStriche){ S.klopf++; if(S.klopf>=FU.klopfen && !S.geklopft){ S.geklopft=true; S.nach=0; S.sauber=false; if(hg.dataset.k!=='SPREAD') bild('SPREAD'); } } });
+      if(S.striche>=FU.mindestStriche){ S.klopf++; if(S.klopf>=FU.klopfen && !S.geklopft){ S.geklopft=true; S.nach=0; S.sauber=false; if(hg.dataset.k!=='SPREAD') bild('SPREAD'); aufdecken({x:-99,y:-99}); } } });
     /* Deckel nach unten: schliessen */
     var D=FU.deckel, df=pFeld(D.x0,D.x1,D.y0,D.y1); weg.push(df);
     wisch(df,function(dx,dy){ if(dy>8){ schliessen(); return true; } });
   };
+  /* 08.12.2026 (Ammar: das Abstreifen muss man sehen): Raster aus Kacheln
+     ueber der Lochplatte. Jede Kachel zeigt den naechsten Zustand
+     (SPREAD, dann FILLED oder UNEVEN) und wird sichtbar, sobald der
+     Abstreifer darueber faehrt. Gezaehlt wird weiter ueber strich(). */
+  var KA=null;
+  function zielBild(){ return (S.striche<FU.mindestStriche)? 'SPREAD' : ((S.druck||!S.geklopft)? 'UNEVEN':'FILLED'); }
+  function aufdeckenBauen(){
+    if(KA) KA.box.remove();
+    var nx=12, ny=8, bw=G.x1-G.x0, bh=G.y1-G.y0, box=el('div','rz-aufdecken',buehne);
+    box.style.left=G.x0+'%'; box.style.top=G.y0+'%'; box.style.width=bw+'%'; box.style.height=bh+'%';
+    KA={box:box, ziel:zielBild(), k:[]};
+    for(var j=0;j<ny;j++) for(var i=0;i<nx;i++){
+      var t=el('div','rz-kachel',box); t.style.left=(i*100/nx)+'%'; t.style.top=(j*100/ny)+'%'; t.style.width=(100/nx+0.3)+'%'; t.style.height=(100/ny+0.3)+'%';
+      var im=el('img',null,t); im.alt=''; im.draggable=false; im.src=LAB+BI[KA.ziel];
+      /* Kachel-Ausschnitt: Bild in voller Buehnengroesse, verschoben */
+      var tw=bw/nx, th=bh/ny, tx=G.x0+i*tw, ty=G.y0+j*th;
+      im.style.width=(10000/tw)+'%'; im.style.height=(10000/th)+'%'; im.style.left=(-tx*100/tw)+'%'; im.style.top=(-ty*100/th)+'%';
+      KA.k.push({el:t, img:im, x:tx+tw/2, y:ty+th/2});
+    }
+    weg.push(box);
+  }
+  function aufdecken(p){
+    if(!KA) return;
+    var z=zielBild();
+    if(z!==KA.ziel){ KA.ziel=z; KA.k.forEach(function(c){ c.el.classList.remove('an'); c.img.src=LAB+BI[z]; }); }
+    if(S.sauber || hg.dataset.k===z) return;   /* Zustand schon erreicht */
+    KA.k.forEach(function(c){ if(Math.abs(c.x-p.x)<=15 && Math.abs(c.y-p.y)<=3.2) c.el.classList.add('an'); });
+  }
   function strich(){
     S.striche++; klack(700+S.striche*20,0.04); rauschen(0.12,1800); setTimeout(function(){ rauschen(0); },120);
-    if(S.striche===FU.mindestStriche){ bild('SPREAD'); return; }
+    if(S.striche===FU.mindestStriche){ bild('SPREAD'); if(KA){ KA.ziel=zielBild(); KA.k.forEach(function(c){ c.el.classList.remove('an'); c.img.src=LAB+BI[KA.ziel]; }); } return; }
     if(S.striche>FU.mindestStriche){ S.nach++;
-      if(S.nach>=FU.nachStriche && !S.sauber){ S.sauber=true; bild((S.druck||!S.geklopft)? 'UNEVEN' : 'FILLED'); } }
+      if(S.nach>=FU.nachStriche && !S.sauber){ S.sauber=true; bild((S.druck||!S.geklopft)? 'UNEVEN' : 'FILLED'); if(KA) KA.k.forEach(function(c){ c.el.classList.remove('an'); }); } }
   }
   function abstreiferGeste(a){
     a.style.pointerEvents='auto'; a.style.touchAction='none';
@@ -2672,9 +2787,10 @@ function sFuellen(){
       var d=Math.hypot(p.x-letzt.x,(p.y-letzt.y)*0.56);
       if(d>0.8) ruhe=performance.now();
       var auf=p.x>=G.x0&&p.x<=G.x1&&p.y>=G.y0-2&&p.y<=G.y1+2;
-      if(auf){ weg2+=d; if(weg2>=22){ weg2=0; strich(); } }
+      a.classList.toggle('auf',auf);
+      if(auf){ aufdecken(p); weg2+=d; if(weg2>=22){ weg2=0; strich(); } }
       letzt=p; pSetze(a,p.x,p.y); ev.preventDefault(); });
-    function los(ev){ if(ev.pointerId!==ab) return; ab=null; clearInterval(tick); pSetze(a,heim.x,heim.y); }
+    function los(ev){ if(ev.pointerId!==ab) return; ab=null; clearInterval(tick); a.classList.remove('auf'); pSetze(a,heim.x,heim.y); }
     a.addEventListener('pointerup',los); a.addEventListener('pointercancel',los);
     KV.strich=strich;
   }
@@ -2969,6 +3085,23 @@ var STIL=[
 '.rz-abstreifer{position:absolute;z-index:50;width:30%;height:2.6%;transform:translate(-50%,-50%);border-radius:6px;background:linear-gradient(#C3C8CE,#8F969E);box-shadow:0 3px 6px rgba(0,0,0,.25);cursor:grab;touch-action:none}',
 '.rz-zaehler.ok{background:#16B8A6;color:#fff}',
 '.rz-klopf{animation:rzKlopf .22s ease-out}',
+/* 08.12.2026 · sichtbares Fuellen und Abstreifen, Rezept-Fenster */
+'.rz-zylpulver{position:absolute;z-index:6;background:linear-gradient(90deg,#ECEBE6,#FBFBF8 45%,#E7E5DE);border-radius:0 0 6px 6px;pointer-events:none;transition:top .18s,height .18s;opacity:.97}',
+'.rz-zylstrahl{position:absolute;z-index:7;width:1.6%;transform:translateX(-50%);background:linear-gradient(#fff0,#F7F6F1 30%,#F7F6F1);border-radius:3px;opacity:0;transition:opacity .12s;pointer-events:none}.rz-zylstrahl.an{opacity:.95}',
+'.rz-zyldose{position:absolute;z-index:8;transform:translate(-50%,-50%);background:#fff;border:1.5px solid #23272E;border-radius:8px;padding:2px 8px;font:800 11px Inter,sans-serif;pointer-events:none;white-space:nowrap}',
+'.rz-aufdecken{position:absolute;z-index:4;pointer-events:none}',
+'.rz-kachel{position:absolute;overflow:hidden;opacity:0;transition:opacity .25s}.rz-kachel.an{opacity:1}.rz-kachel img{position:absolute;max-width:none}',
+'.rz-pulverwelle{position:absolute;left:4%;right:4%;bottom:100%;height:170%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 100%,#FBFAF6 0,#F1EFE8 55%,#fff0 75%);opacity:0;transition:opacity .15s}.rz-abstreifer.auf .rz-pulverwelle{opacity:1}',
+'.rz-kippt{transform:translate(-50%,-50%) rotate(-38deg)!important;transition:transform .35s}',
+'.rz-einblenden{animation:rzEin .9s ease-in forwards;opacity:0}@keyframes rzEin{to{opacity:1}}',
+'.rz-zaehler.dreht{animation:rzDreh .3s linear}@keyframes rzDreh{to{transform:translate(-50%,-50%) rotate(360deg)}}',
+'.rz-merkk{white-space:nowrap}',
+'.rz-merk{background:#FFF6D6;border:1px dashed #D4A574;border-radius:10px;padding:6px 10px;margin:0 0 10px;font:500 12.5px/1.45 Inter,sans-serif;color:#23272E}.rz-merk p{margin:2px 0}',
+'.rz-merk-mon{background:#1B3A32;border-color:#3E7564;color:#D9F2E7}',
+'.rz-merkfenster{position:fixed;inset:0;z-index:200;background:rgba(20,20,20,.6);display:flex;align-items:center;justify-content:center;padding:16px}.rz-merkfenster .rz-karte{width:min(100%,460px)}',
+'.rz-dmasse{text-align:center;font:700 14px Inter,sans-serif;margin:0 0 4px}',
+'.rz-dichtezahlen{direction:ltr}',
+'.rz-volwert.leer{color:#E30613}',
 '@keyframes rzKlopf{0%{transform:translateY(0)}30%{transform:translateY(-1.2%)}60%{transform:translateY(.6%)}100%{transform:translateY(0)}}',
 '.rz-prueftab{font:600 12px/1.35 Inter,sans-serif;margin:6px 0}.rz-pz{margin:6px 0}',
 '.rz-pgitter{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.rz-pgitter div{background:#fff;border:1px solid #E4DED3;border-radius:6px;padding:2px 4px;display:flex;justify-content:space-between;align-items:baseline}.rz-pgitter small{color:#8A9098;font-size:9.5px}.rz-pgitter span{font-weight:700}',
