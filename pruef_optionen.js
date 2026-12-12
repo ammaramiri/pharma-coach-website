@@ -129,10 +129,14 @@ for (const f of dateien(/^rez_\d+\.js$/)) {
   const id = f.replace(/^rez_|\.js$/g, '');
   const F = (sb.REZ_FAELLE || {})[id];
   if (!F) { fehler.push(f + ': REZ_FAELLE["' + id + '"] fehlt'); continue; }
-  const po = ((F.plausi || {}).optionen) || [];
   const pa = ((F.pruefen || {}).antworten) || [];
+  /* REZ_04 (12.12.2026): auch die Fragen der Stationen ohne Herstellung (arzt, eltern) */
+  for (const st of ['plausi', 'arzt', 'eltern']) {
+    const po = ((F[st] || {}).optionen) || [];
+    if (po.length > 1) for (const l of ['de', 'en', 'ar'])
+      messen('REZ ' + id, st, l, po.map(x => txt(x.text, l)), po.findIndex(x => x.richtig === true));
+  }
   for (const l of ['de', 'en', 'ar']) {
-    if (po.length > 1) messen('REZ ' + id, 'plausi', l, po.map(x => txt(x.text, l)), po.findIndex(x => x.richtig === true));
     if (pa.length > 1) messen('REZ ' + id, 'pruefen', l, pa.map(x => x[l] || ''), -1);
   }
 }

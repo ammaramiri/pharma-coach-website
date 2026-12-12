@@ -10,6 +10,7 @@
    dialog · cards. Dazu (PLAN01, 16.11.2026): story · board (Plantafel).
    Dazu (TEAM03, 27.11.2026, Brief v002): evidence · aufgabentafel ·
    timeskip. board bleibt der Plantafel vorbehalten.
+   Dazu (TEAM04, 12.12.2026): uebergabe · folgen; dialog.openingIfClean.
    Teamplan-Stufen stehen in window.PC_PLAN, Gespraeche in PC_TEAM. Reihenfolge der Antworten wird bei jedem Spiel neu
    gemischt; die Buchstaben-ids erscheinen nie.
 ===================================================================== */
@@ -66,7 +67,19 @@ var WT={
   offen:['Offen','Open','لم تُوزَّع بعد'],
   hierAblegen:['hier antippen, um die Karte abzulegen','tap here to put the card back','اضغط هنا لإعادة البطاقة'],
   vertretung:['Vertretung','Deputy','البديل'],
-  nichtSelbst:['Die Vertretung muss eine andere Person sein.','The deputy must be someone else.','البديل يجب أن يكون شخصاً آخر.']
+  nichtSelbst:['Die Vertretung muss eine andere Person sein.','The deputy must be someone else.','البديل يجب أن يكون شخصاً آخر.'],
+  /* TEAM04 · Uebergabezettel und Folgen (Bedienung, kein Fachtext) */
+  zettelHilfe:['Karte antippen = auf den Zettel. Noch einmal antippen = zurück.','Tap a card to put it on the note. Tap again to take it back.','اضغط على البطاقة لتكتبها على الورقة. اضغط مرة أخرى لتعيدها.'],
+  zettelTitel:['Übergabezettel','Handover note','ورقة التسليم'],
+  zettelFrei:['freie Zeile','empty line','سطر فارغ'],
+  zettelVoll:['Der Zettel ist voll.','The note is full.','الورقة امتلأت.'],
+  sek:['s','s','ث'],
+  w_kritisch:['Betrifft Patienten','Concerns patients','يمسّ مرضى'],
+  w_mittel:['Wichtig für den Ablauf','Matters for the workflow','مهم لسير العمل'],
+  w_rauschen:['Laut, aber nebensächlich','Loud, but minor','صاخب لكنه ثانوي'],
+  aufZettel:['auf dem Zettel','on the note','على الورقة'],
+  fehlte:['Nicht auf dem Zettel:','Not on the note:','لم يُكتب على الورقة:'],
+  gerettet:['Beim Zurücklesen fiel ein Punkt noch auf:','Reading back brought one item back:','عند إعادة القراءة عاد أمر منسي:']
 };
 function li(){ return state.lang==='en'?1:(state.lang==='ar'?2:0); }
 function w(k){ var v=WT[k]; return v? v[li()] : k; }
@@ -76,6 +89,9 @@ function knopf(txt,fn,eltern,cls){ var b=el('button',cls||'tm-btn',eltern,txt); 
 function mischen(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 function absatz(eltern,txt,cls){ String(txt||'').split('\n').forEach(function(z){ if(z.trim()) el('p',cls||'tm-p',eltern,z); }); }
 function farbe(g){ return g==='green'?'gruen':(g==='yellow'?'gelb':'rot'); }
+function zitat(t){ return state.lang==='ar'?'«'+t+'»':(state.lang==='en'?'\u201C'+t+'\u201D':'\u201E'+t+'\u201C'); }
+/* "+N Punkte" mit isolierter Zahl: im Arabischen sonst "N+" (12.12.2026). */
+function pktZeile(eltern,n){ var d=el('div','tm-pkt',eltern); var b=el('bdi',null,d,'+'+n); b.dir='ltr'; d.appendChild(document.createTextNode(' '+w('punkte'))); return d; }
 
 /* ---------- Bild mit weicher Ueberblendung ----------
    Zwei Ebenen. Das neue Bild wird erst dekodiert, dann blendet es ueber
@@ -147,6 +163,8 @@ function weiterSchritt(){
   if(s.type==='choice') return wahlSchritt(s,false);
   if(s.type==='dialog') return dialogSchritt(s);
   if(s.type==='cards') return kartenSchritt(s);
+  if(s.type==='uebergabe') return uebergabeSchritt(s);
+  if(s.type==='folgen') return folgenSchritt(s);
   weiterSchritt();
 }
 function introSchritt(s){
@@ -162,7 +180,7 @@ function folge(eltern, opt, alle, haupttext, extra){
   var k=el('div','tm-folge '+farbe(opt.grade),eltern);
   if(extra) el('p','tm-extra',k,tr(extra));
   absatz(k,tr(haupttext));
-  el('div','tm-pkt',k,'+'+(opt.points||0)+' '+w('punkte'));
+  pktZeile(k,(opt.points||0));
   if(opt.grade!=='green'){
     var g=alle.filter(function(o){ return o.grade==='green'; })[0];
     if(g){ el('p','tm-besser',k,w('besser')); absatz(k,tr(g.line||g.text),'tm-p tm-gruen'); }
@@ -222,7 +240,9 @@ function dialogSchritt(s){
   textLeeren();
   vorladen(Object.keys(s.faces).map(function(k){ return s.faces[k]; }));
   bildSetzen(s.faces[s.startFace],0);
-  absatz(text,tr(s.opening),'tm-p tm-rede');
+  /* TEAM04: zweite Eroeffnung, wenn in folgen kein kritischer Punkt fehlte */
+  var eroeff=(s.openingIfClean && L.kritischFehlt===false) ? s.openingIfClean : s.opening;
+  absatz(text,tr(eroeff),'tm-p tm-rede');
   var verlauf=el('div','tm-verlauf',text);
   var runde=0; L.punkte[s.id]=0;
   function rundeZeigen(){
@@ -290,7 +310,7 @@ function kartenSchritt(s){
       if(!c.good && c.why) el('p','tm-why',b,tr(c.why));
     });
     var k=el('div','tm-folge '+(p>=20?'gruen':(p>0?'gelb':'rot')),text);
-    el('div','tm-pkt',k,'+'+p+' '+w('punkte'));
+    pktZeile(k,p);
     var nx=el('div','tm-reihe',text);
     knopf(w('weiter'),weiterSchritt,nx,'tm-btn tm-haupt');
     try{ k.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){}
@@ -298,6 +318,148 @@ function kartenSchritt(s){
   L.aktuell={ waehlen:function(ids){ ids.forEach(function(id){ knoepfe.filter(function(b){ return b._c.id===id; })[0].click(); }); ok.click(); } };
 }
 
+
+/* =====================================================================
+   uebergabe · Uebergabezettel (TEAM04 §3, 12.12.2026)
+   Neun Karten gemischt, hoechstens slots auf den Zettel, Countdown
+   seconds (laeuft erst, wenn das Bild da ist). Der Zettel steht als
+   eigener Block UNTER dem Bild (kein Text ueber Bildern, Regel 30.11.).
+   Ergebnis: L.zettel = gewaehlte ids (fuer folgen).
+===================================================================== */
+function uebergabeSchritt(s){
+  textLeeren(); stopUhr(); bild.classList.remove('flach');
+  var geladen=bildSetzen(s.img,0);
+  absatz(text,tr(s.text),'tm-p tm-rede');
+  var slots=s.slots||5, sek=s.seconds||45, fertig=false, gew=[];
+  var uhrBox=el('div','ue-uhr',text), zahl=el('div','ue-zahl',uhrBox,String(sek));
+  var bb=el('div','tm-uhr',uhrBox), balken=el('div','tm-uhr-in',bb);
+  var zettel=el('div','ue-zettel',text);
+  el('div','ue-ztitel',zettel,w('zettelTitel'));
+  var zeilen=[]; for(var i=0;i<slots;i++) zeilen.push(el('button','ue-zeile leer',zettel));
+  el('p','tb-hilfe',text,w('zettelHilfe'));
+  var pool=el('div','ue-pool',text), knoepfe=[];
+  mischen(s.items).forEach(function(it){
+    var b=el('button','ue-karte',pool,tr(it.text)); b.type='button'; b._it=it;
+    b.addEventListener('click',function(){ tippen(it,b); });
+    knoepfe.push(b);
+  });
+  var reihe=el('div','tm-reihe',text);
+  var ok=knopf(w('fertig'),function(){ ende(false); },reihe,'tm-btn tm-haupt');
+  var zone=el('div',null,text);
+  function wackeln(b){ b.classList.remove('wackel'); void b.offsetWidth; b.classList.add('wackel'); }
+  function tippen(it,b){
+    if(fertig) return;
+    var i=gew.indexOf(it);
+    if(i>=0) gew.splice(i,1);
+    else { if(gew.length>=slots){ wackeln(b); wackeln(zettel); return; } gew.push(it); }
+    malen();
+  }
+  function malen(){
+    zeilen.forEach(function(z,i){
+      var it=gew[i]; z.disabled=fertig||!it; z.classList.toggle('leer',!it);
+      z.textContent= it ? tr(it.text) : w('zettelFrei');
+      z.onclick= it ? function(){ tippen(it,z); } : null;
+    });
+    knoepfe.forEach(function(b){ b.classList.toggle('gewaehlt',gew.indexOf(b._it)>=0); });
+    zettel.classList.toggle('voll',gew.length>=slots);
+  }
+  malen();
+  function ende(zeitAus){
+    if(fertig) return; fertig=true; stopUhr(); ok.remove();
+    knoepfe.forEach(function(b){ b.disabled=true; });
+    malen();
+    var p=0; gew.forEach(function(it){ p+=(it.points||0); });
+    L.punkte[s.id]=p; L.wahl[s.id]=gew.map(function(it){ return it.id; }); L.zettel=L.wahl[s.id].slice();
+    pool.remove();
+    var max=s.points||40;
+    var k=el('div','tm-folge '+(p>=max?'gruen':(p>=max/2?'gelb':'rot')),zone);
+    if(zeitAus && s.timeout) el('p','tm-extra',k,tr(s.timeout));
+    absatz(k,tr(s.feedback));
+    pktZeile(k,p);
+    ['kritisch','mittel','rauschen'].forEach(function(g){
+      var teil=s.items.filter(function(it){ return it.weight===g; }); if(!teil.length) return;
+      var gr=el('div','ue-gruppe '+g,zone);
+      el('div','ue-gkopf',gr,w('w_'+g));
+      teil.forEach(function(it){
+        var z=el('div','ue-erg'+(gew.indexOf(it)>=0?' drauf':''),gr);
+        el('span','ue-etext',z,tr(it.text));
+        var r=el('span','ue-eneben',z);
+        if(gew.indexOf(it)>=0) el('span','ue-tag',r,'✓ '+w('aufZettel'));
+        var pb=el('bdi','ue-epkt',r,'+'+(it.points||0)); pb.dir='ltr';
+      });
+    });
+    var nx=el('div','tm-reihe',zone);
+    knopf(w('weiter'),weiterSchritt,nx,'tm-btn tm-haupt');
+    try{ k.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){}
+  }
+  geladen.then(function(){
+    if(fertig || T.steps[L.idx-1]!==s) return;
+    var start=performance.now(); uhr={raf:0};
+    (function tick(){
+      if(!uhr) return;
+      var rest=Math.max(0,sek-(performance.now()-start)/1000);
+      balken.style.width=(rest/sek*100).toFixed(2)+'%';
+      zahl.textContent=Math.ceil(rest)+' '+w('sek');
+      var knapp=rest<=10; bb.classList.toggle('knapp',knapp); uhrBox.classList.toggle('knapp',knapp);
+      if(rest<=0){ uhr=null; ende(true); return; }
+      uhr.raf=requestAnimationFrame(tick);
+    })();
+  });
+  L.aktuell={
+    waehlen:function(ids){ ids.forEach(function(id){ var b=knoepfe.filter(function(x){ return x._it.id===id; })[0]; if(b) b.click(); }); ok.click(); },
+    zeitAus:function(ids){ (ids||[]).forEach(function(id){ var b=knoepfe.filter(function(x){ return x._it.id===id; })[0]; if(b) b.click(); }); ende(true); }
+  };
+}
+
+/* =====================================================================
+   folgen · Donnerstagmorgen (TEAM04 §4/§5, 12.12.2026)
+   Rettung: wurde eine Option mit rescue:true gewaehlt und fehlt ein
+   kritischer Punkt, gilt der erste fehlende (Reihenfolge der items)
+   als aufgeschrieben. Dann je fehlendem Punkt aus consequences seine
+   Bilder nacheinander mit Text. Keine Punkte. Setzt L.kritischFehlt.
+===================================================================== */
+function folgenSchritt(s){
+  textLeeren(); bild.classList.remove('flach');
+  var ue=T.steps.filter(function(x){ return x.type==='uebergabe'; })[0];
+  var items=ue? ue.items : [];
+  var drauf=(L.zettel||[]).slice();
+  var kritisch=items.filter(function(it){ return it.weight==='kritisch'; }).map(function(it){ return it.id; });
+  var rettung=T.steps.some(function(x){
+    if(x.type!=='choice' && x.type!=='timer') return false;
+    var o=(x.options||[]).filter(function(o){ return o.id===L.wahl[x.id]; })[0];
+    return !!(o && o.rescue);
+  });
+  L.gerettet=null;
+  if(rettung){ var erst=kritisch.filter(function(id){ return drauf.indexOf(id)<0; })[0]; if(erst!=null){ drauf.push(erst); L.gerettet=erst; } }
+  L.kritischFehlt=kritisch.some(function(id){ return drauf.indexOf(id)<0; });
+  var fehlen=(s.consequences||[]).filter(function(c){ return drauf.indexOf(c.item)<0; });
+  function itemText(id){ var it=items.filter(function(x){ return x.id===id; })[0]; return it? tr(it.text) : ''; }
+
+  bildSetzen(s.img,0);
+  absatz(text,tr(s.text),'tm-p tm-rede');
+  if(L.gerettet!=null){ var g=el('div','tm-folge gruen',text); el('p','tm-extra',g,w('gerettet')); absatz(g,zitat(itemText(L.gerettet))); }
+  if(!fehlen.length){
+    var a=el('div','tm-folge gruen',text); absatz(a,tr(s.allClear));
+    knopf(w('weiter'),weiterSchritt,el('div','tm-reihe',text),'tm-btn tm-haupt');
+  } else knopf(w('weiter'),function(){ zeige(0,0); },el('div','tm-reihe',text),'tm-btn tm-haupt');
+  vorladen([].concat.apply([],fehlen.map(function(c){ return c.imgs||[]; })));
+
+  function zeige(ci,bi){
+    var c=fehlen[ci]; if(!c) return weiterSchritt();
+    var imgs=c.imgs||[];
+    if(bi===0){
+      textLeeren();
+      var k=el('div','tm-folge '+(kritisch.indexOf(c.item)>=0?'rot':'gelb'),text);
+      el('p','tm-extra',k,w('fehlte')+' '+zitat(itemText(c.item)));
+      absatz(k,tr(c.text));
+      bildSetzen(imgs.length? imgs[0] : s.img);
+    } else bildSetzen(imgs[bi]);
+    var alt=text.querySelector('.ue-weiter'); if(alt) alt.remove();
+    var nx=el('div','tm-reihe ue-weiter',text);
+    knopf(w('weiter'),function(){ if(bi+1<imgs.length) zeige(ci,bi+1); else zeige(ci+1,0); },nx,'tm-btn tm-haupt');
+  }
+  L.aktuell={ fehlen:fehlen.map(function(c){ return c.item; }), gerettet:L.gerettet };
+}
 
 /* =====================================================================
    board · Plantafel (PLAN01 §3, 16.11.2026)
@@ -545,7 +707,7 @@ function tafelSchritt(s){
     L.punkte[s.id]=pkt; L.wahl[s.id]={arbeit:M.arbeit, pause:M.pause, alarme:Object.keys(A.typen)};
     host.insertAdjacentElement('beforebegin', el('h4','tb-h4',null,w('meinPlan')));
     var k=el('div','tm-folge '+(pkt>=(s.points||0)?'gruen':(pkt>0?'gelb':'rot')),zone);
-    el('div','tm-pkt',k,'+'+pkt+' '+w('punkte'));
+    pktZeile(k,pkt);
     /* Musterplan in denselben Farben */
     if(s.solution){
       var MM=tafelModell(s), sol=s.solution;
@@ -664,7 +826,7 @@ function evidenceSchritt(s){
     });
     var max=s.items.reduce(function(a,it){ return a+(it.good?(it.points||0):0); },0);
     var k=el('div','tm-folge '+(p>=max?'gruen':(p>0?'gelb':'rot')),text);
-    el('div','tm-pkt',k,'+'+p+' '+w('punkte'));
+    pktZeile(k,p);
     var nx=el('div','tm-reihe',text);
     knopf(w('weiter'),weiterSchritt,nx,'tm-btn tm-haupt');
     try{ k.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){}
@@ -791,7 +953,7 @@ function aufgabenTafel(s){
     L.punkte[s.id]=p; L.tafel={ergebnis:E, wo:wo, vertr:vertr};
     var max=s.checks.reduce(function(a,c){ return a+(c.points||0); },0);
     var k=el('div','tm-folge '+(p>=max?'gruen':(p>=max/2?'gelb':'rot')),erg);
-    el('div','tm-pkt',k,'+'+p+' '+w('punkte'));
+    pktZeile(k,p);
     var nx=el('div','tm-reihe',erg);
     knopf(w('weiter'),function(){ bild.classList.remove('flach'); weiterSchritt(); },nx,'tm-btn tm-haupt');
     try{ ul.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){}
@@ -946,7 +1108,7 @@ function urlaubsKalender(s){
     L.punkte[s.id]=p; L.kalender={ergebnis:E, url:url};
     var max=s.points || s.checks.reduce(function(a,c){ return a+(c.points||0); },0);
     var k=el('div','tm-folge '+(p>=max?'gruen':(p>=max/2?'gelb':'rot')),erg);
-    el('div','tm-pkt',k,'+'+p+' '+w('punkte'));
+    pktZeile(k,p);
     var nx=el('div','tm-reihe',erg);
     knopf(w('weiter'),function(){ bild.classList.remove('flach'); weiterSchritt(); },nx,'tm-btn tm-haupt');
     try{ ul.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){}
@@ -1159,6 +1321,22 @@ var STIL=[
 '.at-checks li.ok{border-color:#16B8A6;background:#E9FBF8}.at-checks li.teil{border-color:#F2B33D;background:#FFF7E3}.at-checks li.fail{border-color:#E8192B;background:#FDECEE}',
 '.at-cp{font-weight:800;min-width:2.2em}',
 '@media (min-width:600px){.at-gitter{grid-template-columns:1fr 1fr 1fr}}',
+/* TEAM04 · Uebergabezettel */
+'.ue-uhr{display:flex;align-items:center;gap:10px;margin:8px 0 4px}.ue-uhr .tm-uhr{flex:1 1 auto;margin:0}',
+'.ue-zahl{font:800 22px Montserrat,Inter,sans-serif;min-width:3.2em;text-align:center;color:#0E6F64}.ue-uhr.knapp .ue-zahl{color:#E8192B}',
+'.ue-zettel{background:#FFFBE8;border:1.5px solid #E9DFB8;border-radius:10px;padding:8px 12px 10px;margin:8px 0;box-shadow:0 2px 6px rgba(0,0,0,.06)}',
+'.ue-zettel.voll{border-color:#F2B33D}.ue-ztitel{font:800 12px Inter,sans-serif;color:#7A6A2E;margin-bottom:2px}',
+'.ue-zeile{display:block;width:100%;text-align:start;border:0;border-bottom:1.5px solid #D9CFA6;background:transparent;font:600 13.5px/1.35 Inter,sans-serif;color:#23272E;padding:7px 2px;min-height:34px;cursor:pointer}',
+'.ue-zeile.leer{color:#B8AD80;font-weight:500;cursor:default}',
+'.ue-pool{display:flex;flex-direction:column;gap:7px;margin:6px 0}',
+'.ue-karte{text-align:start;font:600 14px/1.4 Inter,sans-serif;border:2px solid #E5E0D8;background:#fff;border-radius:12px;padding:10px 12px;color:#23272E;cursor:pointer}',
+'.ue-karte.gewaehlt{border-color:#23272E;background:#F6F3EC;opacity:.55}',
+'.wackel{animation:ueWackel .35s ease}@keyframes ueWackel{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}',
+'.ue-gruppe{border-radius:12px;padding:8px 10px;margin:8px 0;border:2px solid}',
+'.ue-gruppe.kritisch{border-color:#E8192B;background:#FDECEE}.ue-gruppe.mittel{border-color:#F2B33D;background:#FFF6E2}.ue-gruppe.rauschen{border-color:#C9C4BB;background:#F3F1EC}',
+'.ue-gkopf{font:800 12.5px Inter,sans-serif;margin-bottom:4px}',
+'.ue-erg{display:flex;justify-content:space-between;gap:8px;font:500 13.5px/1.4 Inter,sans-serif;padding:4px 0;border-top:1px solid rgba(0,0,0,.06)}',
+'.ue-erg.drauf{font-weight:700}.ue-eneben{display:flex;gap:6px;align-items:baseline;white-space:nowrap}.ue-tag{font:700 11.5px Inter,sans-serif;color:#0E6F64}.ue-epkt{font:800 12.5px Inter,sans-serif}',
 /* TEAM03 · Zeitsprung */
 '.ts-gross{font:800 22px Montserrat,Inter,sans-serif;text-align:center;margin:18px 0}',
 '.tm-klein{font-size:12.5px;color:#4B5563}.tm-quelle{font-size:11.5px;color:#6B7280;margin-top:14px;word-break:break-word}.tm-quelle a{color:#16B8A6}'

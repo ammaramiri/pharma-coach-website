@@ -42,6 +42,9 @@ var WT={
   st3:[['Rezept','Prescription','الوصفة'],['Plausibilität','Plausibility check','المعقولية'],['Dichte','Density','الكثافة'],
       ['Rechnen','Calculation','الحساب'],['Wiegen','Weighing','الوزن'],['Mischen','Mixing','الخلط'],['Kapseln füllen','Filling capsules','تعبئة الكبسولات'],
       ['Prüfen','Check','الفحص'],['Etikett','Label','الملصق'],['Freigabe','Release','قرار الصرف']],
+  /* REZ_04 (12.12.2026): Fall ohne Herstellung, fünf Stationen */
+  st4:[['Rezept','Prescription','الوصفة'],['Plausibilität','Plausibility check','المعقولية'],['Arzt','Doctor','الطبيب'],
+      ['Dokumentation','Documentation','التوثيق'],['Eltern','Parents','الأهل']],
   gefunden:['Gefunden','Found','وجدتُه'],
   blatt:['Arbeitsblatt','Worksheet','ورقة العمل'],
   waage:['Waage','Balance','الميزان'],
@@ -127,6 +130,7 @@ var WT={
 function w(k){ var i=(state.lang==='en')?1:(state.lang==='ar'?2:0); var v=WT[k]; return v? v[i] : k; }
 function stName(n){ var i=(state.lang==='en')?1:(state.lang==='ar'?2:0);
   if(kaps()) return WT.st3[n-1][i];
+  if(dialogWeg()) return WT.st4[n-1][i];
   if(F && F.stationen && F.stationen[n]) return tr(F.stationen[n]);
   return WT.st[n-1][i]; }
 /* REZ_02: Ruehrsystem statt Fantaschale (data/rez_02.js geraet:"ruehrsystem") */
@@ -135,9 +139,15 @@ function ruehr(){ return !!(F && F.geraet==='ruehrsystem'); }
    Interne Stationskennung -> angezeigte Nummer. Alte Stationen behalten
    ihre Nummer im Code (1,2,3,4,7,8), neue heissen D, M, K, P. */
 function kaps(){ return !!(F && F.geraet==='kapselbrett'); }
+/* REZ_04: Fall ohne Herstellung (data/rez_04.js ohneHerstellung:true).
+   Richtiger Weg mit fünf Stationen: 1 Rezept, 2 Plausi, A Arzt, O Doku,
+   E Eltern. Auf den falschen Wegen b und c gilt die Werkbank wie REZ_01. */
+function ohneH(){ return !!(F && F.ohneHerstellung); }
+function dialogWeg(){ return ohneH() && !(R && R.falsch); }
+var NR4={0:0,1:1,2:2,A:3,O:4,E:5};
 var NR3={0:0,1:1,2:2,D:3,3:4,4:5,5:5,M:6,K:7,P:8,6:8,7:9,8:10};
-function anzNr(nr){ return kaps()? (NR3[nr]!=null? NR3[nr] : nr) : nr; }
-function stZahl(){ return kaps()? 10 : 8; }
+function anzNr(nr){ if(dialogWeg()) return NR4[nr]!=null? NR4[nr] : nr; return kaps()? (NR3[nr]!=null? NR3[nr] : nr) : nr; }
+function stZahl(){ return kaps()? 10 : (dialogWeg()? 5 : 8); }
 function pulver(z){ var b=z&&zutatDef(z); return !!(b && b.art==='pulver'); }
 function tr(o){ return (o && (o[state.lang]||o.de)) || ''; }
 function pfad(p){ var o=F; p.split('.').forEach(function(k){ o=o&&o[k]; }); return o; }
@@ -339,6 +349,13 @@ function hatFehler(id){ return R.fehler.some(function(f){ return f.id===id; }); 
 function grundText(id){ var g=F.fehler[id].grund; return typeof g==='string'? tr(pfad(g)) : tr(g); }
 function stationsPunkte(){
   if(kaps()) return stationsPunkte3();
+  if(ohneH()){
+    /* Richtiger Weg: Stationspunkte direkt. b, c, d: nur das Rezept. */
+    var o={1:R.p1||0, 2:R.p2||0, 3:R.pA||0, 4:R.pO||0, 5:R.pE||0};
+    if(R.falsch || R.beendet){ o[2]=o[3]=o[4]=o[5]=0; }
+    for(var q=1;q<=5;q++) if(R.uebersprungen[q] && (q===1 || !R.falsch)) o[q]=0;
+    return o;
+  }
   var P=F.punkte, a=META.abzug, out={};
   function minus(st,basis){
     var s=basis; R.fehler.forEach(function(f){ if(f.st===st) s-= (f.art==='leicht'?a.leicht:a.voll); });
@@ -377,6 +394,7 @@ function stopSchleife(){ if(raf){ cancelAnimationFrame(raf); raf=0; } rauschen(0
    0 · EINSTIEG
 ===================================================================== */
 function s0(){
+  if(ohneH()) return s0ohne();
   kopfZeichnen(0); leeren();
   hintergrund(F.szenen.intro);
   F.etiketten.intro.forEach(function(e){ etikettAuf(buehne,e,e.text,'rz-etik-klein'); });
@@ -432,16 +450,19 @@ function s1(){
     tonAn();
     if(ok){ klack(880,0.1); vib(10); return; }
     if(daneben[f]) return; daneben[f]=true;
+    if(F.fehler && F.fehler.rezeptfeld) fehler('rezeptfeld',null);
     punkte=Math.max(0,punkte-5); schlecht(); vib(20);
   });
   I.onDone(function(){
     if(fertig) return; fertig=true; R.p1=punkte; gut(); stFertig(1);
     I.lehre(true);
-    rueckmeldung(fb,true,w('gefunden'),tr(rz.erkl),s2);
+    rueckmeldung(fb,true,w('gefunden'),tr(rz.erkl),nach1);
   });
   R.s1Loesen=function(){ if(fertig) return; fertig=true; I.reveal(); I.lehre(true);
-    rueckmeldung(fb,true,w('uebersprungen'),tr(rz.erkl),s2); };
+    rueckmeldung(fb,true,w('uebersprungen'),tr(rz.erkl),nach1); };
 }
+/* REZ_04: nach dem Rezept zuerst Lenas Arm (DET_HAUT) */
+function nach1(){ if(ohneH() && F.haut) return sHaut(); s2(); }
 function rueckmeldung(zone,gutes,kopfTxt,text,weiter){
   zone.innerHTML='';
   var b=el('div','rz-fbk '+(gutes?'gut':'schlecht'),zone);
@@ -457,6 +478,10 @@ function rueckmeldung(zone,gutes,kopfTxt,text,weiter){
 function s2(){
   kopfZeichnen(2); leeren(); hintergrund(META.bilder.bank);
   var P=F.plausi, k=karte('rz-voll');
+  /* REZ_04: die Bank mit Bufexamac und Basiscreme über der Entscheidung */
+  /* Nur der obere Teil der Szene (Flasche und Creme), Etiketten im vollen Bildrahmen */
+  if(ohneH() && F.szenen.intro){ var kb=el('div','rz-kartenbild',k), kin=el('div','rz-kb-in',kb); bildEl(F.szenen.intro,null,kin);
+    (F.etiketten.intro||[]).forEach(function(e){ etikettAuf(kin,e,e.text,'rz-etik-klein '+(e.cls||'')); }); }
   var mon=el('div','rz-monitor',k);
   el('div','rz-monitor-kopf',mon,'Plausibilitätsprüfung · Rezeptur');
   if(F.rezept && F.rezept.r) merkZeilen(mon).classList.add('rz-merk-mon');
@@ -470,6 +495,7 @@ function s2(){
       if(fertig) return; fertig=true; stFertig(2);
       liste.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
       b.classList.add('gewaehlt');
+      if(o.pfad==='falsch' && ohneH()){ R.falsch=true; R.p2=0; R.variante=o.variante; R.wegText=o.weg; klack(520,0.08); return setTimeout(bankOhne,260); }
       if(o.pfad==='falsch'){ R.falsch=true; R.p2=0; klack(520,0.08); return setTimeout(s3,260); }
       /* REZ_02 Option b: Fall endet nach der Weiche */
       /* REZ_03 b, d: Fall endet sofort mit dem Text des falschen Wegs */
@@ -477,7 +503,7 @@ function s2(){
       if(o.pfad==='ende'){ R.p2=0; R.beendet=true; schlecht(); return rueckmeldung(fb,false,'✕',tr(o.erkl),weicheEnde); }
       /* REZ_02 Option c: Antwort des Arztes, Erklaerung, dann normale Herstellung */
       if(o.pfad==='arzt'){ R.p2=0; klack(520,0.08); return rueckmeldung(fb,false,'☎',tr(o.antwort)+'\n\n'+tr(o.erkl),nach2); }
-      if(o.richtig){ R.p2=(F.punkte&&F.punkte.plausi)||25; gut(); return rueckmeldung(fb,true,'✓',tr(o.erkl),nach2); }
+      if(o.richtig){ R.p2=(F.punkte&&F.punkte.plausi)||25; gut(); return rueckmeldung(fb,true,'✓',tr(o.erkl),ohneH()? sArzt : nach2); }
       R.p2=0; schlecht();
       var d=P.optionen.filter(function(x){ return x.richtig; })[0];
       rueckmeldung(fb,false,'✕',tr(o.erkl)+'\n\n'+tr(d.text),nach2);
@@ -485,7 +511,7 @@ function s2(){
   });
   R.s2Loesen=function(){ if(fertig) return; fertig=true; R.p2=0;
     var d=P.optionen.filter(function(x){ return x.richtig; })[0];
-    rueckmeldung(fb,true,w('uebersprungen'),tr(d.text)+'\n\n'+tr(d.erkl),nach2); };
+    rueckmeldung(fb,true,w('uebersprungen'),tr(d.text)+'\n\n'+tr(d.erkl),ohneH()? sArzt : nach2); };
 }
 /* Nach der Weiche: REZ_03 zuerst die Dichte, sonst Rechnen */
 function nach2(){ if(kaps()) return sDichte(); s3(); }
@@ -493,9 +519,106 @@ function weicheEnde(){
   /* Kein Arbeitsgang an der Werkbank: Text des falschen Wegs, dann Auswertung */
   for(var n=3;n<=8;n++) R.fertig[n]=true;
   ['D','M','K','P'].forEach(function(x){ R.fertig[x]=true; });
-  schlecht(); kopfZeichnen(8); leeren(); hintergrund(F.szenen.freigabe);
+  schlecht(); kopfZeichnen(ohneH()? 2 : 8); leeren(); hintergrund(F.szenen.ende||F.szenen.freigabe);
   var k=karte('rz-unten'); el('p','rz-text',k,tr(R.endeWeg? F.falscherWeg[R.endeWeg] : ((F.falscherWeg&&F.falscherWeg.lotricomb)||F.falscherWeg)));
   knopf(w('auswertung'),auswertung,k,'rz-btn rz-haupt');
+}
+
+/* =====================================================================
+   REZ_04 · Fall ohne Herstellung (12.12.2026, Brief REZ_04 §1-§6)
+   Gebaut aus vorhandenen Bausteinen: Szene, Karte, Auswahlfragen,
+   Mehrfachauswahl wie die Etikett-Bausteine. Keine neue Handarbeit.
+===================================================================== */
+function sprechblase(k,txt){ var b=el('p','rz-text rz-blase',k,txt); b.dir='auto'; return b; }
+function s0ohne(){
+  kopfZeichnen(0); leeren(); hintergrund(F.szenen.ankunft);
+  var k=karte('rz-unten');
+  el('p','rz-text',k,tr(F.intro));
+  if(F.vater) sprechblase(k,tr(F.vater));
+  knopf(w('start'),s1,k,'rz-btn rz-haupt');
+}
+function sHaut(){
+  kopfZeichnen(1); leeren(); hintergrund(F.szenen.haut);
+  var k=karte('rz-unten'); el('p','rz-text',k,tr(F.haut));
+  knopf(w('weiter'),s2,k,'rz-btn rz-haupt');
+}
+/* Eine Auswahlfrage mit Szene: richtig = volle Punkte, sonst null und Fehler */
+function frageStation(nr,szene,D,fehlerId,punkteKey,setz,weiter,zusatz){
+  kopfZeichnen(nr); leeren(); hintergrund(szene);
+  var k=karte('rz-unten');
+  el('p','rz-frage',k,tr(D.frage));
+  var liste=el('div','rz-optionen',k), fb=el('div','rz-fb',k), fertig=false;
+  var richtigO=D.optionen.filter(function(o){ return o.richtig; })[0];
+  mischen(D.optionen.slice()).forEach(function(o){
+    var b=knopf(tr(o.text),function(){
+      if(fertig) return; fertig=true; stFertig(nr);
+      liste.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+      b.classList.add('gewaehlt');
+      var ok=!!o.richtig; setz(ok? ((F.punkte&&F.punkte[punkteKey])||40) : 0);
+      if(ok) gut(); else { schlecht(); fehler(fehlerId,null); }
+      var t=(zusatz? tr(zusatz)+'\n\n' : '')+tr(D.erkl)+(ok? '' : '\n\n'+tr(richtigO.text));
+      rueckmeldung(fb,ok,ok?'✓':'✕',t,weiter);
+      if(D.vater){ var v=el('p','rz-text rz-blase',null,tr(D.vater)); v.dir='auto'; fb.insertBefore(v,fb.lastChild); }
+    },liste,'rz-option');
+  });
+  R.skip4=R.skip4||{};
+  R.skip4[nr]=function(){ if(fertig) return; fertig=true; setz(0); stFertig(nr);
+    liste.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+    rueckmeldung(fb,true,w('uebersprungen'),(zusatz? tr(zusatz)+'\n\n' : '')+tr(richtigO.text)+'\n\n'+tr(D.erkl),weiter); };
+}
+function sArzt(){
+  /* Die Antwort des Arztes erscheint nach jeder Wahl (Anhang §3) */
+  frageStation('A',F.szenen.telefon,F.arzt,'arztGrund','arzt',function(p){ R.pA=p; },sDoku,F.arzt.antwort);
+}
+function sDoku(){
+  kopfZeichnen('O'); leeren(); hintergrund(META.bilder.bank);
+  var D=F.doku, k=karte('rz-voll rz-papier');
+  el('p','rz-frage',k,tr(D.aufgabe));
+  var liste=el('div','rz-optionen',k), fb=el('div','rz-fb',k), gew={}, fertig=false;
+  var karten=mischen(D.karten.slice()), knoepfe={};
+  karten.forEach(function(c){
+    knoepfe[c.id]=knopf(tr(c.text),function(){ if(fertig) return; gew[c.id]=!gew[c.id];
+      knoepfe[c.id].classList.toggle('gewaehlt',!!gew[c.id]); klack(gew[c.id]?800:400,0.05); },liste,'rz-option');
+  });
+  var ok=knopf(w('fertig'),function(){
+    if(fertig) return; fertig=true; ok.remove(); stFertig('O');
+    liste.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
+    var P=(F.punkte&&F.punkte.doku)||40, a=META.abzug;
+    D.karten.forEach(function(c){
+      if(c.richtig && !gew[c.id]){ fehler('dokuFehlt',c.id); P-=a.leicht; }
+      if(!c.richtig && gew[c.id]){ fehler('dokuFalle',c.id); P-=a.voll; }
+    });
+    R.pO=Math.max(0,P);
+    var gutes=R.pO===((F.punkte&&F.punkte.doku)||40); if(gutes) gut(); else schlecht();
+    rueckmeldung(fb,gutes,gutes?'✓':'✕',tr(D.erkl),sEltern);
+    var li=el('div','rz-etliste',null); fb.insertBefore(li,fb.firstChild);
+    D.karten.forEach(function(c){ var art= c.richtig? (gew[c.id]?'ok':'fehlt') : (gew[c.id]?'falsch':null); if(!art) return;
+      var z=el('div','rz-etz '+art,li); el('span','rz-etz-m',z,art==='ok'?'✓':'✗');
+      var t=el('span',null,z,tr(c.text)); el('small',null,t,' · '+w(art==='ok'?'etRichtig':(art==='falsch'?'etFalle':'etFehlt'))); });
+  },k,'rz-btn rz-haupt');
+  R.skip4=R.skip4||{};
+  R.skip4.O=function(){ if(fertig) return; fertig=true; ok.remove(); R.pO=0; stFertig('O');
+    D.karten.forEach(function(c){ if(c.richtig){ gew[c.id]=true; knoepfe[c.id].classList.add('gewaehlt'); } knoepfe[c.id].disabled=true; });
+    rueckmeldung(fb,true,w('uebersprungen'),tr(D.erkl),sEltern); };
+  R.dokuWaehlen=function(ids){ ids.forEach(function(id){ knoepfe[id].click(); }); ok.click(); };
+}
+function sEltern(){
+  frageStation('E',F.szenen.gespraech,F.eltern,'elternSatz','eltern',function(p){ R.pE=p; },endeOhne,null);
+}
+function endeOhne(){
+  for(var n=3;n<=8;n++) R.fertig[n]=true;
+  kopfZeichnen('E'); leeren(); hintergrund(F.szenen.gespraech);
+  var k=karte('rz-unten'); el('p','rz-text',k,tr(F.endeRichtig));
+  knopf(w('auswertung'),auswertung,k,'rz-btn rz-haupt');
+}
+/* Wege b und c: Werkbank wie REZ_01, Sollwerte stehen fest (kein Rechnen) */
+function bankOhne(){
+  R.werte={}; zutaten().forEach(function(b){ R.werte[b.id]=richtigerWert(b); });
+  R.fertig[3]=true;
+  kopfZeichnen(4); leeren(); hintergrund(F.szenen.intro);
+  (F.etiketten.intro||[]).forEach(function(e){ etikettAuf(buehne,e,e.text,'rz-etik-klein '+(e.cls||'')); });
+  var k=karte('rz-unten'); el('p','rz-text',k,tr(F.herstellen.anleitung));
+  knopf(w('weiter'),s4,k,'rz-btn rz-haupt');
 }
 function mischen(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 
@@ -508,6 +631,7 @@ function mischen(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random
 function zutaten(){ return F.bestandteile.filter(function(b){ return !(b.nurMitSaeure && R.falsch) && !(b.nurFalsch && !R.falsch); }); }
 function richtigerWert(b){
   if(kaps() && b.id==='fm') return fmSoll(zutatDef('hc').korr);
+  if(ohneH() && R.variante && F.varianten && F.varianten[R.variante] && F.varianten[R.variante][b.id]!=null) return F.varianten[R.variante][b.id];
   return (b.id==='creme' && R.falsch)? b.korrFalsch : b.korr; }
 /* REZ_03: Fuellmittel folgt aus der eingegebenen Dichte und dem eingegebenen Hydrocortison */
 function fmSoll(hc){ var K=F.kapseln; return Math.round((K.anzahl*K.volumen*(R.dichte||0) - hc)*100)/100; }
@@ -964,7 +1088,8 @@ function sitzungEnde(zurSchale){
   if(z==='creme'){
     var portion=B.inSchale.creme-B.sitzungStart;
     if(portion>0){
-      if(B.portionen.length===0 && B.anreib < META.schale.umdrehungen*2*Math.PI - 1e-6) fehler('anreiben');
+      var mitCreme=F.herstellen && F.herstellen.anreibenMitCreme;
+      if(B.portionen.length===(mitCreme?1:0) && B.anreib < META.schale.umdrehungen*2*Math.PI - 1e-6) fehler('anreiben');
       B.portionen.push(portion);
       if(B.portionen.length===1 && portion >= F.herstellen.einmal*cremeSoll()) fehler('einmal');
       B.wandSauber=0; B.rot=0; B.misch=0;
@@ -1135,6 +1260,8 @@ function inhaltZustand(){
   if(s.ery<=0) return 'EMPTY';
   if(s.mct<=0 && s.creme<=0) return 'POWDER';
   if(s.creme<=0) return 'PASTE';
+  /* REZ_04: angerieben wird mit der ersten Cremeportion */
+  if(F.herstellen && F.herstellen.anreibenMitCreme && B.portionen.length<=1 && (B.portionen.length===1 || B.zutat!=='creme')) return 'PASTE';
   if(s.cit>0 && B.erledigt.creme) return 'ACID';
   if(R.falsch && B.erledigt.creme) return 'ENDE';
   return 'CREAM';
@@ -1308,7 +1435,8 @@ function autoWiegen(id){
     if(B.erledigt.creme) return;
     var rest=r2(soll-B.inSchale.creme), portion=Math.min(rest, Math.round(soll/3*100)/100);
     if(rest-portion < 0.05) portion=rest;
-    if(B.portionen.length===0 && B.anreib < U-1e-6) fehler('anreiben');
+    if(B.portionen.length===((F.herstellen&&F.herstellen.anreibenMitCreme)?1:0) && B.anreib < U-1e-6) fehler('anreiben');
+    if(F.herstellen&&F.herstellen.anreibenMitCreme && B.portionen.length===0) portion=Math.min(rest, Math.round(soll*0.1*100)/100);
     B.sitzungStart=B.inSchale.creme; B.inSchale.creme=r2(B.inSchale.creme+portion); B.portionen.push(portion);
     B.wandSauber=0; B.rot=0; B.misch=0;
     B.erledigt.creme = B.inSchale.creme >= 0.95*soll;
@@ -1479,7 +1607,8 @@ function s7Protokoll(){
   var k=karte('rz-voll rz-papier rz-protokoll'); k.dir='ltr';
   el('h3','rz-doc-titel',k,'Herstellungsprotokoll');
   var kopfZ=el('div','rz-doc-zeile',k);
-  kopfZ.innerHTML='<span>Erythromycin-Creme 1 % · 30 g</span><span>Charge '+esc(ersetzen(F.protokoll.charge))+'</span>';
+  var pt=(F.protokoll&&F.protokoll.titel)? (R.variante==='c'&&F.protokoll.titelC? F.protokoll.titelC : F.protokoll.titel) : 'Erythromycin-Creme 1 % · 30 g';
+  kopfZ.innerHTML='<span>'+esc(pt)+'</span><span>Charge '+esc(ersetzen(F.protokoll.charge))+'</span>';
   var tab=el('table','rz-tab',k);
   tab.innerHTML='<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup>'+
     '<thead><tr><th>Bestand\u00adteil</th><th>Soll</th><th>Fak\u00adtor</th><th>Soll korr.</th><th>Ist</th><th>Waage</th></tr></thead>';
@@ -1505,7 +1634,7 @@ function s7Protokoll(){
   knopf(w('weiter'),s7Etikett,leiste,'rz-btn rz-haupt');
   R.s7Loesen=s7Etikett;
 }
-function bausteinText(b){ return ersetzen(R.falsch && b.textFalsch? b.textFalsch : b.text); }
+function bausteinText(b){ if(R.variante && b['text_'+R.variante]) return ersetzen(b['text_'+R.variante]); return ersetzen(R.falsch && b.textFalsch? b.textFalsch : b.text); }
 function s7Etikett(){
   kopfZeichnen(7); leeren(); hintergrund(META.bilder.bank);
   var k=karte('rz-voll');
@@ -1630,7 +1759,7 @@ function freigabeSzene(){
 function falscherWeg(){
   schlecht(); kopfZeichnen(8);
   etikettSzene(F.szenen.kuehl||F.szenen.freigabe,F.etiketten.kuehl||F.etiketten.freigabe,false);
-  var k=karte('rz-unten'); el('p','rz-text',k,tr((F.falscherWeg&&F.falscherWeg.saeure)||F.falscherWeg));
+  var k=karte('rz-unten'); el('p','rz-text',k,tr(R.wegText&&F.falscherWeg[R.wegText]? F.falscherWeg[R.wegText] : ((F.falscherWeg&&F.falscherWeg.saeure)||F.falscherWeg)));
   knopf(w('auswertung'),auswertung,k,'rz-btn rz-haupt');
 }
 function ergebnisListe(richtig,frei){
@@ -1661,6 +1790,7 @@ function fehlerAusgeben(k){
 function woName(wo){
   if(!wo) return '';
   var z=zutatDef(wo); if(z) return z.name;
+  var dk=((F.doku&&F.doku.karten)||[]).filter(function(x){ return x.id===wo; })[0]; if(dk) return tr(dk.text);
   var b=((F.etikett&&F.etikett.bausteine)||[]).filter(function(x){ return x.id===wo; })[0];
   return b? bausteinText(b) : '';
 }
@@ -1668,7 +1798,7 @@ function woName(wo){
 /* ---------- Auswertung und Spielstand ---------- */
 function auswertung(){
   stopSchleife(); kopfZeichnen(0); leeren(); hintergrund(META.bilder.bank);
-  var p=stationsPunkte(), summe=0, N=stZahl(), MX=kaps()? 20 : 25; for(var n=1;n<=N;n++) summe+=p[n]||0;
+  var p=stationsPunkte(), summe=0, N=ohneH()? 5 : stZahl(), MX=kaps()? 20 : (ohneH()? 40 : 25); for(var n=1;n<=N;n++) summe+=p[n]||0;
   summe=Math.round(summe);
   var q=summe/200, S=META.sterne, sterne=q>=S[2]?3:q>=S[1]?2:q>=S[0]?1:0;
   var k=karte('rz-voll');
@@ -1676,9 +1806,10 @@ function auswertung(){
   el('h3','rz-doc-titel',k,w('auswertung')+' · '+summe+' / 200 '+w('punkte'));
   el('div','rz-sterne',k,'★★★'.slice(0,sterne)+'☆☆☆'.slice(0,3-sterne));
   var tab=el('table','rz-tab rz-auswertung',k), tb=el('tbody',null,tab);
-  for(n=1;n<=N;n++){ var z=el('tr',null,tb); el('td',null,z,n+' · '+stName(n)); el('td',null,z,(uebersprungenAnz(n)?w('uebersprungen')+' · ':'')+(Math.round((p[n]||0)*2)/2)+' / '+MX); }
+  var i4=(state.lang==='en')?1:(state.lang==='ar'?2:0);
+  for(n=1;n<=N;n++){ var z=el('tr',null,tb); el('td',null,z,n+' · '+(ohneH()? WT.st4[n-1][i4] : stName(n))); el('td',null,z,(uebersprungenAnz(n)?w('uebersprungen')+' · ':'')+(Math.round((p[n]||0)*2)/2)+' / '+MX); }
   if(R.fehler.length){ el('p','rz-klein',k,w('fehlerListe')); fehlerAusgeben(k); }
-  [F.dichte&&F.dichte.erkl,F.rechnen.erkl,F.wiegen.erkl,F.herstellen.anleitung,F.fuellen&&F.fuellen.anleitung].filter(Boolean).forEach(function(t){ el('p','rz-klein rz-lehre',k,tr(t)); });
+  (ohneH()? [F.plausi.optionen.filter(function(o){ return o.richtig; })[0].erkl, F.arzt&&F.arzt.erkl] : [F.dichte&&F.dichte.erkl,F.rechnen&&F.rechnen.erkl,F.wiegen.erkl,F.herstellen.anleitung,F.fuellen&&F.fuellen.anleitung]).filter(Boolean).forEach(function(t){ el('p','rz-klein rz-lehre',k,tr(t)); });
   var neu=sichern(summe,sterne);
   el('p','rz-klein',k,w('ersteMal'));
   var reihe=el('div','rz-reihe',k);
@@ -1704,10 +1835,12 @@ function sichern(summe,sterne){
 }
 
 /* ---------- Ueberspringen (PLAN §24): Station richtig ausgefuehrt, null Punkte ---------- */
-function uebersprungenAnz(n){ if(!kaps()) return !!R.uebersprungen[n];
+function uebersprungenAnz(n){ if(ohneH() && R.falsch) return n===1 && !!R.uebersprungen[1]; /* REZ_04: Werkbank-Sprünge zählen nicht als Station 2-5 */
+  if(!kaps()) return !!R.uebersprungen[n];
   return Object.keys(R.uebersprungen).some(function(k){ return R.uebersprungen[k] && anzNr(isNaN(k)? k : +k)===n; }); }
 function ueberspringen(nr){
   if(R.uebersprungen[nr] || R.fertig[nr]) return;
+  if(ohneH() && R.skip4 && R.skip4[nr]){ var f4=R.skip4[nr]; delete R.skip4[nr]; R.uebersprungen[anzNr(nr)]=true; f4(); return; }
   if(kaps() && R.skip3 && R.skip3[nr]){ R.uebersprungen[nr]=true; var fn=R.skip3[nr]; delete R.skip3[nr]; fn(); return; }
   if(nr===1 && R.s1Loesen){ R.uebersprungen[1]=true; R.p1=0; R.s1Loesen(); }
   else if(nr===2 && R.s2Loesen){ R.uebersprungen[2]=true; R.s2Loesen(); }
@@ -3037,6 +3170,9 @@ var STIL=[
 '.rz-leiste{position:absolute;z-index:48;left:3%;right:3%;bottom:2%;display:flex;justify-content:space-between;gap:6px}.rz-leiste .rz-btn{margin:0;padding:9px 12px;font-size:13px}',
 '.rz-tropfen{position:absolute;z-index:41;width:1.2%;height:.9%;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:rgba(255,236,170,.95);transform:translate(-50%,-50%);animation:rzTropf .35s ease-in forwards}',
 '@keyframes rzTropf{to{transform:translate(-50%,900%);opacity:.3}}',
+'.rz-kartenbild{position:relative;width:100%;aspect-ratio:864/645;overflow:hidden;border-radius:12px;margin:0 0 10px;container-type:inline-size}',
+'.rz-kb-in{position:absolute;left:0;top:-8%;width:100%;aspect-ratio:864/1536}.rz-kb-in img{position:absolute;inset:0;width:100%;height:100%;display:block}',
+'.rz-blase{background:#fff;border:2px solid #23272E;border-radius:14px;padding:8px 12px;margin:8px 0;font-style:italic}',
 '.rz-etik{position:absolute;z-index:21;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}',
 '.rz-etik-in{width:100%;text-align:center;color:#23272E;font:700 clamp(6px,2.4cqw,13px)/1.15 Inter,sans-serif;padding:0 3%;word-break:break-word}',
 '.rz-etik-mini .rz-etik-in{font:600 clamp(3px,.75cqw,6px)/1.2 Inter,sans-serif;text-align:left}',

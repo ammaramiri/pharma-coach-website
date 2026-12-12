@@ -23,7 +23,11 @@ window.REZ_META = {
     /* REZ_03 (07.12.2026): Kapseln. Karte = Einstiegsszene, beschnitten wie bei REZ_02. */
     { id:"03", level:"R3", src:"data/rez_03.js",
       karte:"assets/rezeptur/PCG_REZ03_SCENE_INTRO_v002.webp",
-      titel:{ de:"Hydrocortison-Kapseln 2 mg", en:"Hydrocortisone capsules 2 mg", ar:"كبسولات Hydrocortison 2 mg" } }
+      titel:{ de:"Hydrocortison-Kapseln 2 mg", en:"Hydrocortisone capsules 2 mg", ar:"كبسولات Hydrocortison 2 mg" } },
+    /* REZ_04 (12.12.2026): Bufexamac, Fall ohne Herstellung. Karte = Ankunft an der Theke, beschnitten wie bei REZ_02. */
+    { id:"04", level:"R4", src:"data/rez_04.js",
+      karte:"assets/rezeptur/PCG_REZ04_SCENE_THEKE_ANKUNFT_v001.webp",
+      titel:{ de:"Bufexamac-Creme 5 %", en:"Bufexamac cream 5%", ar:"كريم Bufexamac 5 %" } }
   ],
 
   /* Sterne wie bei allen Faellen (finishLevel in index.html). */

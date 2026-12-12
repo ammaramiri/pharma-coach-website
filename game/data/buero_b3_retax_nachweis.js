@@ -157,11 +157,11 @@ TOPICS.retax_nachweis = {
   title:"Die Kasse kürzt die Mehrkosten. Was verlangt sie tatsächlich?",
   visual:r2Bescheid(),
   options:[
-   {t:"Eine rechtliche Begründung",p:0,tr:0,h:"Die Rechtslage ist unstreitig", /* TECHNIK h/x */
+   {t:"Eine ausführliche Begründung",p:0,tr:0,h:"Die Rechtslage ist unstreitig", /* TECHNIK h/x */
     x:"Die Rechtslage ist beiden Seiten bekannt. Streitig ist eine Tatsache."},
-   {t:"Einen Nachweis der Nichtverfügbarkeit",p:25,tr:0,ok:true,h:"Das Tor ist ein Nachweis",
+   {t:"Einen Nichtverfügbarkeitsnachweis",p:25,tr:0,ok:true,h:"Das Tor ist ein Nachweis",
     x:"Die Kasse schreibt es selbst: ggf. Nichtverfügbarkeitsnachweise nachreichen."},
-   {t:"Eine Preiskorrektur im Datensatz",p:0,tr:0,h:"Der Preis ist nicht strittig",
+   {t:"Eine Korrektur im Abgabedatensatz",p:0,tr:0,h:"Der Preis ist nicht strittig",
     x:"Gekürzt wird mangels Nachweis, nicht wegen eines Rechenfehlers."},
    {t:"Eine nachträgliche Genehmigung",p:0,tr:0,h:"Keine Genehmigung vorgesehen",
     x:"Die Kasse genehmigt nicht nachträglich. Sie verlangt einen Beleg."}],
@@ -259,13 +259,13 @@ TOPICS.retax_nachweis = {
   title:"The insurer has deducted the extra cost. What is it actually asking for?",
   visual:r2Bescheid(),
   options:[
-   {t:"A legal argument",p:0,tr:0,h:"The law is not in dispute", /* TECHNIK h/x */
+   {t:"A legal justification",p:0,tr:0,h:"The law is not in dispute", /* TECHNIK h/x */
     x:"Both sides know the legal position. What is disputed is a fact."},
    {t:"Proof of unavailability",p:25,tr:0,ok:true,h:"Evidence is the key",
     x:"The insurer says so itself: ggf. Nichtverfügbarkeitsnachweise nachreichen."},
-   {t:"A price correction in the record",p:0,tr:0,h:"The price is not in dispute",
+   {t:"A correction in the record",p:0,tr:0,h:"The price is not in dispute",
     x:"The deduction is for missing evidence, not for a calculation error."},
-   {t:"A retrospective authorisation",p:0,tr:0,h:"No authorisation provided for",
+   {t:"A retrospective approval",p:0,tr:0,h:"No authorisation provided for",
     x:"The insurer does not authorise after the fact. It asks for proof."}],
   okH:"The proof",badH:"Not what the insurer asks for", /* TECHNIK */
   expl:"In substance, the stated reason is: extra costs can only be billed to statutory health insurance if no rebate partner was available and no alternative below the reference price existed. And the insurer expressly adds <b>ggf. Nichtverfügbarkeitsnachweise nachreichen</b>. The key is evidence, not a legal provision. Both sides know the legal position, and it is undisputed. What is disputed is a fact: was the rebate-contract product available or not? That is settled by a sheet of paper, not by eloquence. In practice, a legally elegant appeal without an attachment is rejected. A one-sentence appeal with the right log is accepted."}},
@@ -297,7 +297,7 @@ TOPICS.retax_nachweis = {
   options:[
    {t:"On letterhead and signature",p:0,tr:0,h:"No signature needed", /* TECHNIK h/x */
     x:"The log carries no signature. Its force lies elsewhere."},
-   {t:"On its unalterability",p:25,tr:0,ok:true,h:"Unalterable",
+   {t:"On its technical unalterability",p:25,tr:0,ok:true,h:"Unalterable",
     x:"The log says so itself: it cannot be altered."},
    {t:"On the link to the patient",p:0,tr:0,h:"The patient plays no part",
     x:"The log does not name the patient. What is disputed is availability in the market."},
@@ -364,13 +364,13 @@ TOPICS.retax_nachweis = {
   title:"شركة التأمين خصمت فرق السعر. ماذا تطلب مني حتى تعيده؟",
   visual:r2Bescheid(),
   options:[
-   {t:"حجة قانونية",p:0,tr:0,h:"القانون ليس موضع الخلاف",
+   {t:"حجة قانونية مكتوبة ومفصّلة",p:0,tr:0,h:"القانون ليس موضع الخلاف",
     x:"القاعدة يعرفها الطرفان. الخلاف على ما حدث فعلاً."},
-   {t:"إثباتاً أن الدواء لم يكن متوفراً",p:25,tr:0,ok:true,h:"تريد إثباتاً",
+   {t:"إثباتاً أن الدواء غير متوفر",p:25,tr:0,ok:true,h:"تريد إثباتاً",
     x:"شركة التأمين كتبتها في الإشعار نفسه: أرسلوا إثبات عدم التوفر."},
    {t:"تصحيح السعر في بيانات الصرف",p:0,tr:0,h:"السعر ليس خطأ",
     x:"الخصم ليس بسبب خطأ في الحساب، بل لأن الإثبات غائب."},
-   {t:"موافقة لاحقة من شركة التأمين",p:0,tr:0,h:"لا توجد موافقة لاحقة",
+   {t:"موافقة لاحقة من التأمين",p:0,tr:0,h:"لا توجد موافقة لاحقة",
     x:"شركة التأمين لا توافق بعد الصرف. هي تطلب ورقة تثبت ما حدث."}],
   okH:"المطلوب إثبات",badH:"ليس هذا ما تطلبه شركة التأمين",
   expl:"سبب الخصم في الإشعار: شركة التأمين تدفع فرق السعر (Mehrkosten) فقط إذا لم يكن دواء الشركة المتعاقدة معها (Rabattpartner) متوفراً، ولم يكن هناك بديل بسعر لا يتجاوز السعر الثابت (Festbetrag). ثم تضيف بنفسها: أرسلوا ما يثبت عدم التوفر.<br><br>القانون إذن واضح للطرفين، والسؤال الوحيد: هل كان الدواء متوفراً يوم الصرف أم لا؟ وهذا لا يحسمه كلام، تحسمه ورقة.<br><br>في الواقع: اعتراض طويل بلغة قانونية بلا مرفق يُرفض، واعتراض من سطر واحد ومعه سجلّ الاستعلام الصحيح يُقبل."}},
@@ -402,12 +402,12 @@ TOPICS.retax_nachweis = {
   options:[
    {t:"لأنه على ورق الصيدلية وموقّع",p:0,tr:0,h:"لا يحتاج توقيعاً",
     x:"السجلّ ليس عليه توقيع. قوته من شيء آخر."},
-   {t:"لأنه لا يمكن تعديله",p:25,tr:0,ok:true,h:"لا يُعدَّل",
+   {t:"لأنه لا يمكن تعديله إطلاقاً",p:25,tr:0,ok:true,h:"لا يُعدَّل",
     x:"مكتوب عليه نفسه: لا يمكن تغيير محتواه."},
-   {t:"لأنه مرتبط باسم المريض",p:0,tr:0,h:"المريض ليس له دور هنا",
+   {t:"لأنه مرتبط باسم المريض نفسه",p:0,tr:0,h:"المريض ليس له دور هنا",
     x:"السجلّ لا يذكر المريض. السؤال عن توفر الدواء في السوق."},
-   {t:"لأن نقابة الصيادلة (Kammer) تصدّق عليه",p:0,tr:0,h:"لا أحد يصدّق عليه",
-    x:"لا توجد جهة تصدّق عليه. برنامج الصيدلية ينشئه آلياً."}],
+   {t:"لأن نقابة الصيادلة تصدّق عليه",p:0,tr:0,h:"لا أحد يصدّق عليه",
+    x:"لا توجد جهة تصدّق عليه، ولا نقابة الصيادلة (Kammer). برنامج الصيدلية ينشئه آلياً."}],
   okH:"لا يمكن تعديله", badH:"ليس هذا سبب قوته",
   expl:"مكتوب على السجلّ نفسه أن برنامج ADG أنشأه آلياً من أوقات الاستعلام المحفوظة، وأن تعديله غير ممكن. فقوّته من أنه لا يُعدَّل، لا من توقيع ولا من ختم.<br><br>لهذا يمكن طباعته بعد وقت طويل: في حالة حقيقية كان الاستعلام يوم 07.02.2024 الساعة 09:38:07، وطُبع السجلّ يوم 29.01.2025، بعد سنة تقريباً، من أجل اعتراض. المعلومات محفوظة في البرنامج، والورقة مجرد نسخة منها.<br><br>فيه: الصيدلية وصاحبها، رقم PZN، اسم الدواء وحجم العبوة والشركة، المورّد، ووقت الاستعلام بالثانية، ووقت الطباعة. ولا يذكر المريض، لأن السؤال عن توفر الدواء في السوق، لا عن من أخذه."}},
 
