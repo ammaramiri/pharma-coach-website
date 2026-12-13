@@ -1250,7 +1250,7 @@ body.rtl .rv-nav{flex-direction:row-reverse}
     <button class="play-btn" id="playBtn">Beratung starten</button>
     <div class="start-links">
       <a class="slink" id="linkAbout" href="#" target="_blank" rel="noopener">Über Pharma-Coach</a>
-      <a class="slink" id="linkCourse" href="#" target="_blank" rel="noopener">Zum OTC-Kurs (ab Anfang 2027)</a>
+      <a class="slink" id="linkCourse" href="#" target="_blank" rel="noopener">Zum OTC-Kurs (ab Mai 2027)</a>
     </div>
     <div class="legal-foot">
       <div id="legalDisclaimer"></div>
@@ -1695,10 +1695,10 @@ var UNLOCKS = {};
 /* ---------------- i18n (UI-Strings) ---------------- */
 var I18N = {
   de:{ play:"Beratung starten", sub:"Die ganze Apotheke, nicht nur der HV-Tisch. Berate am Tresen, prüfe Rezepte im Büro, arbeite in der Rezeptur. Werde vom Praktikanten zur Apotheken-Legende.",
-    about:"Über Pharma-Coach", course:"Zum OTC-Kurs (ab Anfang 2027)", chooseCase:"Wähle deinen Fall",
+    about:"Über Pharma-Coach", course:"Zum OTC-Kurs (ab Mai 2027)", chooseCase:"Wähle deinen Fall",
     mapSub:"Jeder Kunde ist anders. Jede Beratung zählt.", pts:"Punkte", trust:"Vertrauen",
     back:"Fälle", locked:"Gesperrt", nextRank:"bis", weiter:"Weiter", result:"Beratung abgeschlossen",
-    playAgain:"Noch einmal", toMap:"Weitere Fälle", deepen:"Dieses Thema vertiefen?", courseHint:"Im OTC-Kurs vertiefen (ab Anfang 2027) →",
+    playAgain:"Noch einmal", toMap:"Weitere Fälle", deepen:"Dieses Thema vertiefen?", courseHint:"Im OTC-Kurs vertiefen (ab Mai 2027) →",
     emT:"Fortschritt sichern", emD:"Stark gemeistert! Sichere deinen Fortschritt und erhalte dein Zertifikat.",
     emName:"Dein Name", emMail:"Deine E-Mail", emSave:"Speichern", emSkip:"Später",
     emNote:"Wir nutzen deine E-Mail nur für Fortschritt & Zertifikat. Kein Spam.",
@@ -1761,10 +1761,10 @@ var I18N = {
     leftTitle:"Der Kunde hat die Apotheke verlassen", leftText:"Das Vertrauen ist auf 0 gefallen. Beratung ist mehr als Fachwissen – Ton und Vertrauen entscheiden mit.",
     trustHigh:"Der Kunde verlässt die Apotheke mit vollem Vertrauen – er kommt wieder.", trustMid:"Der Kunde geht – ganz überzeugt wirkte er nicht.", trustLow:"Das Vertrauen hat gelitten. Fast hätte er die Apotheke gewechselt." },
   en:{ play:"Start Consultation", sub:"The whole pharmacy, not just the counter. Advise customers at the counter, check prescriptions in the office, work in the compounding room. Rise from Trainee to Pharmacy Legend.",
-    about:"About Pharma-Coach", course:"To the OTC Course (from early 2027)", chooseCase:"Choose your case",
+    about:"About Pharma-Coach", course:"To the OTC Course (from May 2027)", chooseCase:"Choose your case",
     mapSub:"Every customer is different. Every consultation counts.", pts:"Points", trust:"Trust",
     back:"Cases", locked:"Locked", nextRank:"to", weiter:"Continue", result:"Consultation complete",
-    playAgain:"Replay", toMap:"More cases", deepen:"Want to go deeper?", courseHint:"Go deeper in the OTC course (from early 2027) →",
+    playAgain:"Replay", toMap:"More cases", deepen:"Want to go deeper?", courseHint:"Go deeper in the OTC course (from May 2027) →",
     emT:"Save your progress", emD:"Well done! Save your progress and get your certificate.",
     emName:"Your name", emMail:"Your e-mail", emSave:"Save", emSkip:"Later",
     emNote:"We only use your e-mail for your progress and certificate. No spam.",
@@ -1827,10 +1827,10 @@ var I18N = {
     leftTitle:"The customer has left the pharmacy", leftText:"Trust dropped to 0. Counselling is more than expertise – tone and trust matter too.",
     trustHigh:"The customer leaves with full trust – he will come back.", trustMid:"The customer leaves – not fully convinced.", trustLow:"Trust has suffered. He almost switched pharmacies." },
   ar:{ play:"ابدأ الاستشارة", sub:"الصيدلية كلها، لا الكاونتر وحده: انصح الزبائن عند الكاونتر، وافحص الوصفات في المكتب، وحضّر الأدوية في مكان التحضير. وتقدّم من متدرب إلى خبير.",
-    about:"عن Pharma-Coach", course:"إلى دورة OTC (تبدأ مطلع 2027)", chooseCase:"اختر الحالة",
+    about:"عن Pharma-Coach", course:"إلى دورة OTC (تبدأ في مايو 2027)", chooseCase:"اختر الحالة",
     mapSub:"كل زبون مختلف، وكل استشارة مهمة.", pts:"نقاط", trust:"الثقة",
     back:"الحالات", locked:"مقفل", nextRank:"حتى", weiter:"متابعة", result:"انتهت الاستشارة",
-    playAgain:"العب مرة أخرى", toMap:"حالات أخرى", deepen:"تريد أن تتعمق أكثر؟", courseHint:"تعمق أكثر في دورة OTC (تبدأ مطلع 2027) ←",
+    playAgain:"العب مرة أخرى", toMap:"حالات أخرى", deepen:"تريد أن تتعمق أكثر؟", courseHint:"تعمق أكثر في دورة OTC (تبدأ في مايو 2027) ←",
     emT:"احفظ تقدمك", emD:"أحسنت! احفظ تقدمك واحصل على شهادتك.",
     emName:"اسمك", emMail:"بريدك الإلكتروني", emSave:"حفظ", emSkip:"لاحقاً",
     emNote:"نستعمل بريدك فقط لحفظ تقدمك وإرسال الشهادة، ولن نرسل لك إعلانات.",
@@ -1839,7 +1839,7 @@ var I18N = {
     emErrMail:"من فضلك اكتب بريداً إلكترونياً صحيحاً.", emErr:"لم يتم الإرسال، لكن تقدمك محفوظ على هذا الجهاز.",
     ruKick:"ترقية", welcomeBack:"أهلاً بعودتك",
     guide:"دليل اللعبة", guideBtn:"الدليل", projectBtn:"المشروع",
-    secCounter:"الكاونتر · الاستشارة", secOffice:"المكتب · خصومات التأمين وفحص الوصفات",
+    secCounter:"الكاونتر · الاستشارة", secOffice:"المكتب · خصومات التأمين (Retax) وفحص الوصفات (Rezeptprüfung)",
     fileLabel:"الملف", officeDone:"انتهيتَ من هذه المعاملة. وأُغلق ملفها على المكتب.",
     review:"مراجعة الاستشارة", reviewNote:"للقراءة فقط · لا يمكن تغيير الإجابات هنا.",
     step:"الخطوة", closeBtn:"إغلاق", lockedPrev:"أنهِ الحالة السابقة أولاً",
@@ -1910,7 +1910,7 @@ var UNLOCK_ALL = (function(){
   }catch(e){ return false; }
 })();
 
-var PC_BUILD = "2026-12-12 \u00b7 CUS027 + Hinweis unter Bild + Leerlauf + TEAM04 + PRUEF04 + REZ04 + RETAX04 + B1/B3 §63" +
+var PC_BUILD = "2026-12-13 \u00b7 Begriffe DE in Klammern + Kurs Mai 2027 + REZ04-Karte + Raumknoepfe" +
                (UNLOCK_ALL ? " \u00b7 ALLE F\u00c4LLE OFFEN" : "");
 try{ console.log('Pharma-Coach Build: '+PC_BUILD); }catch(e){}
 
@@ -3724,16 +3724,16 @@ TOPICS.sonnenschutz_urlaub = { de:"Sonnenschutz", en:"Sun protection", ar:"ال�
    {icon:"👕",de:"Textil-Denker",en:"Textile Thinker",ar:"مفكّر الوقاية بالملابس",cond:function(s){return s.step5>=25;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
   ], src:"data/hv_20_sonnenschutz_urlaub.js" };
-TOPICS.retax_rabatt_klein = { de:"Vier Positionen, ein Betrag", en:"Four Positions, One Amount", ar:"أربعة بنود ومبلغ واحد", tag:"Retax", banner:"assets/Retax/retax_card_b1.webp", sub:{de:"Büro · Retax", en:"Office · Claw-back", ar:"المكتب · خصومات التأمين"}, badges:[], src:"data/buero_b1_retax_rabatt_klein.js" };
-TOPICS.retax_nachweis = { de:"Der Nachweis", en:"The Proof", ar:"الإثبات", tag:"Retax", banner:"assets/Retax/retax2_scene_07_protokoll_in_hand.webp", sub:{de:"Büro · Retax", en:"Office · Claw-back", ar:"المكتب · خصومات التأمين"}, badges:[], reqRank:0, src:"data/buero_b3_retax_nachweis.js" };
-TOPICS.retax_rezeptur_tax = { de:"Die Taxe", en:"The Pricing", ar:"التسعير", tag:"Retax", banner:"assets/Retax/retax3_scene_05_berechnung_bildschirm.webp", sub:{de:"Büro · Retax", en:"Office · Claw-back", ar:"المكتب · ريتاكس"}, badges:[], reqRank:0, src:"data/buero_b5_retax_rezeptur_tax.js" };
+TOPICS.retax_rabatt_klein = { de:"Vier Positionen, ein Betrag", en:"Four Positions, One Amount", ar:"أربعة بنود ومبلغ واحد", tag:"Retax", banner:"assets/Retax/retax_card_b1.webp", sub:{de:"Büro · Retax", en:"Office · Claw-back", ar:"المكتب · خصومات التأمين (Retax)"}, badges:[], src:"data/buero_b1_retax_rabatt_klein.js" };
+TOPICS.retax_nachweis = { de:"Der Nachweis", en:"The Proof", ar:"الإثبات", tag:"Retax", banner:"assets/Retax/retax2_scene_07_protokoll_in_hand.webp", sub:{de:"Büro · Retax", en:"Office · Claw-back", ar:"المكتب · خصومات التأمين (Retax)"}, badges:[], reqRank:0, src:"data/buero_b3_retax_nachweis.js" };
+TOPICS.retax_rezeptur_tax = { de:"Die Taxe", en:"The Pricing", ar:"التسعير", tag:"Retax", banner:"assets/Retax/retax3_scene_05_berechnung_bildschirm.webp", sub:{de:"Büro · Retax", en:"Office · Claw-back", ar:"المكتب · خصومات التأمين (Retax)"}, badges:[], reqRank:0, src:"data/buero_b5_retax_rezeptur_tax.js" };
 /* Retax 4 · Die Frist · Daten data/buero_b8_retax_frist.js (12.12.2026; im Brief B7, B7 ist pruef_ausnahmen_01) */
-TOPICS.retax_frist = { de:"Die Frist", en:"The Deadline", ar:"المهلة", tag:"Retax", banner:"assets/Retax/retax4_scene_04_regal_vertraege.webp", sub:{de:"Büro · Retax", en:"Office · Claw-back", ar:"المكتب · ريتاكس"}, badges:[], reqRank:0, src:"data/buero_b8_retax_frist.js" };
-TOPICS.pruef_abgaberang_01 = { de:"111 oder 128?", en:"111 or 128?", ar:"111 أم 128؟", tag:"Rezeptprüfung", banner:"assets/Rezeptpruefung/nach_stufe_karte.webp", sub:{de:"Büro · Rezeptprüfung", en:"Office · Prescription review", ar:"المكتب · فحص الوصفات"}, badges:[], reqRank:0, src:"data/pruef_abgaberang_01.js", engine:"js/pruef_engine.js" };
-TOPICS.pruef_faelschung_01 = { de:"Eine von beiden ist gefälscht", en:"One of the Two Is Forged", ar:"واحدة منهما مزوّرة", tag:"Rezeptprüfung", banner:"assets/Rezeptpruefung/faelsch_stufe_karte.webp", sub:{de:"Büro · Rezeptprüfung", en:"Office · Prescription review", ar:"المكتب · فحص الوصفات"}, badges:[], reqRank:0, src:"data/pruef_faelschung_01.js", engine:"js/pruef_engine.js" };
+TOPICS.retax_frist = { de:"Die Frist", en:"The Deadline", ar:"المهلة (Frist)", tag:"Retax", banner:"assets/Retax/retax4_scene_04_regal_vertraege.webp", sub:{de:"Büro · Retax", en:"Office · Claw-back", ar:"المكتب · خصومات التأمين (Retax)"}, badges:[], reqRank:0, src:"data/buero_b8_retax_frist.js" };
+TOPICS.pruef_abgaberang_01 = { de:"111 oder 128?", en:"111 or 128?", ar:"111 أم 128؟", tag:"Rezeptprüfung", banner:"assets/Rezeptpruefung/nach_stufe_karte.webp", sub:{de:"Büro · Rezeptprüfung", en:"Office · Prescription review", ar:"المكتب · فحص الوصفات (Rezeptprüfung)"}, badges:[], reqRank:0, src:"data/pruef_abgaberang_01.js", engine:"js/pruef_engine.js" };
+TOPICS.pruef_faelschung_01 = { de:"Eine von beiden ist gefälscht", en:"One of the Two Is Forged", ar:"واحدة منهما مزوّرة", tag:"Rezeptprüfung", banner:"assets/Rezeptpruefung/faelsch_stufe_karte.webp", sub:{de:"Büro · Rezeptprüfung", en:"Office · Prescription review", ar:"المكتب · فحص الوصفات (Rezeptprüfung)"}, badges:[], reqRank:0, src:"data/pruef_faelschung_01.js", engine:"js/pruef_engine.js" };
 /* Rezeptpruefung 04 · Ausnahmen von der Drei-Tage-Frist · Daten data/pruef_ausnahmen_01.js (12.12.2026) */
-TOPICS.pruef_ausnahmen_01 = { de:"Derselbe Fehler, sechs Ergebnisse", en:"The same mistake, six outcomes", ar:"الخطأ نفسه، ستّ نتائج", tag:"Rezeptprüfung", banner:"assets/Rezeptpruefung/ausn_post_abendpost.webp", sub:{de:"Büro · Rezeptprüfung", en:"Office · Prescription review", ar:"المكتب · فحص الوصفات"}, badges:[], reqRank:0, src:"data/pruef_ausnahmen_01.js", engine:"js/pruef_engine.js" };
-TOPICS.buero_formfehler_01 = { de:"Drei Rezepte, drei Fallen", en:"Three Prescriptions, Three Traps", ar:"ثلاث وصفات، ثلاثة فخاخ", tag:"Rezeptprüfung", banner:"assets/Retax/retax_scene_lupe.webp", sub:{de:"Büro · Rezeptprüfung", en:"Office · Prescription review", ar:"المكتب · فحص الوصفات"}, badges:[], reqRank:0, src:"data/buero_b2_formfehler_01.js" };
+TOPICS.pruef_ausnahmen_01 = { de:"Derselbe Fehler, sechs Ergebnisse", en:"The same mistake, six outcomes", ar:"الخطأ نفسه، ستّ نتائج", tag:"Rezeptprüfung", banner:"assets/Rezeptpruefung/ausn_post_abendpost.webp", sub:{de:"Büro · Rezeptprüfung", en:"Office · Prescription review", ar:"المكتب · فحص الوصفات (Rezeptprüfung)"}, badges:[], reqRank:0, src:"data/pruef_ausnahmen_01.js", engine:"js/pruef_engine.js" };
+TOPICS.buero_formfehler_01 = { de:"Drei Rezepte, drei Fallen", en:"Three Prescriptions, Three Traps", ar:"ثلاث وصفات، ثلاثة فخاخ", tag:"Rezeptprüfung", banner:"assets/Retax/retax_scene_lupe.webp", sub:{de:"Büro · Rezeptprüfung", en:"Office · Prescription review", ar:"المكتب · فحص الوصفات (Rezeptprüfung)"}, badges:[], reqRank:0, src:"data/buero_b2_formfehler_01.js" };
 
 
 /* ---------------- Retax · gemeinsame Bausteine der Stufe 1 ----------------
@@ -4666,7 +4666,7 @@ function archivGruppen(){
   if(typeof OFFICE_LEVELS!=='undefined'){
     [{id:'retax', de:'Retax-Bescheide', en:'Claw-back notices', ar:'خصومات التأمين (Retax)',
       bild:'assets/Retax/retax_scene_umschlag_oeffnen.webp'},
-     {id:'pruef', de:'Rezeptprüfung', en:'Prescription review', ar:'فحص الوصفات',
+     {id:'pruef', de:'Rezeptprüfung', en:'Prescription review', ar:'فحص الوصفات (Rezeptprüfung)',
       bild:'assets/Rezeptpruefung/pruef_drei_stapel.webp'}
     ].forEach(function(k){
       k.faelle = OFFICE_LEVELS.filter(function(lv){ return (lv.cat||'retax')===k.id; });
@@ -5687,7 +5687,7 @@ var WORK_CATS = {
     {id:"retax", img:"assets/Retax/retax_scene_umschlag_oeffnen.webp",
      de:"Retax-Bescheide", en:"Claw-back notices", ar:"خصومات التأمين (Retax)"},
     {id:"pruef", img:"assets/Rezeptpruefung/pruef_drei_stapel.webp",
-     de:"Rezeptprüfung", en:"Prescription review", ar:"فحص الوصفات"}
+     de:"Rezeptprüfung", en:"Prescription review", ar:"فحص الوصفات (Rezeptprüfung)"}
   ]
 };
 function catLevels(cat){
@@ -6196,7 +6196,7 @@ function openSpot(sp){
   if(sp.id==='door_offizin' || sp.id==='door_buero'){
     ['offizin','buero','rezeptur','kueche'].forEach(function(r,i){
       if(r===W.room) return;
-      acts.push({t:locRoom(r), cls:acts.length?'':'main', fn:goTo(r)});
+      acts.push({t:locRoom(r), cls:'', fn:goTo(r)});
     });
   }
   if(sp.id==='kaffee') acts.push({t:t('pauseKaffee'), cls:'main', fn:function(){
@@ -6776,7 +6776,7 @@ var REZ_STUFEN=[
   { id:"03", level:"R3", karte:"assets/rezeptur/PCG_REZ03_SCENE_INTRO_v002.webp", max:200,
     de:"Hydrocortison-Kapseln 2 mg", en:"Hydrocortisone capsules 2 mg", ar:"كبسولات Hydrocortison 2 mg" },
   /* REZ_04 · Bufexamac, Fall ohne Herstellung (12.12.2026) · Daten data/rez_04.js */
-  { id:"04", level:"R4", karte:"assets/rezeptur/PCG_REZ04_SCENE_THEKE_ANKUNFT_v001.webp", max:200,
+  { id:"04", level:"R4", karte:"assets/rezeptur/PCG_REZ04_SCENE_INTRO_v001.webp", max:200,
     de:"Bufexamac-Creme 5 %", en:"Bufexamac cream 5%", ar:"كريم Bufexamac 5 %" }
 ];
 function rezAuswahl(){
