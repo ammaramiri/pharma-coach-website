@@ -65,7 +65,7 @@ window.REZ_FAELLE["03"] = {
     cave:{
       de:"Jonas ist 2 Jahre alt, Körperoberfläche laut Kinderarzt 0,5 m². Tagesdosis Hydrocortison für Kinder laut Fachinformation: 10–15 mg pro m² Körperoberfläche. Füllmittel: Mannitol mit 0,5 % hochdispersem Siliciumdioxid. Es gibt ein Fertigarzneimittel mit Hydrocortison-Granulat für Kinder (Alkindi).",
       en:"Jonas is 2 years old; body surface area 0.5 m² according to the paediatrician. Daily hydrocortisone dose for children according to the SmPC: 10–15 mg per m² of body surface area. Filler: mannitol with 0.5% colloidal silicon dioxide. A licensed hydrocortisone granule product for children exists (Alkindi).",
-      ar:"عمر Jonas سنتان، ومساحة سطح جسمه 0,5 m² بحسب طبيب الأطفال. الجرعة اليومية للأطفال في النشرة: 10 إلى 15 mg لكل m² من سطح الجسم. المادة المالئة مانيتول مع 0,5 % من ثاني أكسيد السيليكون عالي التشتّت. ويوجد للأطفال مستحضر جاهز على شكل حبيبات (Alkindi)."
+      ar:"عمر Jonas سنتان، ومساحة سطح جسمه 0,5 m² بحسب طبيب الأطفال. الجرعة اليومية للأطفال في النشرة: 10 إلى 15 mg لكل m² من سطح الجسم. المادة المالئة مانيتول مع 0,5 % من ثاني أكسيد السيليكون عالي التشتّت. ويوجد للأطفال مستحضر جاهز (Fertigarzneimittel) على شكل حبيبات (Alkindi)."
     },
     frage:{ de:"Wie gehe ich mit diesem Rezept um?", en:"How do I handle this prescription?", ar:"كيف أتعامل مع هذه الوصفة؟" },
     optionen: [
@@ -121,7 +121,7 @@ window.REZ_FAELLE["03"] = {
     aufgabe:{
       de:"Berechne die Einwaagen für 60 Kapseln der Größe 1 (0,50 ml). Wirkstoffzuschlag 10 %, Korrekturfaktor laut Prüfzertifikat 1,012.",
       en:"Calculate the quantities for 60 size-1 capsules (0.50 ml). Active ingredient overage 10%, correction factor on the certificate 1.012.",
-      ar:"أحسب الأوزان لـ60 كبسولة من الحجم 1 (0,50 ml). إضافة المادة الفعالة 10 %، ومعامل التصحيح في شهادة التحليل 1,012."
+      ar:"أحسب الأوزان (Einwaage) لـ60 كبسولة من الحجم 1 (0,50 ml). إضافة المادة الفعالة 10 %، ومعامل التصحيح في شهادة التحليل 1,012."
     },
     erkl:{
       de:"Hydrocortison: Anzahl × Wirkstoff pro Kapsel × Zuschlag × Korrekturfaktor = 60 × 2 mg × 1,10 × 1,012 = 133,6 mg. Füllmittel: 60 × 0,50 ml = 30 ml, × 0,523 g/ml = 15,69 g, minus Wirkstoff = 15,56 g. Bei weniger als 20 mg Wirkstoff pro Kapsel geht beim Herstellen anteilig viel verloren; der Zuschlag gleicht das aus.",
@@ -240,14 +240,14 @@ window.REZ_FAELLE["03"] = {
     erkl:{
       de:"Kapseln sind trocken; die kurzen Fristen der Cremes gelten hier nicht. Ein Zweijähriger schluckt keine Kapsel der Größe 1: Der Inhalt wird mit Flüssigkeit gegeben. Mannitol wirkt osmotisch, deshalb mindestens die 20-fache Menge, und die Eltern erfahren das bei der Abgabe.",
       en:"Capsules are dry; the short shelf lives of the creams do not apply. A two-year-old does not swallow a size-1 capsule: the content is given with liquid. Mannitol is osmotically active, so at least 20 times the amount, and the parents are told this at dispensing.",
-      ar:"الكبسولات جافة، فلا تنطبق عليها المدد القصيرة للكريمات. طفل في الثانية لا يبلع كبسولة من الحجم 1: يُعطى محتواها مع سائل. والمانيتول نشط تناضحياً، فيُعطى مع عشرين ضعفاً من السائل على الأقل، ويُخبَر الأهل بذلك عند الصرف."
+      ar:"الكبسولات جافة، فلا تنطبق عليها المدد القصيرة للكريمات. طفل في الثانية لا يبلع كبسولة من الحجم 1: يُعطى محتواها مع سائل. والمانيتول نشط تناضحياً، فيُعطى مع عشرين ضعفاً من السائل على الأقل، ويُخبَر الأهل بذلك عند الصرف (Abgabe)."
     }
   },
   falscherWeg:{
     alkindi:{
       de:"Ich habe ein Fertigarzneimittel abgegeben, das der Arzt nicht verordnet hat. Beim Wechsel von Rezepturkapseln auf Alkindi warnt ein Rote-Hand-Brief vor einer Nebennierenkrise. Diese Umstellung entscheidet und begleitet der Arzt.",
       en:"I dispensed a licensed product the doctor did not prescribe. A Dear Doctor letter warns of adrenal crisis when switching from compounded capsules to Alkindi. That switch is the doctor's decision, and the doctor monitors it.",
-      ar:"صرفت مستحضراً جاهزاً لم يصفه الطبيب. عند الانتقال من الكبسولات المحضَّرة إلى Alkindi، تحذّر رسالة رسمية للأطباء من أزمة في الغدة الكظرية. هذا الانتقال يقرّره الطبيب ويتابعه."
+      ar:"صرفت مستحضراً جاهزاً (Fertigarzneimittel) لم يصفه الطبيب. عند الانتقال من الكبسولات المحضَّرة إلى Alkindi، تحذّر رسالة رسمية للأطباء من أزمة في الغدة الكظرية. هذا الانتقال يقرّره الطبيب ويتابعه."
     },
     ablehnen:{
       de:"Jonas bekommt sein Hydrocortison nicht. Kapseln aus der Apotheke sind bei korrekter Herstellung und Prüfung eine sichere Versorgung für Kinder.",
@@ -283,7 +283,7 @@ window.REZ_FAELLE["03"] = {
     tara:        { st:5, art:"voll", grund:{ /* wie rez_02.js */
       de:"Ohne Tara wiegt die Waage das Gefäß mit. Die Einwaage im Protokoll stimmt dann nicht.",
       en:"Without taring, the balance weighs the container too. The weight in the record is then wrong.",
-      ar:"إذا لم أصفّر الميزان (Tara)، يزن الوعاء مع المادة، فيكون الوزن المكتوب في المحضر خاطئاً." } },
+      ar:"إذا لم أصفّر الميزان (Tara)، يزن الوعاء مع المادة، فيكون الوزن (Einwaage) المكتوب في المحضر خاطئاً." } },
     instabil:    { st:5, art:"voll", grund:{ /* wie rez_02.js */
       de:"Bei offener Tür kommt die Anzeige nicht zur Ruhe. Übernommen wird nur ein stabiler Wert.",
       en:"With the door open the reading never settles. Only a stable value is accepted.",
@@ -295,7 +295,7 @@ window.REZ_FAELLE["03"] = {
     toleranz:    { st:5, art:"voll", grund:{ /* wie rez_02.js */
       de:"Die Einwaage weicht um mehr als 5 % vom Sollwert ab.",
       en:"The weighed amount differs from the target by more than 5%.",
-      ar:"الكمية التي وزنتها تختلف عن الكمية المطلوبة بأكثر من 5 %." } },
+      ar:"الكمية التي وزنتها (Einwaage) تختلف عن الكمية المطلوبة بأكثر من 5 %." } },
     leerkapseln: { st:5, art:"voll", grund:"wiegen.erkl" },
     offen:       { st:5, art:"leicht", grund:{ /* wie rez_02.js */
       de:"Das Standgefäß wird nach der Entnahme gleich wieder verschlossen.",

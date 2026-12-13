@@ -4,7 +4,7 @@ window.PCQmsChapters.ch06={
   "titel": {
     "de": "Botendienst, Heimversorgung & Stellen",
     "en": "Delivery, care homes & dose preparation",
-    "ar": "التوصيل، ودور المسنين، وتجهيز علب الأدوية"
+    "ar": "التوصيل (Botendienst)، ودور المسنين، وتجهيز علب الأدوية"
   },
   "card": "assets/QMS/qms_card_ch06.webp",
   "einleitung": {
@@ -23,12 +23,12 @@ window.PCQmsChapters.ch06={
       "titel": {
         "de": "Die Botendienst-SOP",
         "en": "The delivery SOP",
-        "ar": "تعليمات العمل لخدمة التوصيل"
+        "ar": "تعليمات العمل لخدمة التوصيل (Botendienst)"
       },
       "text": {
         "de": "Februar. Seit dem Winter liefert die Apotheke täglich aus, auch Kühlware. Eine SOP gibt es nicht – der Bote macht es „wie immer“. Du baust sie.",
         "en": "February. Since the winter the pharmacy has been delivering daily, including cold-chain goods. There is no SOP – the courier does it \"as always\". You build it.",
-        "ar": "فبراير. منذ الشتاء توصل الصيدلية الأدوية كل يوم، ومنها الأدوية المبردة. ولا توجد تعليمات مكتوبة، والسائق يعمل «كما تعوّد». سأكتب التعليمات."
+        "ar": "فبراير. منذ الشتاء توصل الصيدلية الأدوية كل يوم، ومنها الأدوية المبردة (Kühlware). ولا توجد تعليمات مكتوبة، والسائق يعمل «كما تعوّد». سأكتب التعليمات."
       },
       "karten": [
         {
@@ -53,12 +53,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Kühlware in der Kühlbox mit Temperaturkontrolle transportieren.",
             "en": "Transport cold-chain goods in the cool box with temperature control.",
-            "ar": "تُنقل الأدوية المبردة في صندوق تبريد مع مراقبة الحرارة."
+            "ar": "تُنقل الأدوية المبردة (Kühlware) في صندوق تبريد مع مراقبة الحرارة."
           },
           "erkl": {
             "de": "Die Kühlkette endet nicht an der Apothekentür.",
             "en": "The cold chain does not end at the pharmacy door.",
-            "ar": "سلسلة التبريد لا تنتهي عند باب الصيدلية."
+            "ar": "سلسلة التبريد (Kühlkette) لا تنتهي عند باب الصيدلية."
           }
         },
         {
@@ -88,7 +88,7 @@ window.PCQmsChapters.ch06={
           "erkl": {
             "de": "Ein abgestellter Beutel ist keine Abgabe.",
             "en": "A bag left at the door is not dispensing.",
-            "ar": "الكيس المتروك عند الباب لا يعني أن الدواء صُرف."
+            "ar": "الكيس المتروك عند الباب لا يعني أن الدواء صُرف (Abgabe)."
           }
         },
         {
@@ -211,7 +211,7 @@ window.PCQmsChapters.ch06={
             "text": {
               "de": "Die Apothekenleitung",
               "en": "The pharmacy manager",
-              "ar": "مدير الصيدلية"
+              "ar": "مدير الصيدلية (Apothekenleitung)"
             },
             "erkl": {
               "de": "Das QMS liegt in der Verantwortung der Leitung (§ 2a ApBetrO).",
@@ -230,7 +230,7 @@ window.PCQmsChapters.ch06={
             "erkl": {
               "de": "Er führt einen Teil aus – freigeben kann er nicht.",
               "en": "He carries out part of it – he cannot approve it.",
-              "ar": "هو ينفذ جزءاً من العمل، لكنه لا يعتمد التعليمات."
+              "ar": "هو ينفذ جزءاً من العمل، لكنه لا يعتمد التعليمات (Freigabe)."
             }
           },
           {
@@ -252,12 +252,12 @@ window.PCQmsChapters.ch06={
       "wer": {
         "de": "Alle, die Botenlieferungen packen oder freigeben, und der Bote – mit Unterschrift",
         "en": "Everyone who packs or releases deliveries, and the courier – with signature",
-        "ar": "كل من يغلّف طلبات التوصيل أو يوافق عليها، والسائق، مع توقيعهم"
+        "ar": "كل من يغلّف طلبات التوصيل أو يوافق عليها (Freigabe)، والسائق، مع توقيعهم"
       },
       "lernpunkt": {
         "de": "Der Botendienst verlängert die Apotheke bis an die Haustür – mit allen ihren Pflichten.",
         "en": "Delivery extends the pharmacy to the front door – with all its duties.",
-        "ar": "خدمة التوصيل تمد الصيدلية حتى باب البيت، ومعها كل واجبات الصيدلية."
+        "ar": "خدمة التوصيل (Botendienst) تمد الصيدلية حتى باب البيت، ومعها كل واجبات الصيدلية."
       },
       "vorfall": "v06_01"
     },
@@ -284,7 +284,7 @@ window.PCQmsChapters.ch06={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -321,12 +321,12 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Kühlware nicht mehr ausliefern.",
                 "en": "Stop delivering cold-chain goods.",
-                "ar": "نتوقف عن توصيل الأدوية المبردة."
+                "ar": "نتوقف عن توصيل الأدوية المبردة (Kühlware)."
               },
               "erkl": {
                 "de": "Kühlware darf ausgeliefert werden, wenn die Kühlkette gesichert ist.",
                 "en": "Cold-chain goods may be delivered if the cold chain is ensured.",
-                "ar": "يجوز توصيل الأدوية المبردة إذا كانت سلسلة التبريد مضمونة."
+                "ar": "يجوز توصيل الأدوية المبردة (Kühlware) إذا كانت سلسلة التبريد (Kühlkette) مضمونة."
               }
             }
           ]
@@ -378,7 +378,7 @@ window.PCQmsChapters.ch06={
               "erkl": {
                 "de": "Wer nie packt, braucht die Unterweisung nicht.",
                 "en": "Those who never pack do not need the training.",
-                "ar": "من لا يغلف الطلبات أبداً لا يحتاج إلى هذا التدريب."
+                "ar": "من لا يغلف الطلبات أبداً لا يحتاج إلى هذا التدريب (Unterweisung)."
               }
             }
           ]
@@ -414,7 +414,7 @@ window.PCQmsChapters.ch06={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -475,7 +475,7 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Ein kurzes Gespräch: Die SOP gilt auch, wenn der Patient etwas anderes wünscht. Keine neue Unterweisung.",
                 "en": "A short talk: the SOP applies even when the patient wants something else. No new training.",
-                "ar": "حديثاً قصيراً: التعليمات تبقى سارية حتى لو طلب المريض شيئاً آخر. دون تدريب جديد."
+                "ar": "حديثاً قصيراً: التعليمات تبقى سارية حتى لو طلب المريض شيئاً آخر. دون تدريب (Unterweisung) جديد."
               },
               "erkl": {
                 "de": "Er kennt die Regel. Ihm fehlte nur die Rückendeckung, Nein zu sagen.",
@@ -489,7 +489,7 @@ window.PCQmsChapters.ch06={
               "text": {
                 "de": "Eine neue Unterweisung mit Unterschrift.",
                 "en": "New signed training.",
-                "ar": "تدريب جديد مع توقيع."
+                "ar": "تدريب (Unterweisung) جديد مع توقيع."
               },
               "erkl": {
                 "de": "Er wurde schon unterwiesen. Eine zweite Unterschrift ändert nichts.",
@@ -591,7 +591,7 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Jede Dosette kennzeichnen: Bewohner, Einnahmezeit, Arzneimittel, Charge und Verfall.",
             "en": "Label every dosette box: resident, time of intake, medicine, batch and expiry.",
-            "ar": "أكتب على كل علبة: اسم المقيم، ووقت تناول الدواء، واسم الدواء، ورقم التشغيلة، وتاريخ انتهاء الصلاحية."
+            "ar": "أكتب على كل علبة: اسم المقيم، ووقت تناول الدواء، واسم الدواء، ورقم التشغيلة (Charge)، وتاريخ انتهاء الصلاحية."
           },
           "erkl": {
             "de": "Ohne Kennzeichnung ist die Dosette im Heim nicht zuzuordnen.",
@@ -606,7 +606,7 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Kontrolle durch eine zweite Person, Freigabe durch den Apotheker.",
             "en": "Check by a second person, release by the pharmacist.",
-            "ar": "شخص ثانٍ يراجع العلب، والصيدلي يوافق عليها."
+            "ar": "شخص ثانٍ يراجع العلب، والصيدلي يوافق عليها (Freigabe)."
           },
           "erkl": {
             "de": "Vier Augen sehen, was zwei nach einer Stunde Stellen übersehen.",
@@ -621,12 +621,12 @@ window.PCQmsChapters.ch06={
           "text": {
             "de": "Dokumentieren: wer gestellt, wer kontrolliert, welche Chargen.",
             "en": "Document: who filled, who checked, which batches.",
-            "ar": "أوثق: من جهّز، ومن راجع، وأي أرقام تشغيلات استُعملت."
+            "ar": "أوثق: من جهّز، ومن راجع، وأي أرقام تشغيلات (Charge) استُعملت."
           },
           "erkl": {
             "de": "Nur so lässt sich ein Rückruf bis zum Bewohner verfolgen.",
             "en": "Only then can a recall be traced to the resident.",
-            "ar": "بهذا فقط نستطيع إذا سُحب دواء من السوق أن نعرف أي مقيم أخذه."
+            "ar": "بهذا فقط نستطيع إذا سُحب (Rückruf) دواء من السوق أن نعرف أي مقيم أخذه."
           }
         },
         {
@@ -723,7 +723,7 @@ window.PCQmsChapters.ch06={
             "text": {
               "de": "Die Apothekenleitung",
               "en": "The pharmacy manager",
-              "ar": "مدير الصيدلية"
+              "ar": "مدير الصيدلية (Apothekenleitung)"
             },
             "erkl": {
               "de": "Das QMS liegt in der Verantwortung der Leitung (§ 2a ApBetrO).",
@@ -742,7 +742,7 @@ window.PCQmsChapters.ch06={
             "erkl": {
               "de": "Er führt einen Teil aus – freigeben kann er nicht.",
               "en": "He carries out part of it – he cannot approve it.",
-              "ar": "هو ينفذ جزءاً من العمل، لكنه لا يعتمد التعليمات."
+              "ar": "هو ينفذ جزءاً من العمل، لكنه لا يعتمد التعليمات (Freigabe)."
             }
           },
           {
@@ -796,7 +796,7 @@ window.PCQmsChapters.ch06={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {

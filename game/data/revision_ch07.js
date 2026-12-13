@@ -17,7 +17,7 @@ window.PCRevisionChapters.ch07=[
     "frage": {
       "de": "Ist das Lager geordnet, sauber, trocken und vor direktem Licht geschützt – ohne Leerpackungen und ohne Chargenvermischung in einer Packung?",
       "en": "Is the stockroom orderly, clean, dry and protected from direct light – with no empty packs and no mixed batches in one pack?",
-      "ar": "هل المخزن مرتّب، ونظيف، وجاف، ومحمي من الضوء المباشر؟ وهل يخلو من العلب الفارغة، وكل علبة فيها دفعة واحدة لا خليط؟"
+      "ar": "هل المخزن مرتّب، ونظيف، وجاف، ومحمي من الضوء المباشر؟ وهل يخلو من العلب الفارغة، وكل علبة فيها دفعة (Charge) واحدة لا خليط؟"
     },
     "stateText": {
       "voll": {
@@ -33,7 +33,7 @@ window.PCRevisionChapters.ch07=[
       "nicht": {
         "de": "In einer Tablettenpackung zwei Blister aus verschiedenen Chargen.",
         "en": "Two blisters from different batches in one tablet pack.",
-        "ar": "في علبة أقراص شريطان من دفعتين مختلفتين."
+        "ar": "في علبة أقراص شريطان من دفعتين (Charge) مختلفتين."
       }
     },
     "korrektur": {
@@ -53,7 +53,7 @@ window.PCRevisionChapters.ch07=[
     "inspektor": {
       "de": "In dieser Packung sind zwei Chargen. Kommt morgen ein Rückruf für eine davon – welchen Blister ziehen Sie?",
       "en": "This pack holds two batches. If one is recalled tomorrow – which blister do you pull?",
-      "ar": "في هذه العلبة دفعتان. لو جاء استدعاء لإحداهما غداً، فأيّ الشريطين تسحبون؟"
+      "ar": "في هذه العلبة دفعتان (Charge). لو جاء استدعاء (Rückruf) لإحداهما غداً، فأيّ الشريطين تسحبون؟"
     }
   },
   {
@@ -104,12 +104,12 @@ window.PCRevisionChapters.ch07=[
     "fehlgriff": {
       "de": "Der Großhandel liefert zweimal am Tag.",
       "en": "The wholesaler delivers twice a day.",
-      "ar": "«الموزّع يوصل مرتين في اليوم»."
+      "ar": "«المستودع (Großhandel) يوصل مرتين في اليوم»."
     },
     "inspektor": {
       "de": "Wenn der Großhandel morgen nicht kommt – wie viele Hochdruckpatienten gehen ohne Arzneimittel nach Hause?",
       "en": "If the wholesaler doesn't come tomorrow – how many hypertension patients go home without medicine?",
-      "ar": "إن لم يصل الموزّع غداً، كم مريضاً بالضغط يعود إلى بيته بلا دواء؟"
+      "ar": "إن لم يصل المستودع (Großhandel) غداً، كم مريضاً بالضغط يعود إلى بيته بلا دواء؟"
     }
   },
   {
@@ -185,13 +185,13 @@ window.PCRevisionChapters.ch07=[
     "frage": {
       "de": "Wird die Temperatur im Lager, im Keller, im Anlieferbereich und im Kommissioniererraum das ganze Jahr aufgezeichnet und bleibt unter 25 °C?",
       "en": "Is the temperature in stockroom, cellar, receiving area and picker room recorded all year and kept below 25 °C?",
-      "ar": "هل تُسجَّل الحرارة طوال السنة في المخزن، والقبو (Keller)، ومنطقة الاستلام، وغرفة جهاز التخزين الآلي، وتبقى تحت 25 درجة؟"
+      "ar": "هل تُسجَّل الحرارة طوال السنة في المخزن، والقبو (Keller)، ومنطقة الاستلام، وغرفة جهاز التخزين الآلي (Kommissionierer)، وتبقى تحت 25 درجة؟"
     },
     "stateText": {
       "voll": {
         "de": "Logger am Lagerregal, die Kurve aller zwölf Monate unter der Grenze.",
         "en": "Logger on the stock shelf; all twelve months below the limit.",
-        "ar": "جهاز تسجيل على رف المخزن، والمنحنى تحت الحدّ في الأشهر الاثني عشر."
+        "ar": "جهاز تسجيل (Datenlogger) على رف المخزن، والمنحنى تحت الحدّ في الأشهر الاثني عشر."
       },
       "teil": {
         "de": "Aufzeichnung nur von Juni bis September.",
@@ -359,7 +359,7 @@ window.PCRevisionChapters.ch07=[
       "voll": {
         "de": "Großhandelskisten in einem abschließbaren Bereich, Logger an der Wand.",
         "en": "Wholesaler crates in a lockable area, logger on the wall.",
-        "ar": "صناديق الموزّع في منطقة تُقفل، وعلى الجدار جهاز حرارة."
+        "ar": "صناديق المستودع (Großhandel) في منطقة تُقفل، وعلى الجدار جهاز حرارة (Datenlogger)."
       },
       "teil": {
         "de": "Bereich geschlossen – aber kein Temperaturlogger.",
@@ -376,7 +376,7 @@ window.PCRevisionChapters.ch07=[
       "text": {
         "de": "Bereich verschließen, Logger anbringen, Innenanlieferung mit dem Großhandel vereinbaren.",
         "en": "Lock the area, fit a logger, agree indoor delivery with the wholesaler.",
-        "ar": "أغلق المنطقة، وأضع جهاز حرارة، وأتفق مع الموزّع على تسليم داخلي."
+        "ar": "أغلق المنطقة، وأضع جهاز حرارة (Datenlogger)، وأتفق مع المستودع (Großhandel) على تسليم داخلي."
       },
       "wer": "leitung",
       "frist": "2w"
@@ -384,7 +384,7 @@ window.PCRevisionChapters.ch07=[
     "fehlgriff": {
       "de": "Der Großhandel kommt um sechs Uhr früh, da ist noch niemand da.",
       "en": "The wholesaler comes at 6 a.m., nobody's here yet.",
-      "ar": "«الموزّع يأتي في السادسة صباحاً، ولا أحد هنا»."
+      "ar": "«المستودع (Großhandel) يأتي في السادسة صباحاً، ولا أحد هنا»."
     },
     "inspektor": {
       "de": "Diese Kisten standen zwei Stunden auf dem Gehweg. Wer hätte sich daraus bedienen können?",
@@ -460,12 +460,12 @@ window.PCRevisionChapters.ch07=[
     "titel": {
       "de": "Verfallerfassung und Kommissionierer",
       "en": "Expiry capture and automated picker",
-      "ar": "تسجيل الانتهاء وجهاز التخزين الآلي"
+      "ar": "تسجيل الانتهاء وجهاز التخزين الآلي (Kommissionierer)"
     },
     "frage": {
       "de": "Wird das Verfalldatum beim Wareneingang für jede Packung erfasst, damit der Kommissionierer Verfallenes aussteuert, bevor es den HV-Tisch erreicht?",
       "en": "Is the expiry date captured for every pack on receipt, so the picker removes expired stock before it reaches the counter?",
-      "ar": "هل يُسجَّل تاريخ الانتهاء عند الاستلام لكل علبة، حتى يُخرج جهاز التخزين الآلي المنتهي قبل أن يصل إلى الطاولة؟"
+      "ar": "هل يُسجَّل تاريخ الانتهاء عند الاستلام (Wareneingang) لكل علبة، حتى يُخرج جهاز التخزين الآلي (Kommissionierer) المنتهي قبل أن يصل إلى الطاولة؟"
     },
     "stateText": {
       "voll": {
@@ -488,7 +488,7 @@ window.PCRevisionChapters.ch07=[
       "text": {
         "de": "Datumseingabe beim Wareneingang verpflichtend machen und jetzt die Verfallliste aus dem Gerät ziehen.",
         "en": "Make date entry mandatory on receipt and pull the expiry list from the device now.",
-        "ar": "أجعل إدخال التاريخ إلزامياً عند الاستلام، وأُخرج قائمة المنتهي من الجهاز الآن."
+        "ar": "أجعل إدخال التاريخ إلزامياً عند الاستلام (Wareneingang)، وأُخرج قائمة المنتهي من الجهاز الآن."
       },
       "wer": "pka",
       "frist": "sofort"
@@ -501,7 +501,7 @@ window.PCRevisionChapters.ch07=[
     "inspektor": {
       "de": "Diese vier Packungen sind seit zwei Monaten verfallen und lagen im Automaten. Wie viele davon wurden abgegeben?",
       "en": "These four packs expired two months ago and were inside the machine. How many of them were dispensed?",
-      "ar": "هذه العلب الأربع انتهت منذ شهرين، وكانت داخل الجهاز. كم منها صُرف؟"
+      "ar": "هذه العلب الأربع انتهت منذ شهرين، وكانت داخل الجهاز. كم منها صُرف (Abgabe)؟"
     }
   },
   {
@@ -516,12 +516,12 @@ window.PCRevisionChapters.ch07=[
     "titel": {
       "de": "Notfallvorrat: Liste und Mengen",
       "en": "Mandatory emergency stock: list and quantities",
-      "ar": "الاحتياطي الإلزامي: القائمة والكميات"
+      "ar": "الاحتياطي (Notfallvorrat) الإلزامي: القائمة والكميات"
     },
     "frage": {
       "de": "Liegt die Liste des Notfallvorrats nach § 15 ApBetrO vor, und ist jede Position in der geforderten Menge vorhanden – Analgetika, Glucocorticoid und Antihistaminikum zur Injektion, Medizinische Kohle, Tetanus-Impfstoff und -Immunglobulin, Epinephrin, Kochsalzlösung, Spritzen, Verbandmittel?",
       "en": "Is the § 15 ApBetrO emergency stock list on hand, and is every item there in the required quantity – analgesics, injectable glucocorticoid and antihistamine, medicinal charcoal, tetanus vaccine and immunoglobulin, epinephrine, saline, syringes, dressings?",
-      "ar": "هل أجد قائمة الاحتياطي الإلزامي، وكل صنف فيها حاضر بالكمية المطلوبة؟ ومن أصنافها: مسكّنات، وكورتيزون ومضاد هستامين للحقن، وفحم طبي، ولقاح الكزاز وغلوبولينه المناعي، وأدرينالين، ومحلول ملحي، ومحاقن، وضمادات."
+      "ar": "هل أجد قائمة الاحتياطي (Notfallvorrat) الإلزامي، وكل صنف فيها حاضر بالكمية المطلوبة؟ ومن أصنافها: مسكّنات، وكورتيزون ومضاد هستامين للحقن، وفحم طبي، ولقاح الكزاز وغلوبولينه المناعي، وأدرينالين، ومحلول ملحي، ومحاقن، وضمادات."
     },
     "stateText": {
       "voll": {
@@ -572,12 +572,12 @@ window.PCRevisionChapters.ch07=[
     "titel": {
       "de": "Betäubungsmittel im Notfallvorrat",
       "en": "Narcotics in the emergency stock",
-      "ar": "المواد المخدّرة في الاحتياطي"
+      "ar": "المواد المخدّرة في الاحتياطي (Notfallvorrat)"
     },
     "frage": {
       "de": "Liegt im BtM-Tresor der Notfallvorrat in allen drei Formen – zur Injektion, zum Einnehmen mit schneller und mit veränderter Freisetzung?",
       "en": "Does the narcotics safe hold the emergency stock in all three forms – injectable, oral immediate-release and oral modified-release?",
-      "ar": "هل في خزنة المواد المخدّرة قسم الاحتياطي بأشكاله الثلاثة: حقن، وشكل فموي سريع التحرير، وشكل فموي ممتد التحرير؟"
+      "ar": "هل في خزنة المواد المخدّرة (BtM) قسم الاحتياطي (Notfallvorrat) بأشكاله الثلاثة: حقن، وشكل فموي سريع التحرير، وشكل فموي ممتد التحرير؟"
     },
     "stateText": {
       "voll": {
@@ -628,12 +628,12 @@ window.PCRevisionChapters.ch07=[
     "titel": {
       "de": "Notfallvorrat abgegrenzt und gekennzeichnet",
       "en": "Emergency stock separated and marked",
-      "ar": "عزل الاحتياطي وتعليمه"
+      "ar": "عزل الاحتياطي (Notfallvorrat) وتعليمه"
     },
     "frage": {
       "de": "Ist der Notfallvorrat an seinen drei Orten – Box im Kühlschrank, Fach im Tresor, Regal im Lager – abgegrenzt und gekennzeichnet, damit er nicht versehentlich abverkauft wird?",
       "en": "Is the emergency stock separated and marked in its three places – a box in the fridge, a compartment in the safe, a shelf in the stockroom – so it isn't sold by mistake?",
-      "ar": "هل الاحتياطي معزول ومعلَّم في أماكنه الثلاثة: صندوق في البراد، وقسم في الخزنة، ورف في المخزن، حتى لا يُصرف في البيع العادي بالخطأ؟"
+      "ar": "هل الاحتياطي (Notfallvorrat) معزول ومعلَّم في أماكنه الثلاثة: صندوق في البراد، وقسم في الخزنة، ورف في المخزن، حتى لا يُصرف في البيع العادي بالخطأ؟"
     },
     "stateText": {
       "voll": {
@@ -649,7 +649,7 @@ window.PCRevisionChapters.ch07=[
       "nicht": {
         "de": "Die letzte Packung Tetanus-Impfstoff wandert in eine Abgabetüte, kein Ersatz.",
         "en": "The last pack of tetanus vaccine goes into a dispensing bag, no replacement.",
-        "ar": "آخر علبة لقاح كزاز تذهب إلى كيس صرف، ولا بديل بعدها."
+        "ar": "آخر علبة لقاح كزاز تذهب إلى كيس صرف (Abgabe)، ولا بديل بعدها."
       }
     },
     "korrektur": {
@@ -664,7 +664,7 @@ window.PCRevisionChapters.ch07=[
     "fehlgriff": {
       "de": "Im Stress aus dem Notfallvorrat abgeben und das Nachbestellen vergessen.",
       "en": "Dispensing from the emergency stock in a rush and forgetting to reorder.",
-      "ar": "أن أصرف من الاحتياطي في الزحمة وأنسى التعويض."
+      "ar": "أن أصرف من الاحتياطي (Notfallvorrat) في الزحمة وأنسى التعويض."
     },
     "inspektor": {
       "de": "Die letzte Tetanus-Impfung ging heute in einer Tüte hinaus. Und wer schneidet sich heute Nacht?",
@@ -684,12 +684,12 @@ window.PCRevisionChapters.ch07=[
     "titel": {
       "de": "Verfall im Notfallvorrat",
       "en": "Expiry in the emergency stock",
-      "ar": "الانتهاء في الاحتياطي"
+      "ar": "الانتهاء في الاحتياطي (Notfallvorrat)"
     },
     "frage": {
       "de": "Steht auf der Inventurliste das Verfalldatum jeder Position, wird der Notfallvorrat monatlich geprüft und vor Ablauf ersetzt?",
       "en": "Does the inventory list show each item's expiry date, is the emergency stock checked monthly and replaced before expiry?",
-      "ar": "هل في قائمة الجرد تاريخ انتهاء كل صنف، ويُفحص الاحتياطي شهرياً ويُستبدل قبل الانتهاء؟"
+      "ar": "هل في قائمة الجرد تاريخ انتهاء كل صنف، ويُفحص الاحتياطي (Notfallvorrat) شهرياً ويُستبدل قبل الانتهاء؟"
     },
     "stateText": {
       "voll": {
@@ -751,7 +751,7 @@ window.PCRevisionChapters.ch07=[
       "voll": {
         "de": "Laminiertes Blatt am Notdiensttelefon: Karte, Tages- und Nachtnummer.",
         "en": "Laminated sheet at the night-service phone: map, day and night numbers.",
-        "ar": "ورقة مغلّفة بجانب هاتف المناوبة: خريطة، ورقم نهاري وليلي."
+        "ar": "ورقة مغلّفة بجانب هاتف المناوبة (Notdienst): خريطة، ورقم نهاري وليلي."
       },
       "teil": {
         "de": "Karte und Tagesnummer – das Feld für die Nachtnummer ist leer.",
@@ -761,14 +761,14 @@ window.PCRevisionChapters.ch07=[
       "nicht": {
         "de": "Die Wand neben dem Notdiensttelefon ist leer.",
         "en": "The wall beside the night-service phone is bare.",
-        "ar": "الجدار بجانب هاتف المناوبة فارغ."
+        "ar": "الجدار بجانب هاتف المناوبة (Notdienst) فارغ."
       }
     },
     "korrektur": {
       "text": {
         "de": "Adresse sowie Tages- und Nachtnummer aufschreiben und am Notdiensttelefon aushängen.",
         "en": "Write down the address and day and night numbers and post them at the night-service phone.",
-        "ar": "أكتب العنوان والرقمين، النهاري والليلي، وأعلّقها بجانب هاتف المناوبة."
+        "ar": "أكتب العنوان والرقمين، النهاري والليلي، وأعلّقها بجانب هاتف المناوبة (Notdienst)."
       },
       "wer": "leitung",
       "frist": "sofort"

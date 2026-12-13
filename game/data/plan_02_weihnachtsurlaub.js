@@ -223,17 +223,17 @@ window.PC_PLAN["plan_02"] = {
       text: {
         de: "Der Notdienst am 26. Dezember ist uns zugeteilt. Michael kommt noch einmal.\nMichael: „Ich übernehme den Notdienst am 26. Dafür hätte ich gern den 2. Januar frei.“",
         en: "The emergency duty on 26 December is assigned to us. Michael comes back.\nMichael: \"I'll take the emergency duty on the 26th. In return I'd like 2 January off.\"",
-        ar: "المناوبة يوم 26 ديسمبر من نصيب صيدليتنا. يعود Michael.\nMichael: «أنا أتولى مناوبة يوم 26. وبالمقابل أريد يوم 2 يناير إجازة.»"
+        ar: "المناوبة (Notdienst) يوم 26 ديسمبر من نصيب صيدليتنا. يعود Michael.\nMichael: «أنا أتولى مناوبة يوم 26. وبالمقابل أريد يوم 2 يناير إجازة.»"
       },
       options: [
         { id: "a", grade: "green", points: 10,
-          text: { de: "„Gut: Notdienst für dich, der 2. Januar frei.“", en: "\"Agreed: the duty for you, the 2nd off.\"", ar: "«اتفقنا: المناوبة لك، ويوم 2 إجازة.»" },
+          text: { de: "„Gut: Notdienst für dich, der 2. Januar frei.“", en: "\"Agreed: the duty for you, the 2nd off.\"", ar: "«اتفقنا: المناوبة (Notdienst) لك، ويوم 2 إجازة.»" },
           result: { de: "Ein faires Angebot, das von ihm kommt. Der 2. Januar ist ein halber Samstag, den ich allein abdecke. Michael beginnt das neue Jahr mit einem langen Wochenende.", en: "A fair offer that comes from him. 2 January is a half-day Saturday that I cover alone. Michael starts the new year with a long weekend.", ar: "عرض منصف جاء منه هو. يوم 2 يناير نصف يوم سبت أغطيه وحدي. ويبدأ Michael السنة الجديدة بعطلة نهاية أسبوع طويلة." } },
         { id: "b", grade: "yellow", points: 5,
           text: { de: "„Danke, aber am 2. brauche ich dich unbedingt hier.“", en: "\"Thanks, but I really need you here on the 2nd.\"", ar: "«شكراً، لكني أحتاجك هنا يوم 2 حتماً.»" },
           result: { de: "Am halben Samstag reicht ein Apotheker, und das bin ich. Das Nein hat keinen Grund und kostet mich den guten Willen, den ich mir gerade zurückgeholt habe.", en: "On a half-day Saturday one pharmacist is enough, and that's me. The no has no reason and costs me the goodwill I've just won back.", ar: "في نصف يوم السبت يكفي صيدلي واحد، وهو أنا. الرفض بلا سبب، ويكلّفني حسن النية الذي استعدته للتو." } },
         { id: "c", grade: "red", points: 0,
-          text: { de: "„Den Notdienst gern, aber frei gibt es dafür nicht.“", en: "\"The duty, yes; but there's no day off for it.\"", ar: "«المناوبة نعم، لكن بلا يوم إجازة مقابلها.»" },
+          text: { de: "„Den Notdienst gern, aber frei gibt es dafür nicht.“", en: "\"The duty, yes; but there's no day off for it.\"", ar: "«المناوبة (Notdienst) نعم، لكن بلا يوم إجازة مقابلها.»" },
           result: { de: "Ich nehme dem, der schon auf Weihnachten verzichtet hat, auch noch den Feiertag und gebe nichts zurück. Fair ist das nicht, auch wenn der Plan es erlaubt.", en: "I take the holiday from the one who has already given up Christmas, and give nothing back. That isn't fair, even if the plan allows it.", ar: "آخذ يوم العيد من الذي تنازل أصلاً عن الميلاد، ولا أعطيه شيئاً بالمقابل. هذا ليس عدلاً، حتى لو سمحت به الخطة." } }
       ]
     },

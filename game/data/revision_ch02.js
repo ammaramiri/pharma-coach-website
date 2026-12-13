@@ -109,7 +109,7 @@ window.PCRevisionChapters.ch02=[
     "inspektor": {
       "de": "Zeigen Sie mir die Urkunde des Kollegen, der heute am HV-Tisch steht.",
       "en": "Show me the certificate of the colleague at the counter today.",
-      "ar": "أرني شهادة الزميل الذي يقف اليوم عند طاولة البيع."
+      "ar": "أرني شهادة الزميل الذي يقف اليوم عند طاولة البيع (HV-Tisch)."
     }
   },
   {
@@ -257,7 +257,7 @@ window.PCRevisionChapters.ch02=[
       "nicht": {
         "de": "Berufserlaubnis seit zwei Monaten abgelaufen – der Kollege arbeitet weiter, auch allein im Notdienst.",
         "en": "Licence expired two months ago – the colleague keeps working, even alone on night duty.",
-        "ar": "Berufserlaubnis منتهية منذ شهرين، وصاحبها ما زال يعمل، حتى وحده في المناوبة."
+        "ar": "Berufserlaubnis منتهية منذ شهرين، وصاحبها ما زال يعمل، حتى وحده في المناوبة (Notdienst)."
       }
     },
     "korrektur": {
@@ -404,12 +404,12 @@ window.PCRevisionChapters.ch02=[
     "titel": {
       "de": "Dienst- und Notdienstpläne",
       "en": "Duty and emergency rotas",
-      "ar": "جداول الدوام والمناوبة"
+      "ar": "جداول الدوام والمناوبة (Notdienst)"
     },
     "frage": {
       "de": "Sind Dienst-, Vertretungs- und Notdienstpläne erstellt und für alle jederzeit einsehbar?",
       "en": "Are duty, cover and emergency rotas drawn up and visible to everyone at all times?",
-      "ar": "هل جداول الدوام والنيابة والمناوبة معدّة، ويستطيع كل العاملين رؤيتها في أي وقت؟"
+      "ar": "هل جداول الدوام والنيابة والمناوبة (Notdienst) معدّة، ويستطيع كل العاملين رؤيتها في أي وقت؟"
     },
     "stateText": {
       "voll": {
@@ -420,7 +420,7 @@ window.PCRevisionChapters.ch02=[
       "teil": {
         "de": "Nur der Wochenplan hängt – der Notdienstplan steckt im Postfach der Leitung.",
         "en": "Only the weekly rota is posted – the emergency rota sits in the manager's inbox.",
-        "ar": "جدول الأسبوع وحده معلّق، أما جدول المناوبة ففي بريد الإدارة."
+        "ar": "جدول الأسبوع وحده معلّق، أما جدول المناوبة (Notdienst) ففي بريد الإدارة."
       },
       "nicht": {
         "de": "Das Brett ist leer. Dienste werden kurzfristig in der Messenger-Gruppe verteilt.",
@@ -432,7 +432,7 @@ window.PCRevisionChapters.ch02=[
       "text": {
         "de": "Notdienstplan ausdrucken und aushängen, Vertretungen eintragen.",
         "en": "Print and post the emergency rota, enter the cover.",
-        "ar": "أطبع جدول المناوبة وأعلّقه، وأسجّل النيابات."
+        "ar": "أطبع جدول المناوبة (Notdienst) وأعلّقه، وأسجّل النيابات."
       },
       "wer": "leitung",
       "frist": "sofort"
@@ -445,7 +445,7 @@ window.PCRevisionChapters.ch02=[
     "inspektor": {
       "de": "Wer hat nächsten Samstag Notdienst? Ich frage den PKA, nicht die Leitung.",
       "en": "Who's on emergency duty next Saturday? I'll ask the PKA, not the manager.",
-      "ar": "من عليه المناوبة يوم السبت القادم؟ سأسأل الـPKA لا المدير."
+      "ar": "من عليه المناوبة (Notdienst) يوم السبت القادم؟ سأسأل الـPKA لا المدير."
     }
   },
   {

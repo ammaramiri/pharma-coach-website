@@ -110,7 +110,7 @@ window.REZ_FAELLE["04"] = {
     frage:{ de:"Was sage ich dem Arzt als Grund?", en:"What reason do I give the doctor?", ar:"ما السبب الذي أقوله للطبيب؟" },
     optionen: [
       { id:"a", richtig:true, text:{ de:"Bufexamac ist wegen Allergien bedenklich.", en:"Bufexamac is unsafe: contact allergies.", ar:"البوفيكساماك خطر لأنه يسبب حساسية جلدية." } },
-      { id:"b", text:{ de:"Die Kasse bezahlt Bufexamac heute nicht mehr.", en:"The health insurer no longer pays for bufexamac.", ar:"التأمين الصحي لم يعد يدفع ثمن البوفيكساماك." } },
+      { id:"b", text:{ de:"Die Kasse bezahlt Bufexamac heute nicht mehr.", en:"The health insurer no longer pays for bufexamac.", ar:"التأمين الصحي (Krankenkasse) لم يعد يدفع ثمن البوفيكساماك." } },
       { id:"c", text:{ de:"Fünf Prozent sind für ein Kind zu hoch dosiert.", en:"Five percent is too strong a dose for a child.", ar:"تركيز خمسة في المئة عالٍ جداً على طفلة." } },
       { id:"d", text:{ de:"Die Creme ist heute leider nicht vorrätig.", en:"Sadly the cream is not in stock today.", ar:"للأسف لا يتوفر هذا الكريم عندنا اليوم." } }
     ],
@@ -129,11 +129,11 @@ window.REZ_FAELLE["04"] = {
 
   /* ---------- 4 · Doku (Karten wie die Etikett-Bausteine) ---------- */
   doku: {
-    aufgabe:{ de:"Ich dokumentiere die Plausibilitätsprüfung. Was gehört hinein?", en:"I document the plausibility check. What belongs in it?", ar:"أوثّق فحص المعقولية. ماذا يُكتب فيه؟" },
+    aufgabe:{ de:"Ich dokumentiere die Plausibilitätsprüfung. Was gehört hinein?", en:"I document the plausibility check. What belongs in it?", ar:"أوثّق فحص المعقولية (Plausibilitätsprüfung). ماذا يُكتب فيه؟" },
     karten: [
       { id:"k1", richtig:true, text:{ de:"Bedenklicher Stoff (AMK-Liste): Herstellung abgelehnt", en:"Questionable substance (AMK list): compounding refused", ar:"مادة مشكوك فيها (قائمة AMK): رُفض التحضير" } },
       { id:"k2", richtig:true, text:{ de:"Arzt telefonisch informiert, mit Datum und Uhrzeit", en:"Doctor informed by phone, with date and time", ar:"أُبلغ الطبيب هاتفياً، مع التاريخ والساعة" } },
-      { id:"k3", richtig:true, text:{ de:"Ergebnis: Arzt verordnet ein Fertigarzneimittel", en:"Outcome: doctor prescribes a licensed product", ar:"النتيجة: الطبيب يصف مستحضراً مرخّصاً" } },
+      { id:"k3", richtig:true, text:{ de:"Ergebnis: Arzt verordnet ein Fertigarzneimittel", en:"Outcome: doctor prescribes a licensed product", ar:"النتيجة: الطبيب يصف مستحضراً مرخّصاً (Fertigarzneimittel)" } },
       { id:"f1", text:{ de:"Herstellung mit 2 % Bufexamac vereinbart", en:"Agreed to compound with 2% bufexamac", ar:"اتُّفق على التحضير بتركيز 2 %" } },
       { id:"f2", text:{ de:"Vater wünscht die Creme trotzdem", en:"Father wants the cream anyway", ar:"الأب يريد الكريم رغم ذلك" } }
     ],
@@ -261,7 +261,7 @@ window.REZ_FAELLE["04"] = {
     tara:        { st:4, art:"voll", grund:{ /* wie rez_01.js */
       de:"Ohne Tara wiegt die Waage das Gefäß mit. Die Einwaage im Protokoll stimmt dann nicht.",
       en:"Without taring, the balance weighs the container too. The weight in the record is then wrong.",
-      ar:"إذا لم أصفّر الميزان (Tara)، يزن الوعاء مع المادة، فيكون الوزن المكتوب في المحضر خاطئاً." } },
+      ar:"إذا لم أصفّر الميزان (Tara)، يزن الوعاء مع المادة، فيكون الوزن (Einwaage) المكتوب في المحضر خاطئاً." } },
     instabil:    { st:4, art:"voll", grund:{ /* wie rez_01.js */
       de:"Bei offener Tür kommt die Anzeige nicht zur Ruhe. Übernommen wird nur ein stabiler Wert.",
       en:"With the door open the reading never settles. Only a stable value is accepted.",
@@ -277,7 +277,7 @@ window.REZ_FAELLE["04"] = {
     toleranz:    { st:4, art:"voll", grund:{ /* wie rez_01.js */
       de:"Die Einwaage weicht um mehr als 5 % vom Sollwert ab.",
       en:"The weighed amount differs from the target by more than 5%.",
-      ar:"الكمية التي وزنتها تختلف عن الكمية المطلوبة بأكثر من 5 %." } },
+      ar:"الكمية التي وزنتها (Einwaage) تختلف عن الكمية المطلوبة بأكثر من 5 %." } },
     anreiben:    { st:5, art:"voll", grund:"herstellen.anleitung" },
     einmal:      { st:5, art:"voll", grund:"herstellen.anleitung" },
     homogen:     { st:6, art:"voll", grund:{ /* wie rez_01.js */

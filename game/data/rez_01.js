@@ -31,7 +31,7 @@ window.REZ_FAELLE["01"] = {
   intro: {
     de:"Ein Rezepturauftrag liegt auf dem Tisch. Jonas, 16, holt die Creme morgen Nachmittag ab.",
     en:"A compounding order is on the bench. Jonas, 16, will pick up the cream tomorrow afternoon.",
-    ar:"وصلتني وصفة تحضير. Jonas، وعمره 16 سنة، سيأتي غداً بعد الظهر ليستلم الكريم."
+    ar:"وصلتني وصفة تحضير (Rezeptur). Jonas، وعمره 16 سنة، سيأتي غداً بعد الظهر ليستلم الكريم."
   },
 
   /* ---------- 1 · Rezept (M16) ---------- */
@@ -71,7 +71,7 @@ window.REZ_FAELLE["01"] = {
         text:{ de:"Ich lehne die Herstellung dieser Creme ab.", en:"I refuse to make this cream at all.", ar:"أعتذر عن تحضير هذا الكريم من الأساس." },
         erkl:{ de:"Die Rezeptur ist mit einer einfachen Maßnahme stabil herstellbar. Ablehnen ist hier unverhältnismäßig.",
                en:"A simple measure makes this preparation stable. Refusing would be disproportionate here.",
-               ar:"يمكن تحضير هذه الوصفة بشكل ثابت بإجراء بسيط، فرفضها هنا مبالغة لا داعي لها." } },
+               ar:"يمكن تحضير (Rezeptur) هذه الوصفة بشكل ثابت بإجراء بسيط، فرفضها هنا مبالغة لا داعي لها." } },
       { id:"c",
         text:{ de:"Ich bitte den Arzt um einen anderen Wirkstoff dafür.", en:"I ask the doctor for a different active drug.", ar:"أطلب من الطبيب مادة فعالة أخرى بدلاً منها." },
         erkl:{ de:"Der Wirkstoff ist richtig. Das Problem liegt im pH-Wert, und den kann ich selbst korrigieren.",
@@ -81,7 +81,7 @@ window.REZ_FAELLE["01"] = {
         text:{ de:"Ich säuere an und reibe Erythromycin mit MCT an.", en:"I acidify and levigate erythromycin in MCT.", ar:"أحمّض الكريم وأفرك Erythromycin مع MCT." },
         erkl:{ de:"Ansäuern der Basiscreme mit Citronensäure-Lösung 0,5 % und Anreiben von Erythromycin mit mittelkettigen Triglyceriden, wie im DAC/NRF-Rezepturhinweis beschrieben. Grundlage und Wirkstoff bleiben gleich, nur Hilfsstoffe kommen hinzu. Dafür ist keine Rücksprache mit dem Arzt nötig.",
                en:"Acidifying the base cream with 0.5% citric acid solution and levigating erythromycin with medium-chain triglycerides, as described in the DAC/NRF compounding note. Base and active ingredient stay the same; only excipients are added. No call to the doctor is needed for that.",
-               ar:"أضيف إلى الكريم الأساسي محلول حمض الستريك 0,5 % ليصبح أكثر حموضة، وأفرك الـErythromycin أولاً مع الزيت المتوسط السلسلة (Triglyceride)، كما يوصي دليل DAC/NRF. القاعدة والمادة الفعالة لا تتغيران، وكل ما أضيفه مواد مساعدة فقط. ولهذا لا أحتاج أن أتصل بالطبيب." } }
+               ar:"أضيف إلى الكريم الأساسي محلول حمض الستريك 0,5 % ليصبح أكثر حموضة، وأفرك الـErythromycin أولاً مع الزيت المتوسط السلسلة (Triglyceride)، كما يوصي دليل DAC/NRF. القاعدة والمادة الفعالة لا تتغيران، وكل ما أضيفه مواد مساعدة فقط. ولهذا لا أحتاج أن أتصل بالطبيب (Rücksprache)." } }
     ]
   },
 
@@ -102,13 +102,13 @@ window.REZ_FAELLE["01"] = {
     aufgabe:{
       de:"Berechne die Einwaagen für 30 g. Der Korrekturfaktor für Erythromycin steht im Prüfzertifikat: 1,050.",
       en:"Calculate the quantities to weigh for 30 g. The correction factor for erythromycin is on the certificate of analysis: 1.050.",
-      ar:"احسب الكميات التي ستزنها لتحضير 30 g. معامل التصحيح لـErythromycin مكتوب في شهادة التحليل: 1,050."
+      ar:"احسب الكميات التي ستزنها (Einwaage) لتحضير 30 g. معامل التصحيح لـErythromycin مكتوب في شهادة التحليل: 1,050."
     },
     hilfe:"Citronensäure-Lösung 0,5 %: 8 g pro 100 g Creme",
     erkl:{
       de:"Erythromycin: 0,30 g × 1,050 = 0,315 g. Citronensäure-Lösung: 8 % von 30 g = 2,40 g. Basiscreme: 30,00 − 0,315 − 0,30 − 2,40 = 26,99 g (ad-Einwaage).",
       en:"Erythromycin: 0.30 g × 1.050 = 0.315 g. Citric acid solution: 8% of 30 g = 2.40 g. Base cream: 30.00 − 0.315 − 0.30 − 2.40 = 26.99 g (to make up to 30 g).",
-      ar:"\u2066Erythromycin: 0,30 g × 1,050 = 0,315 g\u2069\nمحلول حمض الستريك: 8 % من 30 g = 2,40 g\nالكريم الأساسي: \u206630,00 − 0,315 − 0,30 − 2,40 = 26,99 g\u2069، وهو الكمية التي تكمل الوزن حتى 30 g."
+      ar:"\u2066Erythromycin: 0,30 g × 1,050 = 0,315 g\u2069\nمحلول حمض الستريك: 8 % من 30 g = 2,40 g\nالكريم الأساسي: \u206630,00 − 0,315 − 0,30 − 2,40 = 26,99 g\u2069، وهو الكمية التي تكمل الوزن (Einwaage) حتى 30 g."
     }
   },
 
@@ -189,7 +189,7 @@ window.REZ_FAELLE["01"] = {
     tara:        { st:4, art:"voll", grund:{ /* TECHNIK */
       de:"Ohne Tara wiegt die Waage das Gefäß mit. Die Einwaage im Protokoll stimmt dann nicht.",
       en:"Without taring, the balance weighs the container too. The weight in the record is then wrong.",
-      ar:"إذا لم أصفّر الميزان (Tara)، يزن الوعاء مع المادة، فيكون الوزن المكتوب في المحضر خاطئاً." } },
+      ar:"إذا لم أصفّر الميزان (Tara)، يزن الوعاء مع المادة، فيكون الوزن (Einwaage) المكتوب في المحضر خاطئاً." } },
     instabil:    { st:4, art:"voll", grund:{ /* TECHNIK */
       de:"Bei offener Tür kommt die Anzeige nicht zur Ruhe. Übernommen wird nur ein stabiler Wert.",
       en:"With the door open the reading never settles. Only a stable value is accepted.",
@@ -205,7 +205,7 @@ window.REZ_FAELLE["01"] = {
     toleranz:    { st:4, art:"voll", grund:{ /* TECHNIK */
       de:"Die Einwaage weicht um mehr als 5 % vom Sollwert ab.",
       en:"The weighed amount differs from the target by more than 5%.",
-      ar:"الكمية التي وزنتها تختلف عن الكمية المطلوبة بأكثر من 5 %." } },
+      ar:"الكمية التي وزنتها (Einwaage) تختلف عن الكمية المطلوبة بأكثر من 5 %." } },
     anreiben:    { st:5, art:"voll", grund:"herstellen.anleitung" },
     einmal:      { st:5, art:"voll", grund:"herstellen.anleitung" },
     saeure:      { st:5, art:"voll", grund:"herstellen.anleitung" },

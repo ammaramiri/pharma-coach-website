@@ -4,13 +4,13 @@ window.PCQmsChapters.ch04={
   "titel": {
     "de": "Abgabe & Beratung",
     "en": "Dispensing & counselling",
-    "ar": "صرف الأدوية وتقديم النصيحة"
+    "ar": "صرف الأدوية (Abgabe) وتقديم النصيحة"
   },
   "card": "assets/QMS/qms_card_ch04.webp",
   "einleitung": {
     "de": "Ein Jahr am Verkaufstisch. Hier trifft das Handbuch jeden Tag auf einen Menschen, der wartet.",
     "en": "A year at the counter. Here the handbook meets, every day, a person who is waiting.",
-    "ar": "سنة كاملة عند الكاونتر. هنا يلتقي دليل الجودة كل يوم بإنسان ينتظر دواءه."
+    "ar": "سنة كاملة عند الكاونتر. هنا يلتقي دليل الجودة (QM-Handbuch) كل يوم بإنسان ينتظر دواءه."
   },
   "ereignisse": [
     {
@@ -28,7 +28,7 @@ window.PCQmsChapters.ch04={
       "text": {
         "de": "Februar. Seit Wochen fehlen mehrere Blutdruckmittel. Jeder im Team löst es anders: mal Rücksprache mit dem Arzt, mal Austausch, mal „kommen Sie morgen wieder“. Du baust das Verfahren.",
         "en": "February. For weeks several blood-pressure medicines have been unavailable. Everyone on the team handles it differently: sometimes calling the doctor, sometimes substituting, sometimes \"come back tomorrow\". You build the procedure.",
-        "ar": "فبراير. منذ أسابيع عدة أدوية ضغط غير متوفرة. وكل واحد في الفريق يتصرف بطريقته: مرة يتصل بالطبيب، ومرة يصرف بديلاً، ومرة يقول للمريض «تعال غداً». سأكتب طريقة عمل واحدة للجميع."
+        "ar": "فبراير. منذ أسابيع عدة أدوية ضغط غير متوفرة. وكل واحد في الفريق يتصرف بطريقته: مرة يتصل بالطبيب، ومرة يصرف بديلاً (Austausch)، ومرة يقول للمريض «تعال غداً». سأكتب طريقة عمل واحدة للجميع."
       },
       "karten": [
         {
@@ -38,12 +38,12 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Verfügbarkeit prüfen und die Nichtverfügbarkeit dokumentieren.",
             "en": "Check availability and document that it is unavailable.",
-            "ar": "أتأكد هل الدواء متوفر، وأوثق أنه غير متوفر."
+            "ar": "أتأكد هل الدواء متوفر، وأوثق أنه غير متوفر (Nichtverfügbarkeit)."
           },
           "erkl": {
             "de": "Ohne Nachweis ist ein Austausch später nicht zu begründen.",
             "en": "Without proof, a substitution cannot be justified later.",
-            "ar": "دون دليل على عدم التوفر، لا أستطيع لاحقاً أن أبرر صرف البديل."
+            "ar": "دون دليل على عدم التوفر، لا أستطيع لاحقاً أن أبرر صرف البديل (Austausch)."
           }
         },
         {
@@ -53,7 +53,7 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Austausch nur im rechtlich zulässigen Rahmen – sonst Rücksprache mit dem Arzt.",
             "en": "Substitute only within the legal limits – otherwise consult the doctor.",
-            "ar": "لا أصرف بديلاً إلا ضمن ما يسمح به القانون، وإلا أتصل بالطبيب."
+            "ar": "لا أصرف بديلاً (Austausch) إلا ضمن ما يسمح به القانون، وإلا أتصل بالطبيب (Rücksprache)."
           },
           "erkl": {
             "de": "Was erlaubt ist, entscheidet nicht die Eile.",
@@ -68,12 +68,12 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Änderung auf dem Rezept vermerken und abzeichnen; Rücksprachen mit Datum und Gesprächspartner.",
             "en": "Note the change on the prescription and initial it; consultations with date and person spoken to.",
-            "ar": "أكتب التغيير على الوصفة وأوقّع بجانبه بالأحرف الأولى، وأسجل كل اتصال بالطبيب مع التاريخ واسم من تكلمت معه."
+            "ar": "أكتب التغيير على الوصفة وأوقّع بجانبه بالأحرف الأولى، وأسجل كل اتصال بالطبيب (Rücksprache) مع التاريخ واسم من تكلمت معه."
           },
           "erkl": {
             "de": "Das Rezept muss erklären, warum etwas anderes abgegeben wurde.",
             "en": "The prescription must explain why something else was dispensed.",
-            "ar": "الوصفة نفسها يجب أن توضح لماذا صُرف دواء آخر."
+            "ar": "الوصفة نفسها يجب أن توضح لماذا صُرف (Abgabe) دواء آخر."
           }
         },
         {
@@ -113,12 +113,12 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Abgabe durch pharmazeutisches Personal.",
             "en": "Dispensing by pharmaceutical staff.",
-            "ar": "الصرف يقوم به موظف صيدلاني فقط."
+            "ar": "الصرف (Abgabe) يقوم به موظف صيدلاني فقط."
           },
           "erkl": {
             "de": "Der Austausch ist Teil der Abgabe – und die ist pharmazeutische Tätigkeit.",
             "en": "Substitution is part of dispensing – which is a pharmaceutical activity.",
-            "ar": "صرف البديل جزء من صرف الدواء، وصرف الدواء عمل صيدلاني."
+            "ar": "صرف (Abgabe) البديل (Austausch) جزء من صرف الدواء، وصرف الدواء عمل صيدلاني."
           }
         },
         {
@@ -158,7 +158,7 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Die PKA entscheidet über den Austausch, weil sie die Lieferlage kennt.",
             "en": "The PKA decides on substitution because she knows the supply situation.",
-            "ar": "موظف PKA يقرر صرف البديل، لأنه يعرف ما المتوفر عند المورد."
+            "ar": "موظف PKA يقرر صرف البديل (Austausch)، لأنه يعرف ما المتوفر عند المورد."
           },
           "erkl": {
             "de": "Falsch: Informationen ja, Entscheidung nein.",
@@ -188,7 +188,7 @@ window.PCQmsChapters.ch04={
           "text": {
             "de": "Der Großhandel ist meistens bis 18 Uhr erreichbar.",
             "en": "The wholesaler is usually reachable until 6 pm.",
-            "ar": "تاجر الجملة يمكن الاتصال به عادة حتى الساعة 18:00."
+            "ar": "المستودع (Großhandel) يمكن الاتصال به عادة حتى الساعة 18:00."
           },
           "erkl": {
             "de": "Uhrzeiten gehören nicht in eine SOP.",
@@ -214,7 +214,7 @@ window.PCQmsChapters.ch04={
             "text": {
               "de": "Die Apothekenleitung",
               "en": "The pharmacy manager",
-              "ar": "مدير الصيدلية"
+              "ar": "مدير الصيدلية (Apothekenleitung)"
             },
             "erkl": {
               "de": "Das QMS liegt in der Verantwortung der Leitung (§ 2a ApBetrO).",
@@ -233,7 +233,7 @@ window.PCQmsChapters.ch04={
             "erkl": {
               "de": "Sie liefert Informationen, keine Freigabe.",
               "en": "She provides information, not approval.",
-              "ar": "هو يعطي معلومات، لكنه لا يعتمد التعليمات."
+              "ar": "هو يعطي معلومات، لكنه لا يعتمد التعليمات (Freigabe)."
             }
           },
           {
@@ -242,7 +242,7 @@ window.PCQmsChapters.ch04={
             "text": {
               "de": "Die Krankenkasse",
               "en": "The health insurer",
-              "ar": "شركة التأمين الصحي"
+              "ar": "شركة التأمين الصحي (Krankenkasse)"
             },
             "erkl": {
               "de": "Sie setzt Regeln für die Abrechnung, nicht das Verfahren der Apotheke.",
@@ -287,7 +287,7 @@ window.PCQmsChapters.ch04={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -296,7 +296,7 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "SOP Abgabe ergänzen: Ohne Rezept nur im dringenden Fall nach direkter Mitteilung des Arztes, dokumentiert, Rezept wird nachgereicht.",
                 "en": "Amend the dispensing SOP: without a prescription only in an urgent case after direct notice from the doctor, documented, prescription follows.",
-                "ar": "أضيف إلى تعليمات الصرف: دون وصفة يجوز الصرف فقط في الحالة المستعجلة، وبعد أن يبلغنا الطبيب بنفسه، مع التوثيق، على أن تصل الوصفة لاحقاً."
+                "ar": "أضيف إلى تعليمات الصرف (Abgabe): دون وصفة يجوز الصرف فقط في الحالة المستعجلة، وبعد أن يبلغنا الطبيب بنفسه، مع التوثيق، على أن تصل الوصفة لاحقاً."
               },
               "erkl": {
                 "de": "Die Ausnahme gibt es – aber sie beginnt beim Arzt, nicht beim Kunden.",
@@ -348,7 +348,7 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Alle, die abgeben – auch Aushilfen und Notdienst.",
                 "en": "Everyone who dispenses – including temps and emergency duty.",
-                "ar": "كل من يصرف الأدوية، بمن فيهم الموظفون المؤقتون ومن يعمل في المناوبة."
+                "ar": "كل من يصرف الأدوية، بمن فيهم الموظفون المؤقتون ومن يعمل في المناوبة (Notdienst)."
               },
               "erkl": {
                 "de": "Der Druck an der Kasse trifft jeden.",
@@ -367,7 +367,7 @@ window.PCQmsChapters.ch04={
               "erkl": {
                 "de": "Die Lücke ist im Handbuch, nicht in ihr.",
                 "en": "The gap is in the handbook, not in her.",
-                "ar": "المشكلة في دليل الجودة، لا فيها."
+                "ar": "المشكلة في دليل الجودة (QM-Handbuch)، لا فيها."
               }
             },
             {
@@ -417,7 +417,7 @@ window.PCQmsChapters.ch04={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -534,12 +534,12 @@ window.PCQmsChapters.ch04={
       "titel": {
         "de": "Ein neuer Rabattvertrag",
         "en": "A new rebate contract",
-        "ar": "عقد تخفيض جديد"
+        "ar": "عقد رابات (Rabattvertrag) جديد"
       },
       "text": {
         "de": "September. Eine große Krankenkasse wechselt ihre Rabattverträge. Viele Dauerpatienten bekommen ab Oktober Präparate anderer Hersteller.",
         "en": "September. A large health insurer changes its rebate contracts. From October many long-term patients will get products from other manufacturers.",
-        "ar": "سبتمبر. شركة تأمين كبيرة تغير عقود التخفيض (Rabattverträge). ومن أكتوبر سيستلم كثير من المرضى الدائمين أدويتهم من شركات أخرى."
+        "ar": "سبتمبر. شركة تأمين (Krankenkasse) كبيرة تغير عقود الرابات (Rabattverträge). ومن أكتوبر سيستلم كثير من المرضى الدائمين أدويتهم من شركات أخرى."
       },
       "fragen": [
         {
@@ -547,7 +547,7 @@ window.PCQmsChapters.ch04={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -556,12 +556,12 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Nichts. Rabattverträge gehören zum Alltag; die bestehende SOP zum Hinweis auf anderes Aussehen greift.",
                 "en": "Nothing. Rebate contracts are routine; the existing SOP on pointing out a different look applies.",
-                "ar": "لا شيء. عقود التخفيض جزء من العمل اليومي، والتعليمات الحالية عن تنبيه المريض إلى شكل العلبة المختلف تكفي."
+                "ar": "لا شيء. عقود الرابات (Rabattverträge) جزء من العمل اليومي، والتعليمات الحالية عن تنبيه المريض إلى شكل العلبة المختلف تكفي."
               },
               "erkl": {
                 "de": "Ein Handbuch, das bei jeder Kassenentscheidung geändert wird, liest niemand.",
                 "en": "A handbook changed at every insurer decision is read by nobody.",
-                "ar": "الدليل الذي يتغير مع كل قرار من شركة تأمين لا يقرؤه أحد."
+                "ar": "الدليل (QM-Handbuch) الذي يتغير مع كل قرار من شركة تأمين (Krankenkasse) لا يقرؤه أحد."
               }
             },
             {
@@ -570,7 +570,7 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Für jede Krankenkasse eine eigene SOP schreiben.",
                 "en": "Write a separate SOP for each insurer.",
-                "ar": "أكتب تعليمات عمل خاصة لكل شركة تأمين."
+                "ar": "أكتب تعليمات عمل خاصة لكل شركة تأمين (Krankenkasse)."
               },
               "erkl": {
                 "de": "Das Verfahren ist für alle gleich; nur die Präparate wechseln.",
@@ -584,7 +584,7 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Die Jahresbewertung vorziehen.",
                 "en": "Bring the annual review forward.",
-                "ar": "أقدّم موعد المراجعة السنوية."
+                "ar": "أقدّم موعد المراجعة السنوية (Jahresbewertung)."
               },
               "erkl": {
                 "de": "Kein Anlass: Am System ändert sich nichts.",
@@ -622,7 +622,7 @@ window.PCQmsChapters.ch04={
               "text": {
                 "de": "Eine Unterweisung aller mit Unterschrift.",
                 "en": "Signed training for everyone.",
-                "ar": "تدريب الجميع مع توقيعهم."
+                "ar": "تدريب الجميع (Unterweisung) مع توقيعهم."
               },
               "erkl": {
                 "de": "Die Regel kennen alle schon.",
@@ -650,7 +650,7 @@ window.PCQmsChapters.ch04={
       "lernpunkt": {
         "de": "Alltag gehört nicht ins Handbuch – aber das Team sollte ihn kommen sehen.",
         "en": "Routine does not belong in the handbook – but the team should see it coming.",
-        "ar": "العمل اليومي لا مكان له في دليل الجودة، لكن الفريق يجب أن يعرف ما سيأتي."
+        "ar": "العمل اليومي لا مكان له في دليل الجودة (QM-Handbuch)، لكن الفريق يجب أن يعرف ما سيأتي."
       },
       "vorfall": null
     },
@@ -677,7 +677,7 @@ window.PCQmsChapters.ch04={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -832,7 +832,7 @@ window.PCQmsChapters.ch04={
       "text_ok": {
         "de": "Beim Scannen des Antibiotikums erscheint die Warnung: schwerwiegende Wechselwirkung mit dem Statin. Nach Rücksprache verordnet der Arzt ein anderes Antibiotikum.",
         "en": "On scanning the antibiotic the warning appears: severe interaction with the statin. After consultation the doctor prescribes a different antibiotic.",
-        "ar": "عند مسح المضاد الحيوي يظهر التحذير: تداخل خطير مع الـStatin. وبعد الاتصال بالطبيب يكتب مضاداً حيوياً آخر."
+        "ar": "عند مسح المضاد الحيوي يظهر التحذير: تداخل خطير مع الـStatin. وبعد الاتصال بالطبيب (Rücksprache) يكتب مضاداً حيوياً آخر."
       }
     }
   ]

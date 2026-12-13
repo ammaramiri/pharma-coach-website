@@ -23,7 +23,7 @@ window.PCRevisionChapters.ch01=[
       "voll": {
         "de": "Erstes Blatt im Revisionsordner: die Erlaubnis mit Behördenstempel, Anschrift wie an der Tür.",
         "en": "First page of the inspection folder: the licence with the authority's stamp, address matching the door.",
-        "ar": "أول ورقة في ملف التفتيش: الرخصة بختم السلطة، والعنوان عليها هو العنوان على باب الصيدلية."
+        "ar": "أول ورقة في ملف التفتيش (Revisionsordner): الرخصة بختم السلطة (Aufsichtsbehörde)، والعنوان عليها هو العنوان على باب الصيدلية."
       },
       "teil": {
         "de": "Die Erlaubnis liegt vor, trägt aber noch die alte Anschrift vor dem Umzug.",
@@ -40,7 +40,7 @@ window.PCRevisionChapters.ch01=[
       "text": {
         "de": "Beglaubigte Kopie bzw. geänderte Erlaubnis bei der Behörde anfordern und als erstes Blatt ablegen.",
         "en": "Request a certified copy or amended licence from the authority and file it as the first page.",
-        "ar": "أطلب من السلطة نسخة مطابقة أو رخصة معدّلة، وأضعها أول ورقة في ملف التفتيش."
+        "ar": "أطلب من السلطة (Aufsichtsbehörde) نسخة مطابقة أو رخصة معدّلة، وأضعها أول ورقة في ملف التفتيش."
       },
       "wer": "inhaber",
       "frist": "sofort"
@@ -68,23 +68,23 @@ window.PCRevisionChapters.ch01=[
     "titel": {
       "de": "Approbation des Erlaubnisinhabers",
       "en": "Licence holder's registration",
-      "ar": "شهادة مزاولة المهنة لصاحب الرخصة"
+      "ar": "شهادة مزاولة المهنة (Approbation) لصاحب الرخصة"
     },
     "frage": {
       "de": "Liegt eine Kopie der Approbationsurkunde des Erlaubnisinhabers im Revisionsordner?",
       "en": "Is a copy of the licence holder's registration certificate in the inspection folder?",
-      "ar": "هل نسخة شهادة مزاولة المهنة (Approbation) لصاحب الرخصة في ملف التفتيش؟"
+      "ar": "هل نسخة شهادة مزاولة المهنة (Approbation) لصاحب الرخصة في ملف التفتيش (Revisionsordner)؟"
     },
     "stateText": {
       "voll": {
         "de": "Kopie im Revisionsordner, direkt hinter der Betriebserlaubnis.",
         "en": "Copy in the inspection folder, right behind the licence.",
-        "ar": "النسخة في ملف التفتيش خلف الرخصة مباشرة."
+        "ar": "النسخة في ملف التفتيش (Revisionsordner) خلف الرخصة مباشرة."
       },
       "teil": {
         "de": "Die Kopie steckt im Personalordner zwischen den Mitarbeiterunterlagen; die Vertretung weiß das nicht.",
         "en": "The copy is in the staff folder among employee papers; the deputy doesn't know.",
-        "ar": "النسخة في ملف الموظفين بين أوراق العاملين، والنائب لا يعرف أنها هناك."
+        "ar": "النسخة في ملف الموظفين بين أوراق العاملين، والنائب (Vertretung) لا يعرف أنها هناك."
       },
       "nicht": {
         "de": "In keinem Ordner eine Kopie.",
@@ -96,7 +96,7 @@ window.PCRevisionChapters.ch01=[
       "text": {
         "de": "Urkunde kopieren und im Revisionsordner ablegen.",
         "en": "Copy the certificate and file it in the inspection folder.",
-        "ar": "أنسخ الشهادة وأضعها في ملف التفتيش."
+        "ar": "أنسخ الشهادة وأضعها في ملف التفتيش (Revisionsordner)."
       },
       "wer": "leitung",
       "frist": "1w"
@@ -109,7 +109,7 @@ window.PCRevisionChapters.ch01=[
     "inspektor": {
       "de": "Wenn der Leiter fehlt, öffnet die Vertretung mir diesen Ordner. Hätte sie die Urkunde gefunden?",
       "en": "When the manager is absent, the deputy opens this folder for me. Would they have found it?",
-      "ar": "في غياب المدير، نائبه هو من يفتح لي هذا الملف. هل كان سيجدها؟"
+      "ar": "في غياب المدير، نائبه (Vertretung) هو من يفتح لي هذا الملف. هل كان سيجدها؟"
     }
   },
   {
@@ -129,13 +129,13 @@ window.PCRevisionChapters.ch01=[
     "frage": {
       "de": "Ist der verantwortliche Apotheker dieser Filiale der Behörde angezeigt, und liegt die Anzeige vor?",
       "en": "Has the responsible pharmacist of this branch been notified to the authority, and is the notification on file?",
-      "ar": "هل اسم الصيدلي المسؤول عن هذا الفرع مُبلَّغ للسلطة، والإبلاغ محفوظ؟"
+      "ar": "هل اسم الصيدلي المسؤول عن هذا الفرع مُبلَّغ للسلطة (Aufsichtsbehörde)، والإبلاغ محفوظ؟"
     },
     "stateText": {
       "voll": {
         "de": "Anzeige mit Eingangsstempel der Behörde, auf den aktuellen Filialleiter.",
         "en": "Notification with the authority's receipt stamp, naming the current branch manager.",
-        "ar": "خطاب الإبلاغ باسم المسؤول الحالي، وعليه ختم استلام السلطة."
+        "ar": "خطاب الإبلاغ باسم المسؤول الحالي، وعليه ختم استلام السلطة (Aufsichtsbehörde)."
       },
       "teil": {
         "de": "Die Anzeige liegt vor, nennt aber noch den früheren Filialleiter.",
@@ -185,7 +185,7 @@ window.PCRevisionChapters.ch01=[
     "frage": {
       "de": "Ist der Lageplan von der Behörde abgezeichnet, und stimmt er Raum für Raum mit der Wirklichkeit überein?",
       "en": "Is the floor plan endorsed by the authority, and does it match reality room by room?",
-      "ar": "هل مخطط الصيدلية (Lageplan) مختوم من السلطة، ويطابق الواقع غرفة غرفة؟"
+      "ar": "هل مخطط الصيدلية (Lageplan) مختوم من السلطة (Aufsichtsbehörde)، ويطابق الواقع غرفة غرفة؟"
     },
     "stateText": {
       "voll": {
@@ -208,7 +208,7 @@ window.PCRevisionChapters.ch01=[
       "text": {
         "de": "Änderung der Behörde anzeigen, abgezeichneten Plan anfordern, bis dahin dort keine Arzneimittel lagern.",
         "en": "Notify the authority, request an endorsed plan, store no medicines there until then.",
-        "ar": "أبلغ السلطة بالتغيير، وأطلب ختماً على المخطط المحدَّث، ولا أخزّن أدوية في الغرفة حتى يصل."
+        "ar": "أبلغ السلطة (Aufsichtsbehörde) بالتغيير، وأطلب ختماً على المخطط المحدَّث، ولا أخزّن أدوية في الغرفة حتى يصل."
       },
       "wer": "inhaber",
       "frist": "2w"
@@ -221,7 +221,7 @@ window.PCRevisionChapters.ch01=[
     "inspektor": {
       "de": "Am Ende der Niederschrift erklärt der Leiter, dass er keine weiteren Räume nutzt. Dieser Raum ist nicht aufgeführt.",
       "en": "At the end of the record the manager declares he uses no other rooms. This room isn't listed.",
-      "ar": "في آخر المحضر يوقّع المدير أنه لا يستعمل غرفاً غير المذكورة. هذه الغرفة ليست مذكورة."
+      "ar": "في آخر المحضر (Niederschrift) يوقّع المدير أنه لا يستعمل غرفاً غير المذكورة. هذه الغرفة ليست مذكورة."
     }
   },
   {
@@ -236,18 +236,18 @@ window.PCRevisionChapters.ch01=[
     "titel": {
       "de": "BtM-Nummer",
       "en": "Narcotics number",
-      "ar": "رقم المواد المخدّرة"
+      "ar": "رقم المواد المخدّرة (BtM)"
     },
     "frage": {
       "de": "Ist die BtM-Nummer der Apotheke beim BfArM bekannt, notiert und identisch mit der auf den Lieferscheinen?",
       "en": "Is the pharmacy's BfArM narcotics number known, recorded and identical to the one on delivery notes?",
-      "ar": "هل رقم الصيدلية لدى BfArM للتعامل بالمواد المخدّرة (BtM-Nummer) معروف ومسجّل، ويطابق ما على إيصالات التسليم؟"
+      "ar": "هل رقم الصيدلية لدى BfArM للتعامل بالمواد المخدّرة (BtM-Nummer) معروف ومسجّل، ويطابق ما على إيصالات التسليم (Lieferschein)؟"
     },
     "stateText": {
       "voll": {
         "de": "Die Nummer steht auf dem Revisionsordner und stimmt mit dem Lieferschein von letzter Woche überein.",
         "en": "The number is on the inspection folder and matches last week's delivery note.",
-        "ar": "الرقم على غلاف ملف التفتيش، ويطابق إيصال تسليم من الأسبوع الماضي."
+        "ar": "الرقم على غلاف ملف التفتيش (Revisionsordner)، ويطابق إيصال تسليم (Lieferschein) من الأسبوع الماضي."
       },
       "teil": {
         "de": "Auf dem Ordner steht die Nummer des früheren Erlaubnisinhabers.",
@@ -264,7 +264,7 @@ window.PCRevisionChapters.ch01=[
       "text": {
         "de": "Richtige Nummer bei der Behörde klären und auf Ordner und im System eintragen.",
         "en": "Confirm the correct number with the authority and record it on the folder and in the system.",
-        "ar": "أراجع السلطة وأسجّل الرقم الصحيح على الغلاف وفي النظام."
+        "ar": "أراجع السلطة (Aufsichtsbehörde) وأسجّل الرقم الصحيح على الغلاف وفي النظام."
       },
       "wer": "leitung",
       "frist": "1w"
@@ -272,7 +272,7 @@ window.PCRevisionChapters.ch01=[
     "fehlgriff": {
       "de": "Die Nummer gehört dem Großhandel, nicht der Apotheke.",
       "en": "The number belongs to the wholesaler, not the pharmacy.",
-      "ar": "الرقم يخص الموزّع لا الصيدلية."
+      "ar": "الرقم يخص المستودع (Großhandel) لا الصيدلية."
     },
     "inspektor": {
       "de": "Diese Nummer schreibe ich auf die erste Seite meiner Niederschrift. Ich will sie nicht suchen müssen.",
@@ -353,7 +353,7 @@ window.PCRevisionChapters.ch01=[
     "frage": {
       "de": "Liegen die Kundennummer der BGW und bei einer Filiale die Betriebsstätten-Nummer im Revisionsordner?",
       "en": "Are the BGW customer number and, for a branch, the site number in the inspection folder?",
-      "ar": "هل رقم العميل لدى التأمين المهني (BGW)، ورقم الفرع إن كانت الصيدلية فرعاً، في ملف التفتيش؟"
+      "ar": "هل رقم العميل لدى التأمين المهني (BGW)، ورقم الفرع إن كانت الصيدلية فرعاً، في ملف التفتيش (Revisionsordner)؟"
     },
     "stateText": {
       "voll": {
@@ -432,7 +432,7 @@ window.PCRevisionChapters.ch01=[
       "text": {
         "de": "Gültige Police im Revisionsordner ablegen.",
         "en": "File the valid policy in the inspection folder.",
-        "ar": "أحفظ الوثيقة السارية في ملف التفتيش."
+        "ar": "أحفظ الوثيقة السارية في ملف التفتيش (Revisionsordner)."
       },
       "wer": "leitung",
       "frist": "sofort"
@@ -465,13 +465,13 @@ window.PCRevisionChapters.ch01=[
     "frage": {
       "de": "Liegt die letzte Niederschrift vor, und gibt es zu jeder Abweichung einen fristgerecht an den Kreis gesandten Nachweis?",
       "en": "Is the last inspection record on file, with proof for every deviation sent to the district on time?",
-      "ar": "هل محضر التفتيش الماضي محفوظ، ولكل نقص فيه إثبات إصلاح أُرسل إلى الدائرة في موعده؟"
+      "ar": "هل محضر التفتيش (Niederschrift) الماضي محفوظ، ولكل نقص فيه إثبات إصلاح أُرسل إلى الدائرة في موعده؟"
     },
     "stateText": {
       "voll": {
         "de": "Niederschrift, Erledigungsschreiben an den Kreis und Servicebericht zur Kalibrierung des Schmelzpunktgeräts – zu jeder Abweichung ein Nachweis.",
         "en": "Record, completion letter to the district and service report on melting-point calibration – proof for every deviation.",
-        "ar": "المحضر، ثم خطاب الإصلاح إلى الدائرة، ثم تقرير الشركة عن معايرة جهاز الانصهار، ولكل نقص إثباته."
+        "ar": "المحضر (Niederschrift)، ثم خطاب الإصلاح إلى الدائرة، ثم تقرير الشركة عن معايرة جهاز الانصهار، ولكل نقص إثباته."
       },
       "teil": {
         "de": "Fünf von sechs Nachweisen. Zur Heimkontrolle kein Blatt.",
@@ -481,14 +481,14 @@ window.PCRevisionChapters.ch01=[
       "nicht": {
         "de": "Nur die Niederschrift. Kein Nachweis versandt, Frist abgelaufen.",
         "en": "Only the record. No proof sent; the deadline has passed.",
-        "ar": "المحضر وحده، ولم يُرسل أي إثبات، والمهلة انقضت."
+        "ar": "المحضر (Niederschrift) وحده، ولم يُرسل أي إثبات، والمهلة انقضت."
       }
     },
     "korrektur": {
       "text": {
         "de": "Fehlenden Nachweis sofort nachreichen und jede Frist der Behörde im Kalender eintragen.",
         "en": "Send the missing proof now and enter every deadline from the authority in the calendar.",
-        "ar": "أرسل الإثبات الناقص فوراً، وأسجّل في التقويم كل مهلة أعطتها السلطة."
+        "ar": "أرسل الإثبات الناقص فوراً، وأسجّل في التقويم كل مهلة أعطتها السلطة (Aufsichtsbehörde)."
       },
       "wer": "leitung",
       "frist": "sofort"
@@ -496,12 +496,12 @@ window.PCRevisionChapters.ch01=[
     "fehlgriff": {
       "de": "Der Mangel ist behoben – einen Nachweis braucht es nicht.",
       "en": "The deficiency is fixed – no proof needed.",
-      "ar": "أصلحتُ النقص فعلاً ولا حاجة لإرسال إثبات."
+      "ar": "أصلحتُ النقص (Mangel) فعلاً ولا حاجة لإرسال إثبات."
     },
     "inspektor": {
       "de": "Bevor ich komme, lese ich die Niederschrift meines Vorgängers. Zeigen Sie mir, was Sie mit den Abweichungen gemacht haben.",
       "en": "Before I come, I read my predecessor's record. Show me what you did with the deviations.",
-      "ar": "أول ما أقرؤه قبل أن آتي هو محضر من سبقني. أرني ما فعلتم بالنواقص."
+      "ar": "أول ما أقرؤه قبل أن آتي هو محضر (Niederschrift) من سبقني. أرني ما فعلتم بالنواقص."
     }
   },
   {
@@ -516,12 +516,12 @@ window.PCRevisionChapters.ch01=[
     "titel": {
       "de": "Revisionsordner griffbereit",
       "en": "Inspection folder at hand",
-      "ar": "ملف التفتيش جاهز"
+      "ar": "ملف التفتيش (Revisionsordner) جاهز"
     },
     "frage": {
       "de": "Steht der Revisionsordner an einem bekannten Ort, für die Vertretung erreichbar, mit Inhaltsverzeichnis und allem, was zuerst verlangt wird?",
       "en": "Is the inspection folder in a known place, accessible to the deputy, with an index and everything asked for first?",
-      "ar": "هل ملف التفتيش (Revisionsordner) في مكان معروف يصل إليه النائب، وفي أوله فهرس، وفيه كل ما يطلبه المفتّش أولاً؟"
+      "ar": "هل ملف التفتيش (Revisionsordner) في مكان معروف يصل إليه النائب (Vertretung)، وفي أوله فهرس، وفيه كل ما يطلبه المفتّش أولاً؟"
     },
     "stateText": {
       "voll": {
@@ -544,7 +544,7 @@ window.PCRevisionChapters.ch01=[
       "text": {
         "de": "Ordner zusammenstellen, Inhaltsverzeichnis vorn, Vertretung über den Standort informieren.",
         "en": "Assemble the folder, index at the front, tell the deputy where it is.",
-        "ar": "أجمع الملف، وأضع الفهرس في أوله، وأخبر النائب بمكانه."
+        "ar": "أجمع الملف، وأضع الفهرس في أوله، وأخبر النائب (Vertretung) بمكانه."
       },
       "wer": "leitung",
       "frist": "1w"

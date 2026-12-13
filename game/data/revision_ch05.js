@@ -12,18 +12,18 @@ window.PCRevisionChapters.ch05=[
     "titel": {
       "de": "Prüfung der Ausgangsstoffe",
       "en": "Testing of starting materials",
-      "ar": "فحص المواد الأولية"
+      "ar": "فحص المواد الأولية (Ausgangsstoffe)"
     },
     "frage": {
       "de": "Gibt es zu jedem vorrätigen Ausgangsstoff ein Prüfprotokoll mit Identitätsprüfung, eigenem Messwert, interner Prüfnummer, Nachtestdatum und Freigabe durch einen Apotheker?",
       "en": "Is there a test record for every starting material in stock, with identity test, own measured value, internal test number, retest date and pharmacist release?",
-      "ar": "هل لكل مادة أولية في المخزون محضر فحص فيه فحص الهوية، والقيمة التي قستُها بنفسي، ورقم الفحص الداخلي، وموعد إعادة الفحص، وإفراج صيدلي؟"
+      "ar": "هل لكل مادة أولية (Ausgangsstoffe) في المخزون محضر فحص (Prüfprotokoll) فيه فحص الهوية، والقيمة التي قستُها بنفسي، ورقم الفحص الداخلي، وموعد إعادة الفحص، وإفراج صيدلي؟"
     },
     "stateText": {
       "voll": {
         "de": "Prüfprotokoll mit eingetragenem Messwert, Zertifikat angeheftet.",
         "en": "Test record with the measured value entered, certificate attached.",
-        "ar": "محضر فحص فيه القيمة المقيسة، وشهادة المورّد مدبّسة خلفه."
+        "ar": "محضر فحص (Prüfprotokoll) فيه القيمة المقيسة، وشهادة المورّد (Prüfzertifikat) مدبّسة خلفه."
       },
       "teil": {
         "de": "Im Ergebnisfeld nur „entspricht“ und ein Haken – kein Messwert.",
@@ -33,7 +33,7 @@ window.PCRevisionChapters.ch05=[
       "nicht": {
         "de": "Zwei Gefäße ohne Prüfprotokoll und ohne Kennzeichnung „ungeprüft“.",
         "en": "Two containers with no test record and no “untested” marking.",
-        "ar": "وعاءان بلا محضر فحص، ولا علامة «غير مفحوص» عليهما."
+        "ar": "وعاءان بلا محضر فحص (Prüfprotokoll)، ولا علامة «غير مفحوص» عليهما."
       }
     },
     "korrektur": {
@@ -465,7 +465,7 @@ window.PCRevisionChapters.ch05=[
     "frage": {
       "de": "Ist der Abzug leer, funktioniert die Strömungsanzeige, gibt es ein jährliches Prüfprotokoll – und liegen die Protokolle der letzten drei Jahre vor?",
       "en": "Is the fume hood empty, the airflow indicator working, is there a yearly test record – and are the last three years' records available?",
-      "ar": "هل خزانة الشفط فارغة، ومؤشّر الهواء يعمل، ولها محضر فحص سنوي، ومحاضر السنوات الثلاث الأخيرة جاهزة؟"
+      "ar": "هل خزانة الشفط فارغة، ومؤشّر الهواء يعمل، ولها محضر فحص (Prüfprotokoll) سنوي، ومحاضر السنوات الثلاث الأخيرة جاهزة؟"
     },
     "stateText": {
       "voll": {
@@ -501,7 +501,7 @@ window.PCRevisionChapters.ch05=[
     "inspektor": {
       "de": "Der Abzug ist kein Lager für Brennbares. Und wo ist das Prüfprotokoll dieses Jahres?",
       "en": "The hood is no store for flammables. And where is this year's test record?",
-      "ar": "خزانة الشفط ليست مخزناً للمواد القابلة للاشتعال. وأين محضر فحص هذا العام؟"
+      "ar": "خزانة الشفط ليست مخزناً للمواد القابلة للاشتعال. وأين محضر فحص (Prüfprotokoll) هذا العام؟"
     }
   },
   {
@@ -689,7 +689,7 @@ window.PCRevisionChapters.ch05=[
     "frage": {
       "de": "Gibt es ein Abgabebuch für beschränkte Chemikalien wie Kaliumpermanganat oder Wasserstoffperoxid ab 12 %, mit Name der sachkundigen Person und gültigem Sachkundenachweis?",
       "en": "Is there a dispensing register for restricted chemicals such as potassium permanganate or hydrogen peroxide from 12 %, naming the qualified person with valid proof of qualification?",
-      "ar": "هل يوجد سجلّ لصرف المواد الكيميائية الخاضعة للقيود، مثل برمنغنات البوتاسيوم وبيروكسيد الهيدروجين من تركيز 12%، وفيه اسم الشخص المؤهّل، وتأهيله سارٍ؟"
+      "ar": "هل يوجد سجلّ لصرف المواد (Abgabe) الكيميائية الخاضعة للقيود، مثل برمنغنات البوتاسيوم وبيروكسيد الهيدروجين من تركيز 12%، وفيه اسم الشخص المؤهّل، وتأهيله سارٍ؟"
     },
     "stateText": {
       "voll": {
@@ -705,14 +705,14 @@ window.PCRevisionChapters.ch05=[
       "nicht": {
         "de": "Die Flasche ist schon in der Abgabetüte – kein Buch, kein Nachweis.",
         "en": "The bottle is already in the dispensing bag – no register, no proof.",
-        "ar": "الزجاجة في كيس الصرف، ولا سجلّ ولا شهادة."
+        "ar": "الزجاجة في كيس الصرف (Abgabe)، ولا سجلّ ولا شهادة."
       }
     },
     "korrektur": {
       "text": {
         "de": "Abgabe stoppen, bis eine sachkundige Person benannt ist; Abgabebuch beginnen.",
         "en": "Stop dispensing until a qualified person is named; start the register.",
-        "ar": "أوقف صرف هذه المواد حتى يُعيَّن شخص مؤهّل، وأبدأ السجلّ."
+        "ar": "أوقف صرف (Abgabe) هذه المواد حتى يُعيَّن شخص مؤهّل، وأبدأ السجلّ."
       },
       "wer": "leitung",
       "frist": "sofort"
@@ -725,7 +725,7 @@ window.PCRevisionChapters.ch05=[
     "inspektor": {
       "de": "Wer hat diese Flasche an wen abgegeben – und wofür wird sie verwendet?",
       "en": "Who dispensed this bottle to whom – and what will it be used for?",
-      "ar": "من صرف هذه الزجاجة، ولمن؟ وماذا سيفعل بها؟"
+      "ar": "من صرف (Abgabe) هذه الزجاجة، ولمن؟ وماذا سيفعل بها؟"
     }
   }
 ];

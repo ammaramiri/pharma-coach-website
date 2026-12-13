@@ -45,7 +45,7 @@ window.PCQmsMeta={
       "titel": {
         "de": "Abgabe & Beratung",
         "en": "Dispensing & counselling",
-        "ar": "صرف الأدوية وتقديم النصيحة"
+        "ar": "صرف الأدوية (Abgabe) وتقديم النصيحة"
       },
       "card": "assets/QMS/qms_card_ch04.webp"
     },
@@ -61,7 +61,7 @@ window.PCQmsMeta={
       "titel": {
         "de": "Botendienst, Heimversorgung & Stellen",
         "en": "Delivery, care homes & dose preparation",
-        "ar": "التوصيل، ودور المسنين، وتجهيز علب الأدوية"
+        "ar": "التوصيل (Botendienst)، ودور المسنين، وتجهيز علب الأدوية"
       },
       "card": "assets/QMS/qms_card_ch06.webp"
     },
@@ -77,7 +77,7 @@ window.PCQmsMeta={
       "titel": {
         "de": "Hygiene & Arbeitsschutz",
         "en": "Hygiene & occupational safety",
-        "ar": "النظافة وسلامة العاملين"
+        "ar": "النظافة وسلامة العاملين (Arbeitsschutz)"
       },
       "card": "assets/QMS/qms_card_ch08.webp"
     }
@@ -87,7 +87,7 @@ window.PCQmsMeta={
       "name": {
         "de": "Apothekenleitung",
         "en": "Pharmacy manager",
-        "ar": "مدير الصيدلية"
+        "ar": "مدير الصيدلية (Apothekenleitung)"
       },
       "img": "assets/QMS/qms_rolle_leitung.webp"
     },
@@ -138,7 +138,7 @@ window.PCQmsMeta={
       "text": {
         "de": "Ein Jahr, acht Bereiche. Jeden Monat passiert etwas in deiner Apotheke. Du entscheidest, was sich im Qualitätshandbuch ändern muss – und wer es wissen muss. Im Dezember prüft das Jahr dein Handbuch.",
         "en": "One year, eight areas. Every month something happens in your pharmacy. You decide what must change in the quality handbook – and who needs to know. In December the year tests your handbook.",
-        "ar": "أنا المسؤول عن دليل الجودة في صيدليتي لمدة سنة كاملة. دليل الجودة هو مجموعة التعليمات المكتوبة التي تقول: كيف نعمل هنا، ومن يقوم بكل عمل. السنة مقسمة إلى ثمانية مجالات، وفي كل شهر يحدث شيء في أحدها. وفي كل حدث أقرر أمرين: ماذا يجب أن يتغير في دليل الجودة، ومن يجب أن يعرف بهذا التغيير أو يوقّع عليه. وفي ديسمبر تأتي المراجعة السنوية، فتُظهر هل نجح ما كتبته في الواقع."
+        "ar": "أنا المسؤول عن دليل الجودة (QM-Handbuch) في صيدليتي لمدة سنة كاملة. دليل الجودة هو مجموعة التعليمات المكتوبة التي تقول: كيف نعمل هنا، ومن يقوم بكل عمل. السنة مقسمة إلى ثمانية مجالات، وفي كل شهر يحدث شيء في أحدها. وفي كل حدث أقرر أمرين: ماذا يجب أن يتغير في دليل الجودة، ومن يجب أن يعرف بهذا التغيير أو يوقّع عليه. وفي ديسمبر تأتي المراجعة السنوية، فتُظهر هل نجح ما كتبته في الواقع."
       }
     },
     {
@@ -155,7 +155,7 @@ window.PCQmsMeta={
     "text": {
       "de": "Dezember. Zeit für die Jahresbewertung. Drei Situationen aus dem Jahr zeigen, ob dein Handbuch hält.",
       "en": "December. Time for the annual review. Three situations from the year show whether your handbook holds.",
-      "ar": "ديسمبر، وحان وقت المراجعة السنوية. ثلاثة مواقف حدثت خلال السنة تُظهر هل نجح دليل الجودة الذي كتبته: ما كتبته جيداً منع المشكلة، وما أهملته حدث فعلاً."
+      "ar": "ديسمبر، وحان وقت المراجعة السنوية (Jahresbewertung). ثلاثة مواقف حدثت خلال السنة تُظهر هل نجح دليل الجودة (QM-Handbuch) الذي كتبته: ما كتبته جيداً منع المشكلة، وما أهملته حدث فعلاً."
     }
   },
   "result": {
@@ -163,7 +163,7 @@ window.PCQmsMeta={
     "text": {
       "de": "Das Jahr ist vorbei, das Handbuch steht wieder im Regal. Ein QMS endet nie – es beginnt jedes Jahr neu.",
       "en": "The year is over, the handbook is back on the shelf. A QMS never ends – it starts again every year.",
-      "ar": "انتهت السنة، وعاد دليل الجودة إلى الرف. هذه نتيجتي في كل مجال، ومعها الدروس التي فاتتني. ونظام إدارة الجودة (QMS) لا ينتهي أبداً: كل سنة يبدأ من جديد."
+      "ar": "انتهت السنة، وعاد دليل الجودة (QM-Handbuch) إلى الرف. هذه نتيجتي في كل مجال، ومعها الدروس التي فاتتني. ونظام إدارة الجودة (QMS) لا ينتهي أبداً: كل سنة يبدأ من جديد."
     }
   },
   "bewertung": {

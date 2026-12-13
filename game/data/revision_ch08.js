@@ -17,7 +17,7 @@ window.PCRevisionChapters.ch08=[
     "frage": {
       "de": "Schützt der Beratungsraum vor Blicken und Mithören – blickdichte oder Milchglastür, kein Mithören aus der Offizin?",
       "en": "Does the consultation room shield from view and listening – an opaque or frosted door, no overhearing from the sales area?",
-      "ar": "هل غرفة الاستشارة تحجب الرؤية والسماع؟ هل بابها مصمت أو زجاجه مصنفر، ولا يُسمع الحديث من الصالة؟"
+      "ar": "هل غرفة الاستشارة تحجب الرؤية والسماع؟ هل بابها مصمت أو زجاجه مصنفر، ولا يُسمع الحديث من الصالة (Offizin)؟"
     },
     "stateText": {
       "voll": {
@@ -28,12 +28,12 @@ window.PCRevisionChapters.ch08=[
       "teil": {
         "de": "Die Tür ist komplett aus Klarglas – die Offizin ist zu sehen.",
         "en": "The door is entirely clear glass – the sales area is visible.",
-        "ar": "الباب زجاج شفاف كامل، والصالة تُرى من خلاله."
+        "ar": "الباب زجاج شفاف كامل، والصالة (Offizin) تُرى من خلاله."
       },
       "nicht": {
         "de": "Keine Tür – eine offene Öffnung zur Offizin.",
         "en": "No door – an open gap to the sales area.",
-        "ar": "لا باب. فتحة مفتوحة على الصالة."
+        "ar": "لا باب. فتحة مفتوحة على الصالة (Offizin)."
       }
     },
     "korrektur": {
@@ -48,12 +48,12 @@ window.PCRevisionChapters.ch08=[
     "fehlgriff": {
       "de": "Der Raum liegt hinten in der Offizin, da hört keiner etwas.",
       "en": "The room is at the back of the sales area, nobody hears anything.",
-      "ar": "«الغرفة في آخر الصالة، لا أحد يسمع»."
+      "ar": "«الغرفة في آخر الصالة (Offizin)، لا أحد يسمع»."
     },
     "inspektor": {
       "de": "Der Kunde in der Offizin sieht, wer hier sitzt und was er bekommt. Ist das ein Beratungsraum oder ein Schaufenster?",
       "en": "The customer in the sales area sees who sits here and what he gets. Is this a consultation room or a shop window?",
-      "ar": "الزبون في الصالة يرى من يجلس هنا، ويرى ما يُعطى له. هذه غرفة استشارة أم واجهة؟"
+      "ar": "الزبون في الصالة (Offizin) يرى من يجلس هنا، ويرى ما يُعطى له. هذه غرفة استشارة أم واجهة؟"
     }
   },
   {
@@ -73,7 +73,7 @@ window.PCRevisionChapters.ch08=[
     "frage": {
       "de": "Ist der Impfraum der Behörde angezeigt, und gibt es Sitz, Liege und hygienische Bedingungen?",
       "en": "Has the vaccination room been notified to the authority, and is there a seat, a couch and hygienic conditions?",
-      "ar": "هل غرفة التطعيم مُبلَّغة للسلطة، وفيها مكان للجلوس، ومكان للاستلقاء، وظروف نظافة ملائمة؟"
+      "ar": "هل غرفة التطعيم مُبلَّغة للسلطة (Aufsichtsbehörde)، وفيها مكان للجلوس، ومكان للاستلقاء، وظروف نظافة ملائمة؟"
     },
     "stateText": {
       "voll": {
@@ -96,7 +96,7 @@ window.PCRevisionChapters.ch08=[
       "text": {
         "de": "Raum vollständig ausstatten und die Anzeige an die Behörde im Revisionsordner ablegen.",
         "en": "Equip the room fully and file the notification to the authority in the inspection folder.",
-        "ar": "أجهّز الغرفة كاملة، وأحفظ إبلاغ السلطة في ملف التفتيش."
+        "ar": "أجهّز الغرفة كاملة، وأحفظ إبلاغ السلطة (Aufsichtsbehörde) في ملف التفتيش (Revisionsordner)."
       },
       "wer": "leitung",
       "frist": "2w"
@@ -191,12 +191,12 @@ window.PCRevisionChapters.ch08=[
       "voll": {
         "de": "Formular vollständig, Chargenetikett eingeklebt.",
         "en": "Form complete, batch sticker attached.",
-        "ar": "الاستمارة كاملة، ولصاقة الدفعة في مكانها."
+        "ar": "الاستمارة كاملة، ولصاقة الدفعة (Charge) في مكانها."
       },
       "teil": {
         "de": "Formular ausgefüllt – der Platz für das Chargenetikett ist leer.",
         "en": "Form filled in – the batch sticker space is empty.",
-        "ar": "الاستمارة مملوءة، لكن مكان لصاقة الدفعة فارغ."
+        "ar": "الاستمارة مملوءة، لكن مكان لصاقة الدفعة (Charge) فارغ."
       },
       "nicht": {
         "de": "Nur eine Liste mit Namen und Daten.",
@@ -221,7 +221,7 @@ window.PCRevisionChapters.ch08=[
     "inspektor": {
       "de": "Wird morgen eine Charge dieses Impfstoffs zurückgerufen – wie finden Sie, wen Sie damit geimpft haben?",
       "en": "If a batch of this vaccine is recalled tomorrow – how do you find who you vaccinated with it?",
-      "ar": "لو سُحبت دفعة من هذا اللقاح غداً، فكيف تعرفون من طعّمتم منها؟"
+      "ar": "لو سُحبت دفعة (Charge) من هذا اللقاح غداً، فكيف تعرفون من طعّمتم منها؟"
     }
   },
   {
@@ -241,13 +241,13 @@ window.PCRevisionChapters.ch08=[
     "frage": {
       "de": "Gibt es für den Messplatz einen eigenen Hygieneplan, ein vorhandenes Desinfektionsmittel und einen Abwurfbehälter für Kanülen und Lanzetten?",
       "en": "Does the measuring station have its own hygiene plan, a disinfectant actually present, and a sharps container?",
-      "ar": "هل لمكان قياس الضغط والسكر خطة نظافة خاصة، ومطهّر موجود فعلاً، وحاوية للإبر والأدوات الحادة؟"
+      "ar": "هل لمكان قياس الضغط والسكر خطة نظافة (Hygieneplan) خاصة، ومطهّر موجود فعلاً، وحاوية للإبر والأدوات الحادة؟"
     },
     "stateText": {
       "voll": {
         "de": "Messgerät, Desinfektionsflasche, gelber Abwurfbehälter, Hygieneplan an der Wand.",
         "en": "Meter, disinfectant bottle, yellow sharps container, hygiene plan on the wall.",
-        "ar": "جهاز القياس، وزجاجة مطهّر، وحاوية صفراء، وخطة النظافة على الجدار."
+        "ar": "جهاز القياس، وزجاجة مطهّر، وحاوية صفراء، وخطة النظافة (Hygieneplan) على الجدار."
       },
       "teil": {
         "de": "Desinfektionsmittel und Behälter da – der Platz des Plans an der Wand ist leer.",
@@ -277,7 +277,7 @@ window.PCRevisionChapters.ch08=[
     "inspektor": {
       "de": "Eine benutzte Lanzette auf dem Tisch. Wer fasst sie nach dem nächsten Kunden an? Das war ein Mangel in der Niederschrift 2024.",
       "en": "A used lancet on the table. Who touches it after the next customer? This was a deficiency in the 2024 record.",
-      "ar": "إبرة مستعملة على الطاولة. من سيلمسها بعد الزبون القادم؟ هذا كان نقصاً في محضر 2024."
+      "ar": "إبرة مستعملة على الطاولة. من سيلمسها بعد الزبون القادم؟ هذا كان نقصاً (Mangel) في محضر (Niederschrift) 2024."
     }
   },
   {
@@ -353,23 +353,23 @@ window.PCRevisionChapters.ch08=[
     "frage": {
       "de": "Trägt das Blutdruckmessgerät eine gültige Plakette der messtechnischen Kontrolle (alle zwei Jahre)?",
       "en": "Does the blood-pressure monitor carry a valid metrological-check sticker (every two years)?",
-      "ar": "هل على جهاز الضغط ملصق الفحص التقني القياسي (MTK) ساري؟ الفحص كل سنتين."
+      "ar": "هل على جهاز الضغط ملصق الفحص (Prüfplakette) التقني القياسي (MTK) ساري؟ الفحص كل سنتين."
     },
     "stateText": {
       "voll": {
         "de": "Grüne runde Plakette am Gerät.",
         "en": "Green round sticker on the device.",
-        "ar": "ملصق دائري أخضر على الجهاز."
+        "ar": "ملصق (Prüfplakette) دائري أخضر على الجهاز."
       },
       "teil": {
         "de": "Die Plakette ist rot – abgelaufen.",
         "en": "The sticker is red – expired.",
-        "ar": "الملصق أحمر: منتهٍ."
+        "ar": "الملصق (Prüfplakette) أحمر: منتهٍ."
       },
       "nicht": {
         "de": "Keine Plakette.",
         "en": "No sticker.",
-        "ar": "لا ملصق."
+        "ar": "لا ملصق (Prüfplakette)."
       }
     },
     "korrektur": {
@@ -496,7 +496,7 @@ window.PCRevisionChapters.ch08=[
     "fehlgriff": {
       "de": "Im Notdienst schläft man sowieso nicht.",
       "en": "You don't sleep on night duty anyway.",
-      "ar": "«في المناوبة لا وقت للنوم»."
+      "ar": "«في المناوبة (Notdienst) لا وقت للنوم»."
     },
     "inspektor": {
       "de": "Der Diensthabende arbeitet 24 Stunden. Wo ruht er sich zwischen zwei Klingeln aus?",
@@ -527,12 +527,12 @@ window.PCRevisionChapters.ch08=[
       "voll": {
         "de": "Kühlbox mit Logger, grünes Display.",
         "en": "Cool box with logger, green display.",
-        "ar": "صندوق تبريد فيه جهاز تسجيل بشاشة خضراء."
+        "ar": "صندوق تبريد فيه جهاز تسجيل (Datenlogger) بشاشة خضراء."
       },
       "teil": {
         "de": "Die Kühlbox hat keinen Logger.",
         "en": "The cool box has no logger.",
-        "ar": "الصندوق بلا جهاز تسجيل."
+        "ar": "الصندوق بلا جهاز تسجيل (Datenlogger)."
       },
       "nicht": {
         "de": "Der Bote trägt Insulin in einer normalen Papiertüte.",
@@ -544,7 +544,7 @@ window.PCRevisionChapters.ch08=[
       "text": {
         "de": "Logger beschaffen und den Ausdruck mit dem Lieferschein verbinden.",
         "en": "Provide a logger and link the readout to the delivery note.",
-        "ar": "أوفّر جهاز التسجيل، وأربط قراءته بورقة التوصيل."
+        "ar": "أوفّر جهاز التسجيل (Datenlogger)، وأربط قراءته بورقة التوصيل."
       },
       "wer": "leitung",
       "frist": "1w"
@@ -608,7 +608,7 @@ window.PCRevisionChapters.ch08=[
     "fehlgriff": {
       "de": "Botendienst als Paketzustellung sehen, nicht als Abgabe eines Arzneimittels.",
       "en": "Treating delivery as parcel drop-off, not as dispensing a medicine.",
-      "ar": "أن أعدّ التوصيل تسليم طرد لا صرف دواء."
+      "ar": "أن أعدّ التوصيل (Botendienst) تسليم طرد لا صرف (Abgabe) دواء."
     },
     "inspektor": {
       "de": "Der Patient findet ein neues Arzneimittel, das er nicht kennt. Wen ruft er an?",
@@ -725,7 +725,7 @@ window.PCRevisionChapters.ch08=[
     "inspektor": {
       "de": "Der Vertrag sagt alle sechs Monate, der Ordner sagt einmal im Jahr. Was stimmt? Das war ein Mangel in der Niederschrift 2024.",
       "en": "The contract says every six months, the folder says once a year. Which is true? This was a deficiency in the 2024 record.",
-      "ar": "العقد يقول كل ستة أشهر، والملف يقول مرة في السنة. أيّهما الصحيح؟ هذا كان نقصاً في محضر 2024."
+      "ar": "العقد يقول كل ستة أشهر، والملف يقول مرة في السنة. أيّهما الصحيح؟ هذا كان نقصاً (Mangel) في محضر (Niederschrift) 2024."
     }
   },
   {
@@ -745,7 +745,7 @@ window.PCRevisionChapters.ch08=[
     "frage": {
       "de": "Gibt es für jedes versorgte Heim einen von der Behörde genehmigten Vertrag, und ist jedes Heim in den Apothekendaten bei der Behörde gemeldet?",
       "en": "Is there an authority-approved contract for every supplied care home, and is each home registered in the pharmacy's data with the authority?",
-      "ar": "هل لكل دار تُورَّد لها الأدوية عقد موافق عليه من السلطة، وكل دار مسجّلة في بيانات الصيدلية لدى السلطة؟"
+      "ar": "هل لكل دار تُورَّد لها الأدوية عقد موافق عليه من السلطة (Aufsichtsbehörde)، وكل دار مسجّلة في بيانات الصيدلية لدى السلطة؟"
     },
     "stateText": {
       "voll": {
@@ -801,7 +801,7 @@ window.PCRevisionChapters.ch08=[
     "frage": {
       "de": "Wenn die Apotheke Arzneimittel patientenindividuell stellt oder verblistert: Ist die Tätigkeit der Behörde angezeigt, liegt für jeden Patienten eine Plausibilitätsprüfung des Medikationsplans vor, und gibt ein Apotheker jeden Wochenblister vor der Abgabe unterschrieben frei?",
       "en": "If the pharmacy prepares or blister-packs patient doses: is the activity notified to the authority, is each patient's medication plan checked for plausibility, and does a pharmacist sign off each weekly pack before release?",
-      "ar": "إن كانت الصيدلية تجهّز جرعات المرضى في علب أسبوعية أو تغلّفها آلياً، هل النشاط مُبلَّغ للسلطة؟ وهل لكل مريض فحص معقولية لخطته الدوائية، وإفراج صيدلي موقّع على كل علبة قبل خروجها؟"
+      "ar": "إن كانت الصيدلية تجهّز جرعات المرضى في علب أسبوعية أو تغلّفها آلياً، هل النشاط مُبلَّغ للسلطة (Aufsichtsbehörde)؟ وهل لكل مريض فحص معقولية (Plausibilitätsprüfung) لخطته الدوائية، وإفراج صيدلي موقّع على كل علبة قبل خروجها؟"
     },
     "stateText": {
       "voll": {
@@ -812,7 +812,7 @@ window.PCRevisionChapters.ch08=[
       "teil": {
         "de": "Auf zwei Boxen ist das Freigabeetikett leer.",
         "en": "On two boxes the release label is empty.",
-        "ar": "لصاقة الإفراج على علبتين فارغة."
+        "ar": "لصاقة الإفراج (Freigabe) على علبتين فارغة."
       },
       "nicht": {
         "de": "Eine Hand füllt eine Box – kein Medikationsplan, keine Etiketten.",
@@ -824,7 +824,7 @@ window.PCRevisionChapters.ch08=[
       "text": {
         "de": "Nicht freigegebene Boxen zurückhalten, Plausibilitätsprüfung und Freigabe nachholen.",
         "en": "Hold back unreleased boxes, complete the plausibility check and release.",
-        "ar": "أوقف خروج العلب غير المفرَج عنها، وأستكمل فحص المعقولية والإفراج."
+        "ar": "أوقف خروج العلب غير المفرَج عنها، وأستكمل فحص المعقولية (Plausibilitätsprüfung) والإفراج (Freigabe)."
       },
       "wer": "apotheker",
       "frist": "sofort"

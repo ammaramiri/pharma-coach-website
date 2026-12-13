@@ -33,7 +33,7 @@ window.PCRevisionChapters.ch09=[
       "nicht": {
         "de": "Keine Plakette, die Isolierung am Stecker ist gerissen.",
         "en": "No sticker, the insulation at the plug is cracked.",
-        "ar": "لا ملصق، وعازل السلك متشقق عند القابس."
+        "ar": "لا ملصق (Prüfplakette)، وعازل السلك متشقق عند القابس."
       }
     },
     "korrektur": {
@@ -53,7 +53,7 @@ window.PCRevisionChapters.ch09=[
     "inspektor": {
       "de": "Diese rissige Leitung liegt unter dem HV-Tisch, darunter Papierkartons. Wann wurde sie zuletzt geprüft?",
       "en": "This cracked lead runs under the counter, with paper boxes beneath it. When was it last tested?",
-      "ar": "هذا السلك المتشقق تحت طاولة الصرف، وتحته علب ورق. متى فُحص آخر مرة؟"
+      "ar": "هذا السلك المتشقق تحت طاولة الصرف (HV-Tisch)، وتحته علب ورق. متى فُحص آخر مرة؟"
     }
   },
   {
@@ -488,7 +488,7 @@ window.PCRevisionChapters.ch09=[
       "text": {
         "de": "Beurteilung nach jeder Änderung aktualisieren und im Revisionsordner ablegen.",
         "en": "Update the assessment after every change and file it in the inspection folder.",
-        "ar": "أحدّث التقييم بعد كل تغيير، وأحفظه في ملف التفتيش."
+        "ar": "أحدّث التقييم بعد كل تغيير، وأحفظه في ملف التفتيش (Revisionsordner)."
       },
       "wer": "leitung",
       "frist": "4w"
@@ -537,7 +537,7 @@ window.PCRevisionChapters.ch09=[
       "nicht": {
         "de": "Eine leere Hülle im Revisionsordner.",
         "en": "An empty sleeve in the inspection folder.",
-        "ar": "غلاف فارغ في ملف التفتيش."
+        "ar": "غلاف فارغ في ملف التفتيش (Revisionsordner)."
       }
     },
     "korrektur": {
@@ -628,12 +628,12 @@ window.PCRevisionChapters.ch09=[
     "titel": {
       "de": "Hygieneplan: Mittel und Einwirkzeit",
       "en": "Hygiene plan: products and contact time",
-      "ar": "خطة النظافة: المواد وزمن التأثير"
+      "ar": "خطة النظافة (Hygieneplan): المواد وزمن التأثير"
     },
     "frage": {
       "de": "Nennt der Hygieneplan für jeden Bereich den genauen Namen des Desinfektions- und Reinigungsmittels, die Konzentration und die Einwirkzeit – nicht nur „Desinfektionsmittel“?",
       "en": "Does the hygiene plan name, for each area, the exact disinfectant and cleaning product, its concentration and contact time – not just “disinfectant”?",
-      "ar": "هل تذكر خطة النظافة لكل مكان الاسم الدقيق لمادة التطهير والتنظيف، وتركيزها، وزمن تأثيرها، لا «مطهّر» فقط؟"
+      "ar": "هل تذكر خطة النظافة (Hygieneplan) لكل مكان الاسم الدقيق لمادة التطهير والتنظيف، وتركيزها، وزمن تأثيرها، لا «مطهّر» فقط؟"
     },
     "stateText": {
       "voll": {
@@ -669,7 +669,7 @@ window.PCRevisionChapters.ch09=[
     "inspektor": {
       "de": "Wie viele Minuten bleibt dieses Mittel vor dem Abwischen auf der Fläche? Steht es nirgends, wischt jeder, wann er will. Das war ein Mangel in der Niederschrift 2024.",
       "en": "How many minutes does this product stay on the surface before wiping? If it's written nowhere, everyone wipes when they like. This was a deficiency in the 2024 record.",
-      "ar": "كم دقيقة يبقى هذا المطهّر على السطح قبل المسح؟ إن لم تكن مكتوبة، فكل واحد يمسح متى شاء. هذا كان نقصاً في محضر 2024."
+      "ar": "كم دقيقة يبقى هذا المطهّر على السطح قبل المسح؟ إن لم تكن مكتوبة، فكل واحد يمسح متى شاء. هذا كان نقصاً (Mangel) في محضر (Niederschrift) 2024."
     }
   },
   {
@@ -689,7 +689,7 @@ window.PCRevisionChapters.ch09=[
     "frage": {
       "de": "Legt der Plan für jeden Bereich fest, wer ihn reinigt und wie oft – etwa Reinigungskraft für Böden und Toiletten, PTA für die Rezepturfläche, PKA für die Regale?",
       "en": "Does the plan state who cleans each area and how often – e.g. the cleaner for floors and toilets, the PTA for the compounding surface, the PKA for the shelves?",
-      "ar": "هل تحدّد الخطة لكل مكان من ينظّفه ومتى؟ مثلاً: عاملة التنظيف للأرض والمراحيض، والـPTA لسطح التحضير، والـPKA للرفوف."
+      "ar": "هل تحدّد الخطة لكل مكان من ينظّفه ومتى؟ مثلاً: عاملة التنظيف للأرض والمراحيض، والـPTA لسطح التحضير (Rezeptur)، والـPKA للرفوف."
     },
     "stateText": {
       "voll": {
@@ -725,7 +725,7 @@ window.PCRevisionChapters.ch09=[
     "inspektor": {
       "de": "Wer hat gestern die Rezepturfläche gewischt? Wenn „alle“ – dann niemand.",
       "en": "Who wiped the compounding surface yesterday? If “everyone” – then nobody.",
-      "ar": "من مسح سطح مكان التحضير أمس؟ إن كان «الكل»، فهو لا أحد."
+      "ar": "من مسح سطح مكان التحضير (Rezeptur) أمس؟ إن كان «الكل»، فهو لا أحد."
     }
   },
   {
@@ -740,7 +740,7 @@ window.PCRevisionChapters.ch09=[
     "titel": {
       "de": "Tägliche Reinigungsdokumentation und Unterweisung",
       "en": "Daily cleaning log and training",
-      "ar": "التوثيق اليومي وتدريب عاملة التنظيف"
+      "ar": "التوثيق اليومي وتدريب (Unterweisung) عاملة التنظيف"
     },
     "frage": {
       "de": "Wird die Reinigung täglich mit Unterschrift dokumentiert, und ist die Reinigungskraft nachweislich in Plan und Mittel unterwiesen?",
@@ -801,7 +801,7 @@ window.PCRevisionChapters.ch09=[
     "frage": {
       "de": "Gibt es an jedem Waschbecken in Labor, Rezeptur und Toiletten milde Seife, Desinfektionsmittel und Einmalhandtücher?",
       "en": "Does every basin in the lab, compounding area and toilets have mild soap, disinfectant and single-use towels?",
-      "ar": "هل كل مغسلة في المختبر ومكان التحضير والمراحيض فيها صابون لطيف، ومطهّر، ومناديل استعمال واحد؟"
+      "ar": "هل كل مغسلة في المختبر ومكان التحضير (Rezeptur) والمراحيض فيها صابون لطيف، ومطهّر، ومناديل استعمال واحد؟"
     },
     "stateText": {
       "voll": {
@@ -857,7 +857,7 @@ window.PCRevisionChapters.ch09=[
     "frage": {
       "de": "Liegen für dieses Jahr die Unterschriften aller Mitarbeiter zu jeder Pflichtunterweisung vor – Ausgangsstoffprüfung und Herstellung, Lagerung, Hygiene, Schutz bei Untersuchungen, Arbeitsschutz, Gefahrstoffe, Datenschutz, QMS – und werden Neue vor Arbeitsbeginn unterwiesen?",
       "en": "Does every employee have a signature for each mandatory training this year – testing and compounding, storage, hygiene, protection during tests, safety, hazardous substances, data protection, QMS – and are new staff trained before starting?",
-      "ar": "هل أجد لهذا العام تواقيع كل العاملين على كل تدريب واجب: فحص المواد والتحضير، والتخزين، والنظافة، والحماية في الفحوص الجسدية، والسلامة المهنية، والمواد الخطرة (Gefahrstoffe)، وحماية البيانات (Datenschutz)، ونظام إدارة الجودة (QMS)؟ وهل تدرّب الجدد قبل بدء العمل؟"
+      "ar": "هل أجد لهذا العام تواقيع كل العاملين على كل تدريب (Unterweisung) واجب: فحص المواد والتحضير، والتخزين، والنظافة، والحماية في الفحوص الجسدية، والسلامة المهنية، والمواد الخطرة (Gefahrstoffe)، وحماية البيانات (Datenschutz)، ونظام إدارة الجودة (QMS)؟ وهل تدرّب الجدد قبل بدء العمل؟"
     },
     "stateText": {
       "voll": {
@@ -880,7 +880,7 @@ window.PCRevisionChapters.ch09=[
       "text": {
         "de": "Fehlende Unterweisungen durchführen, Neue vor Arbeitsbeginn unterweisen, Jahrestermin festlegen.",
         "en": "Hold the missing trainings, train new staff before they start, fix an annual date.",
-        "ar": "أجري التدريبات الناقصة، وأدرّب الجدد قبل البدء، وأثبّت موعداً سنوياً."
+        "ar": "أجري التدريبات (Unterweisung) الناقصة، وأدرّب الجدد قبل البدء، وأثبّت موعداً سنوياً."
       },
       "wer": "leitung",
       "frist": "2w"
@@ -888,7 +888,7 @@ window.PCRevisionChapters.ch09=[
     "fehlgriff": {
       "de": "Das Vorjahresblatt ausdrucken und Unterschriften sammeln – ohne Unterweisung.",
       "en": "Printing last year's sheet and collecting signatures – without training.",
-      "ar": "أن أطبع ورقة العام الماضي وأجمع التواقيع دون تدريب."
+      "ar": "أن أطبع ورقة العام الماضي وأجمع التواقيع دون تدريب (Unterweisung)."
     },
     "inspektor": {
       "de": "Fragen wir Ihren neuen Kollegen: Was tut er, wenn ein Lösungsmittel ausläuft?",

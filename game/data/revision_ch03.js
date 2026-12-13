@@ -17,7 +17,7 @@ window.PCRevisionChapters.ch03=[
     "frage": {
       "de": "Kann ein Kunde am HV-Tisch über sein Arzneimittel sprechen, ohne dass die Wartenden mithören? Gibt es eine markierte Diskretionszone und eine Abtrennung zwischen benachbarten Plätzen?",
       "en": "Can a customer at the counter talk about their medicine without those waiting overhearing? Is there a marked discretion zone and a divider between neighbouring stations?",
-      "ar": "هل يستطيع الزبون عند طاولة الصرف أن يتكلم عن دوائه دون أن يسمعه من ينتظر خلفه؟ هل توجد مسافة سرّية معلَّمة، وفاصل بين الطاولات المتجاورة؟"
+      "ar": "هل يستطيع الزبون عند طاولة الصرف (HV-Tisch) أن يتكلم عن دوائه دون أن يسمعه من ينتظر خلفه؟ هل توجد مسافة سرّية معلَّمة، وفاصل بين الطاولات المتجاورة؟"
     },
     "stateText": {
       "voll": {
@@ -68,7 +68,7 @@ window.PCRevisionChapters.ch03=[
     "titel": {
       "de": "Was in der Freiwahl stehen darf",
       "en": "What may stand in self-service",
-      "ar": "ما يُعرض في الخدمة الذاتية"
+      "ar": "ما يُعرض في الخدمة الذاتية (Freiwahl)"
     },
     "frage": {
       "de": "Stehen in der Freiwahl nur Waren, die nicht apothekenpflichtig sind – kein apothekenpflichtiges Arzneimittel in Reichweite des Kunden?",
@@ -89,14 +89,14 @@ window.PCRevisionChapters.ch03=[
       "nicht": {
         "de": "Ein ganzes Freiwahl-Regal mit apothekenpflichtigen Arzneimitteln.",
         "en": "A whole self-service shelf of pharmacy-only medicines.",
-        "ar": "رف كامل في الخدمة الذاتية كله أدوية «صيدلاني فقط»."
+        "ar": "رف كامل في الخدمة الذاتية (Freiwahl) كله أدوية «صيدلاني فقط»."
       }
     },
     "korrektur": {
       "text": {
         "de": "Hinter den HV-Tisch räumen und die Regalordnung insgesamt prüfen.",
         "en": "Move them behind the counter and check the whole shelf layout.",
-        "ar": "أنقلها خلف طاولة الصرف، وأراجع ترتيب الرفوف كله."
+        "ar": "أنقلها خلف طاولة الصرف (HV-Tisch)، وأراجع ترتيب الرفوف كله."
       },
       "wer": "pka",
       "frist": "sofort"
@@ -124,7 +124,7 @@ window.PCRevisionChapters.ch03=[
     "titel": {
       "de": "Preis und Sauberkeit in der Freiwahl",
       "en": "Prices and cleanliness in self-service",
-      "ar": "السعر والنظافة في الخدمة الذاتية"
+      "ar": "السعر والنظافة في الخدمة الذاتية (Freiwahl)"
     },
     "frage": {
       "de": "Ist der Preis jedes Produkts sichtbar – auf der Packung oder am Regal darunter – und sind Packungen und Regale staubfrei?",
@@ -180,12 +180,12 @@ window.PCRevisionChapters.ch03=[
     "titel": {
       "de": "Verfallkontrolle in der Freiwahl",
       "en": "Expiry checks in self-service",
-      "ar": "مراقبة الانتهاء في الخدمة الذاتية"
+      "ar": "مراقبة الانتهاء في الخدمة الذاتية (Freiwahl)"
     },
     "frage": {
       "de": "Werden die Verfalldaten in der Freiwahl regelmäßig geprüft – wie im Lager – und ist die Prüfung dokumentiert?",
       "en": "Are expiry dates in self-service checked regularly – as in the stockroom – and is the check documented?",
-      "ar": "هل تُراجَع تواريخ الانتهاء في رفوف الخدمة الذاتية بانتظام، كما في المخزن، وتُوثَّق المراجعة؟"
+      "ar": "هل تُراجَع تواريخ الانتهاء في رفوف الخدمة الذاتية (Freiwahl) بانتظام، كما في المخزن، وتُوثَّق المراجعة؟"
     },
     "stateText": {
       "voll": {
@@ -208,7 +208,7 @@ window.PCRevisionChapters.ch03=[
       "text": {
         "de": "Alle Regale jetzt prüfen, Abgelaufenes aussondern, die Freiwahl in die monatliche Prüfung aufnehmen.",
         "en": "Check every shelf now, remove expired stock, add self-service to the monthly check.",
-        "ar": "أراجع الرفوف كلها الآن وأعزل المنتهي، وأضيف الخدمة الذاتية إلى المراجعة الشهرية."
+        "ar": "أراجع الرفوف كلها الآن وأعزل المنتهي، وأضيف الخدمة الذاتية (Freiwahl) إلى المراجعة الشهرية."
       },
       "wer": "pka",
       "frist": "sofort"
@@ -292,12 +292,12 @@ window.PCRevisionChapters.ch03=[
     "titel": {
       "de": "Temperatur in Offizin und Sichtwahl",
       "en": "Temperature in sales area and behind the counter",
-      "ar": "حرارة الصالة ورفوف طاولة الصرف"
+      "ar": "حرارة الصالة (Offizin) ورفوف طاولة الصرف"
     },
     "frage": {
       "de": "Wird die Temperatur der Offizin und der Regale hinter dem HV-Tisch das ganze Jahr aufgezeichnet – nicht nur im Sommer – und bleibt sie unter 25 °C?",
       "en": "Is the temperature of the sales area and the shelves behind the counter recorded all year – not only in summer – and does it stay below 25 °C?",
-      "ar": "هل تُسجَّل حرارة الصالة والرفوف خلف طاولة الصرف طوال السنة، لا في الصيف وحده، وتبقى تحت 25 درجة؟"
+      "ar": "هل تُسجَّل حرارة الصالة (Offizin) والرفوف خلف طاولة الصرف (HV-Tisch) طوال السنة، لا في الصيف وحده، وتبقى تحت 25 درجة؟"
     },
     "stateText": {
       "voll": {
@@ -320,7 +320,7 @@ window.PCRevisionChapters.ch03=[
       "text": {
         "de": "Logger anbringen, die Überschreitungstage bewerten, das Schaufenster beschatten.",
         "en": "Fit a logger, assess the days over the limit, shade the window.",
-        "ar": "أضع جهاز تسجيل، وأقيّم الأيام التي تجاوزت فيها الحرارة الحدّ، وأظلّل الواجهة."
+        "ar": "أضع جهاز تسجيل (Datenlogger)، وأقيّم الأيام التي تجاوزت فيها الحرارة الحدّ، وأظلّل الواجهة."
       },
       "wer": "leitung",
       "frist": "1w"
@@ -328,7 +328,7 @@ window.PCRevisionChapters.ch03=[
     "fehlgriff": {
       "de": "Nur das Lager messen, die Offizin ist ja klimatisiert.",
       "en": "Measure only the stockroom – the sales area is air-conditioned.",
-      "ar": "أن أقيس المخزن وحده، لأن الصالة «مكيّفة»."
+      "ar": "أن أقيس المخزن وحده، لأن الصالة (Offizin) «مكيّفة»."
     },
     "inspektor": {
       "de": "Jeden Mittag liegt Sonne auf diesem Regal. Wie warm war es hier im Juli?",
@@ -409,7 +409,7 @@ window.PCRevisionChapters.ch03=[
     "frage": {
       "de": "Kann ein Rollstuhlfahrer oder jemand mit Kinderwagen die Offizin erreichen – oder zumindest Hilfe rufen?",
       "en": "Can a wheelchair user or someone with a pram reach the sales area – or at least call for help?",
-      "ar": "هل يستطيع مستعمل الكرسي المتحرك أو عربة الطفل دخول الصالة، أو على الأقل طلب المساعدة؟"
+      "ar": "هل يستطيع مستعمل الكرسي المتحرك أو عربة الطفل دخول الصالة (Offizin)، أو على الأقل طلب المساعدة؟"
     },
     "stateText": {
       "voll": {

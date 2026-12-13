@@ -33,14 +33,14 @@ window.PCRevisionChapters.ch04=[
       "nicht": {
         "de": "Der Rezepturtisch steht in einer Ecke des Lagers, ohne jede Abtrennung.",
         "en": "The compounding bench stands in a corner of the stockroom, with no separation at all.",
-        "ar": "طاولة التحضير في زاوية المخزن نفسه، بلا أي جدار."
+        "ar": "طاولة التحضير (Rezeptur) في زاوية المخزن نفسه، بلا أي جدار."
       }
     },
     "korrektur": {
       "text": {
         "de": "Fehlende Tür oder Wand einbauen und die bauliche Änderung der Behörde anzeigen.",
         "en": "Fit the missing door or wall and notify the authority of the structural change.",
-        "ar": "أركّب الباب أو الجدار الناقص، وأبلغ السلطة بالتغيير البنائي."
+        "ar": "أركّب الباب أو الجدار الناقص، وأبلغ السلطة (Aufsichtsbehörde) بالتغيير البنائي."
       },
       "wer": "inhaber",
       "frist": "4w"
@@ -68,7 +68,7 @@ window.PCRevisionChapters.ch04=[
     "titel": {
       "de": "Rezeptur nur für die Herstellung",
       "en": "Compounding area for compounding only",
-      "ar": "الاستعمال للتحضير وحده"
+      "ar": "الاستعمال للتحضير (Rezeptur) وحده"
     },
     "frage": {
       "de": "Wird die Rezeptur ausschließlich zur Herstellung genutzt – keine Büroarbeit, keine Warenwirtschaft, keine Pause?",
@@ -89,7 +89,7 @@ window.PCRevisionChapters.ch04=[
       "nicht": {
         "de": "Kaffeebecher, Frühstücksteller und ein offener Rechnungsordner auf der Rezepturfläche.",
         "en": "Coffee mug, breakfast plate and an open invoice folder on the compounding surface.",
-        "ar": "كوب قهوة، وصحن بقايا فطور، وملف فواتير مفتوح على سطح التحضير."
+        "ar": "كوب قهوة، وصحن بقايا فطور، وملف فواتير مفتوح على سطح التحضير (Rezeptur)."
       }
     },
     "korrektur": {
@@ -104,7 +104,7 @@ window.PCRevisionChapters.ch04=[
     "fehlgriff": {
       "de": "Vor der Besichtigung aufräumen – ohne Regel und Unterweisung.",
       "en": "Tidy up before the inspection – without a rule or briefing.",
-      "ar": "أن أرتّب المكان قبل التفتيش فقط، بلا قاعدة ولا تدريب."
+      "ar": "أن أرتّب المكان قبل التفتيش فقط، بلا قاعدة ولا تدريب (Unterweisung)."
     },
     "inspektor": {
       "de": "Wer trinkt hier seinen Kaffee? Und wo wird die Salbe hergestellt, wenn die Fläche mit Frühstück belegt ist?",
@@ -129,7 +129,7 @@ window.PCRevisionChapters.ch04=[
     "frage": {
       "de": "Trägt jedes in der Rezeptur verwendete, angebrochene Fertigarzneimittel oder Konzentrat ein Etikett mit Anbruchdatum und Aufbrauchfrist – und ist die Frist nicht überschritten?",
       "en": "Does every opened finished medicine or concentrate used for compounding carry a label with opening date and use-by period – and has the period not passed?",
-      "ar": "هل كل دواء جاهز أو مركّز مفتوح يُستعمل في التحضير عليه ملصق بتاريخ الفتح ومدة الاستعمال بعده، وهل المدة لم تنقضِ؟"
+      "ar": "هل كل دواء جاهز (Fertigarzneimittel) أو مركّز مفتوح يُستعمل في التحضير (Rezeptur) عليه ملصق بتاريخ الفتح (Anbruchdatum) ومدة الاستعمال بعده، وهل المدة لم تنقضِ؟"
     },
     "stateText": {
       "voll": {
@@ -236,12 +236,12 @@ window.PCRevisionChapters.ch04=[
     "titel": {
       "de": "Rezepturwasser",
       "en": "Compounding water",
-      "ar": "ماء التحضير"
+      "ar": "ماء التحضير (Rezeptur)"
     },
     "frage": {
       "de": "Ist das Rezepturwasser geeignet (Bag-in-Box oder Wasser für Injektionszwecke), das Anbruchdatum notiert und die Standzeit eingehalten?",
       "en": "Is the compounding water suitable (bag-in-box or water for injection), the opening date noted and the in-use period respected?",
-      "ar": "هل ماء التحضير ماء صالح (كيس معقّم في علبة، أو ماء حقن)، وتاريخ فتحه مكتوب، ومدة استعماله لم تنقضِ؟"
+      "ar": "هل ماء التحضير (Rezeptur) ماء صالح (كيس معقّم في علبة، أو ماء حقن)، وتاريخ فتحه مكتوب، ومدة استعماله لم تنقضِ؟"
     },
     "stateText": {
       "voll": {
@@ -252,7 +252,7 @@ window.PCRevisionChapters.ch04=[
       "teil": {
         "de": "Bag-in-Box ohne Anbruchdatum.",
         "en": "Bag-in-box without an opening date.",
-        "ar": "كيس الماء نفسه بلا تاريخ فتح."
+        "ar": "كيس الماء نفسه بلا تاريخ فتح (Anbruchdatum)."
       },
       "nicht": {
         "de": "Eine offene Flasche destilliertes Wasser ohne Deckel, mit Bodensatz.",
@@ -264,7 +264,7 @@ window.PCRevisionChapters.ch04=[
       "text": {
         "de": "Wasser ersetzen, Anbruchdatum und Aufbrauchfrist notieren.",
         "en": "Replace the water, note opening date and use-by period.",
-        "ar": "أستبدل الماء، وأكتب تاريخ الفتح ومدة الاستعمال."
+        "ar": "أستبدل الماء، وأكتب تاريخ الفتح (Anbruchdatum) ومدة الاستعمال."
       },
       "wer": "pta",
       "frist": "sofort"
@@ -297,7 +297,7 @@ window.PCRevisionChapters.ch04=[
     "frage": {
       "de": "Gibt es zu jeder Rezeptur eine dokumentierte Plausibilitätsprüfung – Dosierung, Anwendung, Kompatibilität, Haltbarkeit – und wird bei Wiederholungsverordnungen jedes Mal therapeutisch neu geprüft?",
       "en": "Is there a documented plausibility check for every preparation – dose, route, compatibility, stability – and is each repeat prescription re-checked therapeutically?",
-      "ar": "هل لكل تركيبة فحص معقولية موثّق يقيّم الجرعة وطريقة الاستعمال والتوافق والصلاحية؟ وهل يُفحص علاجياً من جديد مع كل وصفة متكررة؟"
+      "ar": "هل لكل تركيبة فحص معقولية (Plausibilitätsprüfung) موثّق يقيّم الجرعة وطريقة الاستعمال والتوافق والصلاحية؟ وهل يُفحص علاجياً من جديد مع كل وصفة متكررة؟"
     },
     "stateText": {
       "voll": {
@@ -320,7 +320,7 @@ window.PCRevisionChapters.ch04=[
       "text": {
         "de": "Ablauf ändern: ohne Plausibilitätsprüfung keine Herstellung; bei Wiederholung jedes Mal therapeutisch prüfen.",
         "en": "Change the workflow: no compounding without a plausibility check; re-check therapeutically on every repeat.",
-        "ar": "أغيّر سير العمل: لا تحضير بلا فحص معقولية، وفي الوصفة المتكررة أفحص علاجياً في كل مرة."
+        "ar": "أغيّر سير العمل: لا تحضير بلا فحص معقولية (Plausibilitätsprüfung)، وفي الوصفة المتكررة أفحص علاجياً في كل مرة."
       },
       "wer": "leitung",
       "frist": "sofort"
@@ -348,18 +348,18 @@ window.PCRevisionChapters.ch04=[
     "titel": {
       "de": "Herstellungsprotokoll und Freigabe",
       "en": "Compounding record and release",
-      "ar": "محضر التحضير والإفراج"
+      "ar": "محضر التحضير (Herstellungsprotokoll) والإفراج (Freigabe)"
     },
     "frage": {
       "de": "Enthält jedes Protokoll die Ist-Einwaagen mit Waagenausdruck, die Prüfnummern der Ausgangsstoffe, die Endkontrolle und die Freigabe eines Apothekers mit Datum und Unterschrift vor der Abgabe?",
       "en": "Does every record contain actual weights with the balance printout, starting-material test numbers, the final check and a pharmacist's dated, signed release before dispensing?",
-      "ar": "هل في كل محضر الأوزان الفعلية مع مطبوعة الميزان، وأرقام فحص المواد، والفحص النهائي، وإفراج صيدلي بتاريخ وتوقيع قبل الصرف؟"
+      "ar": "هل في كل محضر الأوزان الفعلية (Einwaage) مع مطبوعة الميزان، وأرقام فحص المواد، والفحص النهائي، وإفراج صيدلي بتاريخ وتوقيع قبل الصرف (Abgabe)؟"
     },
     "stateText": {
       "voll": {
         "de": "Waagenausdruck angeheftet, Ist-Werte weichen realistisch vom Soll ab, Freigabe unterschrieben.",
         "en": "Balance printout attached, actual weights deviate realistically from target, release signed.",
-        "ar": "مطبوعة الميزان مدبّسة، والأوزان الفعلية تختلف قليلاً عن المطلوبة، والإفراج موقّع."
+        "ar": "مطبوعة الميزان مدبّسة، والأوزان الفعلية تختلف قليلاً عن المطلوبة، والإفراج (Freigabe) موقّع."
       },
       "teil": {
         "de": "Protokoll unterschrieben, aber ohne Waagenausdruck – Soll und Ist überall identisch.",
@@ -369,14 +369,14 @@ window.PCRevisionChapters.ch04=[
       "nicht": {
         "de": "Freigabefeld leer – die fertige Salbe liegt schon in der Abgabetüte.",
         "en": "Release field empty – the finished ointment is already in the dispensing bag.",
-        "ar": "خانة الإفراج فارغة، والمرهم الجاهز في كيس الصرف."
+        "ar": "خانة الإفراج (Freigabe) فارغة، والمرهم الجاهز في كيس الصرف (Abgabe)."
       }
     },
     "korrektur": {
       "text": {
         "de": "Ist-Werte nur vom Waagenausdruck, Ausdruck anheften, Freigabe als Pflichtschritt vor der Abgabe.",
         "en": "Actual weights only from the printout, attach it, release as a mandatory step before dispensing.",
-        "ar": "الأوزان من مطبوعة الميزان وحدها تُدبَّس مع المحضر، والإفراج خطوة إلزامية قبل الصرف."
+        "ar": "الأوزان من مطبوعة الميزان وحدها تُدبَّس مع المحضر، والإفراج (Freigabe) خطوة إلزامية قبل الصرف (Abgabe)."
       },
       "wer": "leitung",
       "frist": "sofort"
@@ -409,7 +409,7 @@ window.PCRevisionChapters.ch04=[
     "frage": {
       "de": "Trägt jede abgabefertige Rezeptur Inhalt, Herstellungsdatum, Verwendbarkeitsfrist, Anwendungshinweis, Patientennamen und Apothekenname?",
       "en": "Does every finished preparation carry contents, date of preparation, use-by date, directions, patient name and pharmacy name?",
-      "ar": "هل على كل تركيبة جاهزة للصرف: المحتوى، وتاريخ التحضير، ومدة الاستعمال، وطريقة الاستعمال، واسم المريض، واسم الصيدلية؟"
+      "ar": "هل على كل تركيبة جاهزة للصرف: المحتوى، وتاريخ التحضير (Rezeptur)، ومدة الاستعمال، وطريقة الاستعمال، واسم المريض، واسم الصيدلية؟"
     },
     "stateText": {
       "voll": {
@@ -440,7 +440,7 @@ window.PCRevisionChapters.ch04=[
     "fehlgriff": {
       "de": "Der Apotheker erklärt es dem Patienten bei der Abgabe.",
       "en": "The pharmacist explains it at dispensing.",
-      "ar": "«الصيدلي يشرح للمريض عند الصرف»."
+      "ar": "«الصيدلي يشرح للمريض عند الصرف (Abgabe)»."
     },
     "inspektor": {
       "de": "In einer Woche findet der Patient diese Dose im Schrank. Woher weiß er, was drin ist und wie lange es hält?",
@@ -476,7 +476,7 @@ window.PCRevisionChapters.ch04=[
       "teil": {
         "de": "Gearbeitet wird im Kittel aus der Offizin, der Haken in der Rezeptur ist leer.",
         "en": "Work is done in the coat from the sales area; the hook in the compounding room is empty.",
-        "ar": "العمل بمعطف الصالة نفسه، والمشجب داخل الغرفة فارغ."
+        "ar": "العمل بمعطف الصالة (Offizin) نفسه، والمشجب داخل الغرفة فارغ."
       },
       "nicht": {
         "de": "Desinfektionsspender leer, Flecken auf der Fläche.",
@@ -501,7 +501,7 @@ window.PCRevisionChapters.ch04=[
     "inspektor": {
       "de": "Dieser Kittel stand vor einer Minute am HV-Tisch zwischen Kunden. Und jetzt über der Salbe?",
       "en": "A minute ago this coat was at the counter among customers. And now over the ointment?",
-      "ar": "هذا المعطف كان قبل دقيقة عند طاولة البيع بين الزبائن. والآن فوق المرهم؟"
+      "ar": "هذا المعطف كان قبل دقيقة عند طاولة البيع (HV-Tisch) بين الزبائن. والآن فوق المرهم؟"
     }
   },
   {
@@ -537,7 +537,7 @@ window.PCRevisionChapters.ch04=[
       "nicht": {
         "de": "Keine Plakette, nur Kleberreste.",
         "en": "No sticker, only glue residue.",
-        "ar": "لا ملصق، فقط أثر صمغ."
+        "ar": "لا ملصق (Prüfplakette)، فقط أثر صمغ."
       }
     },
     "korrektur": {
@@ -644,12 +644,12 @@ window.PCRevisionChapters.ch04=[
       "teil": {
         "de": "Tee wird in der Rezeptur gemischt – Pinsel und Desinfektionsmittel liegen zum Reinigen bereit.",
         "en": "Tea is blended in the compounding area – brush and disinfectant ready for cleaning.",
-        "ar": "الأعشاب تُحضَّر في مكان التحضير، وبجانبها فرشاة ومطهّر للتنظيف بعدها."
+        "ar": "الأعشاب تُحضَّر في مكان التحضير (Rezeptur)، وبجانبها فرشاة ومطهّر للتنظيف بعدها."
       },
       "nicht": {
         "de": "Kräuter auf der Rezepturfläche neben dem Rührsystem, grüner Staub überall.",
         "en": "Herbs on the compounding surface next to the mixer, green dust everywhere.",
-        "ar": "الأعشاب على سطح مكان التحضير بجانب جهاز المزج، وغبار أخضر منثور."
+        "ar": "الأعشاب على سطح مكان التحضير (Rezeptur) بجانب جهاز المزج، وغبار أخضر منثور."
       }
     },
     "korrektur": {
@@ -745,30 +745,30 @@ window.PCRevisionChapters.ch04=[
     "frage": {
       "de": "Gibt es zu jeder Defekturcharge Herstellungs- und Prüfanweisung, Herstellungs- und Prüfprotokoll und eine Freigabe vor der Einlagerung?",
       "en": "Does every batch have manufacturing and test instructions, manufacturing and test records, and a release before storage?",
-      "ar": "هل لكل دفعة تحضير مسبق تعليمات تحضير وتعليمات فحص، ومحضر تحضير ومحضر فحص، وإفراج قبل التخزين؟"
+      "ar": "هل لكل دفعة تحضير مسبق (Defektur) تعليمات تحضير وتعليمات فحص، ومحضر تحضير ومحضر فحص (Prüfprotokoll)، وإفراج قبل التخزين؟"
     },
     "stateText": {
       "voll": {
         "de": "Gefäße mit Chargenfeld, davor vier zusammengeheftete Blätter.",
         "en": "Containers with a batch field, four sheets clipped together in front.",
-        "ar": "أوعية عليها خانة دفعة، وأمامها أربع أوراق مثبّتة معاً."
+        "ar": "أوعية عليها خانة دفعة (Charge)، وأمامها أربع أوراق مثبّتة معاً."
       },
       "teil": {
         "de": "Drei Blätter – an der Stelle des Prüfprotokolls eine leere Klammer.",
         "en": "Three sheets – an empty clip where the test record should be.",
-        "ar": "ثلاث أوراق، وفي مكان محضر الفحص مشبك فارغ."
+        "ar": "ثلاث أوراق، وفي مكان محضر الفحص (Prüfprotokoll) مشبك فارغ."
       },
       "nicht": {
         "de": "Gefäße ohne Chargenfeld, kein einziges Blatt.",
         "en": "Containers with no batch field, not a single sheet.",
-        "ar": "أوعية بلا خانة دفعة، ولا ورقة."
+        "ar": "أوعية بلا خانة دفعة (Charge)، ولا ورقة."
       }
     },
     "korrektur": {
       "text": {
         "de": "Charge sperren, bis die Prüfung dokumentiert ist; Prüfanweisung erstellen.",
         "en": "Quarantine the batch until testing is documented; write the test instruction.",
-        "ar": "أوقف الدفعة حتى يُوثَّق الفحص، وأكتب تعليمات الفحص."
+        "ar": "أوقف الدفعة (Charge) حتى يُوثَّق الفحص، وأكتب تعليمات الفحص."
       },
       "wer": "leitung",
       "frist": "sofort"
@@ -776,12 +776,12 @@ window.PCRevisionChapters.ch04=[
     "fehlgriff": {
       "de": "Defektur wie eine Rezeptur behandeln – nur Plausibilitätsprüfung.",
       "en": "Treating a batch like a single prescription – plausibility check only.",
-      "ar": "أن أعامل الدفعة كتركيبة فردية وأكتفي بفحص المعقولية."
+      "ar": "أن أعامل الدفعة كتركيبة فردية وأكتفي بفحص المعقولية (Plausibilitätsprüfung)."
     },
     "inspektor": {
       "de": "Diese Gefäße gehen an viele Patienten. Wo ist die Prüfung der Charge?",
       "en": "These containers go to many patients. Where is the batch test?",
-      "ar": "هذه الأوعية تذهب إلى مرضى كثيرين. أين فحص الدفعة؟"
+      "ar": "هذه الأوعية تذهب إلى مرضى كثيرين. أين فحص الدفعة (Charge)؟"
     }
   }
 ];

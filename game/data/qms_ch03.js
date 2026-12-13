@@ -23,12 +23,12 @@ window.PCQmsChapters.ch03={
       "titel": {
         "de": "Die Rezeptur-SOP",
         "en": "The compounding SOP",
-        "ar": "تعليمات العمل في مكان التحضير"
+        "ar": "تعليمات العمل في مكان التحضير (Rezeptur)"
       },
       "text": {
         "de": "Januar. Die Rezeptur-SOP stammt von 2012 und kennt weder Plausibilitätsprüfung noch Herstellungsanweisung. Du baust den Ablauf neu – von der Verordnung bis zur Freigabe.",
         "en": "January. The compounding SOP dates from 2012 and covers neither the plausibility check nor manufacturing instructions. You rebuild the process – from prescription to release.",
-        "ar": "يناير. تعليمات العمل في مكان التحضير مكتوبة سنة 2012، ولا تذكر فحص المعقولية ولا تعليمات التحضير المكتوبة. سأبني خطوات العمل من جديد، من الوصفة حتى الموافقة على الصرف."
+        "ar": "يناير. تعليمات العمل في مكان التحضير (Rezeptur) مكتوبة سنة 2012، ولا تذكر فحص المعقولية (Plausibilitätsprüfung) ولا تعليمات التحضير (Herstellungsanweisung) المكتوبة. سأبني خطوات العمل من جديد، من الوصفة حتى الموافقة على الصرف (Freigabe)."
       },
       "karten": [
         {
@@ -68,7 +68,7 @@ window.PCQmsChapters.ch03={
           "text": {
             "de": "Nur geprüfte und freigegebene Ausgangsstoffe verwenden.",
             "en": "Use only tested and released starting materials.",
-            "ar": "لا تُستعمل إلا المواد الأولية التي فُحصت وتمت الموافقة عليها."
+            "ar": "لا تُستعمل إلا المواد الأولية (Ausgangsstoffe) التي فُحصت وتمت الموافقة عليها."
           },
           "erkl": {
             "de": "Ein ungeprüfter Stoff macht die beste Herstellung wertlos.",
@@ -83,7 +83,7 @@ window.PCQmsChapters.ch03={
           "text": {
             "de": "Herstellen nach Anweisung; Herstellungsprotokoll mit tatsächlichen Einwaagen und Chargen.",
             "en": "Compound according to the instructions; manufacturing record with actual weights and batch numbers.",
-            "ar": "التحضير حسب التعليمات، وتسجيل الأوزان الفعلية وأرقام التشغيلات في محضر التحضير."
+            "ar": "التحضير حسب التعليمات، وتسجيل الأوزان الفعلية (Einwaage) وأرقام التشغيلات (Charge) في محضر التحضير (Herstellungsprotokoll)."
           },
           "erkl": {
             "de": "Das Protokoll hält fest, was wirklich passiert ist – nicht, was geplant war.",
@@ -98,12 +98,12 @@ window.PCQmsChapters.ch03={
           "text": {
             "de": "Freigabe durch einen Apotheker nach Prüfung von Protokoll und Produkt.",
             "en": "Release by a pharmacist after checking record and product.",
-            "ar": "صيدلي يوافق على الصرف بعد أن يراجع المحضر والمستحضر."
+            "ar": "صيدلي يوافق على الصرف (Freigabe) بعد أن يراجع المحضر والمستحضر."
           },
           "erkl": {
             "de": "Ohne Freigabe verlässt nichts die Rezeptur.",
             "en": "Nothing leaves the compounding room without release.",
-            "ar": "لا يخرج أي شيء من مكان التحضير دون موافقة الصيدلي."
+            "ar": "لا يخرج أي شيء من مكان التحضير (Rezeptur) دون موافقة الصيدلي (Freigabe)."
           }
         },
         {
@@ -128,12 +128,12 @@ window.PCQmsChapters.ch03={
           "text": {
             "de": "Plausibilitätsprüfung nur bei ungewöhnlichen Rezepturen.",
             "en": "Plausibility check only for unusual prescriptions.",
-            "ar": "فحص المعقولية للوصفات غير المعتادة فقط."
+            "ar": "فحص المعقولية (Plausibilitätsprüfung) للوصفات غير المعتادة فقط."
           },
           "erkl": {
             "de": "Falsch: Jede Rezeptur wird geprüft.",
             "en": "Wrong: every prescription is checked.",
-            "ar": "خطأ: كل وصفة تحضير تُفحص."
+            "ar": "خطأ: كل وصفة تحضير (Rezeptur) تُفحص."
           }
         },
         {
@@ -163,7 +163,7 @@ window.PCQmsChapters.ch03={
           "erkl": {
             "de": "Falsch: Die Freigabe ist dem Apotheker vorbehalten.",
             "en": "Wrong: release is reserved for the pharmacist.",
-            "ar": "خطأ: الموافقة على الصرف للصيدلي فقط."
+            "ar": "خطأ: الموافقة على الصرف (Freigabe) للصيدلي فقط."
           }
         },
         {
@@ -214,7 +214,7 @@ window.PCQmsChapters.ch03={
             "text": {
               "de": "Die Apothekenleitung",
               "en": "The pharmacy manager",
-              "ar": "مدير الصيدلية"
+              "ar": "مدير الصيدلية (Apothekenleitung)"
             },
             "erkl": {
               "de": "Das QMS liegt in der Verantwortung der Leitung (§ 2a ApBetrO).",
@@ -228,12 +228,12 @@ window.PCQmsChapters.ch03={
             "text": {
               "de": "Die erfahrenste PTA der Rezeptur",
               "en": "The most experienced compounding PTA",
-              "ar": "موظفة الـPTA الأكثر خبرة في مكان التحضير"
+              "ar": "موظفة الـPTA الأكثر خبرة في مكان التحضير (Rezeptur)"
             },
             "erkl": {
               "de": "Sie schreibt am besten mit – freigeben kann sie die SOP nicht.",
               "en": "She is the best co-author – she cannot approve the SOP.",
-              "ar": "هي أفضل من يساعد في كتابتها، لكنها لا تستطيع أن تعتمدها."
+              "ar": "هي أفضل من يساعد في كتابتها، لكنها لا تستطيع أن تعتمدها (Freigabe)."
             }
           },
           {
@@ -242,7 +242,7 @@ window.PCQmsChapters.ch03={
             "text": {
               "de": "Der Lieferant der Ausgangsstoffe",
               "en": "The supplier of starting materials",
-              "ar": "المورّد الذي يبيعنا المواد الأولية"
+              "ar": "المورّد الذي يبيعنا المواد الأولية (Ausgangsstoffe)"
             },
             "erkl": {
               "de": "Er liefert Stoffe, keine Verfahren.",
@@ -255,12 +255,12 @@ window.PCQmsChapters.ch03={
       "wer": {
         "de": "Alle, die in der Rezeptur herstellen, prüfen oder freigeben – mit Unterschrift",
         "en": "Everyone who compounds, checks or releases – with signature",
-        "ar": "كل من يحضّر أو يفحص أو يوافق على الصرف في مكان التحضير (Rezeptur)، مع توقيعه"
+        "ar": "كل من يحضّر أو يفحص أو يوافق على الصرف (Freigabe) في مكان التحضير (Rezeptur)، مع توقيعه"
       },
       "lernpunkt": {
         "de": "Eine Rezeptur beginnt nicht an der Waage, sondern am Schreibtisch.",
         "en": "Compounding does not start at the balance, but at the desk.",
-        "ar": "التحضير لا يبدأ عند الميزان، بل على المكتب."
+        "ar": "التحضير (Rezeptur) لا يبدأ عند الميزان، بل على المكتب."
       },
       "vorfall": "v03_01"
     },
@@ -274,12 +274,12 @@ window.PCQmsChapters.ch03={
       "titel": {
         "de": "Ohne Zertifikat",
         "en": "Without a certificate",
-        "ar": "دون شهادة تحليل"
+        "ar": "دون شهادة تحليل (Prüfzertifikat)"
       },
       "text": {
         "de": "März. Ein Ausgangsstoff kommt ohne Prüfzertifikat an. Der alte Vorrat ist fast leer, morgen ist eine Rezeptur fällig. Die SOP sagt nichts über fehlende Zertifikate.",
         "en": "March. A starting material arrives without a certificate of analysis. The old stock is almost empty, a prescription is due tomorrow. The SOP says nothing about missing certificates.",
-        "ar": "مارس. تصل مادة أولية دون شهادة التحليل (Prüfzertifikat). المخزون القديم منها قارب على الانتهاء، وغداً موعد تحضير وصفة. والتعليمات لا تقول شيئاً عن حالة غياب الشهادة."
+        "ar": "مارس. تصل مادة أولية (Ausgangsstoffe) دون شهادة التحليل (Prüfzertifikat). المخزون القديم منها قارب على الانتهاء، وغداً موعد تحضير (Rezeptur) وصفة. والتعليمات لا تقول شيئاً عن حالة غياب الشهادة."
       },
       "fragen": [
         {
@@ -287,7 +287,7 @@ window.PCQmsChapters.ch03={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -296,7 +296,7 @@ window.PCQmsChapters.ch03={
               "text": {
                 "de": "Stoff in Quarantäne bis zur Freigabe; SOP Ausgangsstoffe ergänzen: ohne Zertifikat entweder Zertifikat nachfordern oder vollständig selbst prüfen – erst dann freigeben.",
                 "en": "Quarantine the substance until release; amend the starting-materials SOP: without a certificate either request it or test fully in-house – only then release.",
-                "ar": "تُعزل المادة إلى أن تتم الموافقة عليها. وأضيف إلى تعليمات المواد الأولية: إذا لم تكن هناك شهادة، فإما أن نطلبها من المورد، أو نفحص المادة فحصاً كاملاً بأنفسنا، وبعدها فقط نوافق على استعمالها."
+                "ar": "تُعزل المادة إلى أن تتم الموافقة (Freigabe) عليها. وأضيف إلى تعليمات المواد الأولية (Ausgangsstoffe): إذا لم تكن هناك شهادة، فإما أن نطلبها من المورد، أو نفحص المادة فحصاً كاملاً بأنفسنا، وبعدها فقط نوافق على استعمالها."
               },
               "erkl": {
                 "de": "Der Zeitdruck ist echt – aber er ist genau der Moment, in dem eine klare Regel schützt.",
@@ -348,7 +348,7 @@ window.PCQmsChapters.ch03={
               "text": {
                 "de": "Wer Ausgangsstoffe annimmt und prüft.",
                 "en": "Whoever receives and tests starting materials.",
-                "ar": "من يستلم المواد الأولية ويفحصها."
+                "ar": "من يستلم المواد الأولية (Ausgangsstoffe) ويفحصها."
               },
               "erkl": {
                 "de": "Die Lücke liegt beim Eingang des Stoffes, nicht bei der Herstellung.",
@@ -367,7 +367,7 @@ window.PCQmsChapters.ch03={
               "erkl": {
                 "de": "Die meisten nehmen nie einen Ausgangsstoff an.",
                 "en": "Most of them never receive starting materials.",
-                "ar": "أغلبهم لا يستلمون مواد أولية أبداً."
+                "ar": "أغلبهم لا يستلمون مواد أولية (Ausgangsstoffe) أبداً."
               }
             },
             {
@@ -404,7 +404,7 @@ window.PCQmsChapters.ch03={
       "titel": {
         "de": "Ringversuch nicht bestanden",
         "en": "Proficiency test failed",
-        "ar": "الرسوب في اختبار الجودة الخارجي"
+        "ar": "الرسوب في اختبار الجودة الخارجي (Ringversuch)"
       },
       "text": {
         "de": "Mai. Das Ergebnis des Ringversuchs kommt: Der Wirkstoffgehalt der eingesandten Salbe liegt außerhalb der Grenzen.",
@@ -417,7 +417,7 @@ window.PCQmsChapters.ch03={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -431,7 +431,7 @@ window.PCQmsChapters.ch03={
               "erkl": {
                 "de": "Der Ringversuch ist genau dafür da: einen Fehler zu finden, bevor ihn ein Patient findet.",
                 "en": "The proficiency test exists exactly for this: to find an error before a patient does.",
-                "ar": "هذا هو هدف الاختبار بالضبط: أن نجد الخطأ قبل أن يكتشفه المريض."
+                "ar": "هذا هو هدف الاختبار (Ringversuch) بالضبط: أن نجد الخطأ قبل أن يكتشفه المريض."
               }
             },
             {
@@ -492,7 +492,7 @@ window.PCQmsChapters.ch03={
               "text": {
                 "de": "Nur die PTA, die die Ringversuchs-Salbe hergestellt hat.",
                 "en": "Only the PTA who made the test ointment.",
-                "ar": "موظفة الـPTA التي حضّرت مرهم الاختبار فقط."
+                "ar": "موظفة الـPTA التي حضّرت مرهم الاختبار (Ringversuch) فقط."
               },
               "erkl": {
                 "de": "Sie hat nach der SOP gearbeitet. Das Problem ist die SOP.",
@@ -506,7 +506,7 @@ window.PCQmsChapters.ch03={
               "text": {
                 "de": "Niemand – der Ringversuch ist freiwillig.",
                 "en": "Nobody – the test is voluntary.",
-                "ar": "لا أحد، فالاختبار اختياري."
+                "ar": "لا أحد، فالاختبار (Ringversuch) اختياري."
               },
               "erkl": {
                 "de": "Die Teilnahme an externer Qualitätsüberprüfung gehört zum QMS.",
@@ -520,7 +520,7 @@ window.PCQmsChapters.ch03={
       "lernpunkt": {
         "de": "Ein nicht bestandener Ringversuch ist kein Urteil, sondern eine Messung.",
         "en": "A failed proficiency test is not a verdict, but a measurement.",
-        "ar": "الرسوب في الاختبار ليس حكماً على أحد، بل قياس يكشف الخلل."
+        "ar": "الرسوب في الاختبار (Ringversuch) ليس حكماً على أحد، بل قياس يكشف الخلل."
       },
       "vorfall": null
     },
@@ -539,7 +539,7 @@ window.PCQmsChapters.ch03={
       "text": {
         "de": "September. Eine Salbe wird jede Woche mehrfach verordnet. Eine PTA stellt deshalb zwanzig Tuben auf Vorrat her – mit dem normalen Rezeptur-Protokoll und ohne Chargenbezeichnung.",
         "en": "September. An ointment is prescribed several times a week. So a PTA makes twenty tubes in advance – with the normal compounding record and without a batch number.",
-        "ar": "سبتمبر. مرهم يُطلب بوصفة عدة مرات كل أسبوع. لذلك حضّرت موظفة PTA عشرين أنبوباً منه مسبقاً للمخزون، واستعملت محضر التحضير العادي، دون أن تكتب رقم تشغيلة."
+        "ar": "سبتمبر. مرهم يُطلب بوصفة عدة مرات كل أسبوع. لذلك حضّرت موظفة PTA عشرين أنبوباً منه مسبقاً للمخزون، واستعملت محضر التحضير العادي، دون أن تكتب رقم تشغيلة (Charge)."
       },
       "fragen": [
         {
@@ -547,7 +547,7 @@ window.PCQmsChapters.ch03={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -556,7 +556,7 @@ window.PCQmsChapters.ch03={
               "text": {
                 "de": "Das ist Defektur: eine eigene SOP mit Herstellungs- und Prüfanweisung, Prüfung jeder Charge, Chargenbezeichnung und Kennzeichnung.",
                 "en": "This is batch production: a separate SOP with manufacturing and testing instructions, testing of each batch, batch number and labelling.",
-                "ar": "هذا تحضير مسبق للمخزون (Defektur)، وله تعليمات خاصة به: تعليمات للتحضير وللفحص، وفحص كل تشغيلة، ورقم تشغيلة، وملصق خاص."
+                "ar": "هذا تحضير مسبق للمخزون (Defektur)، وله تعليمات خاصة به: تعليمات للتحضير وللفحص، وفحص كل تشغيلة، ورقم تشغيلة (Charge)، وملصق خاص."
               },
               "erkl": {
                 "de": "Vorratsherstellung folgt anderen Regeln als die Einzelrezeptur.",
@@ -570,7 +570,7 @@ window.PCQmsChapters.ch03={
               "text": {
                 "de": "Die Tuben jetzt nachträglich mit einer Charge beschriften.",
                 "en": "Label the tubes with a batch number retrospectively.",
-                "ar": "أكتب الآن رقم تشغيلة على الأنابيب."
+                "ar": "أكتب الآن رقم تشغيلة (Charge) على الأنابيب."
               },
               "erkl": {
                 "de": "Die Tuben sind rückverfolgbar – geprüft sind sie trotzdem nicht.",
@@ -589,7 +589,7 @@ window.PCQmsChapters.ch03={
               "erkl": {
                 "de": "Zeit sparen ist ein Grund für Defektur, kein Grund, ihre Regeln zu umgehen.",
                 "en": "Saving time is a reason for batch production, not for bypassing its rules.",
-                "ar": "توفير الوقت سبب جيد للتحضير المسبق، لكنه ليس سبباً لتجاوز قواعده."
+                "ar": "توفير الوقت سبب جيد للتحضير المسبق (Defektur)، لكنه ليس سبباً لتجاوز قواعده."
               }
             }
           ]
@@ -613,7 +613,7 @@ window.PCQmsChapters.ch03={
               "erkl": {
                 "de": "Defektur hat mehr Beteiligte als die Einzelrezeptur – die Prüfung kommt dazu.",
                 "en": "Batch production involves more people than single compounding – testing is added.",
-                "ar": "في التحضير المسبق يشارك أشخاص أكثر، لأن الفحص يُضاف إليه."
+                "ar": "في التحضير المسبق (Defektur) يشارك أشخاص أكثر، لأن الفحص يُضاف إليه."
               }
             },
             {
@@ -669,7 +669,7 @@ window.PCQmsChapters.ch03={
       "text": {
         "de": "November. Ein Hautarzt verordnet erstmals eine standardisierte NRF-Rezeptur, die die Apotheke noch nie hergestellt hat.",
         "en": "November. A dermatologist prescribes, for the first time, a standardised NRF formulation the pharmacy has never made.",
-        "ar": "نوفمبر. طبيب جلدية يكتب لأول مرة وصفة تحضير معيارية من كتاب NRF، لم تحضّرها الصيدلية من قبل أبداً."
+        "ar": "نوفمبر. طبيب جلدية يكتب لأول مرة وصفة تحضير (Rezeptur) معيارية من كتاب NRF، لم تحضّرها الصيدلية من قبل أبداً."
       },
       "fragen": [
         {
@@ -677,7 +677,7 @@ window.PCQmsChapters.ch03={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -686,7 +686,7 @@ window.PCQmsChapters.ch03={
               "text": {
                 "de": "Nichts. Die bestehende SOP greift: Plausibilitätsprüfung, Herstellungsanweisung auf Basis der NRF-Vorschrift, Herstellung, Freigabe.",
                 "en": "Nothing. The existing SOP applies: plausibility check, manufacturing instruction based on the NRF monograph, compounding, release.",
-                "ar": "لا شيء. التعليمات الحالية تكفي: فحص المعقولية، ثم كتابة تعليمات التحضير حسب وصفة NRF، ثم التحضير، ثم الموافقة على الصرف."
+                "ar": "لا شيء. التعليمات الحالية تكفي: فحص المعقولية (Plausibilitätsprüfung)، ثم كتابة تعليمات التحضير (Herstellungsanweisung) حسب وصفة NRF، ثم التحضير، ثم الموافقة على الصرف (Freigabe)."
               },
               "erkl": {
                 "de": "Eine gute SOP beschreibt den Weg – nicht jede einzelne Salbe.",
@@ -705,7 +705,7 @@ window.PCQmsChapters.ch03={
               "erkl": {
                 "de": "Dafür gibt es die Herstellungsanweisung. Eine SOP pro Salbe macht das Handbuch unlesbar.",
                 "en": "That is what the manufacturing instructions are for. One SOP per ointment makes the handbook unreadable.",
-                "ar": "لهذا الغرض توجد تعليمات التحضير. وإذا كتبنا تعليمات عمل لكل مرهم، فلن يستطيع أحد قراءة دليل الجودة."
+                "ar": "لهذا الغرض توجد تعليمات التحضير (Herstellungsanweisung). وإذا كتبنا تعليمات عمل لكل مرهم، فلن يستطيع أحد قراءة دليل الجودة (QM-Handbuch)."
               }
             },
             {
@@ -719,7 +719,7 @@ window.PCQmsChapters.ch03={
               "erkl": {
                 "de": "Neu ist kein Grund – genau dafür gibt es die Plausibilitätsprüfung.",
                 "en": "New is not a reason – that is exactly what the plausibility check is for.",
-                "ar": "كون الوصفة جديدة ليس سبباً للرفض، ولهذا بالذات يوجد فحص المعقولية."
+                "ar": "كون الوصفة جديدة ليس سبباً للرفض، ولهذا بالذات يوجد فحص المعقولية (Plausibilitätsprüfung)."
               }
             }
           ]
@@ -738,7 +738,7 @@ window.PCQmsChapters.ch03={
               "text": {
                 "de": "Der Apotheker (Plausibilitätsprüfung, Anweisung) und wer herstellt – keine Unterweisung des Teams.",
                 "en": "The pharmacist (plausibility check, manufacturing instructions) and whoever compounds – no team training.",
-                "ar": "الصيدلي (فحص المعقولية وكتابة تعليمات التحضير) ومن يحضّر، دون تدريب للفريق."
+                "ar": "الصيدلي (فحص المعقولية وكتابة تعليمات التحضير) ومن يحضّر، دون تدريب (Unterweisung) للفريق."
               },
               "erkl": {
                 "de": "Das ist Alltag nach SOP, kein Anlass für Unterschriften.",
@@ -752,7 +752,7 @@ window.PCQmsChapters.ch03={
               "text": {
                 "de": "Das ganze Rezepturteam, mit Unterschrift.",
                 "en": "The whole compounding team, with signature.",
-                "ar": "فريق التحضير كله، مع التوقيع."
+                "ar": "فريق التحضير (Rezeptur) كله، مع التوقيع."
               },
               "erkl": {
                 "de": "Es hat sich am Verfahren nichts geändert.",
@@ -803,12 +803,12 @@ window.PCQmsChapters.ch03={
       "text": {
         "de": "Ohne Plausibilitätsprüfung wird eine Rezeptur mit zwei unverträglichen Bestandteilen hergestellt. Nach drei Tagen trennt sich die Salbe in der Kruke. Der Patient bringt sie zurück.",
         "en": "Without a plausibility check, a prescription with two incompatible components is compounded. After three days the ointment separates in the jar. The patient brings it back.",
-        "ar": "دون فحص المعقولية حُضّرت وصفة فيها مكونان لا يتوافقان معاً. بعد ثلاثة أيام انفصل المرهم داخل العلبة، فأعاده المريض."
+        "ar": "دون فحص المعقولية (Plausibilitätsprüfung) حُضّرت وصفة فيها مكونان لا يتوافقان معاً. بعد ثلاثة أيام انفصل المرهم داخل العلبة، فأعاده المريض."
       },
       "text_ok": {
         "de": "Die Plausibilitätsprüfung erkennt die Unverträglichkeit. Nach Rücksprache mit dem Arzt wird ein Bestandteil ersetzt; die Salbe bleibt stabil.",
         "en": "The plausibility check detects the incompatibility. After consulting the doctor, one component is replaced; the ointment stays stable.",
-        "ar": "فحص المعقولية يكشف أن المكونين لا يتوافقان. وبعد الاتصال بالطبيب يُستبدل أحدهما، فيبقى المرهم ثابتاً."
+        "ar": "فحص المعقولية (Plausibilitätsprüfung) يكشف أن المكونين لا يتوافقان. وبعد الاتصال بالطبيب (Rücksprache) يُستبدل أحدهما، فيبقى المرهم ثابتاً."
       }
     },
     {
@@ -827,12 +827,12 @@ window.PCQmsChapters.ch03={
       "text": {
         "de": "Ein Patient meldet Hautreizungen nach einer der Vorrats-Tuben. Ohne Chargenbezeichnung lässt sich nicht feststellen, welche anderen Tuben aus derselben Herstellung stammen. Alle zwanzig müssen zurückgerufen werden.",
         "en": "A patient reports skin irritation from one of the stock tubes. Without a batch number nobody can tell which other tubes came from the same production. All twenty must be recalled.",
-        "ar": "مريض يشتكي من تهيج في الجلد بعد استعمال أحد أنابيب المخزون. ولأنه لا يوجد رقم تشغيلة، لا نعرف أي الأنابيب الأخرى حُضّرت معه. فيجب أن نسحب الأنابيب العشرين كلها."
+        "ar": "مريض يشتكي من تهيج في الجلد بعد استعمال أحد أنابيب المخزون. ولأنه لا يوجد رقم تشغيلة (Charge)، لا نعرف أي الأنابيب الأخرى حُضّرت معه. فيجب أن نسحب الأنابيب العشرين كلها."
       },
       "text_ok": {
         "de": "Ein Patient meldet Hautreizungen. Über die Chargenbezeichnung lässt sich die Herstellung zurückverfolgen; die Prüfung zeigt: Die Charge ist in Ordnung, die Ursache liegt anderswo.",
         "en": "A patient reports skin irritation. The batch number traces the production; testing shows the batch is fine, the cause lies elsewhere.",
-        "ar": "مريض يشتكي من تهيج في الجلد. برقم التشغيلة نعرف متى وكيف حُضّر الأنبوب، والفحص يبين أن التشغيلة سليمة، وأن السبب في مكان آخر."
+        "ar": "مريض يشتكي من تهيج في الجلد. برقم التشغيلة (Charge) نعرف متى وكيف حُضّر الأنبوب، والفحص يبين أن التشغيلة سليمة، وأن السبب في مكان آخر."
       }
     }
   ]

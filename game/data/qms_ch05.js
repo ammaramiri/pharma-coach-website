@@ -214,7 +214,7 @@ window.PCQmsChapters.ch05={
             "text": {
               "de": "Die Apothekenleitung",
               "en": "The pharmacy manager",
-              "ar": "مدير الصيدلية"
+              "ar": "مدير الصيدلية (Apothekenleitung)"
             },
             "erkl": {
               "de": "Das QMS liegt in der Verantwortung der Leitung (§ 2a ApBetrO).",
@@ -233,7 +233,7 @@ window.PCQmsChapters.ch05={
             "erkl": {
               "de": "Erfahrung macht sie zur besten Mitautorin – nicht zur Freigebenden.",
               "en": "Experience makes her the best co-author – not the approver.",
-              "ar": "خبرتها تجعلها أفضل من يساعد في كتابة التعليمات، لكنها لا تعتمدها."
+              "ar": "خبرتها تجعلها أفضل من يساعد في كتابة التعليمات، لكنها لا تعتمدها (Freigabe)."
             }
           },
           {
@@ -287,7 +287,7 @@ window.PCQmsChapters.ch05={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -404,7 +404,7 @@ window.PCQmsChapters.ch05={
       "titel": {
         "de": "Die abgelaufene Plakette",
         "en": "The expired sticker",
-        "ar": "الملصق المنتهي"
+        "ar": "الملصق (Prüfplakette) المنتهي"
       },
       "text": {
         "de": "Mai. Beim Aufräumen fällt auf: Die messtechnische Kontrolle des Blutdruckgeräts ist seit drei Monaten überfällig. Es wurde weiter gemessen. Eine Geräteliste mit Fristen gibt es nicht.",
@@ -417,7 +417,7 @@ window.PCQmsChapters.ch05={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -426,7 +426,7 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Gerät bis zur Kontrolle sperren; eine Geräteliste mit Prüffristen und Zuständigem ins Handbuch aufnehmen.",
                 "en": "Take the device out of use until it is checked; add a device list with test deadlines and a responsible person to the handbook.",
-                "ar": "نوقف استعمال الجهاز حتى يُفحص، ونضيف إلى دليل الجودة قائمة بالأجهزة، ومواعيد فحصها، والشخص المسؤول عنها."
+                "ar": "نوقف استعمال الجهاز حتى يُفحص، ونضيف إلى دليل الجودة (QM-Handbuch) قائمة بالأجهزة، ومواعيد فحصها، والشخص المسؤول عنها."
               },
               "erkl": {
                 "de": "Die Frist ist nicht vergessen worden – sie war nirgends aufgeschrieben.",
@@ -492,7 +492,7 @@ window.PCQmsChapters.ch05={
               "text": {
                 "de": "Unterweisung aller zur Geräteliste.",
                 "en": "Training for everyone on the device list.",
-                "ar": "تدريب الجميع على قائمة الأجهزة."
+                "ar": "تدريب الجميع (Unterweisung) على قائمة الأجهزة."
               },
               "erkl": {
                 "de": "Die Liste pflegt eine Person, nicht das Team.",
@@ -520,7 +520,7 @@ window.PCQmsChapters.ch05={
       "lernpunkt": {
         "de": "Was keinen Termin im Handbuch hat, hat keinen Termin.",
         "en": "What has no date in the handbook has no date.",
-        "ar": "ما ليس له موعد مكتوب في دليل الجودة، لن يتذكره أحد."
+        "ar": "ما ليس له موعد مكتوب في دليل الجودة (QM-Handbuch)، لن يتذكره أحد."
       },
       "vorfall": null
     },
@@ -547,7 +547,7 @@ window.PCQmsChapters.ch05={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -677,7 +677,7 @@ window.PCQmsChapters.ch05={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {

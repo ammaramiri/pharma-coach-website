@@ -33,7 +33,7 @@ window.REZ_FAELLE["02"] = {
   intro: {
     de:"Ein Rezepturauftrag liegt auf dem Tisch. Herr Hoffmann holt die Salbe morgen Vormittag ab.",
     en:"A compounding order is on the bench. Mr Hoffmann will pick up the ointment tomorrow morning.",
-    ar:"وصلتني وصفة تحضير. السيد Hoffmann سيأتي غداً قبل الظهر ليستلم المرهم."
+    ar:"وصلتني وصفة تحضير (Rezeptur). السيد Hoffmann سيأتي غداً قبل الظهر ليستلم المرهم."
   },
 
   /* ---------- 1 · Rezept (M16) ---------- */
@@ -73,7 +73,7 @@ window.REZ_FAELLE["02"] = {
         text:{ de:"Ich stelle die Salbe genau nach Verordnung her.", en:"I make the ointment exactly as prescribed.", ar:"أحضّر المرهم تماماً كما كتبه الطبيب." },
         erkl:{ de:"Konzentrationen üblich, Grundlage geeignet, kein Fertigarzneimittel mit genau dieser Zusammensetzung. In einer wasserfreien Salbe gibt es keinen pH-Wert, also auch keinen pH-Konflikt.",
                en:"Usual strengths, a suitable base, and no finished product with exactly this composition. An anhydrous ointment has no pH, so there is no pH conflict either.",
-               ar:"التركيزان ضمن المعتاد، والقاعدة مناسبة، ولا يوجد دواء جاهز بهذه التركيبة نفسها. والمرهم الذي لا ماء فيه ليس له pH أصلاً، فلا توجد مشكلة حموضة." } },
+               ar:"التركيزان ضمن المعتاد، والقاعدة مناسبة، ولا يوجد دواء جاهز (Fertigarzneimittel) بهذه التركيبة نفسها. والمرهم الذي لا ماء فيه ليس له pH أصلاً، فلا توجد مشكلة حموضة." } },
       { id:"b", pfad:"ende",
         text:{ de:"Ich gebe stattdessen die Lotricomb Salbe ab.", en:"I dispense Lotricomb ointment in its place.", ar:"أصرف للمريض مرهم Lotricomb بدلاً منه." },
         erkl:{ de:"Fast dasselbe ist nicht dasselbe. Lotricomb enthält Clotrimazol, aber Betamethasondipropionat statt Triamcinolonacetonid. Ein anderes, stärkeres Corticoid ist ein anderes Arzneimittel. Diesen Tausch entscheidet der Arzt, nicht ich.",
@@ -107,12 +107,12 @@ window.REZ_FAELLE["02"] = {
     aufgabe:{
       de:"Berechne die Einwaagen für 50 g. Die Korrekturfaktoren stehen in den Prüfzertifikaten: Clotrimazol 1,006, Triamcinolonacetonid 1,021.",
       en:"Calculate the quantities to weigh for 50 g. The correction factors are on the certificates of analysis: clotrimazole 1.006, triamcinolone acetonide 1.021.",
-      ar:"احسب الكميات التي ستزنها لتحضير 50 g. معاملات التصحيح مكتوبة في شهادات التحليل: Clotrimazol 1,006، وTriamcinolonacetonid 1,021."
+      ar:"احسب الكميات التي ستزنها (Einwaage) لتحضير 50 g. معاملات التصحيح مكتوبة في شهادات التحليل: Clotrimazol 1,006، وTriamcinolonacetonid 1,021."
     },
     erkl:{
       de:"Clotrimazol: 0,50 g × 1,006 = 0,503 g. Triamcinolonacetonid: 0,050 g × 1,021 = 0,0511 g. Salbe: 50,00 − 0,503 − 0,0511 = 49,45 g (ad-Einwaage).",
       en:"Clotrimazole: 0.50 g × 1.006 = 0.503 g. Triamcinolone acetonide: 0.050 g × 1.021 = 0.0511 g. Ointment: 50.00 − 0.503 − 0.0511 = 49.45 g (to make up to 50 g).",
-      ar:"\u2066Clotrimazol: 0,50 g × 1,006 = 0,503 g\u2069\n\u2066Triamcinolonacetonid: 0,050 g × 1,021 = 0,0511 g\u2069\nالمرهم: \u206650,00 − 0,503 − 0,0511 = 49,45 g\u2069، وهو الكمية التي تكمل الوزن حتى 50 g."
+      ar:"\u2066Clotrimazol: 0,50 g × 1,006 = 0,503 g\u2069\n\u2066Triamcinolonacetonid: 0,050 g × 1,021 = 0,0511 g\u2069\nالمرهم: \u206650,00 − 0,503 − 0,0511 = 49,45 g\u2069، وهو الكمية التي تكمل الوزن (Einwaage) حتى 50 g."
     }
   },
 
@@ -203,7 +203,7 @@ window.REZ_FAELLE["02"] = {
     lotricomb:{
       de:"Herr Hoffmann hat ein anderes Arzneimittel bekommen, als der Arzt verordnet hat. Ohne Rücksprache ist dieser Austausch nicht zulässig.",
       en:"Mr Hoffmann received a different medicine from the one the doctor prescribed. Without consulting the doctor, this substitution is not allowed.",
-      ar:"السيد Hoffmann أخذ دواءً غير الذي كتبه الطبيب. وهذا التبديل لا يجوز دون الاتصال بالطبيب."
+      ar:"السيد Hoffmann أخذ دواءً غير الذي كتبه الطبيب. وهذا التبديل لا يجوز دون الاتصال بالطبيب (Rücksprache)."
     }
   },
   freigabeRichtig:{
@@ -220,7 +220,7 @@ window.REZ_FAELLE["02"] = {
     tara:        { st:4, art:"voll", grund:{ /* wie rez_01.js */
       de:"Ohne Tara wiegt die Waage das Gefäß mit. Die Einwaage im Protokoll stimmt dann nicht.",
       en:"Without taring, the balance weighs the container too. The weight in the record is then wrong.",
-      ar:"إذا لم أصفّر الميزان (Tara)، يزن الوعاء مع المادة، فيكون الوزن المكتوب في المحضر خاطئاً." } },
+      ar:"إذا لم أصفّر الميزان (Tara)، يزن الوعاء مع المادة، فيكون الوزن (Einwaage) المكتوب في المحضر خاطئاً." } },
     instabil:    { st:4, art:"voll", grund:{ /* wie rez_01.js */
       de:"Bei offener Tür kommt die Anzeige nicht zur Ruhe. Übernommen wird nur ein stabiler Wert.",
       en:"With the door open the reading never settles. Only a stable value is accepted.",
@@ -236,7 +236,7 @@ window.REZ_FAELLE["02"] = {
     toleranz:    { st:4, art:"voll", grund:{ /* wie rez_01.js */
       de:"Die Einwaage weicht um mehr als 5 % vom Sollwert ab.",
       en:"The weighed amount differs from the target by more than 5%.",
-      ar:"الكمية التي وزنتها تختلف عن الكمية المطلوبة بأكثر من 5 %." } },
+      ar:"الكمية التي وزنتها (Einwaage) تختلف عن الكمية المطلوبة بأكثر من 5 %." } },
     kruke:       { st:5, art:"voll", grund:{
       de:"Zu viel Luftraum über 50 g Salbe. Die Kruke passt zur Menge, nicht umgekehrt.",
       en:"Too much air space above 50 g of ointment. The jar is chosen to fit the quantity, not the other way round.",
@@ -248,7 +248,7 @@ window.REZ_FAELLE["02"] = {
     programm:    { st:5, art:"voll", grund:{
       de:"Das Programm stimmt nicht mit der Herstellungsanweisung überein. Wird zu kurz oder zu langsam gerührt, bleiben Agglomerate.",
       en:"The programme does not match the compounding instructions. If mixing is too short or too slow, agglomerates remain.",
-      ar:"البرنامج المختار لا يطابق تعليمات التحضير. إذا كان الخلط قصيراً جداً أو بطيئاً جداً تبقى في المرهم كتل." } },
+      ar:"البرنامج المختار لا يطابق تعليمات التحضير (Herstellungsanweisung). إذا كان الخلط قصيراً جداً أو بطيئاً جداً تبقى في المرهم كتل." } },
     homogen:     { st:6, art:"voll", grund:{
       de:"Die Salbe ist nicht homogen. Sie wird nachgerührt, nicht abgegeben.",
       en:"The ointment is not homogeneous. It is mixed again, not dispensed.",

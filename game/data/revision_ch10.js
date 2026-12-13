@@ -53,7 +53,7 @@ window.PCRevisionChapters.ch10=[
     "inspektor": {
       "de": "Wo ist der Text der Apothekenbetriebsordnung, nach der Sie heute arbeiten? Das war ein Mangel in der Niederschrift 2024.",
       "en": "Where is the text of the pharmacy regulations you work by today? This was a deficiency in the 2024 record.",
-      "ar": "أين نص قانون تشغيل الصيدليات الذي تعملون به اليوم؟ هذا كان نقصاً في محضر 2024."
+      "ar": "أين نص قانون تشغيل الصيدليات الذي تعملون به اليوم؟ هذا كان نقصاً (Mangel) في محضر (Niederschrift) 2024."
     }
   },
   {
@@ -73,7 +73,7 @@ window.PCRevisionChapters.ch10=[
     "frage": {
       "de": "Wird eine Blutzubereitung am Tag des Eingangs vor der Abgabe erfasst – Bezeichnung, Charge, Menge, Datum, Lieferant –, bei Abgabe um Patient und Arzt ergänzt, schriftlich, und 30 Jahre aufbewahrt?",
       "en": "Is a blood product recorded on the day of receipt, before dispensing – name, batch, quantity, date, supplier – completed with patient and doctor on dispensing, on paper, and kept for 30 years?",
-      "ar": "هل يُسجَّل منتج الدم يوم استلامه، قبل صرفه (الاسم، والدفعة، والكمية، والتاريخ، والمورّد)، ثم تُكمَّل بيانات المريض والطبيب عند الصرف، ورقياً، ويُحفظ ثلاثين سنة؟"
+      "ar": "هل يُسجَّل منتج الدم يوم استلامه، قبل صرفه (الاسم، والدفعة، والكمية، والتاريخ، والمورّد)، ثم تُكمَّل بيانات المريض والطبيب عند الصرف (Abgabe)، ورقياً، ويُحفظ ثلاثين سنة؟"
     },
     "stateText": {
       "voll": {
@@ -84,7 +84,7 @@ window.PCRevisionChapters.ch10=[
       "teil": {
         "de": "Die Eingangsfelder sind leer, nur die Abgabe ist eingetragen.",
         "en": "The receipt fields are empty, only dispensing is entered.",
-        "ar": "خانات الاستلام فارغة، والصرف مسجّل فقط."
+        "ar": "خانات الاستلام فارغة، والصرف (Abgabe) مسجّل فقط."
       },
       "nicht": {
         "de": "Die Schachtel liegt auf dem Tisch – kein Buch.",
@@ -96,7 +96,7 @@ window.PCRevisionChapters.ch10=[
       "text": {
         "de": "Eingangsdaten vom Lieferschein ergänzen und künftig beim Eingang erfassen.",
         "en": "Complete receipt data from the delivery note and record on receipt from now on.",
-        "ar": "أستكمل بيانات الاستلام من إيصال المورّد، وأسجّل من الآن عند الاستلام."
+        "ar": "أستكمل بيانات الاستلام من إيصال المورّد (Lieferschein)، وأسجّل من الآن عند الاستلام."
       },
       "wer": "apotheker",
       "frist": "sofort"
@@ -104,12 +104,12 @@ window.PCRevisionChapters.ch10=[
     "fehlgriff": {
       "de": "Erst bei der Abgabe eintragen.",
       "en": "Recording only at dispensing.",
-      "ar": "أن أسجّل عند الصرف فقط."
+      "ar": "أن أسجّل عند الصرف (Abgabe) فقط."
     },
     "inspektor": {
       "de": "Aus welcher Charge stammte das Tetanus-Immunglobulin, das Sie im März abgegeben haben? Das war ein Mangel in der Niederschrift 2024.",
       "en": "Which batch was the tetanus immunoglobulin you dispensed in March? This was a deficiency in the 2024 record.",
-      "ar": "من أي دفعة غلوبولين الكزاز الذي صرفتموه في مارس؟ هذا كان نقصاً في محضر 2024."
+      "ar": "من أي دفعة (Charge) غلوبولين الكزاز الذي صرفتموه في مارس؟ هذا كان نقصاً (Mangel) في محضر (Niederschrift) 2024."
     }
   },
   {
@@ -129,7 +129,7 @@ window.PCRevisionChapters.ch10=[
     "frage": {
       "de": "Ist die Abgabe von Thalidomid und Analoga vollständig dokumentiert, innerhalb von sechs Tagen nach Ausstellung erfolgt, und gehen die Durchschriften wöchentlich an das BfArM?",
       "en": "Is dispensing of thalidomide and analogues fully documented, done within six days of issue, with copies sent weekly to the BfArM?",
-      "ar": "هل صرف الثاليدومايد ومشتقاته موثّق كاملاً، وتمّ خلال ستة أيام من تحرير الوصفة، وتُرسل النسخ أسبوعياً إلى BfArM؟"
+      "ar": "هل صرف الثاليدومايد (Abgabe) ومشتقاته موثّق كاملاً، وتمّ خلال ستة أيام من تحرير الوصفة، وتُرسل النسخ أسبوعياً إلى BfArM؟"
     },
     "stateText": {
       "voll": {
@@ -185,7 +185,7 @@ window.PCRevisionChapters.ch10=[
     "frage": {
       "de": "Gibt es zu jedem importierten Arzneimittel eine vollständige Dokumentation mit Charge und Unterschrift des Apothekers – und ein Informationsblatt in der Sprache des Patienten?",
       "en": "Is every imported medicine fully documented with batch and pharmacist's signature – and with an information sheet in the patient's language?",
-      "ar": "هل لكل دواء مستورد سجلّ كامل، فيه رقم الدفعة وتوقيع الصيدلي، ومعه ورقة تعليمات للمريض بلغته؟"
+      "ar": "هل لكل دواء مستورد سجلّ كامل، فيه رقم الدفعة (Charge) وتوقيع الصيدلي، ومعه ورقة تعليمات للمريض بلغته؟"
     },
     "stateText": {
       "voll": {
@@ -201,7 +201,7 @@ window.PCRevisionChapters.ch10=[
       "nicht": {
         "de": "Die Packung steckt in der Abgabetüte – keine Dokumentation.",
         "en": "The pack is in the dispensing bag – no documentation.",
-        "ar": "العلبة في كيس صرف، ولا سجلّ."
+        "ar": "العلبة في كيس صرف (Abgabe)، ولا سجلّ."
       }
     },
     "korrektur": {
@@ -292,18 +292,18 @@ window.PCRevisionChapters.ch10=[
     "titel": {
       "de": "Rückrufe",
       "en": "Recalls",
-      "ar": "الاستدعاءات"
+      "ar": "الاستدعاءات (Rückruf)"
     },
     "frage": {
       "de": "Wird jeder Rückruf am selben Tag umgesetzt – Bestandsprüfung, Ergebnis, Unterschrift des Teams – und dann abgelegt?",
       "en": "Is every recall acted on the same day – stock check, outcome, team signature – and then filed?",
-      "ar": "هل يُطبَّق كل استدعاء في يومه: فحص المخزون، وتسجيل النتيجة، وتوقيع الفريق، ثم يُحفظ؟"
+      "ar": "هل يُطبَّق كل استدعاء (Rückruf) في يومه: فحص المخزون، وتسجيل النتيجة، وتوقيع الفريق، ثم يُحفظ؟"
     },
     "stateText": {
       "voll": {
         "de": "Rückrufblatt mit ausgefülltem Ergebnisfeld und Unterschriften.",
         "en": "Recall sheet with a filled outcome field and signatures.",
-        "ar": "ورقة استدعاء بخانة نتيجة مملوءة وتواقيع."
+        "ar": "ورقة استدعاء (Rückruf) بخانة نتيجة مملوءة وتواقيع."
       },
       "teil": {
         "de": "Das Ergebnisfeld ist leer.",
@@ -313,14 +313,14 @@ window.PCRevisionChapters.ch10=[
       "nicht": {
         "de": "Der Rückruf ist nur als ungelesene Mail am Bildschirm.",
         "en": "The recall exists only as an unread email on screen.",
-        "ar": "الاستدعاء بريد غير مقروء على الشاشة فقط."
+        "ar": "الاستدعاء (Rückruf) بريد غير مقروء على الشاشة فقط."
       }
     },
     "korrektur": {
       "text": {
         "de": "Bestand jetzt prüfen, Ergebnis eintragen, feste Zuständigkeit mit Vertretung benennen.",
         "en": "Check stock now, enter the outcome, name a fixed owner with a deputy.",
-        "ar": "أفحص المخزون الآن وأسجّل النتيجة، وأعيّن مسؤولاً ثابتاً مع نائب."
+        "ar": "أفحص المخزون الآن وأسجّل النتيجة، وأعيّن مسؤولاً ثابتاً مع نائب (Vertretung)."
       },
       "wer": "leitung",
       "frist": "sofort"
@@ -328,7 +328,7 @@ window.PCRevisionChapters.ch10=[
     "fehlgriff": {
       "de": "Den Rückruf lesen und den Kommissionierer nicht prüfen.",
       "en": "Reading the recall without checking the picker.",
-      "ar": "أن أقرأ الاستدعاء دون فحص جهاز التخزين الآلي."
+      "ar": "أن أقرأ الاستدعاء (Rückruf) دون فحص جهاز التخزين الآلي (Kommissionierer)."
     },
     "inspektor": {
       "de": "Ich möchte sehen, ob die Präparate noch am selben Tag gezogen wurden.",
@@ -369,7 +369,7 @@ window.PCRevisionChapters.ch10=[
       "nicht": {
         "de": "Warndreieck – und die Hand steckt die Packung in die Abgabetüte.",
         "en": "Warning triangle – and the hand puts the pack into the dispensing bag.",
-        "ar": "المثلث على الشاشة، واليد تضع العلبة في كيس صرف."
+        "ar": "المثلث على الشاشة، واليد تضع العلبة في كيس صرف (Abgabe)."
       }
     },
     "korrektur": {
@@ -432,7 +432,7 @@ window.PCRevisionChapters.ch10=[
       "text": {
         "de": "Mangel melden und Kopie ablegen.",
         "en": "Report the defect and file a copy.",
-        "ar": "أبلغ عن العيب، وأحفظ النسخة."
+        "ar": "أبلغ عن العيب (Mangel)، وأحفظ النسخة."
       },
       "wer": "apotheker",
       "frist": "sofort"
@@ -440,12 +440,12 @@ window.PCRevisionChapters.ch10=[
     "fehlgriff": {
       "de": "Die Packung an den Großhandel zurückgeben und die Meldung vergessen.",
       "en": "Returning the pack to the wholesaler and forgetting the report.",
-      "ar": "أن أرجع العلبة للموزّع وأنسى الإبلاغ."
+      "ar": "أن أرجع العلبة لالمستودع (Großhandel) وأنسى الإبلاغ."
     },
     "inspektor": {
       "de": "Sie haben die Packung zurückgegeben. Wer in Deutschland weiß jetzt, dass die Charge mangelhaft ist?",
       "en": "You returned the pack. Who in Germany now knows the batch is defective?",
-      "ar": "أرجعتم العلبة، فمن يعرف في ألمانيا أن الدفعة معيبة؟"
+      "ar": "أرجعتم العلبة، فمن يعرف في ألمانيا أن الدفعة (Charge) معيبة؟"
     }
   },
   {
@@ -521,7 +521,7 @@ window.PCRevisionChapters.ch10=[
     "frage": {
       "de": "Werden Aufzeichnungen mindestens ein Jahr über den Verfall hinaus, aber nicht weniger als fünf Jahre aufbewahrt – mit den Sonderfristen drei Jahre für BtM und 30 Jahre für Blutzubereitungen?",
       "en": "Are records kept at least one year past expiry and no less than five years – with the special periods of three years for narcotics and 30 years for blood products?",
-      "ar": "هل تُحفظ السجلات سنة على الأقل بعد الانتهاء، ولا تقل عن خمس سنوات، مع المدد الخاصة: ثلاث سنوات للمواد المخدّرة، وثلاثون لمنتجات الدم؟"
+      "ar": "هل تُحفظ السجلات سنة على الأقل بعد الانتهاء، ولا تقل عن خمس سنوات، مع المدد الخاصة: ثلاث سنوات للمواد المخدّرة (BtM)، وثلاثون لمنتجات الدم؟"
     },
     "stateText": {
       "voll": {
@@ -572,12 +572,12 @@ window.PCRevisionChapters.ch10=[
     "titel": {
       "de": "QM-Handbuch vorhanden, gültig, unterschrieben",
       "en": "QM manual present, valid, signed",
-      "ar": "كتيّب الجودة موجود وساري وموقّع"
+      "ar": "كتيّب الجودة (QM-Handbuch) موجود وساري وموقّع"
     },
     "frage": {
       "de": "Ist das QM-Handbuch vorhanden, in gültiger Fassung und von der Leitung mit Datum unterschrieben?",
       "en": "Is the QM manual present, in its valid version and signed and dated by the manager?",
-      "ar": "هل كتيّب نظام إدارة الجودة (QMS) موجود، ونسخته سارية، وموقّع من المدير بتاريخ؟"
+      "ar": "هل كتيّب (QM-Handbuch) نظام إدارة الجودة (QMS) موجود، ونسخته سارية، وموقّع من المدير بتاريخ؟"
     },
     "stateText": {
       "voll": {
@@ -600,7 +600,7 @@ window.PCRevisionChapters.ch10=[
       "text": {
         "de": "Handbuch aktualisieren und unterschreiben.",
         "en": "Update and sign the manual.",
-        "ar": "أحدّث الكتيّب وأوقّعه."
+        "ar": "أحدّث الكتيّب (QM-Handbuch) وأوقّعه."
       },
       "wer": "qmb",
       "frist": "4w"
@@ -613,7 +613,7 @@ window.PCRevisionChapters.ch10=[
     "inspektor": {
       "de": "Wer hat dieses Handbuch in Kraft gesetzt, und wann?",
       "en": "Who put this manual into effect, and when?",
-      "ar": "من أقرّ هذا الكتيّب، ومتى؟"
+      "ar": "من أقرّ هذا الكتيّب (QM-Handbuch)، ومتى؟"
     }
   },
   {
@@ -740,12 +740,12 @@ window.PCRevisionChapters.ch10=[
     "titel": {
       "de": "Selbstinspektion und Korrekturmaßnahmen",
       "en": "Self-inspection and corrective actions",
-      "ar": "التفتيش الذاتي والإجراءات التصحيحية"
+      "ar": "التفتيش الذاتي (Selbstinspektion) والإجراءات التصحيحية"
     },
     "frage": {
       "de": "Ist die Selbstinspektion dieses Jahr durchgeführt und dokumentiert, und ist jede Korrekturmaßnahme abgeschlossen oder terminiert?",
       "en": "Has this year's self-inspection been done and documented, and is every corrective action closed or scheduled?",
-      "ar": "هل التفتيش الذاتي مُنجز هذا العام وموثّق، وكل إجراء تصحيحي فيه مغلق أو له موعد؟"
+      "ar": "هل التفتيش الذاتي (Selbstinspektion) مُنجز هذا العام وموثّق، وكل إجراء تصحيحي فيه مغلق أو له موعد؟"
     },
     "stateText": {
       "voll": {
@@ -796,12 +796,12 @@ window.PCRevisionChapters.ch10=[
     "titel": {
       "de": "Externe Qualitätssicherung der Rezeptur",
       "en": "External quality assurance for compounding",
-      "ar": "ضبط الجودة الخارجي للتحضير"
+      "ar": "ضبط الجودة الخارجي للتحضير (Rezeptur)"
     },
     "frage": {
       "de": "Nimmt die Apotheke an einer externen Vergleichsprüfung für Rezepturen teil, und ist das Zertifikat abgelegt?",
       "en": "Does the pharmacy take part in an external comparison test for compounding, and is the certificate filed?",
-      "ar": "هل تشارك الصيدلية في اختبار مقارنة خارجي للتحضير، وشهادته محفوظة؟"
+      "ar": "هل تشارك الصيدلية في اختبار مقارنة خارجي للتحضير (Rezeptur)، وشهادته محفوظة؟"
     },
     "stateText": {
       "voll": {
@@ -949,7 +949,7 @@ window.PCRevisionChapters.ch10=[
     "inspektor": {
       "de": "Ein Kunde hat sich über einen Abgabefehler beschwert. Was haben Sie daraus gelernt?",
       "en": "A customer complained about a dispensing error. What did you learn from it?",
-      "ar": "اشتكى زبون من خطأ في الصرف. ماذا تعلّمتم منه؟"
+      "ar": "اشتكى زبون من خطأ في الصرف (Abgabe). ماذا تعلّمتم منه؟"
     }
   },
   {
@@ -969,7 +969,7 @@ window.PCRevisionChapters.ch10=[
     "frage": {
       "de": "Wird das QM-System jährlich bewertet und dokumentiert – Fehler, Beschwerden, Selbstinspektion, Ziele für das nächste Jahr?",
       "en": "Is the QM system reviewed and documented yearly – errors, complaints, self-inspection, goals for next year?",
-      "ar": "هل تُجرى مراجعة سنوية لنظام إدارة الجودة (QMS) وتُوثَّق: الأخطاء، والشكاوى، والتفتيش الذاتي، والأهداف القادمة؟"
+      "ar": "هل تُجرى مراجعة سنوية لنظام إدارة الجودة (QMS) وتُوثَّق: الأخطاء، والشكاوى، والتفتيش الذاتي (Selbstinspektion)، والأهداف القادمة؟"
     },
     "stateText": {
       "voll": {
@@ -1000,7 +1000,7 @@ window.PCRevisionChapters.ch10=[
     "fehlgriff": {
       "de": "Die Selbstinspektion für die Managementbewertung halten.",
       "en": "Mistaking the self-inspection for the management review.",
-      "ar": "أن أعدّ التفتيش الذاتي هو المراجعة."
+      "ar": "أن أعدّ التفتيش الذاتي (Selbstinspektion) هو المراجعة."
     },
     "inspektor": {
       "de": "Welches Qualitätsziel hat Ihre Apotheke dieses Jahr?",

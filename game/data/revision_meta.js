@@ -13,7 +13,7 @@ window.PCRevisionMeta={
     "ch03": {
       "de": "Offizin & HV-Tisch",
       "en": "Sales area & counter",
-      "ar": "الصالة وطاولة البيع"
+      "ar": "الصالة (Offizin) وطاولة البيع (HV-Tisch)"
     },
     "ch04": {
       "de": "Rezeptur",
@@ -28,7 +28,7 @@ window.PCRevisionMeta={
     "ch06": {
       "de": "Kühlschrank & BtM-Tresor",
       "en": "Fridge & narcotics safe",
-      "ar": "البراد وخزنة المواد المخدّرة"
+      "ar": "البراد وخزنة المواد المخدّرة (BtM)"
     },
     "ch07": {
       "de": "Lager & Keller",
@@ -112,7 +112,7 @@ window.PCRevisionMeta={
     "leitung": {
       "de": "Apothekenleitung",
       "en": "Pharmacy manager",
-      "ar": "إدارة الصيدلية"
+      "ar": "إدارة الصيدلية (Apothekenleitung)"
     },
     "apotheker": {
       "de": "Apotheker",
@@ -187,12 +187,12 @@ window.PCRevisionMeta={
   "postpone": {
     "de": "Ich notiere den Befund und bespreche ihn bei der nächsten Selbstinspektion.",
     "en": "I note the finding and will discuss it at the next self-inspection.",
-    "ar": "أسجّل الملاحظة وأناقشها في التفتيش الذاتي القادم."
+    "ar": "أسجّل الملاحظة وأناقشها في التفتيش الذاتي (Selbstinspektion) القادم."
   },
   "double": {
     "de": "Sie haben diesen Punkt in Ihrer Selbstinspektion als voll erfüllt bewertet. Er ist es nicht. Das sind zwei Mängel: der Befund selbst und eine Selbstinspektion, die nicht geprüft hat.",
     "en": "You rated this item as fully met in your self-inspection. It is not. That is two deficiencies: the finding itself and a self-inspection that did not inspect.",
-    "ar": "قيّمتُ هذا البند بأنه مستوفى كلياً، وهو ليس كذلك. فعليّ نقصان: النقص نفسه، وتفتيش ذاتي لم يفتّش فعلاً."
+    "ar": "قيّمتُ هذا البند بأنه مستوفى كلياً، وهو ليس كذلك. فعليّ نقصان: النقص (Mangel) نفسه، وتفتيش ذاتي (Selbstinspektion) لم يفتّش فعلاً."
   },
   "letter": {
     "de": "Am [Datum] führte der Sachverständige im Auftrag des Kreises eine Besichtigung Ihrer Apotheke nach § 64 AMG durch. Die festgestellten Abweichungen sind unten aufgeführt. Sie können sich innerhalb von 14 Tagen zur Mängelaufstellung äußern; andernfalls gilt sie als anerkannt. Beheben Sie die Abweichungen und weisen Sie die Erledigung schriftlich bis zum [Datum + 6 Wochen] nach. Für die Besichtigung wird eine Gebühr von 485,00 € erhoben, zahlbar innerhalb von 14 Tagen.",

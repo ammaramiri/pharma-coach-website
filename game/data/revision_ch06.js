@@ -23,7 +23,7 @@ window.PCRevisionChapters.ch06=[
       "voll": {
         "de": "Arzneimittelkühlschrank mit Glastür, Plakette und grüner Digitalanzeige.",
         "en": "Medicines fridge with glass door, sticker and green digital display.",
-        "ar": "براد أدوية بباب زجاجي، عليه ملصق، وشاشة رقمية خضراء."
+        "ar": "براد أدوية بباب زجاجي، عليه ملصق (Prüfplakette)، وشاشة رقمية خضراء."
       },
       "teil": {
         "de": "Normaler Kühlschrank mit Kalibrieraufkleber – aber nirgends ein Min-Max-Thermometer.",
@@ -33,7 +33,7 @@ window.PCRevisionChapters.ch06=[
       "nicht": {
         "de": "Ein kleiner Haushaltskühlschrank mit bunten Magneten, ohne Plakette und Anzeige.",
         "en": "A small household fridge with colourful magnets, no sticker, no display.",
-        "ar": "براد منزلي صغير بمغناطيس ملوّن، بلا ملصق ولا شاشة."
+        "ar": "براد منزلي صغير بمغناطيس ملوّن، بلا ملصق (Prüfplakette) ولا شاشة."
       }
     },
     "korrektur": {
@@ -89,14 +89,14 @@ window.PCRevisionChapters.ch06=[
       "nicht": {
         "de": "Kein Logger, das Protokollblatt neben dem Kühlschrank ist leer.",
         "en": "No logger; the log sheet beside the fridge is empty.",
-        "ar": "لا جهاز تسجيل، والورقة بجانب البراد فارغة."
+        "ar": "لا جهاز تسجيل (Datenlogger)، والورقة بجانب البراد فارغة."
       }
     },
     "korrektur": {
       "text": {
         "de": "Logger mit Alarm einbauen und jede unbewertete Spitze bewerten.",
         "en": "Install a logger with alarm and assess every unassessed spike.",
-        "ar": "أركّب جهاز تسجيل بإنذار، وأقيّم أي قمة لم تُقيَّم."
+        "ar": "أركّب جهاز تسجيل (Datenlogger) بإنذار، وأقيّم أي قمة لم تُقيَّم."
       },
       "wer": "leitung",
       "frist": "sofort"
@@ -241,7 +241,7 @@ window.PCRevisionChapters.ch06=[
     "frage": {
       "de": "Steht am Kühlschrank, wohin die Kühlware bei einem Ausfall gebracht wird, und die Nummer des Technikers?",
       "en": "Is it posted on the fridge where cold-chain stock goes in a failure, and the technician's number?",
-      "ar": "هل مكتوب على البراد أين تُنقل الأدوية المبرّدة عند العطل، ورقم الفني؟"
+      "ar": "هل مكتوب على البراد أين تُنقل الأدوية المبرّدة (Kühlware) عند العطل، ورقم الفني؟"
     },
     "stateText": {
       "voll": {
@@ -364,7 +364,7 @@ window.PCRevisionChapters.ch06=[
       "teil": {
         "de": "Drei Lieferscheine vom Montag hängen noch unverbucht an der Karte.",
         "en": "Three delivery notes from Monday are still clipped to the card, unrecorded.",
-        "ar": "ثلاثة إيصالات من يوم الإثنين مشبوكة بالبطاقة، لم تُسجَّل."
+        "ar": "ثلاثة إيصالات (Lieferschein) من يوم الإثنين مشبوكة بالبطاقة، لم تُسجَّل."
       },
       "nicht": {
         "de": "Keine Karten – und auf dem Bildschirm nur eine Fehlermeldung.",
@@ -384,12 +384,12 @@ window.PCRevisionChapters.ch06=[
     "fehlgriff": {
       "de": "Lieferscheine sammeln und am Wochenende eintragen.",
       "en": "Collecting delivery notes and entering them at the weekend.",
-      "ar": "أن أجمع الإيصالات وأسجّلها في نهاية الأسبوع."
+      "ar": "أن أجمع الإيصالات (Lieferschein) وأسجّلها في نهاية الأسبوع."
     },
     "inspektor": {
       "de": "Diese drei Lieferscheine sind von Montag. Heute ist Donnerstag. Wo waren diese Bewegungen drei Tage lang?",
       "en": "These three delivery notes are from Monday. Today is Thursday. Where were these movements for three days?",
-      "ar": "هذه الإيصالات الثلاثة من الإثنين. اليوم الخميس. أين كانت هذه الحركات طوال ثلاثة أيام؟"
+      "ar": "هذه الإيصالات (Lieferschein) الثلاثة من الإثنين. اليوم الخميس. أين كانت هذه الحركات طوال ثلاثة أيام؟"
     }
   },
   {
@@ -420,7 +420,7 @@ window.PCRevisionChapters.ch06=[
       "teil": {
         "de": "Ein Fragezeichen in der letzten Zeile – ein angehefteter Abgabebeleg erklärt die Differenz.",
         "en": "A question mark in the last line – a clipped dispensing slip explains the difference.",
-        "ar": "علامة استفهام في آخر سطر، وبجانبها إيصال صرف يفسّر الفرق."
+        "ar": "علامة استفهام في آخر سطر، وبجانبها إيصال صرف (Abgabe) يفسّر الفرق."
       },
       "nicht": {
         "de": "Eine rote Markierung in der letzten Zeile – und kein Beleg.",
@@ -432,7 +432,7 @@ window.PCRevisionChapters.ch06=[
       "text": {
         "de": "Differenz sofort über Rezepte und Belege klären, ungeklärte Fehlmengen der Behörde melden.",
         "en": "Trace the difference at once through prescriptions and slips; report unexplained shortfalls to the authority.",
-        "ar": "أتتبّع الفرق فوراً عبر الوصفات والإيصالات، وأبلغ السلطة بأي نقص لا يُفسَّر."
+        "ar": "أتتبّع الفرق فوراً عبر الوصفات والإيصالات، وأبلغ السلطة (Aufsichtsbehörde) بأي نقص لا يُفسَّر."
       },
       "wer": "leitung",
       "frist": "sofort"
@@ -577,13 +577,13 @@ window.PCRevisionChapters.ch06=[
     "frage": {
       "de": "Wurde nach jeder BtM-Abgabe auf Notfallverschreibung das BtM-Rezept des Arztes nachgereicht und angeheftet?",
       "en": "After every narcotic dispensed on an emergency prescription, has the doctor's narcotics prescription followed and been attached?",
-      "ar": "إن صُرف مخدّر بوصفة طوارئ، هل وصلت بعدها وصفة المخدّرات النظامية من الطبيب، ودُبّست مع وصفة الطوارئ؟"
+      "ar": "إن صُرف (Abgabe) مخدّر بوصفة طوارئ، هل وصلت بعدها وصفة المخدّرات (BtM-Rezept) النظامية من الطبيب، ودُبّست مع وصفة الطوارئ؟"
     },
     "stateText": {
       "voll": {
         "de": "Normales Rezept und gelbes BtM-Rezept zusammengeheftet.",
         "en": "Ordinary prescription and yellow narcotics prescription stapled together.",
-        "ar": "وصفة عادية وخلفها وصفة مخدّرات صفراء، مدبّستان معاً."
+        "ar": "وصفة عادية وخلفها وصفة مخدّرات (BtM-Rezept) صفراء، مدبّستان معاً."
       },
       "teil": {
         "de": "Das gelbe Rezept ist da, liegt aber lose in einer Schublade.",
@@ -628,12 +628,12 @@ window.PCRevisionChapters.ch06=[
     "titel": {
       "de": "BtM-Rezepte vollständig und abgezeichnet",
       "en": "Narcotics prescriptions complete and signed off",
-      "ar": "وصفات المواد المخدّرة صحيحة وموقّعة"
+      "ar": "وصفات المواد المخدّرة (BtM) صحيحة وموقّعة"
     },
     "frage": {
       "de": "Ist jedes beliefertes BtM-Rezept vollständig und trägt Namenszeichen oder Unterschrift des Abgebenden?",
       "en": "Is every dispensed narcotics prescription complete and initialled or signed by the dispenser?",
-      "ar": "هل كل وصفة مخدّرات مصروفة مكتملة البيانات، وعليها اسم أو توقيع من صرفها؟"
+      "ar": "هل كل وصفة مخدّرات (BtM-Rezept) مصروفة مكتملة البيانات، وعليها اسم أو توقيع من صرفها؟"
     },
     "stateText": {
       "voll": {
@@ -649,14 +649,14 @@ window.PCRevisionChapters.ch06=[
       "nicht": {
         "de": "Ein Rezept mit leeren Feldern – trotzdem mit Abgabestempel.",
         "en": "A prescription with empty fields – stamped as dispensed anyway.",
-        "ar": "وصفة ناقصة البيانات، وعليها مع ذلك ختم «صُرف»."
+        "ar": "وصفة ناقصة البيانات، وعليها مع ذلك ختم «صُرف (Abgabe)»."
       }
     },
     "korrektur": {
       "text": {
         "de": "Fehlendes Kürzel ergänzen und die Abgaberoutine mit dem Team durchgehen.",
         "en": "Add the missing initials and review the dispensing routine with the team.",
-        "ar": "أستكمل التوقيع الناقص، وأراجع طريقة الصرف مع الفريق."
+        "ar": "أستكمل التوقيع الناقص، وأراجع طريقة الصرف (Abgabe) مع الفريق."
       },
       "wer": "apotheker",
       "frist": "sofort"
@@ -689,7 +689,7 @@ window.PCRevisionChapters.ch06=[
     "frage": {
       "de": "Sind Rezeptdurchschriften nach Abgabedatum und Lieferscheine nach Eingangsdatum geordnet und drei Jahre aufbewahrt?",
       "en": "Are prescription copies filed by dispensing date and delivery notes by receipt date, kept for three years?",
-      "ar": "هل نسخ الوصفات مرتّبة بتاريخ الصرف، وإيصالات التسليم بتاريخ الاستلام، وتُحفظ ثلاث سنوات؟"
+      "ar": "هل نسخ الوصفات مرتّبة بتاريخ الصرف (Abgabedatum)، وإيصالات التسليم (Lieferschein) بتاريخ الاستلام، وتُحفظ ثلاث سنوات؟"
     },
     "stateText": {
       "voll": {
@@ -705,7 +705,7 @@ window.PCRevisionChapters.ch06=[
       "nicht": {
         "de": "Ein Karton mit Rezepten und Lieferscheinen durcheinander.",
         "en": "A cardboard box of prescriptions and delivery notes all mixed up.",
-        "ar": "صندوق كرتوني فيه وصفات وإيصالات مكدّسة بلا ترتيب."
+        "ar": "صندوق كرتوني فيه وصفات وإيصالات (Lieferschein) مكدّسة بلا ترتيب."
       }
     },
     "korrektur": {
@@ -756,12 +756,12 @@ window.PCRevisionChapters.ch06=[
       "teil": {
         "de": "Cannabis liegt noch im BtM-Tresor und wird auf BtM-Karten gebucht.",
         "en": "Cannabis is still in the narcotics safe and booked on narcotics cards.",
-        "ar": "القنّب ما زال في خزنة المخدّرات، وله بطاقات مخدّرات تُملأ."
+        "ar": "القنّب ما زال في خزنة المخدّرات (BtM)، وله بطاقات مخدّرات تُملأ."
       },
       "nicht": {
         "de": "Eine Cannabisdose steht offen im Regal der Offizin.",
         "en": "A cannabis tin stands openly on a shelf in the sales area.",
-        "ar": "علبة قنّب على رف مفتوح في الصالة، في متناول الزبائن."
+        "ar": "علبة قنّب على رف مفتوح في الصالة (Offizin)، في متناول الزبائن."
       }
     },
     "korrektur": {

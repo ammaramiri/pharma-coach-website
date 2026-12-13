@@ -45,7 +45,7 @@ window.PC_TEAM["team_04"] = {
       text: {
         de: "13:10 Uhr. Levetiracetam war nicht lieferbar und kommt mit der Großhandelslieferung um 16 Uhr. Der Patient hat Tabletten bis morgen früh. Sobald es da ist, muss ihn jemand anrufen.\n13:30 Uhr. Eine Rezeptur ist fertig und freigegeben, sie liegt im Abholfach. Abholung um 17 Uhr.\n14:00 Uhr. Ein Retourenpaket für den Großhandel steht hinten, Abholung um 18 Uhr.",
         en: "1:10 p.m. Levetiracetam was out of stock and comes with the 4 p.m. wholesaler delivery. The patient has tablets until tomorrow morning. Someone has to call him as soon as it arrives.\n1:30 p.m. A compounded preparation is finished and released; it's in the pick-up shelf. Collection at 5 p.m.\n2:00 p.m. A returns parcel for the wholesaler is in the back, pick-up at 6 p.m.",
-        ar: "13:10. Levetiracetam لم يكن متوفراً، ويصل مع توصيلة تاجر الجملة في 16:00. المريض معه أقراص حتى صباح الغد. حين يصل الدواء يجب أن يتصل به أحد فوراً.\n13:30. مستحضر من مكان التحضير (Rezeptur) جاهز ومُطلق، في رف الاستلام. صاحبه يأتي في 17:00.\n14:00. طرد مرتجعات لتاجر الجملة في الخلف، يُستلم في 18:00."
+        ar: "13:10. Levetiracetam لم يكن متوفراً (Nichtverfügbarkeit)، ويصل مع توصيلة المستودع (Großhandel) في 16:00. المريض معه أقراص حتى صباح الغد. حين يصل الدواء يجب أن يتصل به أحد فوراً.\n13:30. مستحضر من مكان التحضير (Rezeptur) جاهز ومُطلق، في رف الاستلام. صاحبه يأتي في 17:00.\n14:00. طرد مرتجعات لالمستودع في الخلف، يُستلم في 18:00."
       }
     },
 
@@ -66,9 +66,9 @@ window.PC_TEAM["team_04"] = {
         { id: 3, weight: "kritisch", points: 10,
           text: { de: "Levetiracetam kommt 16 Uhr: Patient sofort anrufen", en: "Levetiracetam arrives at 4 p.m.: call the patient", ar: "Levetiracetam يصل 16:00: اتصل بالمريض فوراً" } },
         { id: 4, weight: "mittel", points: 5,
-          text: { de: "Rezeptur liegt im Abholfach, Abholung um 17 Uhr", en: "Compounded cream in the pick-up shelf, collected at 5", ar: "مستحضر التحضير في رف الاستلام، يُستلم 17:00" } },
+          text: { de: "Rezeptur liegt im Abholfach, Abholung um 17 Uhr", en: "Compounded cream in the pick-up shelf, collected at 5", ar: "مستحضر التحضير (Rezeptur) في رف الاستلام، يُستلم 17:00" } },
         { id: 5, weight: "mittel", points: 5,
-          text: { de: "Retourenpaket Großhandel, Abholung 18 Uhr hinten", en: "Wholesaler returns parcel, collected at 6 at the back", ar: "طرد المرتجعات لتاجر الجملة، يُستلم 18:00 من الخلف" } },
+          text: { de: "Retourenpaket Großhandel, Abholung 18 Uhr hinten", en: "Wholesaler returns parcel, collected at 6 at the back", ar: "طرد المرتجعات لالمستودع (Großhandel)، يُستلم 18:00 من الخلف" } },
         { id: 6, weight: "rauschen", points: 0,
           text: { de: "Kaffee ist alle! Dringend neue Bohnen besorgen!", en: "Out of coffee! Get new beans for the kitchen urgently!", ar: "القهوة نفدت! يجب شراء بن جديد للمطبخ فوراً!" } },
         { id: 7, weight: "rauschen", points: 0,
@@ -97,7 +97,7 @@ window.PC_TEAM["team_04"] = {
       text: {
         de: "Ich habe die Jacke schon an. Michael steht hinter dem HV-Tisch. Wie übergebe ich?",
         en: "I've already got my jacket on. Michael is behind the counter. How do I hand over?",
-        ar: "لبست سترتي. Michael خلف طاولة البيع. كيف أسلّمه؟"
+        ar: "لبست سترتي. Michael خلف طاولة البيع (HV-Tisch). كيف أسلّمه؟"
       },
       options: [
         { id: "a", grade: "green", points: 10, rescue: true,
@@ -120,19 +120,19 @@ window.PC_TEAM["team_04"] = {
       text: {
         de: "Donnerstag, 7:50 Uhr. Auf dem HV-Tisch liegt Michaels Zettel vom Abend.",
         en: "Thursday, 7:50 a.m. Michael's note from last night is on the counter.",
-        ar: "الخميس، 7:50. على طاولة البيع ورقة Michael من المساء."
+        ar: "الخميس، 7:50. على طاولة البيع (HV-Tisch) ورقة Michael من المساء."
       },
       consequences: [
         { item: 1, imgs: ["assets/Team/PCG_SCN_TEAM04_G_MICHAEL_ABEND_v001.webp"],
           text: { de: "Die Kinderärztin rief um 15:20 Uhr an. Michael wusste nicht, worum es ging, und bat um einen Rückruf. Der Vater wartete 40 Minuten, bis alles geklärt war. Falsch abgegeben wurde nichts, aber das Kind bekam die erste Dosis erst spät am Abend.", en: "The paediatrician called at 3:20 p.m. Michael didn't know what it was about and asked her to call back. The father waited 40 minutes until it was sorted out. Nothing was dispensed wrongly, but the child only got the first dose late in the evening.", ar: "اتصلت طبيبة الأطفال في 15:20. لم يعرف Michael الموضوع وطلب أن تعاود الاتصال. انتظر الأب 40 دقيقة حتى اتضح كل شيء. لم يُصرف شيء خطأً، لكن الطفل أخذ أول جرعة في وقت متأخر من المساء." } },
         { item: 2, imgs: ["assets/Team/PCG_CU_TEAM04_H_BOTE_INSULIN_v001.webp"],
-          text: { de: "Das Insulin ging um 16:30 Uhr ohne Kühltasche mit, an einem warmen Nachmittag, drei Stunden im Auto. Die Kühlkette ist unterbrochen, die Temperatur unbekannt: Die Packung wird nicht abgegeben. Ersatz geht heute raus, die Kosten trägt die Filiale.", en: "The insulin went out at 4:30 p.m. without a cooling bag, on a warm afternoon, three hours in the car. The cold chain is broken and the temperature unknown: the pack is not handed over. A replacement goes out today, and the branch bears the cost.", ar: "خرج الإنسولين في 16:30 بلا حقيبة تبريد، في عصر دافئ، ثلاث ساعات في السيارة. سلسلة التبريد انقطعت والحرارة مجهولة: العلبة لا تُسلَّم. البديل يخرج اليوم، والكلفة على الفرع." } },
+          text: { de: "Das Insulin ging um 16:30 Uhr ohne Kühltasche mit, an einem warmen Nachmittag, drei Stunden im Auto. Die Kühlkette ist unterbrochen, die Temperatur unbekannt: Die Packung wird nicht abgegeben. Ersatz geht heute raus, die Kosten trägt die Filiale.", en: "The insulin went out at 4:30 p.m. without a cooling bag, on a warm afternoon, three hours in the car. The cold chain is broken and the temperature unknown: the pack is not handed over. A replacement goes out today, and the branch bears the cost.", ar: "خرج الإنسولين في 16:30 بلا حقيبة تبريد، في عصر دافئ، ثلاث ساعات في السيارة. سلسلة التبريد (Kühlkette) انقطعت والحرارة مجهولة: العلبة لا تُسلَّم. البديل يخرج اليوم، والكلفة على الفرع." } },
         { item: 3, imgs: ["assets/Team/PCG_SCN_TEAM04_J_KISTE_v001.webp", "assets/Team/PCG_SCN_TEAM04_I_TELEFON_NACHT_v001.webp"],
-          text: { de: "Die Großhandelskiste stand bis zum Abend ungeöffnet am Ende des HV-Tischs. Um 20 Uhr rief der Patient besorgt an, Michael wusste von nichts. Heute früh hat er seine Tabletten bekommen, in letzter Minute.", en: "The wholesaler crate stood unopened at the end of the counter until the evening. At 8 p.m. the patient called, worried; Michael knew nothing about it. He got his tablets this morning, at the last minute.", ar: "بقي صندوق تاجر الجملة مغلقاً عند طرف الطاولة حتى المساء. في 20:00 اتصل المريض قلقاً، ولم يكن Michael يعرف شيئاً. أخذ أقراصه صباح اليوم، في آخر لحظة." } },
+          text: { de: "Die Großhandelskiste stand bis zum Abend ungeöffnet am Ende des HV-Tischs. Um 20 Uhr rief der Patient besorgt an, Michael wusste von nichts. Heute früh hat er seine Tabletten bekommen, in letzter Minute.", en: "The wholesaler crate stood unopened at the end of the counter until the evening. At 8 p.m. the patient called, worried; Michael knew nothing about it. He got his tablets this morning, at the last minute.", ar: "بقي صندوق المستودع (Großhandel) مغلقاً عند طرف الطاولة حتى المساء. في 20:00 اتصل المريض قلقاً، ولم يكن Michael يعرف شيئاً. أخذ أقراصه صباح اليوم، في آخر لحظة." } },
         { item: 4, imgs: [],
           text: { de: "Der Kunde mit der Rezeptur fragte selbst danach. Michael hat sie nach kurzem Suchen gefunden.", en: "The customer with the compounded cream asked for it himself. Michael found it after a short search.", ar: "صاحب المستحضر سأل عنه بنفسه. وجده Michael بعد بحث قصير." } },
         { item: 5, imgs: [],
-          text: { de: "Der Fahrer des Großhandels fuhr um 18 Uhr ohne das Retourenpaket. Es geht nächste Woche mit.", en: "The wholesaler's driver left at 6 p.m. without the returns parcel. It goes next week.", ar: "سائق تاجر الجملة غادر في 18:00 دون طرد المرتجعات. سيذهب الأسبوع القادم." } }
+          text: { de: "Der Fahrer des Großhandels fuhr um 18 Uhr ohne das Retourenpaket. Es geht nächste Woche mit.", en: "The wholesaler's driver left at 6 p.m. without the returns parcel. It goes next week.", ar: "سائق المستودع (Großhandel) غادر في 18:00 دون طرد المرتجعات. سيذهب الأسبوع القادم." } }
       ],
       allClear: {
         de: "Ein ruhiger Abend. Michael hat alles abgehakt, unten steht: „Rückruf erledigt, Insulin mit Kühltasche, Patient informiert.“",
@@ -204,7 +204,7 @@ window.PC_TEAM["team_04"] = {
           text: { de: "Zehn feste Minuten Übergabe, mit Zurücklesen.", en: "Ten fixed minutes for handover, with read-back.", ar: "عشر دقائق ثابتة للتسليم، مع إعادة القراءة." },
           why:  { de: "Zurücklesen zeigt sofort, was falsch verstanden wurde, solange der Übergebende noch da ist.", en: "Reading back shows straight away what was misunderstood, while the person handing over is still there.", ar: "إعادة القراءة تكشف فوراً ما فُهم خطأً، والمسلِّم ما زال موجوداً." } },
         { id: 4, good: true, points: 10,
-          text: { de: "Kühlware im Botendienst immer deutlich markieren.", en: "Cold items for delivery always clearly marked.", ar: "علامة واضحة دائماً على المبرَّدات في التوصيل." },
+          text: { de: "Kühlware im Botendienst immer deutlich markieren.", en: "Cold items for delivery always clearly marked.", ar: "علامة واضحة دائماً على المبرَّدات في التوصيل (Botendienst)." },
           why:  { de: "Das Insulin hätte die Kühltasche auch ohne Zettel gefunden, wenn die Tüte es gesagt hätte.", en: "The insulin would have found its cooling bag even without the note, if the bag had said so.", ar: "كان الإنسولين سيصل إلى حقيبة التبريد حتى بلا ورقة، لو كانت العلامة على الكيس." } },
         { id: 5, good: false, points: 0,
           text: { de: "Wer geht, bleibt danach am Handy erreichbar.", en: "Whoever leaves stays reachable by phone after.", ar: "من يغادر يبقى متاحاً على الهاتف بعد الدوام." },

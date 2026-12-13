@@ -10,7 +10,7 @@ window.PCQmsChapters.ch02={
   "einleitung": {
     "de": "Ein Jahr im Lager. Fünf Ereignisse – jedes fragt nicht, ob etwas fehlt, sondern was sich im Handbuch ändern muss.",
     "en": "One year in the storeroom. Five events – none asks whether something is missing, each asks what must change in the handbook.",
-    "ar": "سنة كاملة في المخزن. خمسة أحداث، والسؤال في كل منها ليس «ما الناقص؟» بل «ماذا يجب أن يتغير في دليل الجودة؟»."
+    "ar": "سنة كاملة في المخزن. خمسة أحداث، والسؤال في كل منها ليس «ما الناقص؟» بل «ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟»."
   },
   "ereignisse": [
     {
@@ -23,7 +23,7 @@ window.PCQmsChapters.ch02={
       "titel": {
         "de": "Die Wareneingangs-SOP neu schreiben",
         "en": "Rewriting the goods-receipt SOP",
-        "ar": "إعادة كتابة تعليمات استلام البضاعة"
+        "ar": "إعادة كتابة تعليمات استلام البضاعة (Wareneingang)"
       },
       "text": {
         "de": "März. Eine Kühlbox stand 50 Minuten unbeachtet an der Hintertür. Die alte SOP ist eine halbe Seite Fließtext. Du baust sie neu: Wähle die Schritte, die hineingehören, und bring sie in die richtige Reihenfolge.",
@@ -53,12 +53,12 @@ window.PCQmsChapters.ch02={
           "text": {
             "de": "Kühlware zuerst: Transportbox und Temperaturanzeige prüfen, sofort in den Kühlschrank.",
             "en": "Cold-chain goods first: check transport box and temperature indicator, straight into the fridge.",
-            "ar": "البضاعة المبردة أولاً: أفحص صندوق النقل ومؤشر الحرارة، ثم أضعها في الثلاجة فوراً."
+            "ar": "البضاعة المبردة (Kühlware) أولاً: أفحص صندوق النقل ومؤشر الحرارة، ثم أضعها في الثلاجة فوراً."
           },
           "erkl": {
             "de": "Die Reihenfolge ist hier der Inhalt: Kühlware wartet nicht auf den Lieferschein-Abgleich.",
             "en": "Here the order is the content: cold-chain goods do not wait for the delivery-note check.",
-            "ar": "الترتيب هنا هو الأهم: البضاعة المبردة لا تنتظر حتى ننتهي من مطابقة ورقة التسليم."
+            "ar": "الترتيب هنا هو الأهم: البضاعة المبردة (Kühlware) لا تنتظر حتى ننتهي من مطابقة ورقة التسليم (Lieferschein)."
           }
         },
         {
@@ -68,7 +68,7 @@ window.PCQmsChapters.ch02={
           "text": {
             "de": "Lieferung mit Lieferschein und Bestellung abgleichen.",
             "en": "Match the delivery against delivery note and order.",
-            "ar": "أطابق البضاعة مع ورقة التسليم ومع الطلبية."
+            "ar": "أطابق البضاعة مع ورقة التسليم (Lieferschein) ومع الطلبية."
           },
           "erkl": {
             "de": "Logistischer Teil – darf auch die PKA übernehmen.",
@@ -83,7 +83,7 @@ window.PCQmsChapters.ch02={
           "text": {
             "de": "Stichprobenprüfung durch pharmazeutisches Personal: Packung unversehrt, Verfalldatum, Charge.",
             "en": "Sample check by pharmaceutical staff: pack intact, expiry date, batch.",
-            "ar": "فحص عينة يقوم به موظف صيدلاني: هل العلبة سليمة؟ ما تاريخ انتهاء الصلاحية؟ ما رقم التشغيلة؟"
+            "ar": "فحص عينة يقوم به موظف صيدلاني: هل العلبة سليمة؟ ما تاريخ انتهاء الصلاحية؟ ما رقم التشغيلة (Charge)؟"
           },
           "erkl": {
             "de": "§ 12 ApBetrO verlangt die Prüfung; als pharmazeutische Tätigkeit gehört sie zu Apotheker oder PTA.",
@@ -98,7 +98,7 @@ window.PCQmsChapters.ch02={
           "text": {
             "de": "Beanstandete Ware kennzeichnen, absondern, Großhandel informieren.",
             "en": "Label and separate rejected goods, inform the wholesaler.",
-            "ar": "أضع علامة على البضاعة المرفوضة، وأعزلها، وأبلغ تاجر الجملة."
+            "ar": "أضع علامة على البضاعة المرفوضة، وأعزلها، وأبلغ المستودع (Großhandel)."
           },
           "erkl": {
             "de": "Ohne Absonderung landet die Ware wieder im Regal.",
@@ -118,7 +118,7 @@ window.PCQmsChapters.ch02={
           "erkl": {
             "de": "Was nicht dokumentiert ist, ist für die Aufsicht nicht geprüft.",
             "en": "What is not documented has not been checked, as far as the inspector is concerned.",
-            "ar": "ما لم يُوثَّق، تعتبر جهة الرقابة أنه لم يُفحص."
+            "ar": "ما لم يُوثَّق، تعتبر جهة الرقابة (Aufsichtsbehörde) أنه لم يُفحص."
           }
         },
         {
@@ -133,7 +133,7 @@ window.PCQmsChapters.ch02={
           "erkl": {
             "de": "Falsch: Ausgebucht wird bei der Abgabe an den Patienten. Beim Wareneingang wäre die Packung danach nicht mehr abgabefähig.",
             "en": "Wrong: decommissioning happens at dispensing to the patient. Done at receipt, the pack could no longer be dispensed.",
-            "ar": "خطأ: تسجيل خروج العلبة يكون عند صرفها للمريض. ولو فعلته عند الاستلام لما عاد بالإمكان صرف العلبة."
+            "ar": "خطأ: تسجيل خروج العلبة يكون عند صرفها للمريض. ولو فعلته عند الاستلام (Wareneingang) لما عاد بالإمكان صرف العلبة (Abgabe)."
           }
         },
         {
@@ -143,12 +143,12 @@ window.PCQmsChapters.ch02={
           "text": {
             "de": "Kühlware vor dem Einräumen bei Raumtemperatur akklimatisieren lassen.",
             "en": "Let cold-chain goods acclimatise at room temperature before storing.",
-            "ar": "أترك البضاعة المبردة قليلاً في حرارة الغرفة قبل أن أضعها في الثلاجة."
+            "ar": "أترك البضاعة المبردة (Kühlware) قليلاً في حرارة الغرفة قبل أن أضعها في الثلاجة."
           },
           "erkl": {
             "de": "Falsch: Jede Minute außerhalb 2–8 °C ist eine Unterbrechung der Kühlkette.",
             "en": "Wrong: every minute outside 2–8 °C breaks the cold chain.",
-            "ar": "خطأ: كل دقيقة خارج 2–8 °C تعني انقطاعاً في سلسلة التبريد."
+            "ar": "خطأ: كل دقيقة خارج 2–8 °C تعني انقطاعاً في سلسلة التبريد (Kühlkette)."
           }
         },
         {
@@ -214,7 +214,7 @@ window.PCQmsChapters.ch02={
             "text": {
               "de": "Die Apothekenleitung",
               "en": "The pharmacy manager",
-              "ar": "مدير الصيدلية"
+              "ar": "مدير الصيدلية (Apothekenleitung)"
             },
             "erkl": {
               "de": "Das QMS liegt in der Verantwortung der Leitung (§ 2a ApBetrO).",
@@ -233,7 +233,7 @@ window.PCQmsChapters.ch02={
             "erkl": {
               "de": "Mitarbeit ja, Freigabe nein.",
               "en": "Contributing yes, approving no.",
-              "ar": "يشارك في كتابتها نعم، أما اعتمادها فلا."
+              "ar": "يشارك في كتابتها نعم، أما اعتمادها (Freigabe) فلا."
             }
           },
           {
@@ -242,12 +242,12 @@ window.PCQmsChapters.ch02={
             "text": {
               "de": "Der Großhandel",
               "en": "The wholesaler",
-              "ar": "تاجر الجملة"
+              "ar": "المستودع (Großhandel)"
             },
             "erkl": {
               "de": "Der Großhandel liefert; das Verfahren der Apotheke gehört ihm nicht.",
               "en": "The wholesaler delivers; the pharmacy's procedure is not its business.",
-              "ar": "تاجر الجملة يورّد البضاعة فقط، وطريقة العمل في الصيدلية ليست من شأنه."
+              "ar": "المستودع (Großhandel) يورّد البضاعة فقط، وطريقة العمل في الصيدلية ليست من شأنه."
             }
           }
         ]
@@ -287,7 +287,7 @@ window.PCQmsChapters.ch02={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -409,7 +409,7 @@ window.PCQmsChapters.ch02={
       "text": {
         "de": "Juli. Der neue Datenlogger im Lager zeigt an drei Nachmittagen 27 °C. Im QM-Handbuch steht hinter dem Register „Temperatur“ nur ein leeres Blatt.",
         "en": "July. The new data logger in the storeroom shows 27 °C on three afternoons. In the QM handbook, the tab \"Temperature\" holds only a blank page.",
-        "ar": "يوليو. جهاز تسجيل الحرارة الجديد في المخزن سجّل 27 °C في ثلاثة أيام بعد الظهر. وفي دليل الجودة، خلف قسم «الحرارة»، لا توجد إلا ورقة فارغة."
+        "ar": "يوليو. جهاز تسجيل الحرارة الجديد في المخزن سجّل 27 °C في ثلاثة أيام بعد الظهر. وفي دليل الجودة (QM-Handbuch)، خلف قسم «الحرارة»، لا توجد إلا ورقة فارغة."
       },
       "fragen": [
         {
@@ -417,7 +417,7 @@ window.PCQmsChapters.ch02={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -440,7 +440,7 @@ window.PCQmsChapters.ch02={
               "text": {
                 "de": "Ein Klimagerät bestellen. Das Handbuch bleibt, wie es ist.",
                 "en": "Order an air conditioner. The handbook stays as it is.",
-                "ar": "أطلب جهاز تكييف، ويبقى الدليل كما هو."
+                "ar": "أطلب جهاز تكييف، ويبقى الدليل (QM-Handbuch) كما هو."
               },
               "erkl": {
                 "de": "Die Technik hilft, aber die Ware der drei heißen Tage ist nicht bewertet, und beim nächsten Ausfall weiß niemand, was zu tun ist.",
@@ -454,7 +454,7 @@ window.PCQmsChapters.ch02={
               "text": {
                 "de": "Den Logger in einen kühleren Raum hängen.",
                 "en": "Move the logger to a cooler room.",
-                "ar": "أعلّق جهاز القياس في غرفة أبرد."
+                "ar": "أعلّق جهاز القياس (Datenlogger) في غرفة أبرد."
               },
               "erkl": {
                 "de": "Damit verschwindet nur die Messung, nicht das Problem.",
@@ -478,7 +478,7 @@ window.PCQmsChapters.ch02={
               "text": {
                 "de": "Alle, die den Logger ablesen oder Ware einlagern.",
                 "en": "Everyone who reads the logger or stores goods.",
-                "ar": "كل من يقرأ جهاز الحرارة أو يخزن البضاعة."
+                "ar": "كل من يقرأ جهاز الحرارة (Datenlogger) أو يخزن البضاعة."
               },
               "erkl": {
                 "de": "Eine SOP wirkt nur bei denen, die sie kennen. Die Unterschrift belegt die Unterweisung.",
@@ -492,7 +492,7 @@ window.PCQmsChapters.ch02={
               "text": {
                 "de": "Nur die Apothekenleitung.",
                 "en": "Only the pharmacy manager.",
-                "ar": "مدير الصيدلية فقط."
+                "ar": "مدير الصيدلية (Apothekenleitung) فقط."
               },
               "erkl": {
                 "de": "Die Leitung gibt frei, aber abgelesen wird von anderen.",
@@ -520,7 +520,7 @@ window.PCQmsChapters.ch02={
       "lernpunkt": {
         "de": "Messen ist kein Verfahren. Das Handbuch muss sagen, was ein Messwert auslöst.",
         "en": "Measuring is not a procedure. The handbook must say what a reading triggers.",
-        "ar": "القياس وحده ليس طريقة عمل. دليل الجودة يجب أن يقول ماذا نفعل عند كل قراءة."
+        "ar": "القياس وحده ليس طريقة عمل. دليل الجودة (QM-Handbuch) يجب أن يقول ماذا نفعل عند كل قراءة."
       },
       "vorfall": "v02_01"
     },
@@ -547,7 +547,7 @@ window.PCQmsChapters.ch02={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -556,12 +556,12 @@ window.PCQmsChapters.ch02={
               "text": {
                 "de": "SOP ändern: Jede Abgabe aus dem Notfallvorrat löst sofort eine Nachbestellung aus; Mindestbestand im Warenwirtschaftssystem hinterlegen.",
                 "en": "Change the SOP: every dispensing from the emergency stock triggers an immediate reorder; set a minimum stock in the inventory system.",
-                "ar": "أعدل التعليمات: كل صرف من مخزون الطوارئ يعني طلب بديل فوراً، وأحدد في برنامج الصيدلية حداً أدنى لهذا الدواء."
+                "ar": "أعدل التعليمات: كل صرف (Abgabe) من مخزون الطوارئ يعني طلب بديل فوراً، وأحدد في برنامج الصيدلية حداً أدنى لهذا الدواء."
               },
               "erkl": {
                 "de": "Die Lücke entstand zwischen Abgabe und Bestellung – genau dort setzt die Änderung an.",
                 "en": "The gap opened between dispensing and ordering – that is exactly where the change applies.",
-                "ar": "الثغرة كانت بين صرف الدواء وطلب بديله، والتعديل يعالج هذه النقطة بالذات."
+                "ar": "الثغرة كانت بين صرف الدواء (Abgabe) وطلب بديله، والتعديل يعالج هذه النقطة بالذات."
               }
             },
             {
@@ -608,7 +608,7 @@ window.PCQmsChapters.ch02={
               "text": {
                 "de": "Alle, die abgeben – auch im Notdienst und am Wochenende.",
                 "en": "Everyone who dispenses – including emergency duty and weekends.",
-                "ar": "كل من يصرف الأدوية، بمن فيهم من يعمل في المناوبة وفي عطلة نهاية الأسبوع."
+                "ar": "كل من يصرف الأدوية، بمن فيهم من يعمل في المناوبة (Notdienst) وفي عطلة نهاية الأسبوع."
               },
               "erkl": {
                 "de": "Die Lücke entstand am Samstag. Wer dann abgibt, muss es wissen.",
@@ -627,7 +627,7 @@ window.PCQmsChapters.ch02={
               "erkl": {
                 "de": "Die PKA erfährt von der Abgabe nur, wenn der Abgebende es auslöst.",
                 "en": "The PKA only learns of the dispensing if the person dispensing triggers it.",
-                "ar": "موظف PKA لا يعرف أن الدواء صُرف، إلا إذا أخبره من صرفه."
+                "ar": "موظف PKA لا يعرف أن الدواء صُرف (Abgabe)، إلا إذا أخبره من صرفه."
               }
             },
             {
@@ -636,7 +636,7 @@ window.PCQmsChapters.ch02={
               "text": {
                 "de": "Nur die Apothekenleitung.",
                 "en": "Only the pharmacy manager.",
-                "ar": "مدير الصيدلية فقط."
+                "ar": "مدير الصيدلية (Apothekenleitung) فقط."
               },
               "erkl": {
                 "de": "Die Leitung ist am Samstag oft nicht da.",
@@ -669,7 +669,7 @@ window.PCQmsChapters.ch02={
       "text": {
         "de": "November. Der Großhandel verlegt die Vormittagslieferung von 10:30 auf 11:15 Uhr.",
         "en": "November. The wholesaler moves the morning delivery from 10:30 to 11:15.",
-        "ar": "نوفمبر. تاجر الجملة يغيّر موعد توصيل الصباح من 10:30 إلى 11:15."
+        "ar": "نوفمبر. المستودع (Großhandel) يغيّر موعد توصيل الصباح من 10:30 إلى 11:15."
       },
       "fragen": [
         {
@@ -677,7 +677,7 @@ window.PCQmsChapters.ch02={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -691,7 +691,7 @@ window.PCQmsChapters.ch02={
               "erkl": {
                 "de": "Wer die SOP richtig gebaut hat, muss sie jetzt nicht anfassen. Ein Handbuch, das bei jeder Kleinigkeit geändert wird, liest niemand.",
                 "en": "If the SOP was built right, it needs no change now. A handbook rewritten for every detail is read by nobody.",
-                "ar": "من كتب التعليمات بشكل صحيح لا يحتاج إلى تعديلها الآن. والدليل الذي يتغير مع كل تفصيل صغير لا يقرؤه أحد."
+                "ar": "من كتب التعليمات بشكل صحيح لا يحتاج إلى تعديلها الآن. والدليل (QM-Handbuch) الذي يتغير مع كل تفصيل صغير لا يقرؤه أحد."
               }
             },
             {
@@ -700,12 +700,12 @@ window.PCQmsChapters.ch02={
               "text": {
                 "de": "Die Wareneingangs-SOP mit der neuen Uhrzeit neu herausgeben.",
                 "en": "Reissue the goods-receipt SOP with the new time.",
-                "ar": "أصدر تعليمات الاستلام من جديد مع الموعد الجديد."
+                "ar": "أصدر تعليمات الاستلام (Wareneingang) من جديد مع الموعد الجديد."
               },
               "erkl": {
                 "de": "Neue Version, neue Unterschriften, neue Unterweisung – für eine Uhrzeit, die sich wieder ändern wird.",
                 "en": "New version, new signatures, new training – for a time that will change again.",
-                "ar": "نسخة جديدة، وتواقيع جديدة، وتدريب جديد، من أجل موعد سيتغير مرة أخرى."
+                "ar": "نسخة جديدة، وتواقيع جديدة، وتدريب (Unterweisung) جديد، من أجل موعد سيتغير مرة أخرى."
               }
             },
             {
@@ -714,7 +714,7 @@ window.PCQmsChapters.ch02={
               "text": {
                 "de": "Die Jahresbewertung vorziehen.",
                 "en": "Bring the annual review forward.",
-                "ar": "أقدّم موعد المراجعة السنوية."
+                "ar": "أقدّم موعد المراجعة السنوية (Jahresbewertung)."
               },
               "erkl": {
                 "de": "Kein Anlass: Am System hat sich nichts geändert.",
@@ -738,12 +738,12 @@ window.PCQmsChapters.ch02={
               "text": {
                 "de": "Eine kurze Information, z. B. im Dienstplan – keine Unterweisung mit Unterschrift.",
                 "en": "A short notice, e.g. in the rota – no signed training.",
-                "ar": "إبلاغاً قصيراً، مثلاً في جدول الدوام، دون تدريب ودون توقيع."
+                "ar": "إبلاغاً قصيراً، مثلاً في جدول الدوام، دون تدريب (Unterweisung) ودون توقيع."
               },
               "erkl": {
                 "de": "Information und Unterweisung sind zwei Dinge. Unterschrieben wird nur, was das Verfahren ändert.",
                 "en": "Information and training are two different things. Only what changes the procedure gets signed.",
-                "ar": "الإبلاغ شيء والتدريب شيء آخر. لا نوقّع إلا على ما يغيّر طريقة العمل."
+                "ar": "الإبلاغ شيء والتدريب (Unterweisung) شيء آخر. لا نوقّع إلا على ما يغيّر طريقة العمل."
               }
             },
             {
@@ -752,7 +752,7 @@ window.PCQmsChapters.ch02={
               "text": {
                 "de": "Eine Unterweisung aller mit Unterschrift.",
                 "en": "Signed training for everyone.",
-                "ar": "تدريب الجميع مع توقيعهم."
+                "ar": "تدريب الجميع (Unterweisung) مع توقيعهم."
               },
               "erkl": {
                 "de": "Wer für jede Uhrzeit unterschreiben lässt, entwertet die Unterschrift.",
@@ -780,7 +780,7 @@ window.PCQmsChapters.ch02={
       "lernpunkt": {
         "de": "Nicht jede Änderung im Betrieb ist eine Änderung im Handbuch.",
         "en": "Not every change in operations is a change in the handbook.",
-        "ar": "ليس كل تغيير في العمل يحتاج إلى تغيير في دليل الجودة."
+        "ar": "ليس كل تغيير في العمل يحتاج إلى تغيير في دليل الجودة (QM-Handbuch)."
       },
       "vorfall": null
     }
@@ -797,7 +797,7 @@ window.PCQmsChapters.ch02={
       "text_ok": {
         "de": "Im Winter läuft das Heizungsrohr auf Hochtouren. Der Logger schlägt an, die SOP greift: Die Zäpfchen kommen in einen kühleren Raum, bevor eine Packung Schaden nimmt.",
         "en": "In winter the heating pipe runs at full power. The logger raises the alarm, the SOP kicks in: the suppositories move to a cooler room before a single pack is damaged.",
-        "ar": "في الشتاء يعمل أنبوب التدفئة بأقصى حرارته. يطلق جهاز القياس إنذاراً، فنطبق التعليمات: تُنقل التحاميل إلى غرفة أبرد قبل أن تتلف أي علبة."
+        "ar": "في الشتاء يعمل أنبوب التدفئة بأقصى حرارته. يطلق جهاز القياس (Datenlogger) إنذاراً، فنطبق التعليمات: تُنقل التحاميل إلى غرفة أبرد قبل أن تتلف أي علبة."
       },
       "titel": {
         "de": "Februar: verformte Zäpfchen",
@@ -823,7 +823,7 @@ window.PCQmsChapters.ch02={
       "text_ok": {
         "de": "Juni, die Lieferung kommt früher als sonst. Die SOP sagt, wer annimmt und dass Kühlware zuerst geht: Die Box ist nach zwei Minuten im Kühlschrank.",
         "en": "June, the delivery arrives earlier than usual. The SOP says who accepts it and that cold-chain goods go first: the box is in the fridge within two minutes.",
-        "ar": "يونيو، والبضاعة تصل أبكر من المعتاد. التعليمات تحدد من يستلمها، وأن البضاعة المبردة أولاً: بعد دقيقتين يكون الصندوق في الثلاجة."
+        "ar": "يونيو، والبضاعة تصل أبكر من المعتاد. التعليمات تحدد من يستلمها، وأن البضاعة المبردة (Kühlware) أولاً: بعد دقيقتين يكون الصندوق في الثلاجة."
       },
       "titel": {
         "de": "Juni: die Kühlbox in der Sonne",
@@ -833,7 +833,7 @@ window.PCQmsChapters.ch02={
       "text": {
         "de": "Die Lieferung steht wieder vor der offenen Tür, diesmal in der Junisonne. Die neue SOP sagt nichts darüber, wer annimmt und was zuerst kommt. Die Insuline der Box gehen zurück an den Großhandel.",
         "en": "The delivery stands at the open door again, this time in the June sun. The new SOP says nothing about who accepts it and what comes first. The box's insulins go back to the wholesaler.",
-        "ar": "البضاعة مرة أخرى عند الباب المفتوح، وهذه المرة تحت شمس يونيو. التعليمات الجديدة لا تقول من يستلم، ولا ماذا يُفحص أولاً. فتُعاد علب الإنسولين التي في الصندوق إلى تاجر الجملة."
+        "ar": "البضاعة مرة أخرى عند الباب المفتوح، وهذه المرة تحت شمس يونيو. التعليمات الجديدة لا تقول من يستلم، ولا ماذا يُفحص أولاً. فتُعاد علب الإنسولين التي في الصندوق إلى المستودع (Großhandel)."
       }
     }
   ]

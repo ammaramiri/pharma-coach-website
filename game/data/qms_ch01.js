@@ -10,7 +10,7 @@ window.PCQmsChapters.ch01={
   "einleitung": {
     "de": "Das Handbuch hält nur, wenn jemand es hält: Wer ist wofür zuständig, welche Version gilt, und wann schaut die Apotheke auf ihr eigenes Jahr zurück?",
     "en": "The handbook only holds if someone holds it: who is responsible for what, which version is valid, and when does the pharmacy look back on its own year?",
-    "ar": "دليل الجودة لا قيمة له إذا لم يكن هناك من يعتني به: من المسؤول عن كل عمل؟ وأي نسخة من التعليمات هي المعتمدة؟ ومتى تراجع الصيدلية ما حدث خلال السنة؟"
+    "ar": "دليل الجودة (QM-Handbuch) لا قيمة له إذا لم يكن هناك من يعتني به: من المسؤول عن كل عمل؟ وأي نسخة من التعليمات هي المعتمدة؟ ومتى تراجع الصيدلية ما حدث خلال السنة؟"
   },
   "ereignisse": [
     {
@@ -28,7 +28,7 @@ window.PCQmsChapters.ch01={
       "text": {
         "de": "Januar. Die Zuständigkeitsliste im Handbuch ist drei Jahre alt; zwei der genannten Personen arbeiten nicht mehr hier. Du verteilst die Aufgaben neu – nach Rollen, nicht nach Namen.",
         "en": "January. The responsibility list in the handbook is three years old; two of the people named no longer work here. You reassign the tasks – by role, not by name.",
-        "ar": "يناير. قائمة المسؤوليات في دليل الجودة عمرها ثلاث سنوات، واثنان من الأشخاص المذكورين فيها لم يعودا يعملان هنا. سأعيد توزيع المهام حسب الوظيفة، لا حسب الأسماء."
+        "ar": "يناير. قائمة المسؤوليات في دليل الجودة (QM-Handbuch) عمرها ثلاث سنوات، واثنان من الأشخاص المذكورين فيها لم يعودا يعملان هنا. سأعيد توزيع المهام حسب الوظيفة، لا حسب الأسماء."
       },
       "rollen": [
         "leitung",
@@ -44,7 +44,7 @@ window.PCQmsChapters.ch01={
           "text": {
             "de": "SOPs und QM-Handbuch freigeben",
             "en": "Approve SOPs and the QM handbook",
-            "ar": "اعتماد تعليمات العمل (SOP) ودليل الجودة"
+            "ar": "اعتماد (Freigabe) تعليمات العمل (SOP) ودليل الجودة (QM-Handbuch)"
           },
           "richtig": [
             "leitung"
@@ -58,7 +58,7 @@ window.PCQmsChapters.ch01={
           "erkl": {
             "de": "Das QMS verantwortet die Apothekenleitung (§ 2a ApBetrO).",
             "en": "The pharmacy manager is responsible for the QMS (§ 2a ApBetrO).",
-            "ar": "مدير الصيدلية هو المسؤول عن نظام إدارة الجودة (QMS) (§ 2a ApBetrO)."
+            "ar": "مدير الصيدلية (Apothekenleitung) هو المسؤول عن نظام إدارة الجودة (QMS) (§ 2a ApBetrO)."
           }
         },
         {
@@ -66,7 +66,7 @@ window.PCQmsChapters.ch01={
           "text": {
             "de": "Plausibilitätsprüfung einer Rezeptur",
             "en": "Plausibility check of a compounding prescription",
-            "ar": "فحص المعقولية (Plausibilität) لوصفة تحضير"
+            "ar": "فحص المعقولية (Plausibilität) لوصفة تحضير (Rezeptur)"
           },
           "richtig": [
             "apotheker",
@@ -82,7 +82,7 @@ window.PCQmsChapters.ch01={
           "erkl": {
             "de": "Nur ein Apotheker darf die Plausibilität prüfen.",
             "en": "Only a pharmacist may check plausibility.",
-            "ar": "فحص المعقولية لا يقوم به إلا صيدلي."
+            "ar": "فحص المعقولية (Plausibilitätsprüfung) لا يقوم به إلا صيدلي."
           }
         },
         {
@@ -90,7 +90,7 @@ window.PCQmsChapters.ch01={
           "text": {
             "de": "Freigabe einer hergestellten Rezeptur",
             "en": "Release of a compounded medicine",
-            "ar": "الموافقة على صرف مستحضر تم تحضيره"
+            "ar": "الموافقة على صرف (Freigabe) مستحضر تم تحضيره"
           },
           "richtig": [
             "apotheker",
@@ -106,7 +106,7 @@ window.PCQmsChapters.ch01={
           "erkl": {
             "de": "Herstellen darf die PTA – freigeben nur der Apotheker.",
             "en": "The PTA may compound – only the pharmacist may release.",
-            "ar": "الـPTA يجوز لها أن تحضّر، أما الموافقة على الصرف فللصيدلي فقط."
+            "ar": "الـPTA يجوز لها أن تحضّر، أما الموافقة على الصرف (Freigabe) فللصيدلي فقط."
           }
         },
         {
@@ -139,7 +139,7 @@ window.PCQmsChapters.ch01={
           "text": {
             "de": "Bestellung und Abgleich des Lieferscheins beim Wareneingang",
             "en": "Ordering and matching the delivery note at goods receipt",
-            "ar": "طلب البضاعة ومطابقة ورقة التسليم عند استلامها"
+            "ar": "طلب البضاعة ومطابقة ورقة التسليم (Lieferschein) عند استلامها"
           },
           "richtig": [
             "pka"
@@ -189,7 +189,7 @@ window.PCQmsChapters.ch01={
           "text": {
             "de": "Tägliche Reinigung nach Hygieneplan in Verkaufsraum und Pausenraum",
             "en": "Daily cleaning according to the hygiene plan in the sales room and staff room",
-            "ar": "التنظيف اليومي حسب خطة النظافة في صالة البيع وغرفة الاستراحة"
+            "ar": "التنظيف اليومي حسب خطة النظافة (Hygieneplan) في صالة البيع وغرفة الاستراحة"
           },
           "richtig": [
             "reinigung"
@@ -236,7 +236,7 @@ window.PCQmsChapters.ch01={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -297,7 +297,7 @@ window.PCQmsChapters.ch01={
               "text": {
                 "de": "Die für das Handbuch zuständige Person; das Team erfährt, wo die gültige Fassung liegt.",
                 "en": "The person responsible for the handbook; the team learns where the valid version is.",
-                "ar": "الشخص المسؤول عن دليل الجودة، ثم يُخبَر الفريق أين توجد النسخة المعتمدة."
+                "ar": "الشخص المسؤول عن دليل الجودة (QM-Handbuch)، ثم يُخبَر الفريق أين توجد النسخة المعتمدة."
               },
               "erkl": {
                 "de": "Die Lenkung trägt eine Person. Alle anderen brauchen nur den Weg zur gültigen Fassung.",
@@ -311,7 +311,7 @@ window.PCQmsChapters.ch01={
               "text": {
                 "de": "Alle, mit einer neuen Unterweisung zu jeder SOP.",
                 "en": "Everyone, with new training on every SOP.",
-                "ar": "الجميع، مع تدريب جديد على كل تعليمات العمل."
+                "ar": "الجميع، مع تدريب (Unterweisung) جديد على كل تعليمات العمل."
               },
               "erkl": {
                 "de": "Am Inhalt der SOPs hat sich nichts geändert.",
@@ -358,7 +358,7 @@ window.PCQmsChapters.ch01={
       "text": {
         "de": "Mai. Eine neue SOP gilt seit sechs Wochen. Auf der Unterweisungsliste fehlen noch drei Unterschriften – zwei Teilzeitkräfte und eine Kollegin aus der Elternzeit.",
         "en": "May. A new SOP has been valid for six weeks. Three signatures are still missing on the training record – two part-timers and a colleague back from parental leave.",
-        "ar": "مايو. تعليمات عمل جديدة أصبحت سارية منذ ستة أسابيع، لكن ما زالت ثلاثة تواقيع ناقصة في قائمة التدريب: موظفتان بدوام جزئي، وزميلة عادت من إجازة الأمومة."
+        "ar": "مايو. تعليمات عمل جديدة أصبحت سارية منذ ستة أسابيع، لكن ما زالت ثلاثة تواقيع ناقصة في قائمة التدريب (Unterweisung): موظفتان بدوام جزئي، وزميلة عادت من إجازة الأمومة."
       },
       "fragen": [
         {
@@ -366,7 +366,7 @@ window.PCQmsChapters.ch01={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -375,7 +375,7 @@ window.PCQmsChapters.ch01={
               "text": {
                 "de": "Nichts an der SOP. Die drei werden mit Frist unterwiesen und unterschreiben; wer zurückkehrt, wird künftig vor dem ersten Dienst unterwiesen.",
                 "en": "Nothing in the SOP. The three are trained by a set deadline and sign; from now on, anyone returning is trained before their first shift.",
-                "ar": "لا شيء في التعليمات نفسها. الثلاث يتلقين التدريب خلال مدة محددة ويوقّعن. ومن الآن فصاعداً، كل من يعود من غياب طويل يتلقى التدريب قبل أول يوم عمل له."
+                "ar": "لا شيء في التعليمات نفسها. الثلاث يتلقين التدريب (Unterweisung) خلال مدة محددة ويوقّعن. ومن الآن فصاعداً، كل من يعود من غياب طويل يتلقى التدريب قبل أول يوم عمل له."
               },
               "erkl": {
                 "de": "Die SOP stimmt. Es fehlen Menschen, nicht Regeln.",
@@ -394,7 +394,7 @@ window.PCQmsChapters.ch01={
               "erkl": {
                 "de": "Geschickt ist nicht gelesen, und gelesen ist nicht unterwiesen.",
                 "en": "Sent is not read, and read is not trained.",
-                "ar": "إرسال التعليمات لا يعني أنها قُرئت، وقراءتها لا تعني التدريب عليها."
+                "ar": "إرسال التعليمات لا يعني أنها قُرئت، وقراءتها لا تعني التدريب (Unterweisung) عليها."
               }
             },
             {
@@ -408,7 +408,7 @@ window.PCQmsChapters.ch01={
               "erkl": {
                 "de": "Ohne Nachweis ist für die Aufsicht niemand unterwiesen.",
                 "en": "Without a record, nobody has been trained as far as the inspectors are concerned.",
-                "ar": "دون توقيع يثبت التدريب، تعتبر جهة الرقابة أن أحداً لم يتدرب."
+                "ar": "دون توقيع يثبت التدريب (Unterweisung)، تعتبر جهة الرقابة (Aufsichtsbehörde) أن أحداً لم يتدرب."
               }
             }
           ]
@@ -455,7 +455,7 @@ window.PCQmsChapters.ch01={
               "text": {
                 "de": "Die Apothekenleitung allein.",
                 "en": "The manager alone.",
-                "ar": "مدير الصيدلية وحده."
+                "ar": "مدير الصيدلية (Apothekenleitung) وحده."
               },
               "erkl": {
                 "de": "Die Leitung kann nicht für andere unterschreiben.",
@@ -488,7 +488,7 @@ window.PCQmsChapters.ch01={
       "text": {
         "de": "Juli. Das Paket für den Ringversuch liegt seit vier Wochen ungeöffnet in der Rezeptur. Jeder dachte, jemand anderes kümmere sich darum. Auch die Selbstinspektion hat in diesem Jahr niemand terminiert.",
         "en": "July. The proficiency-test parcel has been lying unopened in the compounding room for four weeks. Everyone thought someone else was dealing with it. Nobody has scheduled this year's self-inspection either.",
-        "ar": "يوليو. طرد اختبار الجودة الخارجي (Ringversuch) موجود في مكان التحضير (Rezeptur) منذ أربعة أسابيع ولم يفتحه أحد. كل واحد ظن أن غيره سيهتم به. وهذا العام لم يحدد أحد موعداً للتفتيش الذاتي أيضاً."
+        "ar": "يوليو. طرد اختبار الجودة الخارجي (Ringversuch) موجود في مكان التحضير (Rezeptur) منذ أربعة أسابيع ولم يفتحه أحد. كل واحد ظن أن غيره سيهتم به. وهذا العام لم يحدد أحد موعداً للتفتيش الذاتي (Selbstinspektion) أيضاً."
       },
       "fragen": [
         {
@@ -496,7 +496,7 @@ window.PCQmsChapters.ch01={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -505,7 +505,7 @@ window.PCQmsChapters.ch01={
               "text": {
                 "de": "Einen QMS-Jahresplan ins Handbuch: Selbstinspektion, Ringversuche, Geräteprüfungen und Unterweisungen – jeweils mit Termin und Zuständigem.",
                 "en": "Add a QMS annual plan to the handbook: self-inspection, proficiency tests, equipment checks and staff training – each with a date and an owner.",
-                "ar": "إضافة خطة سنوية لنظام إدارة الجودة (QMS) إلى الدليل: التفتيش الذاتي، واختبارات الجودة الخارجية، وفحص الأجهزة، وتدريب الموظفين، ولكل منها موعد وشخص مسؤول."
+                "ar": "إضافة خطة سنوية لنظام إدارة الجودة (QMS) إلى الدليل (QM-Handbuch): التفتيش الذاتي (Selbstinspektion)، واختبارات الجودة الخارجية (Ringversuch)، وفحص الأجهزة، وتدريب الموظفين (Unterweisung)، ولكل منها موعد وشخص مسؤول."
               },
               "erkl": {
                 "de": "Alles, was jährlich wiederkehrt, braucht einen Platz im Kalender und einen Namen daneben.",
@@ -524,7 +524,7 @@ window.PCQmsChapters.ch01={
               "erkl": {
                 "de": "Vielleicht noch rechtzeitig – aber die Selbstinspektion bleibt weiter ohne Termin.",
                 "en": "Perhaps still in time – but the self-inspection still has no date.",
-                "ar": "ربما ما زال في الوقت متسع، لكن التفتيش الذاتي سيبقى دون موعد."
+                "ar": "ربما ما زال في الوقت متسع، لكن التفتيش الذاتي (Selbstinspektion) سيبقى دون موعد."
               }
             },
             {
@@ -533,7 +533,7 @@ window.PCQmsChapters.ch01={
               "text": {
                 "de": "Die Teilnahme am Ringversuch abmelden.",
                 "en": "Withdraw from the proficiency test.",
-                "ar": "ألغي مشاركتنا في اختبار الجودة الخارجي."
+                "ar": "ألغي مشاركتنا في اختبار الجودة الخارجي (Ringversuch)."
               },
               "erkl": {
                 "de": "Externe Qualitätsprüfung gehört zum QMS – Abmelden löst nichts.",
@@ -557,7 +557,7 @@ window.PCQmsChapters.ch01={
               "text": {
                 "de": "Die Apothekenleitung legt den Plan fest; jede Aufgabe bekommt eine zuständige Rolle.",
                 "en": "The manager sets the plan; each task gets a responsible role.",
-                "ar": "مدير الصيدلية يضع الخطة، ويحدد لكل مهمة الوظيفة المسؤولة عنها."
+                "ar": "مدير الصيدلية (Apothekenleitung) يضع الخطة، ويحدد لكل مهمة الوظيفة المسؤولة عنها."
               },
               "erkl": {
                 "de": "„Alle“ ist bei Jahresaufgaben dasselbe wie „niemand“.",
@@ -585,7 +585,7 @@ window.PCQmsChapters.ch01={
               "text": {
                 "de": "Die PTA, die zuletzt in der Rezeptur war.",
                 "en": "The PTA who was last in the compounding room.",
-                "ar": "موظفة الـPTA التي كانت آخر من عمل في مكان التحضير."
+                "ar": "موظفة الـPTA التي كانت آخر من عمل في مكان التحضير (Rezeptur)."
               },
               "erkl": {
                 "de": "Zufall ist keine Zuständigkeit.",
@@ -618,7 +618,7 @@ window.PCQmsChapters.ch01={
       "text": {
         "de": "Dezember. Der Termin für die Jahresbewertung des QMS ist zweimal verschoben worden. Der Besprechungstisch ist leer, der Jahresplaner an der Wand ist seit Januar unberührt.",
         "en": "December. The date for the annual QMS review has been postponed twice. The meeting table is empty; the annual planner on the wall has not been touched since January.",
-        "ar": "ديسمبر. موعد المراجعة السنوية لنظام إدارة الجودة (QMS) تأجّل مرتين. طاولة الاجتماعات فارغة، والتقويم السنوي على الجدار لم يلمسه أحد منذ يناير."
+        "ar": "ديسمبر. موعد المراجعة السنوية (Jahresbewertung) لنظام إدارة الجودة (QMS) تأجّل مرتين. طاولة الاجتماعات فارغة، والتقويم السنوي على الجدار لم يلمسه أحد منذ يناير."
       },
       "fragen": [
         {
@@ -635,7 +635,7 @@ window.PCQmsChapters.ch01={
               "text": {
                 "de": "Die Jahresbewertung durchführen: Fehler, Beschwerden, Rückrufe, Selbstinspektion, Ringversuche und Unterweisungen auswerten; Ziele fürs neue Jahr festlegen; dokumentieren und unterschreiben.",
                 "en": "Carry out the annual review: evaluate errors, complaints, recalls, self-inspection, proficiency tests and training; set goals for the new year; document and sign.",
-                "ar": "أقوم بالمراجعة السنوية: أقيّم الأخطاء، والشكاوى، وسحب الأدوية من السوق، والتفتيش الذاتي، واختبارات الجودة الخارجية، والتدريبات. ثم أحدد أهداف السنة الجديدة، وأوثّق كل ذلك وأوقّعه."
+                "ar": "أقوم بالمراجعة السنوية (Jahresbewertung): أقيّم الأخطاء، والشكاوى، وسحب الأدوية (Rückruf) من السوق، والتفتيش الذاتي (Selbstinspektion)، واختبارات الجودة الخارجية (Ringversuch)، والتدريبات (Unterweisung). ثم أحدد أهداف السنة الجديدة، وأوثّق كل ذلك وأوقّعه."
               },
               "erkl": {
                 "de": "Ohne Rückblick wiederholt das neue Jahr das alte.",
@@ -678,7 +678,7 @@ window.PCQmsChapters.ch01={
           "frage": {
             "de": "Wer trägt die Jahresbewertung?",
             "en": "Who owns the annual review?",
-            "ar": "من المسؤول عن المراجعة السنوية؟"
+            "ar": "من المسؤول عن المراجعة السنوية (Jahresbewertung)؟"
           },
           "optionen": [
             {
@@ -687,7 +687,7 @@ window.PCQmsChapters.ch01={
               "text": {
                 "de": "Die Apothekenleitung – mit den Ergebnissen und Ideen des Teams.",
                 "en": "The manager – with the team's results and ideas.",
-                "ar": "مدير الصيدلية، مستعيناً بنتائج الفريق وأفكاره."
+                "ar": "مدير الصيدلية (Apothekenleitung)، مستعيناً بنتائج الفريق وأفكاره."
               },
               "erkl": {
                 "de": "Verantwortung liegt bei der Leitung; das Wissen liegt im Team.",
@@ -745,17 +745,17 @@ window.PCQmsChapters.ch01={
       "titel": {
         "de": "August: die Freigabe im Urlaub",
         "en": "August: a release during the holidays",
-        "ar": "أغسطس: الموافقة على الصرف أثناء الإجازة"
+        "ar": "أغسطس: الموافقة على الصرف (Freigabe) أثناء الإجازة"
       },
       "text": {
         "de": "Während der Urlaubszeit gibt eine PTA eine Rezeptur frei – die neue Zuständigkeitsliste nennt sie dafür. Bei der Kontrolle der Aufsicht wird es beanstandet; die Rezeptur hätte so nicht abgegeben werden dürfen.",
         "en": "During the holidays a PTA releases a compounded medicine – the new responsibility list names her for it. The inspectors object: the medicine should never have been dispensed that way.",
-        "ar": "في فترة الإجازات وافقت موظفة PTA على صرف مستحضر حضّرته، لأن قائمة المسؤوليات الجديدة تذكر اسمها لهذا العمل. وعند تفتيش جهة الرقابة سُجّلت مخالفة: ما كان يجوز صرف هذا المستحضر بهذه الطريقة."
+        "ar": "في فترة الإجازات وافقت موظفة PTA على صرف (Abgabe) مستحضر حضّرته، لأن قائمة المسؤوليات الجديدة تذكر اسمها لهذا العمل. وعند تفتيش جهة الرقابة (Aufsichtsbehörde) سُجّلت مخالفة: ما كان يجوز صرف هذا المستحضر بهذه الطريقة."
       },
       "text_ok": {
         "de": "Während der Urlaubszeit ist kein zweiter Apotheker im Haus. Die Liste ist eindeutig: Die PTA stellt her, die Freigabe macht die Leitung am nächsten Morgen. Der Patient ist informiert und holt einen Tag später ab.",
         "en": "During the holidays there is no second pharmacist present. The list is clear: the PTA compounds, the manager releases the next morning. The patient is informed and collects a day later.",
-        "ar": "في فترة الإجازات لا يوجد صيدلي ثانٍ في الصيدلية. والقائمة واضحة: الـPTA تحضّر، والمدير يوافق على الصرف في صباح اليوم التالي. أُبلغ المريض بذلك، وسيستلم الدواء بعد يوم واحد."
+        "ar": "في فترة الإجازات لا يوجد صيدلي ثانٍ في الصيدلية. والقائمة واضحة: الـPTA تحضّر، والمدير يوافق على الصرف (Freigabe) في صباح اليوم التالي. أُبلغ المريض بذلك، وسيستلم الدواء بعد يوم واحد."
       }
     },
     {
@@ -774,12 +774,12 @@ window.PCQmsChapters.ch01={
       "text": {
         "de": "Eine Aushilfe arbeitet im Wareneingang nach einer alten SOP aus der Schublade – dort steht noch nichts von der Kühlbox. Zwei Packungen Insulin bleiben eine Stunde bei Raumtemperatur liegen.",
         "en": "A temp in goods receipt works from an old SOP found in a drawer – it says nothing yet about the cool box. Two packs of insulin stay at room temperature for an hour.",
-        "ar": "موظف مؤقت في قسم استلام البضاعة يعمل حسب تعليمات قديمة وجدها في الدرج، وهي لا تذكر صندوق التبريد. فتبقى علبتا إنسولين ساعة كاملة في حرارة الغرفة."
+        "ar": "موظف مؤقت في قسم استلام البضاعة (Wareneingang) يعمل حسب تعليمات قديمة وجدها في الدرج، وهي لا تذكر صندوق التبريد. فتبقى علبتا إنسولين ساعة كاملة في حرارة الغرفة."
       },
       "text_ok": {
         "de": "Eine Aushilfe sucht die Wareneingangs-SOP. Die Schublade ist leer; im Ordner findet sie nur die gültige Fassung – mit der Kühlbox an zweiter Stelle.",
         "en": "A temp looks for the goods-receipt SOP. The drawer is empty; in the binder they find only the valid version – with the cool box as step two.",
-        "ar": "موظف مؤقت يبحث عن تعليمات استلام البضاعة. الدرج فارغ، وفي الملف لا يجد إلا النسخة المعتمدة، وفيها صندوق التبريد هو الخطوة الثانية."
+        "ar": "موظف مؤقت يبحث عن تعليمات استلام البضاعة (Wareneingang). الدرج فارغ، وفي الملف لا يجد إلا النسخة المعتمدة، وفيها صندوق التبريد هو الخطوة الثانية."
       }
     }
   ]

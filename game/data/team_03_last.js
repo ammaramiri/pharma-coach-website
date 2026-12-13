@@ -39,7 +39,7 @@ window.PC_TEAM["team_03"] = {
         { options: [
           { id: "a", grade: "green", points: 10, face: "offen",
             line:  { de: "„Erst will ich verstehen, was dich so weit gebracht hat.“", en: "\"First I want to understand what brought you to this point.\"", ar: "«أريد أولاً أن أفهم ما الذي أوصلك إلى هنا.»" },
-            reply: { de: "Er atmet aus. „Seit Monaten bin ich der Einzige für die Rezeptur und das QMS. Dazu die Touren, die Notdienst-Tausche, die Retax-Einsprüche. Freitags gehe ich um halb acht. Niemand fragt.“", en: "He breathes out. \"For months I've been the only one doing compounding and the QMS. Plus the delivery routes, the on-call swaps, the claw-back appeals. On Fridays I leave at half past seven. Nobody asks.\"", ar: "يتنهد ويقول: «منذ أشهر وأنا وحدي المسؤول عن مكان التحضير (Rezeptur) ونظام إدارة الجودة (QMS). وفوق ذلك جولات التوصيل، وتبديل دوامات المناوبة، والاعتراضات على خصومات التأمين (Retax). يوم الجمعة أخرج في السابعة والنصف مساءً. ولا أحد يسأل عني.»" } },
+            reply: { de: "Er atmet aus. „Seit Monaten bin ich der Einzige für die Rezeptur und das QMS. Dazu die Touren, die Notdienst-Tausche, die Retax-Einsprüche. Freitags gehe ich um halb acht. Niemand fragt.“", en: "He breathes out. \"For months I've been the only one doing compounding and the QMS. Plus the delivery routes, the on-call swaps, the claw-back appeals. On Fridays I leave at half past seven. Nobody asks.\"", ar: "يتنهد ويقول: «منذ أشهر وأنا وحدي المسؤول عن مكان التحضير (Rezeptur) ونظام إدارة الجودة (QMS). وفوق ذلك جولات التوصيل، وتبديل دوامات المناوبة (Notdienst)، والاعتراضات (Einspruch) على خصومات التأمين (Retax). يوم الجمعة أخرج في السابعة والنصف مساءً. ولا أحد يسأل عني.»" } },
           { id: "b", grade: "red", points: 0, face: "zu",
             line:  { de: "„Wie viel bieten sie? Ich rede mit dem Chef über Gehalt.“", en: "\"How much are they offering? I'll talk to the owner about pay.\"", ar: "«كم يعرضون عليك؟ سأكلّم المالك بخصوص راتبك.»" },
             reply: { de: "„Darum geht es nicht.“ Er verschränkt die Arme. Über das Gehalt entscheidet ohnehin der Inhaber, nicht ich, und das weiß er.", en: "\"That's not the point.\" He crosses his arms. Pay is decided by the owner anyway, not by me, and he knows it.", ar: "«المسألة ليست مسألة مال.» ويعقد ذراعيه. ثم إن الراتب يقرره صاحب الصيدلية لا أنا، وهو يعرف ذلك." } },
@@ -77,11 +77,11 @@ window.PC_TEAM["team_03"] = {
           why: { de: "An zwei Freitagen je 10,5 Stunden. Über zehn Stunden pro Werktag ist auch mit Ausgleich nicht erlaubt (§ 3 ArbZG). Und die Stunden über acht muss der Arbeitgeber aufzeichnen (§ 16 Abs. 2 ArbZG).", en: "10.5 hours on each of two Fridays. More than ten hours per working day is not allowed even with compensation (§ 3 ArbZG). And the employer must record the hours above eight (§ 16(2) ArbZG).", ar: "عمل 10,5 ساعة في يومَي جمعة. والعمل أكثر من عشر ساعات في اليوم ممنوع، حتى لو عُوِّض لاحقاً (§ 3 ArbZG). والساعات التي تزيد على ثماني ساعات يجب على صاحب العمل أن يسجلها (§ 16 Abs. 2 ArbZG)." } },
         { id: 2, good: true, points: 10,
           img: "assets/Team/PCG_SCN_TEAM03_C_EMRE_STEHEND_v001.webp",
-          label: { de: "Mittagspause im Stehen an der Rezeptur", en: "Lunch standing at the compounding bench", ar: "يأكل غداءه واقفاً عند طاولة التحضير" },
+          label: { de: "Mittagspause im Stehen an der Rezeptur", en: "Lunch standing at the compounding bench", ar: "يأكل غداءه واقفاً عند طاولة التحضير (Rezeptur)" },
           why: { de: "Essen und gleichzeitig dokumentieren ist keine Pause. Ab mehr als sechs Stunden Arbeit sind mindestens 30 Minuten im Voraus feststehende Ruhepause Pflicht (§ 4 ArbZG).", en: "Eating while documenting is not a break. For more than six hours of work, a rest break of at least 30 minutes, fixed in advance, is mandatory (§ 4 ArbZG).", ar: "أن يأكل ويكتب التوثيق في الوقت نفسه ليس استراحة. فمن يعمل أكثر من ست ساعات تجب له استراحة لا تقل عن 30 دقيقة، ويُحدَّد وقتها مسبقاً (§ 4 ArbZG)." } },
         { id: 3, good: false, points: 5,
           img: "assets/Team/PCG_SCN_TEAM03_D_EMRE_ABEND_v001.webp",
-          label: { de: "Emre abends allein in der Rezeptur", en: "Emre alone in compounding in the evening", ar: "Emre يعمل وحده في مكان التحضير مساءً" },
+          label: { de: "Emre abends allein in der Rezeptur", en: "Emre alone in compounding in the evening", ar: "Emre يعمل وحده في مكان التحضير (Rezeptur) مساءً" },
           why: { de: "Ein Alarmzeichen, aber für sich allein kein Gesetzesverstoß. Der Verstoß steckt in den Stunden, die dieser Abend auf der Zeiterfassung ergibt.", en: "A warning sign, but not a breach of law on its own. The breach lies in the hours this evening adds to the time records.", ar: "هذه علامة خطر، لكنها وحدها ليست مخالفة للقانون. المخالفة في عدد الساعات التي يصل إليها يوم عمله بسبب هذا المساء." } },
         { id: 4, good: false, points: 0,
           img: "assets/Team/PCG_CU_TEAM03_K_BESTELLFEHLER_v001.webp",
@@ -114,7 +114,7 @@ window.PC_TEAM["team_03"] = {
       opening: {
         de: "Am nächsten Morgen bitte ich Karim in die Küche. Er ahnt, worum es geht.\nKarim: „Du willst mir also noch Arbeit geben. Meine Jahre in der Rezeptur habe ich hinter mir.“",
         en: "The next morning I ask Karim into the kitchen. He suspects what this is about.\nKarim: \"So you want to give me more work. I've done my years in compounding.\"",
-        ar: "في صباح اليوم التالي أطلب من Karim أن يأتي إلى المطبخ. يفهم الموضوع قبل أن أتكلم.\nKarim: «تريد أن تعطيني عملاً إضافياً إذن. سنوات عملي في مكان التحضير انتهت.»"
+        ar: "في صباح اليوم التالي أطلب من Karim أن يأتي إلى المطبخ. يفهم الموضوع قبل أن أتكلم.\nKarim: «تريد أن تعطيني عملاً إضافياً إذن. سنوات عملي في مكان التحضير (Rezeptur) انتهت.»"
       },
       rounds: [
         { options: [
@@ -125,7 +125,7 @@ window.PC_TEAM["team_03"] = {
             line:  { de: "„Jeder muss jetzt mitziehen, auch du mit deinen vielen Jahren.“", en: "\"Everyone has to pull their weight now, you included.\"", ar: "«الكل يجب أن يساعد الآن، وأنت منهم مهما كانت سنواتك هنا.»" },
             reply: { de: "„Ich ziehe seit sechsundzwanzig Jahren mit.“ Er steht auf.", en: "\"I've been pulling my weight for twenty-six years.\" He stands up.", ar: "«أنا أساعد منذ ست وعشرين سنة.» ثم يقف." } },
           { id: "c", grade: "yellow", points: 5, face: "gekraenkt",
-            line:  { de: "„Dann übernimm wenigstens die Retax-Einsprüche von Emre.“", en: "\"Then at least take Emre's claw-back appeals off his desk now.\"", ar: "«إذن تولَّ على الأقل اعتراضات خصومات التأمين عن Emre.»" },
+            line:  { de: "„Dann übernimm wenigstens die Retax-Einsprüche von Emre.“", en: "\"Then at least take Emre's claw-back appeals off his desk now.\"", ar: "«إذن تولَّ على الأقل اعتراضات (Einspruch) خصومات التأمين عن Emre.»" },
             reply: { de: "„Den Papierkram, den keiner will. Danke.“", en: "\"The paperwork nobody wants. Thanks.\"", ar: "«الأوراق التي لا يريدها أحد. شكراً لك.»" } }
         ]},
         { options: [
@@ -134,7 +134,7 @@ window.PC_TEAM["team_03"] = {
             reply: { de: "„Gut. Aber in meinem Tempo, nicht im Tempo vom Freitag.“ Er lächelt fast.", en: "\"Fine. But at my pace, not at Friday pace.\" He almost smiles.", ar: "«حسناً. لكن على مهلي، لا بسرعة يوم الجمعة.» ويكاد يبتسم." } },
           { id: "b", grade: "yellow", points: 5, face: "nachdenklich",
             line:  { de: "„Er macht keine Fehler, er ist schnell und lernt alles sofort.“", en: "\"He won't make mistakes, he's quick and learns fast.\"", ar: "«لن يخطئ، فهو سريع ويتعلّم كل شيء بسرعة.»" },
-            reply: { de: "„Schnell ist nicht das Wort, das ich in der Rezeptur hören will.“", en: "\"Quick isn't the word I want to hear in compounding.\"", ar: "«سريع؟ هذه آخر كلمة أريد سماعها في مكان التحضير.»" } },
+            reply: { de: "„Schnell ist nicht das Wort, das ich in der Rezeptur hören will.“", en: "\"Quick isn't the word I want to hear in compounding.\"", ar: "«سريع؟ هذه آخر كلمة أريد سماعها في مكان التحضير (Rezeptur).»" } },
           { id: "c", grade: "red", points: 0, face: "gekraenkt",
             line:  { de: "„Seine Fehler sind dann seine Verantwortung, nicht deine.“", en: "\"His mistakes are then his responsibility, not yours.\"", ar: "«أخطاؤه عندها مسؤوليته هو، لا مسؤوليتك أنت.»" },
             reply: { de: "„Dann brauchst du mich ja nicht.“", en: "\"Then you don't need me.\"", ar: "«إذن أنت لا تحتاجني.»" } }
@@ -154,15 +154,15 @@ window.PC_TEAM["team_03"] = {
       opening: {
         de: "Danach Michael. Er hat schon gehört, dass sich etwas ändert.\nMichael: „Ich mache alles! Rezeptur, QMS, Touren, gib mir, was du hast.“",
         en: "Then Michael. He has already heard that something is changing.\nMichael: \"I'll do anything! Compounding, QMS, routes, give me whatever you've got.\"",
-        ar: "بعده Michael. سمع أن شيئاً سيتغير، فيقول بحماس:\nMichael: «أنا مستعد لأي شيء! مكان التحضير، نظام الجودة، جولات التوصيل، أعطني كل ما عندك.»"
+        ar: "بعده Michael. سمع أن شيئاً سيتغير، فيقول بحماس:\nMichael: «أنا مستعد لأي شيء! مكان التحضير (Rezeptur)، نظام الجودة، جولات التوصيل، أعطني كل ما عندك.»"
       },
       rounds: [
         { options: [
           { id: "a", grade: "green", points: 10, face: "begeistert",
-            line:  { de: "„Erst nur die Rezeptur, mit Karim. In vier Wochen schauen wir.“", en: "\"Compounding only for now, with Karim. We review in four weeks.\"", ar: "«مكان التحضير فقط الآن، مع Karim. ونراجع بعد أربعة أسابيع.»" },
+            line:  { de: "„Erst nur die Rezeptur, mit Karim. In vier Wochen schauen wir.“", en: "\"Compounding only for now, with Karim. We review in four weeks.\"", ar: "«مكان التحضير (Rezeptur) فقط الآن، مع Karim. ونراجع بعد أربعة أسابيع.»" },
             reply: { de: "„Vier Wochen. Deal.“", en: "\"Four weeks. Deal.\"", ar: "«أربعة أسابيع. اتفقنا.»" } },
           { id: "b", grade: "red", points: 0, face: "ueberfordert",
-            line:  { de: "„Gut, dann übernimmst du ab Montag Rezeptur, QMS und die Touren.“", en: "\"Fine, from Monday you take compounding, the QMS and the routes.\"", ar: "«ممتاز، من الإثنين تتولى التحضير ونظام الجودة وجولات التوصيل.»" },
+            line:  { de: "„Gut, dann übernimmst du ab Montag Rezeptur, QMS und die Touren.“", en: "\"Fine, from Monday you take compounding, the QMS and the routes.\"", ar: "«ممتاز، من الإثنين تتولى التحضير (Rezeptur) ونظام الجودة وجولات التوصيل.»" },
             reply: { de: "„Alles … ab Montag?“ Sein Lächeln wird starr.", en: "\"All of it ... from Monday?\" His smile freezes.", ar: "«كل هذا... من يوم الاثنين؟» وتتجمد ابتسامته." } },
           { id: "c", grade: "yellow", points: 5, face: "gekraenkt",
             line:  { de: "„Du bist noch zu neu, Verantwortung gibt es später.“", en: "\"You're still too new, responsibility comes later on.\"", ar: "«ما زلت جديداً، والمسؤولية تأتيك لاحقاً حين تتعلم.»" },
@@ -174,9 +174,9 @@ window.PC_TEAM["team_03"] = {
             reply: { de: "„Das hilft wirklich.“", en: "\"That really helps.\"", ar: "«هذا يساعدني فعلاً.»" } },
           { id: "b", grade: "yellow", points: 5, face: "ueberfordert",
             line:  { de: "„Dann musst du eben schneller werden, das lernst du schon.“", en: "\"Then you'll just have to get faster, you'll learn that.\"", ar: "«إذن عليك أن تصبح أسرع، وستتعلم ذلك مع الوقت.»" },
-            reply: { de: "„Schneller. In der Rezeptur.“ Er schaut zu Karim hinüber.", en: "\"Faster. In compounding.\" He glances over at Karim.", ar: "«أسرع؟ في مكان التحضير؟» وينظر نحو Karim." } },
+            reply: { de: "„Schneller. In der Rezeptur.“ Er schaut zu Karim hinüber.", en: "\"Faster. In compounding.\" He glances over at Karim.", ar: "«أسرع؟ في مكان التحضير (Rezeptur)؟» وينظر نحو Karim." } },
           { id: "c", grade: "red", points: 0, face: "ueberfordert",
-            line:  { de: "„Dann lässt du die Rezeptur eben liegen und gehst sofort nach vorne.“", en: "\"Then you just leave the compounding and go straight to the counter.\"", ar: "«إذا صار طابور فاترك التحضير فوراً وانزل إلى الطاولة.»" },
+            line:  { de: "„Dann lässt du die Rezeptur eben liegen und gehst sofort nach vorne.“", en: "\"Then you just leave the compounding and go straight to the counter.\"", ar: "«إذا صار طابور فاترك التحضير (Rezeptur) فوراً وانزل إلى الطاولة.»" },
             reply: { de: "„Mitten in der Herstellung?“", en: "\"In the middle of preparing it?\"", ar: "«وأترك التحضير في منتصفه؟»" } }
         ]}
       ]
@@ -189,7 +189,7 @@ window.PC_TEAM["team_03"] = {
       text: {
         de: "Die Tafel in der Küche. Ich tippe eine Aufgabe an und dann die Person, die sie übernimmt. Die Balken zeigen, wie viel jeder trägt. Rezeptur und QMS brauchen außerdem eine Vertretung.",
         en: "The board in the kitchen. I tap a task, then the person who takes it over. The bars show how much each person carries. Compounding and QMS also need a deputy.",
-        ar: "هذه لوحة المهام في المطبخ. اضغط على مهمة، ثم على الشخص الذي سيتولاها. الأشرطة تبين حجم العمل على كل واحد. ومكان التحضير ونظام إدارة الجودة يحتاج كل منهما أيضاً إلى شخص بديل."
+        ar: "هذه لوحة المهام في المطبخ. اضغط على مهمة، ثم على الشخص الذي سيتولاها. الأشرطة تبين حجم العمل على كل واحد. ومكان التحضير (Rezeptur) ونظام إدارة الجودة (QMS) يحتاج كل منهما أيضاً إلى شخص بديل."
       },
       people: [
         { id: "karim",   role: "apotheker", capacity: 4, name: { de: "Karim", en: "Karim", ar: "Karim" } },
@@ -208,20 +208,20 @@ window.PC_TEAM["team_03"] = {
           name: { de: "Medikationsanalyse (pDL)", en: "Medication review (pDL)", ar: "تحليل الأدوية للمريض (Medikationsanalyse)" },
           reject: { de: "Die Medikationsanalyse ist Apothekerinnen und Apothekern vorbehalten (§ 1a Abs. 3 Nr. 6 ApBetrO).", en: "Medication review is reserved for pharmacists (§ 1a(3) no. 6 ApBetrO).", ar: "تحليل الأدوية مسموح للصيادلة فقط (§ 1a Abs. 3 Nr. 6 ApBetrO)." } },
         { id: "touren",         load: 1, start: "emre",
-          name: { de: "Botendienst-Touren planen", en: "Plan delivery routes", ar: "تخطيط جولات التوصيل" } },
+          name: { de: "Botendienst-Touren planen", en: "Plan delivery routes", ar: "تخطيط جولات التوصيل (Botendienst)" } },
         { id: "bestellung",     load: 2, start: "lina",
-          name: { de: "Großhandelsbestellung", en: "Wholesaler orders", ar: "الطلبيات من تاجر الجملة" } },
+          name: { de: "Großhandelsbestellung", en: "Wholesaler orders", ar: "الطلبيات من المستودع (Großhandel)" } },
         { id: "notdienst",      load: 1, start: "emre",
-          name: { de: "Notdienst-Tausch organisieren", en: "Organise on-call swaps", ar: "تنظيم تبديل دوامات المناوبة" } },
+          name: { de: "Notdienst-Tausch organisieren", en: "Organise on-call swaps", ar: "تنظيم تبديل دوامات المناوبة (Notdienst)" } },
         { id: "rezeptkontrolle", load: 1, start: "julia",
           name: { de: "Rezeptkontrolle vor der Abrechnung", en: "Prescription check before billing", ar: "فحص الوصفات قبل إرسالها للمحاسبة" } },
         { id: "einarbeitung",   load: 2, start: null, notPerson: ["michael"],
-          name: { de: "Michael in der Rezeptur einarbeiten", en: "Train Michael in compounding", ar: "تدريب Michael في مكان التحضير" },
+          name: { de: "Michael in der Rezeptur einarbeiten", en: "Train Michael in compounding", ar: "تدريب Michael في مكان التحضير (Rezeptur)" },
           reject: { de: "Michael kann sich nicht selbst einarbeiten.", en: "Michael can't train himself.", ar: "Michael لا يستطيع أن يدرب نفسه." } },
         { id: "retax",          load: 1, start: "emre",
-          name: { de: "Retax-Einsprüche", en: "Claw-back appeals", ar: "الاعتراضات على خصومات التأمين (Retax)" } },
+          name: { de: "Retax-Einsprüche", en: "Claw-back appeals", ar: "الاعتراضات (Einspruch) على خصومات التأمين (Retax)" } },
         { id: "pruefung",       load: 1, start: "ich",
-          name: { de: "Prüfung der Fertigarzneimittel", en: "Checking finished medicines", ar: "فحص الأدوية الجاهزة" } }
+          name: { de: "Prüfung der Fertigarzneimittel", en: "Checking finished medicines", ar: "فحص الأدوية الجاهزة (Fertigarzneimittel)" } }
       ],
       deputyLoad: 1,
       deputyFor: ["rezeptur", "qms"],
@@ -234,17 +234,17 @@ window.PC_TEAM["team_03"] = {
           fail: { de: "Ich habe alles auf mich genommen. Jetzt bin ich der neue Emre.", en: "I took everything on myself. Now I'm the new Emre.", ar: "أخذت كل شيء على نفسي، فصرت أنا الـEmre الجديد." } },
         { id: "michael_ok",  points: 10,
           ok:   { de: "Michael hat höchstens so viel, wie er tragen kann, und wird eingearbeitet, wo er Neues übernimmt.", en: "Michael has no more than he can carry, and is trained where he takes on something new.", ar: "Michael لم يأخذ أكثر من طاقته، ومعه من يدربه في كل عمل جديد يتولاه." },
-          fail: { de: "Michael ist überladen oder steht ohne Einarbeitung in der Rezeptur.", en: "Michael is overloaded, or stands in the compounding room without training.", ar: "Michael عليه عمل كثير، أو يعمل في مكان التحضير دون تدريب." } },
+          fail: { de: "Michael ist überladen oder steht ohne Einarbeitung in der Rezeptur.", en: "Michael is overloaded, or stands in the compounding room without training.", ar: "Michael عليه عمل كثير، أو يعمل في مكان التحضير (Rezeptur) دون تدريب." } },
         { id: "karim_rolle", points: 10, partial: 5,
           ok:      { de: "Karim arbeitet Michael ein: seine Erfahrung als Rolle, nicht als Last.", en: "Karim trains Michael: his experience as a role, not a burden.", ar: "Karim يدرب Michael: خبرته صارت دوراً له، لا حملاً عليه." },
           partialText: { de: "Die Einarbeitung ist vergeben, aber nicht an Karim.", en: "The training is assigned, but not to Karim.", ar: "التدريب أُعطي لشخص، لكن ليس لKarim." },
           fail:    { de: "Niemand arbeitet Michael ein.", en: "Nobody is training Michael.", ar: "لا أحد يدرب Michael." } },
         { id: "vertretung_rezeptur", points: 10,
-          ok:   { de: "Die Rezeptur hat eine Vertretung.", en: "Compounding has a deputy.", ar: "مكان التحضير له شخص بديل." },
-          fail: { de: "Fällt der Verantwortliche aus, steht die Rezeptur still.", en: "If the person in charge is off, compounding stops.", ar: "إذا غاب المسؤول، يتوقف العمل في مكان التحضير." } },
+          ok:   { de: "Die Rezeptur hat eine Vertretung.", en: "Compounding has a deputy.", ar: "مكان التحضير (Rezeptur) له شخص بديل." },
+          fail: { de: "Fällt der Verantwortliche aus, steht die Rezeptur still.", en: "If the person in charge is off, compounding stops.", ar: "إذا غاب المسؤول، يتوقف العمل في مكان التحضير (Rezeptur)." } },
         { id: "vertretung_qms", points: 10,
-          ok:   { de: "Das QMS hat eine Vertretung.", en: "The QMS has a deputy.", ar: "نظام إدارة الجودة له شخص بديل." },
-          fail: { de: "Das QMS hängt wieder an einer einzigen Person.", en: "The QMS depends on a single person again.", ar: "نظام إدارة الجودة يعتمد مرة أخرى على شخص واحد." } }
+          ok:   { de: "Das QMS hat eine Vertretung.", en: "The QMS has a deputy.", ar: "نظام إدارة الجودة (QMS) له شخص بديل." },
+          fail: { de: "Das QMS hängt wieder an einer einzigen Person.", en: "The QMS depends on a single person again.", ar: "نظام إدارة الجودة (QMS) يعتمد مرة أخرى على شخص واحد." } }
       ]
     },
 
@@ -259,7 +259,7 @@ window.PC_TEAM["team_03"] = {
           text: {
             de: "Freitag, 18:00 Uhr. Emre zieht die Jacke an und winkt mir zu. Das Angebot hat er letzte Woche abgesagt.\nMittags sitzen wir zu viert am Tisch. Auf der Tafel sind die Karten über alle Spalten verteilt, und neben Rezeptur und QMS steht jetzt jeweils ein zweiter Name.",
             en: "Friday, 6:00 p.m. Emre puts on his jacket and waves to me. He turned the offer down last week.\nAt lunchtime the four of us sit at the table. On the board the cards are spread over every column, and compounding and QMS now each have a second name next to them.",
-            ar: "يوم الجمعة، الساعة 18:00. يلبس Emre سترته ويلوّح لي مودعاً. لقد رفض العرض في الأسبوع الماضي.\nفي الظهر نجلس نحن الأربعة إلى الطاولة. البطاقات على اللوحة موزعة على كل الأعمدة، وبجانب مكان التحضير ونظام الجودة صار يوجد اسم ثانٍ."
+            ar: "يوم الجمعة، الساعة 18:00. يلبس Emre سترته ويلوّح لي مودعاً. لقد رفض العرض في الأسبوع الماضي.\nفي الظهر نجلس نحن الأربعة إلى الطاولة. البطاقات على اللوحة موزعة على كل الأعمدة، وبجانب مكان التحضير (Rezeptur) ونظام الجودة صار يوجد اسم ثانٍ."
           }
         },
         B: {
@@ -267,7 +267,7 @@ window.PC_TEAM["team_03"] = {
           text: {
             de: "Emres Stuhl ist leer. Auf dem Tisch steht seine Tasse, daneben eine Abschiedskarte.\nIn der ersten Woche ohne ihn bleibt die Rezeptur zwei Tage zu, weil niemand sonst sie wirklich kennt. Zwei Rezepturen gehen an die Apotheke in der Nachbarstraße.",
             en: "Emre's chair is empty. His mug stands on the table, a farewell card beside it.\nIn the first week without him the compounding room stays closed for two days, because nobody else really knows it. Two prescriptions for compounded medicines go to the pharmacy down the street.",
-            ar: "كرسي Emre فارغ. فنجانه على الطاولة، وبجانبه بطاقة وداع.\nفي الأسبوع الأول بعد رحيله أُغلق مكان التحضير يومين، لأنه لا أحد غيره يعرف العمل فيه جيداً. واضطررنا أن نرسل وصفتي تحضير إلى الصيدلية في الشارع المجاور."
+            ar: "كرسي Emre فارغ. فنجانه على الطاولة، وبجانبه بطاقة وداع.\nفي الأسبوع الأول بعد رحيله أُغلق مكان التحضير (Rezeptur) يومين، لأنه لا أحد غيره يعرف العمل فيه جيداً. واضطررنا أن نرسل وصفتي تحضير إلى الصيدلية في الشارع المجاور."
           }
         },
         C: {
@@ -275,7 +275,7 @@ window.PC_TEAM["team_03"] = {
           text: {
             de: "Karim steht neben Michael an der Rezeptur und zeigt ihm, wie man die Salbe richtig anreibt. Das läuft.\nEmre lehnt an der Tür. Er ist geblieben, aber er sieht immer noch müde aus. Gestern hat er mir gesagt, dass die andere Apotheke ihr Angebot verlängert hat.",
             en: "Karim stands next to Michael at the compounding bench and shows him how to levigate the ointment properly. That part is working.\nEmre leans against the door. He has stayed, but he still looks tired. Yesterday he told me the other pharmacy has extended its offer.",
-            ar: "Karim يقف بجانب Michael عند طاولة التحضير، ويريه كيف يُمزج المرهم بالطريقة الصحيحة. هذا الجزء يسير جيداً.\nأما Emre فيستند إلى الباب. لقد بقي، لكنه ما زال يبدو متعباً. وأمس قال لي إن الصيدلية الأخرى مددت عرضها له."
+            ar: "Karim يقف بجانب Michael عند طاولة التحضير (Rezeptur)، ويريه كيف يُمزج المرهم بالطريقة الصحيحة. هذا الجزء يسير جيداً.\nأما Emre فيستند إلى الباب. لقد بقي، لكنه ما زال يبدو متعباً. وأمس قال لي إن الصيدلية الأخرى مددت عرضها له."
           }
         }
       }

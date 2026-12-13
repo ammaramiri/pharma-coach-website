@@ -23,7 +23,7 @@ window.PCQmsChapters.ch07={
       "titel": {
         "de": "Die Rückruf-SOP",
         "en": "The recall SOP",
-        "ar": "تعليمات العمل عند سحب دواء من السوق"
+        "ar": "تعليمات العمل عند سحب (Rückruf) دواء من السوق"
       },
       "text": {
         "de": "März. Ein Rückruf wurde drei Tage zu spät bearbeitet: Die Meldung lag ungelesen im Postfach, weil niemand zuständig war. Du baust das Verfahren.",
@@ -38,12 +38,12 @@ window.PCQmsChapters.ch07={
           "text": {
             "de": "Eine zuständige Person (mit Vertretung) sichtet täglich die Rückrufmeldungen.",
             "en": "A responsible person (with deputy) checks recall notices daily.",
-            "ar": "شخص مسؤول، وله بديل، يقرأ إشعارات السحب كل يوم."
+            "ar": "شخص مسؤول، وله بديل (Vertretung)، يقرأ إشعارات السحب (Rückruf) كل يوم."
           },
           "erkl": {
             "de": "Genau diese Lücke hat den Rückruf drei Tage verzögert.",
             "en": "Exactly this gap delayed the recall by three days.",
-            "ar": "هذه الثغرة بالذات هي التي أخّرت السحب ثلاثة أيام."
+            "ar": "هذه الثغرة بالذات هي التي أخّرت السحب (Rückruf) ثلاثة أيام."
           }
         },
         {
@@ -53,12 +53,12 @@ window.PCQmsChapters.ch07={
           "text": {
             "de": "Betroffene Chargen überall suchen: Regal, Kommissionierer, Kühlschrank, vorbereitete Botentüten.",
             "en": "Search for affected batches everywhere: shelf, robot, fridge, prepared delivery bags.",
-            "ar": "نبحث عن التشغيلات المسحوبة في كل مكان: على الرفوف، وفي جهاز التخزين الآلي، وفي الثلاجة، وفي أكياس التوصيل الجاهزة."
+            "ar": "نبحث عن التشغيلات (Charge) المسحوبة في كل مكان: على الرفوف، وفي جهاز التخزين الآلي (Kommissionierer)، وفي الثلاجة، وفي أكياس التوصيل الجاهزة."
           },
           "erkl": {
             "de": "Die Charge liegt selten nur dort, wo das System sie vermutet.",
             "en": "The batch is rarely only where the system thinks it is.",
-            "ar": "نادراً ما تكون التشغيلة فقط في المكان الذي يظنه البرنامج."
+            "ar": "نادراً ما تكون التشغيلة (Charge) فقط في المكان الذي يظنه البرنامج."
           }
         },
         {
@@ -83,12 +83,12 @@ window.PCQmsChapters.ch07={
           "text": {
             "de": "Rücksendung oder Vernichtung nach der Anweisung im Rückruf.",
             "en": "Return or destruction as instructed in the recall.",
-            "ar": "نعيد البضاعة أو نتلفها حسب ما يقول إشعار السحب."
+            "ar": "نعيد البضاعة أو نتلفها حسب ما يقول إشعار السحب (Rückruf)."
           },
           "erkl": {
             "de": "Der Rückruf sagt, was mit der Ware passiert – nicht die Gewohnheit.",
             "en": "The recall says what happens to the goods – not habit.",
-            "ar": "إشعار السحب هو الذي يحدد ماذا نفعل بالبضاعة، لا العادة."
+            "ar": "إشعار السحب (Rückruf) هو الذي يحدد ماذا نفعل بالبضاعة، لا العادة."
           }
         },
         {
@@ -98,7 +98,7 @@ window.PCQmsChapters.ch07={
           "text": {
             "de": "Bei Rückruf auf Patientenebene: betroffene Patienten ermitteln und informieren.",
             "en": "For a patient-level recall: identify and inform affected patients.",
-            "ar": "إذا كان السحب يشمل المرضى أيضاً: نحدد المرضى الذين أخذوا الدواء، ونبلغهم."
+            "ar": "إذا كان السحب (Rückruf) يشمل المرضى أيضاً: نحدد المرضى الذين أخذوا الدواء، ونبلغهم."
           },
           "erkl": {
             "de": "Manche Packungen sind schon beim Patienten.",
@@ -143,7 +143,7 @@ window.PCQmsChapters.ch07={
           "text": {
             "de": "Rückrufe ohne Treffer nicht dokumentieren.",
             "en": "Do not document recalls without findings.",
-            "ar": "لا نوثق إشعارات السحب التي لم نجد فيها شيئاً."
+            "ar": "لا نوثق إشعارات السحب (Rückruf) التي لم نجد فيها شيئاً."
           },
           "erkl": {
             "de": "Falsch: Ohne Eintrag ist nicht belegt, dass gesucht wurde.",
@@ -173,7 +173,7 @@ window.PCQmsChapters.ch07={
           "text": {
             "de": "Rückrufe kommen meistens vormittags per E-Mail.",
             "en": "Recalls usually arrive by e-mail in the morning.",
-            "ar": "إشعارات السحب تصل في الغالب صباحاً بالبريد الإلكتروني."
+            "ar": "إشعارات السحب (Rückruf) تصل في الغالب صباحاً بالبريد الإلكتروني."
           },
           "erkl": {
             "de": "Beobachtung, kein Verfahren – und morgen vielleicht falsch.",
@@ -215,7 +215,7 @@ window.PCQmsChapters.ch07={
             "text": {
               "de": "Die Apothekenleitung",
               "en": "The pharmacy manager",
-              "ar": "مدير الصيدلية"
+              "ar": "مدير الصيدلية (Apothekenleitung)"
             },
             "erkl": {
               "de": "Das QMS liegt in der Verantwortung der Leitung (§ 2a ApBetrO).",
@@ -229,7 +229,7 @@ window.PCQmsChapters.ch07={
             "text": {
               "de": "Die zuständige Person für Rückrufe",
               "en": "The person responsible for recalls",
-              "ar": "الشخص المسؤول عن إشعارات السحب"
+              "ar": "الشخص المسؤول عن إشعارات السحب (Rückruf)"
             },
             "erkl": {
               "de": "Sie führt das Verfahren aus, gibt es aber nicht frei.",
@@ -243,12 +243,12 @@ window.PCQmsChapters.ch07={
             "text": {
               "de": "Der Großhandel",
               "en": "The wholesaler",
-              "ar": "تاجر الجملة"
+              "ar": "المستودع (Großhandel)"
             },
             "erkl": {
               "de": "Er leitet Rückrufe weiter; das Verfahren der Apotheke ist nicht seins.",
               "en": "It forwards recalls; the pharmacy's procedure is not its business.",
-              "ar": "تاجر الجملة يرسل إشعارات السحب فقط، ولا يضع طريقة عمل الصيدلية."
+              "ar": "المستودع يرسل إشعارات السحب (Rückruf) فقط، ولا يضع طريقة عمل الصيدلية."
             }
           }
         ]
@@ -256,12 +256,12 @@ window.PCQmsChapters.ch07={
       "wer": {
         "de": "Die zuständige Person und ihre Vertretung, und alle, die suchen und absondern – mit Unterschrift",
         "en": "The responsible person and deputy, and everyone who searches and separates – with signature",
-        "ar": "الشخص المسؤول وبديله، وكل من يبحث عن البضاعة ويعزلها، مع توقيعهم"
+        "ar": "الشخص المسؤول وبديله (Vertretung)، وكل من يبحث عن البضاعة ويعزلها، مع توقيعهم"
       },
       "lernpunkt": {
         "de": "Ein Rückruf ohne Zuständigen ist ein Rückruf, den niemand bearbeitet.",
         "en": "A recall without an owner is a recall nobody handles.",
-        "ar": "إشعار السحب الذي ليس له مسؤول، لن يعالجه أحد."
+        "ar": "إشعار السحب (Rückruf) الذي ليس له مسؤول، لن يعالجه أحد."
       },
       "vorfall": "v07_01"
     },
@@ -288,7 +288,7 @@ window.PCQmsChapters.ch07={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -302,7 +302,7 @@ window.PCQmsChapters.ch07={
               "erkl": {
                 "de": "Der Fund war richtig, die Meldung fehlte. Ohne Meldung erfährt niemand außerhalb der Apotheke vom Mangel.",
                 "en": "Finding it was right; the report was missing. Without a report nobody outside the pharmacy learns of the defect.",
-                "ar": "اكتشاف العيب كان صحيحاً، لكن البلاغ لم يحدث. ودون بلاغ لن يعرف أحد خارج الصيدلية بهذا العيب."
+                "ar": "اكتشاف العيب (Mangel) كان صحيحاً، لكن البلاغ لم يحدث. ودون بلاغ لن يعرف أحد خارج الصيدلية بهذا العيب."
               }
             },
             {
@@ -311,12 +311,12 @@ window.PCQmsChapters.ch07={
               "text": {
                 "de": "Die Packung an den Großhandel zurückschicken.",
                 "en": "Send the pack back to the wholesaler.",
-                "ar": "أعيد العلبة إلى تاجر الجملة."
+                "ar": "أعيد العلبة إلى المستودع (Großhandel)."
               },
               "erkl": {
                 "de": "Die Packung ist weg – aber andere Apotheken mit derselben Charge erfahren nichts.",
                 "en": "The pack is gone – but other pharmacies with the same batch learn nothing.",
-                "ar": "العلبة لم تعد عندنا، لكن الصيدليات الأخرى التي عندها التشغيلة نفسها لن تعرف شيئاً."
+                "ar": "العلبة لم تعد عندنا، لكن الصيدليات الأخرى التي عندها التشغيلة (Charge) نفسها لن تعرف شيئاً."
               }
             },
             {
@@ -354,7 +354,7 @@ window.PCQmsChapters.ch07={
               "erkl": {
                 "de": "Den Mangel findet, wer die Packung öffnet – das kann jeder sein.",
                 "en": "The defect is found by whoever opens the pack – that can be anyone.",
-                "ar": "من يفتح العلبة هو الذي يجد العيب، وقد يكون أي واحد من الفريق."
+                "ar": "من يفتح العلبة هو الذي يجد العيب (Mangel)، وقد يكون أي واحد من الفريق."
               }
             },
             {
@@ -377,7 +377,7 @@ window.PCQmsChapters.ch07={
               "text": {
                 "de": "Nur die Apothekenleitung.",
                 "en": "Only the manager.",
-                "ar": "مدير الصيدلية فقط."
+                "ar": "مدير الصيدلية (Apothekenleitung) فقط."
               },
               "erkl": {
                 "de": "Die Leitung meldet vielleicht, findet aber selten.",
@@ -391,7 +391,7 @@ window.PCQmsChapters.ch07={
       "lernpunkt": {
         "de": "Ein gefundener Mangel ohne Meldung ist für alle anderen nicht passiert.",
         "en": "For everyone else, a defect that is found but not reported never happened.",
-        "ar": "العيب الذي نكتشفه ولا نبلغ عنه، كأنه لم يحدث بالنسبة لكل الآخرين."
+        "ar": "العيب (Mangel) الذي نكتشفه ولا نبلغ عنه، كأنه لم يحدث بالنسبة لكل الآخرين."
       },
       "vorfall": null
     },
@@ -418,7 +418,7 @@ window.PCQmsChapters.ch07={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -460,7 +460,7 @@ window.PCQmsChapters.ch07={
               "erkl": {
                 "de": "Der Fehler war die Abgabe, nicht das Gerät.",
                 "en": "The error was the dispensing, not the device.",
-                "ar": "الخطأ كان في صرف العلبة، لا في الجهاز."
+                "ar": "الخطأ كان في صرف العلبة (Abgabe)، لا في الجهاز."
               }
             }
           ]
@@ -479,7 +479,7 @@ window.PCQmsChapters.ch07={
               "text": {
                 "de": "Alle, die abgeben – auch im Notdienst.",
                 "en": "Everyone who dispenses – including emergency duty.",
-                "ar": "كل من يصرف الأدوية، بمن فيهم من يعمل في المناوبة."
+                "ar": "كل من يصرف الأدوية، بمن فيهم من يعمل في المناوبة (Notdienst)."
               },
               "erkl": {
                 "de": "Der Alarm kommt an jedem Kassenplatz, zu jeder Uhrzeit.",
@@ -548,7 +548,7 @@ window.PCQmsChapters.ch07={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -678,7 +678,7 @@ window.PCQmsChapters.ch07={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -799,7 +799,7 @@ window.PCQmsChapters.ch07={
       "titel": {
         "de": "Juni: der Rückruf, der den Patienten nicht erreichte",
         "en": "June: the recall that never reached the patient",
-        "ar": "يونيو: سحب الدواء الذي لم يصل خبره إلى المريض"
+        "ar": "يونيو: سحب الدواء (Rückruf) الذي لم يصل خبره إلى المريض"
       },
       "text": {
         "de": "Ein Blutdruckmittel wird wegen einer Verunreinigung bis zur Patientenebene zurückgerufen. Das Lager wird geräumt, die Patienten werden nicht informiert. Ein Patient nimmt die Packung noch sechs Wochen weiter.",
@@ -809,7 +809,7 @@ window.PCQmsChapters.ch07={
       "text_ok": {
         "de": "Ein Blutdruckmittel wird bis zur Patientenebene zurückgerufen. Über die Abgabedaten findet die Apotheke vier Patienten und ruft sie noch am selben Tag an.",
         "en": "A blood-pressure medicine is recalled down to patient level. Using dispensing records, the pharmacy finds four patients and calls them the same day.",
-        "ar": "دواء للضغط يُسحب من السوق، والسحب يشمل العلب التي عند المرضى. من سجلات الصرف تجد الصيدلية أربعة مرضى أخذوه، وتتصل بهم في اليوم نفسه."
+        "ar": "دواء للضغط يُسحب من السوق، والسحب يشمل العلب التي عند المرضى. من سجلات الصرف (Abgabe) تجد الصيدلية أربعة مرضى أخذوه، وتتصل بهم في اليوم نفسه."
       }
     },
     {

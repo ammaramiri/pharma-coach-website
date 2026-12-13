@@ -70,7 +70,7 @@ window.PC_PLAN["plan_01"] = {
       text: {
         de: "Emre kommt gerade aus 24 Stunden Notdienst, von Sonntag 8:00 bis Montag 8:00 Uhr. Er hält seinen Kaffee mit müden Händen.\nEmre: „Hab's gehört. Ich bleibe, bis Karim kommt, kein Problem.“",
         en: "Emre has just finished a 24-hour emergency duty, from Sunday 8:00 to Monday 8:00. He holds his coffee with tired hands.\nEmre: \"I heard. I'll stay until Karim arrives, no problem.\"",
-        ar: "Emre أنهى للتو مناوبة 24 ساعة، من الأحد الساعة 8:00 إلى الاثنين الساعة 8:00. يمسك فنجان قهوته بيدين متعبتين.\nEmre: «سمعت ما حدث. سأبقى حتى يصل Karim، لا مشكلة.»"
+        ar: "Emre أنهى للتو مناوبة (Notdienst) 24 ساعة، من الأحد الساعة 8:00 إلى الاثنين الساعة 8:00. يمسك فنجان قهوته بيدين متعبتين.\nEmre: «سمعت ما حدث. سأبقى حتى يصل Karim، لا مشكلة.»"
       },
       options: [
         { id: "a", grade: "green", points: 10,
@@ -80,7 +80,7 @@ window.PC_PLAN["plan_01"] = {
                   ar: "«شكراً، لكن اذهب إلى البيت. أنا هنا من الثامنة، فالصيدلية لن تبقى دون صيدلي.»" },
           result: { de: "Nach einem Notdienst von bis zu 24 Stunden hat er Anspruch auf mindestens 12 Stunden Freizeit. Die einzige Ausnahme sind dringende betriebliche Gründe, und die gibt es nicht, solange ich da bin.",
                     en: "After an emergency duty of up to 24 hours he is entitled to at least 12 hours off. The only exception is urgent operational reasons, and there are none as long as I'm here.",
-                    ar: "من عمل مناوبة تصل إلى 24 ساعة يحق له بعدها 12 ساعة راحة على الأقل. والاستثناء الوحيد هو ظرف طارئ في العمل، ولا يوجد ظرف طارئ ما دمت أنا موجوداً." } },
+                    ar: "من عمل مناوبة (Notdienst) تصل إلى 24 ساعة يحق له بعدها 12 ساعة راحة على الأقل. والاستثناء الوحيد هو ظرف طارئ في العمل، ولا يوجد ظرف طارئ ما دمت أنا موجوداً." } },
         { id: "b", grade: "red", points: 0,
           img: "assets/Team/PCG_SCN_PLAN01_F_EMRE_GAEHNT_v001.webp",
           text: { de: "„Danke, das rettet uns.“",
@@ -88,7 +88,7 @@ window.PC_PLAN["plan_01"] = {
                   ar: "«شكراً، أنت تنقذنا.»" },
           result: { de: "26 Stunden ohne Schlaf hinter dem HV-Tisch. Das ist nicht nur ein Rechtsverstoß, die Müdigkeit selbst ist eine Gefahr für die Patienten.",
                     en: "26 hours without sleep behind the counter. It's not only against the rules; the tiredness itself is a danger to patients.",
-                    ar: "26 ساعة دون نوم خلف الكاونتر. هذا ليس مخالفة للقانون فقط، فالتعب نفسه خطر على المرضى." } },
+                    ar: "26 ساعة دون نوم خلف الكاونتر (HV-Tisch). هذا ليس مخالفة للقانون فقط، فالتعب نفسه خطر على المرضى." } },
         { id: "c", grade: "yellow", points: 5,
           text: { de: "„Wie du willst, du entscheidest.“",
                   en: "\"As you like, you decide.\"",
@@ -115,7 +115,7 @@ window.PC_PLAN["plan_01"] = {
         { id: "karim",    role: "apotheker", name: { de: "Karim", en: "Karim", ar: "Karim" },
           available: ["10:00","18:30"], needsBreak: true },
         { id: "emre",     role: "apotheker", name: { de: "Emre", en: "Emre", ar: "Emre" },
-          blocked: { de: "Ruhezeit nach dem Notdienst bis 20:00 Uhr", en: "Rest after emergency duty until 8 p.m.", ar: "راحة بعد المناوبة حتى الساعة 20:00" } },
+          blocked: { de: "Ruhezeit nach dem Notdienst bis 20:00 Uhr", en: "Rest after emergency duty until 8 p.m.", ar: "راحة بعد المناوبة (Notdienst) حتى الساعة 20:00" } },
         { id: "michael",  role: "apotheker", name: { de: "Michael", en: "Michael", ar: "Michael" },
           blocked: { de: "Krank", en: "Sick", ar: "مريض" } },
         { id: "lena",     role: "pta", name: { de: "Lina", en: "Lina", ar: "Lina" },
@@ -177,7 +177,7 @@ window.PC_PLAN["plan_01"] = {
                   ar: "«هذا لطف منك، لكن لا. راحتك مستمرة حتى الساعة الثامنة مساءً، وKarim لا يحتاج مساعدة.»" },
           result: { de: "Die Ruhezeit nach dem Notdienst endet nicht, wenn sich der Mitarbeiter gut fühlt. Sie dauert 12 Stunden ab Ende des Dienstes.",
                     en: "The rest after emergency duty doesn't end when the employee feels fine. It lasts 12 hours from the end of the duty.",
-                    ar: "الراحة بعد المناوبة لا تنتهي عندما يشعر الموظف أنه بخير. إنها 12 ساعة كاملة تبدأ من نهاية المناوبة." } },
+                    ar: "الراحة بعد المناوبة (Notdienst) لا تنتهي عندما يشعر الموظف أنه بخير. إنها 12 ساعة كاملة تبدأ من نهاية المناوبة." } },
         { id: "b", grade: "red", points: 0,
           text: { de: "„Komm, Karim wird sich freuen.“",
                   en: "\"Come in, Karim will be glad.\"",
@@ -220,7 +220,7 @@ window.PC_PLAN["plan_01"] = {
                   ar: "«فكرة جيدة، نصف ساعة فقط.»" },
           result: { de: "Zwei Wochen später: unangekündigte Kontrolle durch die Aufsichtsbehörde, Apotheke geöffnet ohne Apotheker, Bußgeld bis zu 5.000 Euro.",
                     en: "Two weeks later: an unannounced inspection by the supervisory authority, pharmacy open without a pharmacist, a fine of up to 5,000 euros.",
-                    ar: "بعد أسبوعين: تفتيش مفاجئ من الجهة الرقابية، يجد أن الصيدلية فُتحت دون صيدلي. والغرامة قد تصل إلى 5000 يورو." } },
+                    ar: "بعد أسبوعين: تفتيش مفاجئ من الجهة الرقابية (Aufsichtsbehörde)، يجد أن الصيدلية فُتحت دون صيدلي. والغرامة قد تصل إلى 5000 يورو." } },
         { id: "c", grade: "yellow", points: 5,
           text: { de: "„Entscheide du, Karim.“",
                   en: "\"You decide, Karim.\"",
@@ -247,7 +247,7 @@ window.PC_PLAN["plan_01"] = {
     points: [
       { de: "Keine Apotheke ohne Apotheker. Eine PTA öffnet sie nicht und bleibt nicht allein darin, keine einzige Minute.", en: "No pharmacy without a pharmacist. A PTA does not open it or stay in it alone, not for a single minute.", ar: "لا صيدلية دون صيدلي. موظفة PTA لا تفتح الصيدلية، ولا تبقى فيها وحدها، ولا دقيقة واحدة." },
       { de: "Meine Abwesenheit deckt ein Apotheker als Vertreter ab, höchstens drei Monate im Jahr.", en: "My absence is covered by a pharmacist as my deputy, for no more than three months a year.", ar: "إذا غبت، ينوب عني صيدلي آخر، وذلك ثلاثة أشهر في السنة على الأكثر." },
-      { de: "Nach dem Notdienst mindestens 12 Stunden Ruhe, auch wenn der Mitarbeiter sagt, es geht ihm gut.", en: "At least 12 hours of rest after emergency duty, even if the employee says he is fine.", ar: "بعد المناوبة 12 ساعة راحة على الأقل، حتى لو قال الموظف إنه بخير." },
+      { de: "Nach dem Notdienst mindestens 12 Stunden Ruhe, auch wenn der Mitarbeiter sagt, es geht ihm gut.", en: "At least 12 hours of rest after emergency duty, even if the employee says he is fine.", ar: "بعد المناوبة (Notdienst) 12 ساعة راحة على الأقل، حتى لو قال الموظف إنه بخير." },
       { de: "Nicht mehr als 6 Stunden am Stück ohne Pause. Die Pause liegt dort, wo ein anderer Apotheker anwesend ist.", en: "No more than 6 hours in a row without a break. Breaks are scheduled when another pharmacist is present.", ar: "لا أكثر من 6 ساعات عمل متواصلة دون استراحة. وتوضع الاستراحة في وقت يكون فيه صيدلي آخر موجوداً." },
       { de: "Wer krank ist, bleibt zu Hause. Ab mehr als drei Kalendertagen ist die ärztliche Bescheinigung Pflicht.", en: "Anyone who is sick stays at home. For absences of more than three calendar days, a doctor's certificate is required.", ar: "من كان مريضاً يبقى في البيت. وإذا استمر المرض أكثر من ثلاثة أيام متتالية، فالإجازة المرضية من الطبيب إلزامية." }
     ],

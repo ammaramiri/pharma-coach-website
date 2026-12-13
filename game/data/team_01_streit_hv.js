@@ -5,7 +5,7 @@ window.PC_TEAM = window.PC_TEAM || {};
 window.PC_TEAM["team_01"] = {
   id: "team_01",
   card: "assets/Team/PCG_CARD_TEAM01_v002.webp",
-  title: { de: "Streit am HV-Tisch", en: "The Argument at the Counter", ar: "شجار عند الكاونتر" },
+  title: { de: "Streit am HV-Tisch", en: "The Argument at the Counter", ar: "شجار عند الكاونتر (HV-Tisch)" },
   maxPoints: 110,
 
   intro: {
@@ -13,7 +13,7 @@ window.PC_TEAM["team_01"] = {
     text: {
       de: "Ich bin Filialleiter dieser Apotheke. Was in meinem Team passiert, liegt in meiner Verantwortung.\n\nSamstag, 9:40 Uhr. Die Schlange reicht bis zur Tür. Ich stehe am ersten HV-Tisch, Emre am zweiten mit einem älteren Herrn, der sich auf einen Stock stützt. Michael räumt hinter dem Tresen die Lieferung ein.",
       en: "I am the branch manager (Filialleiter) of this pharmacy. What happens in my team is my responsibility.\n\nSaturday, 9:40 a.m. The queue reaches the door. I am at the first counter, Emre at the second with an elderly man leaning on a walking stick. Michael is putting away the delivery behind the counter.",
-      ar: "أنا مدير هذا الفرع (Filialleiter)، وكل ما يحدث في فريقي مسؤوليتي.\n\nيوم السبت، الساعة 9:40. الطابور يمتد حتى الباب. أنا عند الكاونتر الأول، وEmre عند الكاونتر الثاني يخدم رجلاً مسنّاً يتكئ على عصا، وMichael خلف الكاونتر يرتّب الطلبية التي وصلت."
+      ar: "أنا مدير هذا الفرع (Filialleiter)، وكل ما يحدث في فريقي مسؤوليتي.\n\nيوم السبت، الساعة 9:40. الطابور يمتد حتى الباب. أنا عند الكاونتر (HV-Tisch) الأول، وEmre عند الكاونتر الثاني يخدم رجلاً مسنّاً يتكئ على عصا، وMichael خلف الكاونتر يرتّب الطلبية التي وصلت."
     }
   },
 

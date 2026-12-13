@@ -4,13 +4,13 @@ window.PCQmsChapters.ch08={
   "titel": {
     "de": "Hygiene & Arbeitsschutz",
     "en": "Hygiene & occupational safety",
-    "ar": "النظافة وسلامة العاملين"
+    "ar": "النظافة وسلامة العاملين (Arbeitsschutz)"
   },
   "card": "assets/QMS/qms_card_ch08.webp",
   "einleitung": {
     "de": "Ein Jahr Hygiene und Arbeitsschutz. Nicht jede Änderung braucht eine neue SOP – manchmal braucht sie nur die richtige Person.",
     "en": "A year of hygiene and occupational safety. Not every change needs a new SOP – sometimes it only needs the right person.",
-    "ar": "سنة من النظافة وسلامة العاملين. ليس كل تغيير يحتاج إلى تعليمات جديدة، فأحياناً يكفي أن يعرف الشخص المناسب ما يجب عليه."
+    "ar": "سنة من النظافة وسلامة العاملين (Arbeitsschutz). ليس كل تغيير يحتاج إلى تعليمات جديدة، فأحياناً يكفي أن يعرف الشخص المناسب ما يجب عليه."
   },
   "ereignisse": [
     {
@@ -23,12 +23,12 @@ window.PCQmsChapters.ch08={
       "titel": {
         "de": "Den Hygieneplan neu bauen",
         "en": "Rebuilding the hygiene plan",
-        "ar": "كتابة خطة النظافة من جديد"
+        "ar": "كتابة خطة النظافة (Hygieneplan) من جديد"
       },
       "text": {
         "de": "Februar. Im letzten Protokoll der Aufsicht steht: „Hygieneplan ohne Angabe von Mittel und Einwirkzeit.“ Du baust den Plan für die Rezeptur neu. Wähle, was hineingehört.",
         "en": "February. The last inspection report says: \"Hygiene plan without disinfectant and contact time.\" You rebuild the plan for the compounding room. Pick what belongs in it.",
-        "ar": "فبراير. في آخر تقرير لجهة الرقابة كُتب: «خطة النظافة لا تذكر مادة التطهير ولا مدة تأثيرها». سأكتب خطة النظافة لمكان التحضير (Rezeptur) من جديد. اختر ما يجب أن يكون فيها."
+        "ar": "فبراير. في آخر تقرير لجهة الرقابة (Aufsichtsbehörde) كُتب: «خطة النظافة (Hygieneplan) لا تذكر مادة التطهير ولا مدة تأثيرها». سأكتب خطة النظافة لمكان التحضير (Rezeptur) من جديد. اختر ما يجب أن يكون فيها."
       },
       "karten": [
         {
@@ -188,7 +188,7 @@ window.PCQmsChapters.ch08={
           "text": {
             "de": "Das Mittel gibt es beim Großhandel günstig im Fünf-Liter-Kanister.",
             "en": "The product is cheap from the wholesaler in a five-litre canister.",
-            "ar": "المادة رخيصة عند تاجر الجملة في عبوة سعتها خمسة لترات."
+            "ar": "المادة رخيصة عند المستودع (Großhandel) في عبوة سعتها خمسة لترات."
           },
           "erkl": {
             "de": "Einkauf, nicht Hygiene. Gehört nicht in den Plan.",
@@ -211,7 +211,7 @@ window.PCQmsChapters.ch08={
             "text": {
               "de": "Die Apothekenleitung",
               "en": "The pharmacy manager",
-              "ar": "مدير الصيدلية"
+              "ar": "مدير الصيدلية (Apothekenleitung)"
             },
             "erkl": {
               "de": "Das QMS liegt in der Verantwortung der Leitung (§ 2a ApBetrO).",
@@ -230,7 +230,7 @@ window.PCQmsChapters.ch08={
             "erkl": {
               "de": "Sie führt einen Teil aus – freigeben kann sie nicht.",
               "en": "She carries out part of it – she cannot approve it.",
-              "ar": "هي تنفذ جزءاً من الخطة، لكنها لا تعتمدها."
+              "ar": "هي تنفذ جزءاً من الخطة، لكنها لا تعتمدها (Freigabe)."
             }
           },
           {
@@ -257,7 +257,7 @@ window.PCQmsChapters.ch08={
       "lernpunkt": {
         "de": "Ein Hygieneplan beantwortet fünf Fragen: was, wann, womit, wie, wer – und belegt sie.",
         "en": "A hygiene plan answers five questions: what, when, with what, how, who – and records them.",
-        "ar": "خطة النظافة تجيب عن خمسة أسئلة: ماذا، ومتى، وبماذا، وكيف، ومن، وتثبت أن ذلك نُفّذ."
+        "ar": "خطة النظافة (Hygieneplan) تجيب عن خمسة أسئلة: ماذا، ومتى، وبماذا، وكيف، ومن، وتثبت أن ذلك نُفّذ."
       },
       "vorfall": "v08_02"
     },
@@ -276,7 +276,7 @@ window.PCQmsChapters.ch08={
       "text": {
         "de": "April. Die Apotheke wurde umgebaut: neuer Beratungsraum, der Kommissionierer steht jetzt woanders. Die Gefährdungsbeurteilung im Ordner zeigt noch den alten Grundriss.",
         "en": "April. The pharmacy has been refurbished: a new consultation room, the dispensing robot stands elsewhere. The risk assessment in the binder still shows the old floor plan.",
-        "ar": "أبريل. أُعيد ترتيب الصيدلية: غرفة استشارة جديدة، وجهاز التخزين الآلي نُقل إلى مكان آخر. لكن تقييم مخاطر العمل (Gefährdungsbeurteilung) في الملف ما زال يعرض المخطط القديم."
+        "ar": "أبريل. أُعيد ترتيب الصيدلية: غرفة استشارة جديدة، وجهاز التخزين الآلي (Kommissionierer) نُقل إلى مكان آخر. لكن تقييم مخاطر العمل (Gefährdungsbeurteilung) في الملف ما زال يعرض المخطط القديم."
       },
       "fragen": [
         {
@@ -284,7 +284,7 @@ window.PCQmsChapters.ch08={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -312,7 +312,7 @@ window.PCQmsChapters.ch08={
               "erkl": {
                 "de": "Der Plan ist aktuell, die Beurteilung nicht. Neue Gefahren – etwa am Kommissionierer – sind nirgends bewertet.",
                 "en": "The plan is current, the assessment is not. New hazards – e.g. at the robot – are assessed nowhere.",
-                "ar": "المخطط صار حديثاً، لكن التقييم لم يتغير. والمخاطر الجديدة، مثلاً عند جهاز التخزين الآلي، لم يقيّمها أحد."
+                "ar": "المخطط صار حديثاً، لكن التقييم لم يتغير. والمخاطر الجديدة، مثلاً عند جهاز التخزين الآلي (Kommissionierer)، لم يقيّمها أحد."
               }
             },
             {
@@ -364,7 +364,7 @@ window.PCQmsChapters.ch08={
               "erkl": {
                 "de": "Der Kommissionierer und die neuen Wege betreffen alle.",
                 "en": "The robot and the new routes affect everyone.",
-                "ar": "جهاز التخزين الآلي والممرات الجديدة تخص الجميع."
+                "ar": "جهاز التخزين الآلي (Kommissionierer) والممرات الجديدة تخص الجميع."
               }
             },
             {
@@ -378,7 +378,7 @@ window.PCQmsChapters.ch08={
               "erkl": {
                 "de": "Unterweisung ist Arbeitgeberpflicht.",
                 "en": "Training staff is the employer's duty.",
-                "ar": "تدريب الموظفين واجب على صاحب العمل."
+                "ar": "تدريب الموظفين (Unterweisung) واجب على صاحب العمل."
               }
             }
           ]
@@ -406,7 +406,7 @@ window.PCQmsChapters.ch08={
       "text": {
         "de": "Juni. Eine neue Reinigungskraft fängt an. Ihre Vorgängerin war zum Hygieneplan unterwiesen; für sie gibt es noch nichts. Der Plan selbst ist aktuell.",
         "en": "June. A new cleaner starts. Her predecessor had been trained in the hygiene plan; there is nothing yet for her. The plan itself is current.",
-        "ar": "يونيو. تبدأ عاملة تنظيف جديدة عملها. التي قبلها تدربت على خطة النظافة، أما الجديدة فلم تتدرب بعد. والخطة نفسها حديثة."
+        "ar": "يونيو. تبدأ عاملة تنظيف جديدة عملها. التي قبلها تدربت على خطة النظافة (Hygieneplan)، أما الجديدة فلم تتدرب بعد. والخطة نفسها حديثة."
       },
       "fragen": [
         {
@@ -414,7 +414,7 @@ window.PCQmsChapters.ch08={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -451,7 +451,7 @@ window.PCQmsChapters.ch08={
               "text": {
                 "de": "Den Hygieneplan neu schreiben.",
                 "en": "Rewrite the hygiene plan.",
-                "ar": "أكتب خطة النظافة من جديد."
+                "ar": "أكتب خطة النظافة (Hygieneplan) من جديد."
               },
               "erkl": {
                 "de": "Der Plan ist aktuell. Ein neuer Mensch ist kein Grund für eine neue Version.",
@@ -480,7 +480,7 @@ window.PCQmsChapters.ch08={
               "erkl": {
                 "de": "Die anderen sind unterwiesen. Eine Wiederholung für alle wäre Aufwand ohne Nutzen.",
                 "en": "The others have already been trained. Repeating it for everyone would be effort without benefit.",
-                "ar": "الآخرون تدربوا من قبل، وإعادة التدريب للجميع جهد دون فائدة."
+                "ar": "الآخرون تدربوا من قبل، وإعادة التدريب (Unterweisung) للجميع جهد دون فائدة."
               }
             },
             {
@@ -517,7 +517,7 @@ window.PCQmsChapters.ch08={
       "lernpunkt": {
         "de": "Ein neuer Mensch braucht eine Unterweisung, keine neue SOP.",
         "en": "A new person needs training, not a new SOP.",
-        "ar": "الموظف الجديد يحتاج إلى تدريب، لا إلى تعليمات جديدة."
+        "ar": "الموظف الجديد يحتاج إلى تدريب (Unterweisung)، لا إلى تعليمات جديدة."
       },
       "vorfall": null
     },
@@ -536,7 +536,7 @@ window.PCQmsChapters.ch08={
       "text": {
         "de": "September. Lieferengpass: Statt des gewohnten Flächendesinfektionsmittels liefert der Großhandel ein anderes Produkt. Auf dem Etikett steht eine andere Einwirkzeit.",
         "en": "September. Supply shortage: instead of the usual surface disinfectant the wholesaler delivers a different product. Its label states a different contact time.",
-        "ar": "سبتمبر. انقطاع في التوريد: بدل مطهر الأسطح المعتاد يرسل تاجر الجملة منتجاً آخر. وعلى ملصقه مدة تأثير مختلفة."
+        "ar": "سبتمبر. انقطاع في التوريد: بدل مطهر الأسطح المعتاد يرسل المستودع (Großhandel) منتجاً آخر. وعلى ملصقه مدة تأثير مختلفة."
       },
       "fragen": [
         {
@@ -544,7 +544,7 @@ window.PCQmsChapters.ch08={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -553,7 +553,7 @@ window.PCQmsChapters.ch08={
               "text": {
                 "de": "Hygieneplan ändern: neues Mittel, Konzentration, Einwirkzeit – neue Version freigeben.",
                 "en": "Change the hygiene plan: new product, concentration, contact time – approve a new version.",
-                "ar": "أعدل خطة النظافة: اسم المادة الجديدة، وتركيزها، ومدة تأثيرها، ثم أعتمد نسخة جديدة من الخطة."
+                "ar": "أعدل خطة النظافة (Hygieneplan): اسم المادة الجديدة، وتركيزها، ومدة تأثيرها، ثم أعتمد (Freigabe) نسخة جديدة من الخطة."
               },
               "erkl": {
                 "de": "Der Plan nennt das Mittel – also muss er sich mit dem Mittel ändern.",
@@ -619,7 +619,7 @@ window.PCQmsChapters.ch08={
               "text": {
                 "de": "Nur das Rezepturteam.",
                 "en": "Only the compounding team.",
-                "ar": "فريق التحضير فقط."
+                "ar": "فريق التحضير (Rezeptur) فقط."
               },
               "erkl": {
                 "de": "Die Reinigungskraft benutzt dasselbe Mittel.",
@@ -674,7 +674,7 @@ window.PCQmsChapters.ch08={
           "frage": {
             "de": "Was ändert sich im Handbuch?",
             "en": "What changes in the handbook?",
-            "ar": "ماذا يجب أن يتغير في دليل الجودة؟"
+            "ar": "ماذا يجب أن يتغير في دليل الجودة (QM-Handbuch)؟"
           },
           "optionen": [
             {
@@ -683,7 +683,7 @@ window.PCQmsChapters.ch08={
               "text": {
                 "de": "Sofort außer Betrieb nehmen; im Handbuch festlegen: Elektrogeräte – auch private – nur nach Prüfung und mit Eintrag in die Prüfliste.",
                 "en": "Take it out of service at once; set in the handbook: electrical devices – private ones too – only after testing and with an entry in the testing log.",
-                "ar": "أوقف استعماله فوراً، وأكتب في دليل الجودة: الأجهزة الكهربائية، حتى التي يحضرها الموظفون من بيوتهم، لا تُستعمل إلا بعد فحصها وتسجيلها في قائمة الفحص."
+                "ar": "أوقف استعماله فوراً، وأكتب في دليل الجودة (QM-Handbuch): الأجهزة الكهربائية، حتى التي يحضرها الموظفون من بيوتهم، لا تُستعمل إلا بعد فحصها وتسجيلها في قائمة الفحص."
               },
               "erkl": {
                 "de": "Der Mangel war nicht das Kabel, sondern dass ungeprüfte Geräte ins Haus kommen konnten.",
@@ -749,7 +749,7 @@ window.PCQmsChapters.ch08={
               "text": {
                 "de": "Unterweisung aller mit Unterschrift.",
                 "en": "Signed training for everyone.",
-                "ar": "تدريب الجميع مع توقيعهم."
+                "ar": "تدريب الجميع (Unterweisung) مع توقيعهم."
               },
               "erkl": {
                 "de": "Zu viel für eine einfache Regel – die Unterschrift verliert an Wert.",
@@ -794,17 +794,17 @@ window.PCQmsChapters.ch08={
       "text_ok": {
         "de": "Bei der internen Kontrolle bleibt die Abklatschplatte von der Rezepturfläche sauber. Der Plan nannte das neue Mittel und seine Einwirkzeit – alle haben gewartet.",
         "en": "At the internal check the contact plate from the compounding worktop stays clean. The plan named the new product and its contact time – everyone waited.",
-        "ar": "في الفحص الداخلي، تبقى صفيحة الفحص التي لُمس بها سطح التحضير نظيفة. الخطة ذكرت المادة الجديدة ومدة تأثيرها، والجميع انتظروا المدة كاملة."
+        "ar": "في الفحص الداخلي، تبقى صفيحة الفحص التي لُمس بها سطح التحضير (Rezeptur) نظيفة. الخطة ذكرت المادة الجديدة ومدة تأثيرها، والجميع انتظروا المدة كاملة."
       },
       "titel": {
         "de": "Dezember: Keime auf der Rezepturfläche",
         "en": "December: germs on the compounding worktop",
-        "ar": "ديسمبر: جراثيم على سطح التحضير"
+        "ar": "ديسمبر: جراثيم على سطح التحضير (Rezeptur)"
       },
       "text": {
         "de": "Bei der internen Kontrolle wachsen auf der Abklatschplatte von der Rezepturfläche deutlich Kolonien. Das neue Mittel wurde nach alter Gewohnheit nach einer Minute abgewischt – es braucht fünf.",
         "en": "At the internal check, the contact plate from the compounding worktop shows clear colony growth. The new product was wiped off after one minute out of habit – it needs five.",
-        "ar": "في الفحص الداخلي، تنمو على صفيحة الفحص التي لُمس بها سطح التحضير مستعمرات جراثيم واضحة. فقد مسح الجميع المادة الجديدة بعد دقيقة واحدة كما تعودوا، وهي تحتاج إلى خمس دقائق."
+        "ar": "في الفحص الداخلي، تنمو على صفيحة الفحص التي لُمس بها سطح التحضير (Rezeptur) مستعمرات جراثيم واضحة. فقد مسح الجميع المادة الجديدة بعد دقيقة واحدة كما تعودوا، وهي تحتاج إلى خمس دقائق."
       }
     },
     {
@@ -819,7 +819,7 @@ window.PCQmsChapters.ch08={
       "text_ok": {
         "de": "Eine Aushilfe soll die Rezepturwaage reinigen. Sie schaut in den Plan: Mittel, Einwirkzeit, Verfahren stehen da. Der Glasreiniger bleibt im Schrank.",
         "en": "A temporary worker is asked to clean the compounding balance. They look at the plan: product, contact time and method are all there. The glass cleaner stays in the cupboard.",
-        "ar": "عامل مؤقت يُطلب منه تنظيف ميزان التحضير. ينظر في الخطة، فيجد فيها اسم المادة، ومدة التأثير، وطريقة التنظيف. ويبقى منظف الزجاج في الخزانة."
+        "ar": "عامل مؤقت يُطلب منه تنظيف ميزان التحضير (Rezeptur). ينظر في الخطة، فيجد فيها اسم المادة، ومدة التأثير، وطريقة التنظيف. ويبقى منظف الزجاج في الخزانة."
       },
       "titel": {
         "de": "März: Glasreiniger an der Waage",
@@ -829,7 +829,7 @@ window.PCQmsChapters.ch08={
       "text": {
         "de": "Eine Aushilfe reinigt die Rezepturwaage mit Glasreiniger, weil der Plan kein Mittel nennt. Die nächste Salbe wird auf einer nicht desinfizierten Fläche hergestellt.",
         "en": "A temporary worker cleans the compounding balance with glass cleaner because the plan names no product. The next ointment is made on a non-disinfected surface.",
-        "ar": "عامل مؤقت ينظف ميزان التحضير بمنظف الزجاج، لأن الخطة لا تذكر أي مادة. والمرهم التالي يُحضَّر على سطح غير مطهر."
+        "ar": "عامل مؤقت ينظف ميزان التحضير (Rezeptur) بمنظف الزجاج، لأن الخطة لا تذكر أي مادة. والمرهم التالي يُحضَّر على سطح غير مطهر."
       }
     }
   ]
