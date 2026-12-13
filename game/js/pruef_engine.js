@@ -776,7 +776,7 @@ var UI3={
       tag:'Tag', tage:'Tage', ausstellung:'Ausstellung', ok:'Bestätigen', karte:'Karte', von:'von', ablage:'Ablage wählen'},
   en:{art:'Prescription type', am:'Medicine', aus:'Issued', letzt:'Last day', abg:'Dispensed', ueb:'Overrun',
       tag:'day', tage:'days', ausstellung:'Issue', ok:'Confirm', karte:'Card', von:'of', ablage:'Choose a tray'},
-  ar:{art:'نوع الوصفة', am:'الدواء', aus:'تاريخ التحرير', letzt:'آخر يوم', abg:'تاريخ الصرف', ueb:'مقدار التجاوز',
+  ar:{art:'نوع الوصفة', am:'الدواء', aus:'تاريخ التحرير (Ausstellungsdatum)', letzt:'آخر يوم', abg:'تاريخ الصرف (Abgabedatum)', ueb:'مقدار تجاوز المهلة (Frist)',
       tag:'يوم', tage:'أيام', ausstellung:'تاريخ التحرير', ok:'تأكيد', karte:'البطاقة', von:'من', ablage:'اختر الصندوق'}
 };
 function U3(k){ var L=UI3[state.lang]||UI3.de; return L[k]!=null?L[k]:UI3.de[k]; }
