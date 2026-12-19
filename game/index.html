@@ -935,8 +935,8 @@ body.rtl .rx-hint{right:auto;left:14px}
 /* Kunden in der Offizin */
 .w-custlayer{position:absolute;inset:0;pointer-events:none;z-index:9}
 .w-cust .cu-body{width:100%;height:100%;line-height:0}
-.w-cust.tapp{pointer-events:auto;cursor:pointer;touch-action:manipulation}
-.w-cust.tapp::after{content:'';position:absolute;left:-14%;right:-14%;top:-10%;bottom:-6%}
+.w-cust{pointer-events:none}
+.w-cust.tapp .cu-tag{pointer-events:auto;cursor:pointer;touch-action:manipulation}
 .cu-tag{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);
   background:rgba(255,255,255,.96);border:2px solid var(--teal-dark);border-radius:999px;
   padding:4px 8px;line-height:0;box-shadow:0 3px 10px rgba(0,0,0,.3);
@@ -1258,9 +1258,9 @@ body.rtl .rv-nav{flex-direction:row-reverse}
 #pcHallFx .ausgabe .licht{position:absolute;left:18%;right:18%;top:0;height:5px;border-radius:4px;background:#2dddc4;opacity:.25}
 #pcHallFx .ausgabe.run .licht{animation:pcBlink .45s ease-in-out 4}
 @keyframes pcBlink{50%{opacity:1;box-shadow:0 0 12px #2dddc4}}
-#pcHallFx .ausgabe .box{position:absolute;left:37%;top:30%;width:26%;aspect-ratio:1.35;opacity:0;transform:translateY(-90%);background-image:url(assets/maps/med_boxes_v004.webp);background-size:600% 100%;background-repeat:no-repeat;background-color:transparent;border:none;border-radius:0;box-shadow:none}
+#pcHallFx .ausgabe .box{position:absolute;left:35.5%;top:44%;width:29%;aspect-ratio:0.47;opacity:0;background-image:url(assets/maps/med_boxes_v005.webp);background-size:600% 100%;background-repeat:no-repeat;background-color:transparent;border:none;border-radius:0;box-shadow:none}
 #pcHallFx .ausgabe.run .box{animation:pcBox 3.8s ease forwards}
-@keyframes pcBox{0%{opacity:0;transform:translate(-70%,55%)}20%{opacity:1;transform:translate(0,55%)}70%{opacity:1;transform:translate(0,55%)}100%{opacity:0;transform:translate(0,55%)}}
+@keyframes pcBox{0%{opacity:0;transform:translateX(-70%)}20%{opacity:1;transform:translateX(0)}70%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){#pcHallFx .ausgabe.run .licht,#pcHallFx .ausgabe.run .box{animation:none}}
 </style>
 <style>
@@ -4587,7 +4587,7 @@ function pcAusgabeRun(){var now=Date.now();if(now-pcAusgabeLast<8000)return;pcAu
  var cols=['#16b8a6','#e8192b','#f59e0b','#3b82f6','#8b5cf6','#ec4899'];
  var box=a.querySelector('.box');
  box.style.setProperty('--boxc',cols[Math.floor(Math.random()*cols.length)]);
- var sc=(0.85+Math.random()*0.3).toFixed(2);box.style.width=(26*sc)+'%';box.style.left=((100-26*sc)/2)+'%';box.style.backgroundPosition=(Math.floor(Math.random()*6)*20)+'% 0';
+ var sc=(0.85+Math.random()*0.3).toFixed(2);box.style.width=(29*sc)+'%';box.style.left=((100-29*sc)/2)+'%';box.style.backgroundPosition=(Math.floor(Math.random()*6)*20)+'% 0';
  a.classList.remove('run');void a.offsetWidth;a.classList.add('run');
  setTimeout(function(){a.classList.remove('run')},4000);}
 function pcShelfShow(sh){var c=document.getElementById('pcShelfCard'),lang=(typeof state!=='undefined'&&state.lang)||'de';
@@ -6953,7 +6953,8 @@ document.getElementById('wRoomName').addEventListener('click', function(){
 
 /* Der Fall haengt am Kunden, nicht an einem Punkt auf dem Tresen. */
 document.getElementById('wCustLayer').addEventListener('click', function(e){
-  var el=e.target.closest ? e.target.closest('.w-cust') : null;
+  if(!e.target.closest || !e.target.closest('.cu-tag')) return;
+  var el=e.target.closest('.w-cust');
   if(!el) return;
   var c=custById(el.dataset.cid);
   if(!c || c.state!=='wait') return;
