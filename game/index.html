@@ -4280,7 +4280,13 @@ function pcDrawCustomer(canvas,c,h){
   return;
  }
  var key=dir==='down'?'down':dir==='up'?'up':(dir==='left'||dir==='right')?'side':(dir.indexOf('down')===0?'diagdown':'diagup');
- if(!(set[key]&&set[key].image))key=(key==='diagdown'||key==='diagup')?'side':key;
+ /* Blatt noch nicht dekodiert: naechstes Blatt in Gehrichtung, nie das
+    Frontblatt beim Hereinkommen (sonst Gesicht zur Kamera, Ammar 19.12.). */
+ if(!(set[key]&&set[key].image)){
+   var ersatz=key==='diagup'?['up','side']:key==='diagdown'?['down','side']:
+     key==='side'?['up','down']:key==='up'?['side']:['side','up'];
+   for(var ei=0;ei<ersatz.length;ei++)if(set[ersatz[ei]]&&set[ersatz[ei]].image){key=ersatz[ei];break;}
+ }
  var a=set[key],spiegel=dir.indexOf('right')>=0;
  var geht=c.animMoving&&!c.drehtImStand;
  var frame=geht?1+Math.floor(((c.walkPhase||0)%8)/8*(a.frames.length-1)):0;
@@ -4334,7 +4340,10 @@ function custPreload(id){
    Einzelbilds; beides ist hier also wirklich zeichenfertig. */
 function pcCustVisual(id){
   var set=PC_CUSTOMER_ATLASES[id];
-  if(set&&set.ready) return 'atlas';
+  /* Eintrittsblatt (up = Rueckenansicht) genuegt. Auf alle sechs Blaetter
+     zu warten liess Kunden als starres Frontbild hereingleiten, wenn ein
+     spaeteres Blatt langsam war (Ammar 19.12.2026). */
+  if(set&&set.up&&set.up.image) return 'atlas';
   if(CUS_IMG[id]) return 'static';
   return null;
 }
@@ -4639,12 +4648,14 @@ function custArrive(){
      die Offizin bei einem Ladefehler nie leer stehen bleibt; die
      Silhouette ist nur noch dieser seltene Fehlerfall. */
   var visual=pcCustVisual(lv.persona);
-  /* Einzelbild schon da, Atlas noch nicht: bis 600 ms auf den Atlas
-     warten, damit der Kunde animiert hereinkommt statt starr. */
+  /* Kein Eintritt als starres Frontbild: Das Einzelbild schaut in die
+     Kamera und gleitet rueckwaerts herein. Draussen warten, bis das
+     Eintrittsblatt da ist; nur nach 8 s Notausgang, damit die Offizin
+     bei einem echten Ladefehler nie leer bleibt. */
   if(visual!=='atlas'){
     if(!CUS.bildWartetSeit) CUS.bildWartetSeit=performance.now();
     var gewartet=performance.now()-CUS.bildWartetSeit;
-    if(gewartet<(visual==='static'?600:1800)){
+    if(gewartet<8000){
       if(!CUS.bildTimer) CUS.bildTimer=setTimeout(function(){
         CUS.bildTimer=null; if(CUS.on&&W.room==='offizin') custArrive();
       },80);
@@ -4861,7 +4872,7 @@ function custDraw(){
        mitten im Hereinkommen (das war der sichtbare Formwechsel). Nur
        der Notausgang 'blank' darf spaeter noch aufs echte Bild wechseln. */
     if(!c.visual) c.visual=pcCustVisual(c.p)||'blank';
-    if(c.visual==='blank'){ var v2=pcCustVisual(c.p); if(v2){ c.visual=v2; c.fadeSeit=jetzt; } }
+    if(c.visual==='blank'||c.visual==='static'){ var v2=pcCustVisual(c.p); if(v2==='atlas'){ c.visual=v2; c.fadeSeit=jetzt; } }
     var animated=(c.visual==='atlas');
     var h = W.cell*9.68*depth, w = h*(animated?(PC_CUSTOMER_ATLASES[c.p].width||.9):(400/700));
     var px = W.ox+(c.pos.x+0.5)*W.cell, py = W.oy+(c.pos.y+0.9)*W.cellY;
