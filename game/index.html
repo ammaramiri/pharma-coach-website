@@ -1153,30 +1153,32 @@ body.rtl .rv-nav{flex-direction:row-reverse}
    statt uebereinanderzuliegen. Kein Bildlauf: die Schrift ist so gesetzt,
    dass sie mit dem Band auf einen Schirm passt. */
 @media (max-width:760px) and (orientation:portrait){
-  #startScreen{background:#100E12;padding:52px 0 0;overflow:hidden}
+  #startScreen{background:#100E12;height:100dvh;min-height:100dvh;padding:calc(44px + env(safe-area-inset-top)) 0 0;overflow:hidden}
   #startScreen.active{display:flex;flex-direction:column;justify-content:flex-start}
-  .hero-bg{order:1;position:relative;inset:auto;width:100%;flex:0 0 auto;line-height:0}
-  .hero-bg picture{position:relative;inset:auto;display:block}
-  .hero-bg img{position:relative;width:100%;height:auto;object-fit:contain}
+  .hero-bg{order:1;position:relative;inset:auto;width:100%;height:clamp(138px,23dvh,205px);flex:0 0 auto;line-height:0;overflow:hidden}
+  .hero-bg picture{position:relative;inset:auto;display:block;height:100%}
+  .hero-bg img{position:relative;width:100%;height:100%;object-fit:cover;object-position:center 32%}
   .hero-bg::after{background:linear-gradient(180deg,
     rgba(16,14,18,.55) 0%, rgba(16,14,18,.10) 22%, rgba(16,14,18,0) 46%,
     rgba(16,14,18,.45) 78%, #100E12 100%)}
   /* Der Text nimmt den Rest des Schirms ein und sitzt darin mittig.
      Vorher war er oben gestapelt und liess unten ein schwarzes Feld. */
   .hero-content{order:2;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;padding:10px 16px 14px;text-shadow:none}
-  .brand-row{margin-top:0;margin-bottom:6px;gap:9px}
-  .brand-row img{height:32px!important}
-  .brand-name{font-size:18px}
-  .game-title{font-size:clamp(27px,9vw,40px);margin:0 0 8px;line-height:1.04}
-  .game-sub{max-width:26em;margin:0 auto 18px;font-size:14.5px;line-height:1.5}
-  .play-btn{margin-bottom:4px;padding:15px 38px;font-size:17.5px}
-  .start-links{gap:8px;margin-top:16px}
-  .slink{font-size:13px;padding:9px 15px}
-  .legal-foot{margin-top:18px;margin-bottom:0;font-size:10.5px;line-height:1.5}
-  .lang-switch{top:9px;right:10px}
+    align-items:center;justify-content:center;padding:5px 14px calc(7px + env(safe-area-inset-bottom));text-shadow:none}
+  .brand-row{margin-top:0;margin-bottom:2px;gap:7px}
+  .brand-row img{height:24px!important}
+  .brand-name{font-size:16px}
+  .game-title{font-size:clamp(24px,7.6vw,34px);margin:0 0 3px;line-height:1.02}
+  .game-sub{max-width:26em;margin:0 auto 4px;font-size:13.5px;line-height:1.35}
+  .game-lines{max-width:30em;margin:0 auto 9px;font-size:12px;line-height:1.35}
+  .play-btn{margin-bottom:0;padding:11px 34px;font-size:16.5px;border-radius:14px}
+  .start-links{gap:6px;margin-top:8px;max-width:100%}
+  .slink{font-size:11.5px;padding:7px 10px;border-radius:10px}
+  .legal-foot{margin-top:8px;margin-bottom:0;font-size:9.5px;line-height:1.3}
+  .legal-links{margin-top:2px;gap:10px}
+  .lang-switch{top:calc(7px + env(safe-area-inset-top));right:10px}
   body.rtl .lang-switch{right:auto;left:10px}
-  .returning-chip{top:9px;font-size:10.5px;padding:5px 9px}
+  .returning-chip{top:calc(7px + env(safe-area-inset-top));font-size:10.5px;padding:5px 9px}
   .tap-hint{display:none}
 }
 
@@ -1283,8 +1285,8 @@ body.rtl .rv-nav{flex-direction:row-reverse}
       <div class="brand-name">Pharma-Coach</div>
     </div>
     <h1 class="game-title" id="gtTitle">The <span class="accent">Game</span></h1>
-    <p class="game-sub" id="gtSub">Steh hinter dem HV-Tisch. Berate echte Kundentypen. Werde vom Praktikanten zur Apotheken-Legende.</p>
-    <p class="game-lines" id="gtLines">Berate Kunden am HV-Tisch · Prüfe Rezepte und Retax im Büro · Stelle Rezepturen her und führe dein Team. Kostenlos spielen — ohne Konto.</p>
+    <p class="game-sub" id="gtSub">Die ganze Apotheke: vom Praktikanten zum Profi.</p>
+    <p class="game-lines" id="gtLines">HV-Tisch · Rezepte &amp; Retax im Büro · Rezeptur &amp; Team. Kostenlos, ohne Konto.</p>
     <button class="play-btn" id="playBtn">Beratung starten</button>
     <div class="start-links">
       <a class="slink" id="linkAbout" href="#" target="_blank" rel="noopener">Über Pharma-Coach</a>
@@ -1734,8 +1736,8 @@ var UNLOCKS = {};
 
 /* ---------------- i18n (UI-Strings) ---------------- */
 var I18N = {
-  de:{ play:"Beratung starten", sub:"Die ganze Apotheke, nicht nur der HV-Tisch. Berate am Tresen, prüfe Rezepte im Büro, arbeite in der Rezeptur. Werde vom Praktikanten zur Apotheken-Legende.",
-    startLines:"Berate Kunden am HV-Tisch · Prüfe Rezepte und Retax im Büro · Stelle Rezepturen her und führe dein Team. Kostenlos spielen — ohne Konto.",
+  de:{ play:"Beratung starten", sub:"Die ganze Apotheke: vom Praktikanten zum Profi.",
+    startLines:"HV-Tisch · Rezepte & Retax im Büro · Rezeptur & Team. Kostenlos, ohne Konto.",
     custTap:"Tippe auf den Kunden, um die Beratung zu beginnen.",
     about:"Über Pharma-Coach", course:"Zum OTC-Kurs (ab 20.04.2027)", chooseCase:"Fälle & Fortschritt",
     mapSub:"Deine abgeschlossenen Fälle und dein Fortschritt.", pts:"Punkte", trust:"Vertrauen",
@@ -1801,14 +1803,14 @@ var I18N = {
     sofaText:"Zehn Minuten sitzen, zurücklehnen, nichts denken.",
     kraftPlus:"Das tut gut: +{k} Kraft.", replayNote:"Wiederholung zum Nachlesen. Punkte gibt es nur beim ersten Mal.",
     quitConfirm:"Beratung wirklich abbrechen? Der Fortschritt dieser Beratung geht verloren.",
-    disclaimer:"Alle Inhalte dienen ausschließlich der pharmazeutischen Fortbildung und ersetzen keine ärztliche oder pharmazeutische Beratung im Einzelfall.",
+    disclaimer:"Nur zur pharmazeutischen Fortbildung; ersetzt keine Beratung im Einzelfall.",
     correctIs:"Richtig wäre:",
     copyright:"© 2026 Pharma-Coach · Ammar Amiri",
     yes:"Ja, abbrechen", cancel:"Weiter spielen", resetConfirm:"Gesamten Fortschritt wirklich zurücksetzen?",
     leftTitle:"Der Kunde hat die Apotheke verlassen", leftText:"Das Vertrauen ist auf 0 gefallen. Beratung ist mehr als Fachwissen – Ton und Vertrauen entscheiden mit.",
     trustHigh:"Der Kunde verlässt die Apotheke mit vollem Vertrauen – er kommt wieder.", trustMid:"Der Kunde geht – ganz überzeugt wirkte er nicht.", trustLow:"Das Vertrauen hat gelitten. Fast hätte er die Apotheke gewechselt." },
-  en:{ play:"Start Consultation", sub:"The whole pharmacy, not just the counter. Advise customers at the counter, check prescriptions in the office, work in the compounding room. Rise from Trainee to Pharmacy Legend.",
-    startLines:"Advise customers at the HV counter · Check prescriptions and Retax in the office · Compound preparations and lead your team. Play free — no account needed.",
+  en:{ play:"Start Consultation", sub:"The whole pharmacy: from trainee to expert.",
+    startLines:"HV counter · prescriptions & Retax in the office · compounding & team. Free, no account.",
     custTap:"Tap the customer to start the consultation.",
     about:"About Pharma-Coach", course:"To the OTC Course (from 20 April 2027)", chooseCase:"Cases & Progress",
     mapSub:"Your completed cases and your progress.", pts:"Points", trust:"Trust",
@@ -1874,14 +1876,14 @@ var I18N = {
     sofaText:"Ten minutes to sit, lean back and think of nothing.",
     kraftPlus:"That helps: +{k} strength.", replayNote:"Replay for review. Points are only awarded the first time.",
     quitConfirm:"Really quit this consultation? Progress in this case will be lost.",
-    disclaimer:"All content is intended solely for pharmaceutical training and does not replace medical or pharmaceutical advice in individual cases.",
+    disclaimer:"For pharmacy training only; not a substitute for individual advice.",
     correctIs:"The correct answer would be:",
     copyright:"© 2026 Pharma-Coach · Ammar Amiri",
     yes:"Yes, quit", cancel:"Keep playing", resetConfirm:"Really reset all progress?",
     leftTitle:"The customer has left the pharmacy", leftText:"Trust dropped to 0. Counselling is more than expertise – tone and trust matter too.",
     trustHigh:"The customer leaves with full trust – he will come back.", trustMid:"The customer leaves – not fully convinced.", trustLow:"Trust has suffered. He almost switched pharmacies." },
-  ar:{ play:"ابدأ الاستشارة", sub:"الصيدلية كلها، لا الكاونتر وحده: انصح الزبائن عند الكاونتر، وافحص الوصفات في المكتب، وحضّر الأدوية في مكان التحضير. وتقدّم من متدرب إلى خبير.",
-    startLines:"استشر الزبائن عند HV-Tisch · راجع الوصفات وRetax في المكتب · حضّر الأدوية في Rezeptur وقُد فريقك. العب مجانًا — بلا حساب.",
+  ar:{ play:"ابدأ الاستشارة", sub:"الصيدلية كلها: من متدرب إلى خبير.",
+    startLines:"HV-Tisch · الوصفات وRetax في المكتب · Rezeptur والفريق. مجانًا، بلا حساب.",
     custTap:"اضغط على الزبون لبدء الاستشارة.",
     about:"عن Pharma-Coach", course:"إلى دورة OTC (تبدأ في 20 أبريل 2027)", chooseCase:"الحالات والتقدم",
     mapSub:"حالاتك المنجزة وتقدمك.", pts:"نقاط", trust:"الثقة",
@@ -1947,7 +1949,7 @@ var I18N = {
     sofaText:"عشر دقائق جلوس، والظهر مسنود، والذهن مرتاح.",
     kraftPlus:"هذا يريحك: +{k} من الطاقة.", replayNote:"هذه إعادة للمراجعة. النقاط تُحسب في المرة الأولى فقط.",
     quitConfirm:"هل تريد فعلاً إنهاء الاستشارة؟ سيضيع تقدمك في هذه الحالة.",
-    disclaimer:"كل المحتوى مخصص لتدريب العاملين في الصيدلية فقط، ولا يغني عن استشارة الطبيب أو الصيدلي في الحالات الفردية.",
+    disclaimer:"لتدريب العاملين في الصيدلية فقط، ولا يغني عن الاستشارة الفردية.",
     correctIs:"الإجابة الصحيحة:",
     copyright:"© 2026 Pharma-Coach · عمّار أميري",
     yes:"نعم، أنهِ الاستشارة", cancel:"تابع اللعب", resetConfirm:"هل تريد فعلاً حذف كل تقدمك والبدء من الصفر؟",
