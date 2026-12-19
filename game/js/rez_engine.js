@@ -282,7 +282,7 @@ function masse(){
 }
 function kopfZeichnen(nr){
   kopf.replaceChildren();
-  var zu=knopf('✕',function(){ if(window.confirm(w('abbrechen'))) raus(); },kopf,'rz-zu');
+  var zu=knopf('✕',function(){ if(typeof uiConfirm==='function') uiConfirm(w('abbrechen'),raus); else if(window.confirm(w('abbrechen'))) raus(); },kopf,'rz-zu');
   zu.setAttribute('aria-label','close');
   /* dir=auto: "1%" bleibt im arabischen Titel an seinem Platz */
   var an=anzNr(nr);

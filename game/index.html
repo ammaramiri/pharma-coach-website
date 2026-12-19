@@ -1288,7 +1288,7 @@ body.rtl .rv-nav{flex-direction:row-reverse}
     <button class="play-btn" id="playBtn">Beratung starten</button>
     <div class="start-links">
       <a class="slink" id="linkAbout" href="#" target="_blank" rel="noopener">Über Pharma-Coach</a>
-      <a class="slink" id="linkCourse" href="#" target="_blank" rel="noopener">Zum OTC-Kurs (ab Mai 2027)</a>
+      <a class="slink" id="linkCourse" href="#" target="_blank" rel="noopener">Zum OTC-Kurs (ab 20.04.2027)</a>
       <a class="slink" id="linkGuide" href="#">Spielanleitung</a>
     </div>
     <div class="legal-foot">
@@ -1737,10 +1737,10 @@ var I18N = {
   de:{ play:"Beratung starten", sub:"Die ganze Apotheke, nicht nur der HV-Tisch. Berate am Tresen, prüfe Rezepte im Büro, arbeite in der Rezeptur. Werde vom Praktikanten zur Apotheken-Legende.",
     startLines:"Berate Kunden am HV-Tisch · Prüfe Rezepte und Retax im Büro · Stelle Rezepturen her und führe dein Team. Kostenlos spielen — ohne Konto.",
     custTap:"Tippe auf den Kunden, um die Beratung zu beginnen.",
-    about:"Über Pharma-Coach", course:"Zum OTC-Kurs (ab Mai 2027)", chooseCase:"Fälle & Fortschritt",
+    about:"Über Pharma-Coach", course:"Zum OTC-Kurs (ab 20.04.2027)", chooseCase:"Fälle & Fortschritt",
     mapSub:"Deine abgeschlossenen Fälle und dein Fortschritt.", pts:"Punkte", trust:"Vertrauen",
     back:"Fälle", locked:"Gesperrt", nextRank:"bis", weiter:"Weiter", result:"Beratung abgeschlossen",
-    playAgain:"Noch einmal", toMap:"Weitere Fälle", deepen:"Dieses Thema vertiefen?", courseHint:"Im OTC-Kurs vertiefen (ab Mai 2027) →",
+    playAgain:"Noch einmal", toMap:"Weitere Fälle", deepen:"Dieses Thema vertiefen?", courseHint:"Dieses Thema im OTC-Kurs vertiefen (ab 20.04.2027) →",
     emT:"Fortschritt sichern", emD:"Stark gemeistert! Sichere deinen Fortschritt und erhalte dein Zertifikat.",
     emName:"Dein Name", emMail:"Deine E-Mail", emSave:"Speichern", emSkip:"Später",
     emNote:"Wir nutzen deine E-Mail nur für Fortschritt & Zertifikat. Kein Spam.",
@@ -1810,10 +1810,10 @@ var I18N = {
   en:{ play:"Start Consultation", sub:"The whole pharmacy, not just the counter. Advise customers at the counter, check prescriptions in the office, work in the compounding room. Rise from Trainee to Pharmacy Legend.",
     startLines:"Advise customers at the HV counter · Check prescriptions and Retax in the office · Compound preparations and lead your team. Play free — no account needed.",
     custTap:"Tap the customer to start the consultation.",
-    about:"About Pharma-Coach", course:"To the OTC Course (from May 2027)", chooseCase:"Cases & Progress",
+    about:"About Pharma-Coach", course:"To the OTC Course (from 20 April 2027)", chooseCase:"Cases & Progress",
     mapSub:"Your completed cases and your progress.", pts:"Points", trust:"Trust",
     back:"Cases", locked:"Locked", nextRank:"to", weiter:"Continue", result:"Consultation complete",
-    playAgain:"Replay", toMap:"More cases", deepen:"Want to go deeper?", courseHint:"Go deeper in the OTC course (from May 2027) →",
+    playAgain:"Replay", toMap:"More cases", deepen:"Want to go deeper?", courseHint:"Deepen this topic in the OTC course (from 20 April 2027) →",
     emT:"Save your progress", emD:"Well done! Save your progress and get your certificate.",
     emName:"Your name", emMail:"Your e-mail", emSave:"Save", emSkip:"Later",
     emNote:"We only use your e-mail for your progress and certificate. No spam.",
@@ -1883,10 +1883,10 @@ var I18N = {
   ar:{ play:"ابدأ الاستشارة", sub:"الصيدلية كلها، لا الكاونتر وحده: انصح الزبائن عند الكاونتر، وافحص الوصفات في المكتب، وحضّر الأدوية في مكان التحضير. وتقدّم من متدرب إلى خبير.",
     startLines:"استشر الزبائن عند HV-Tisch · راجع الوصفات وRetax في المكتب · حضّر الأدوية في Rezeptur وقُد فريقك. العب مجانًا — بلا حساب.",
     custTap:"اضغط على الزبون لبدء الاستشارة.",
-    about:"عن Pharma-Coach", course:"إلى دورة OTC (تبدأ في مايو 2027)", chooseCase:"الحالات والتقدم",
+    about:"عن Pharma-Coach", course:"إلى دورة OTC (تبدأ في 20 أبريل 2027)", chooseCase:"الحالات والتقدم",
     mapSub:"حالاتك المنجزة وتقدمك.", pts:"نقاط", trust:"الثقة",
     back:"الحالات", locked:"مقفل", nextRank:"حتى", weiter:"متابعة", result:"انتهت الاستشارة",
-    playAgain:"العب مرة أخرى", toMap:"حالات أخرى", deepen:"تريد أن تتعمق أكثر؟", courseHint:"تعمق أكثر في دورة OTC (تبدأ في مايو 2027) ←",
+    playAgain:"العب مرة أخرى", toMap:"حالات أخرى", deepen:"تريد أن تتعمق أكثر؟", courseHint:"تعمّق في هذا الموضوع في دورة OTC (تبدأ في 20 أبريل 2027) ←",
     emT:"احفظ تقدمك", emD:"أحسنت! احفظ تقدمك واحصل على شهادتك.",
     emName:"اسمك", emMail:"بريدك الإلكتروني", emSave:"حفظ", emSkip:"لاحقاً",
     emNote:"نستعمل بريدك فقط لحفظ تقدمك وإرسال الشهادة، ولن نرسل لك إعلانات.",
@@ -4060,6 +4060,17 @@ function applyLang(){
   document.getElementById('ptsLbl').textContent=t('pts');
   document.getElementById('backTxt').textContent=zurueckLabel();
   document.getElementById('trustLbl').textContent=t('trust');
+  /* Punkt 12: Welt-Kopf und offene Anleitung folgen der Sprache sofort,
+     sonst bleibt nach AR->DE ein gemischter Zustand stehen. */
+  try{
+    if(typeof W!=='undefined' && W.room && ROOMS[W.room]){
+      var rn=document.getElementById('wRoomName');
+      rn.textContent=locName(ROOMS[W.room]); rn.title=t('roomSwitch');
+    }
+    document.getElementById('wRankName').textContent=locName(RANKS[state.rankIdx]);
+    if(document.getElementById('guideModal').classList.contains('show')) openGuide(_gdThen);
+    if(document.getElementById('wPanel').classList.contains('up')) closePanel();
+  }catch(e){}
   document.getElementById('scoreLbl').textContent=t('pts');
   document.getElementById('ruKicker').textContent=t('ruKick');
   save();
@@ -5382,7 +5393,7 @@ function finishLevel(){
     '<div class="badges">'+badgesHtml+'</div>'+
     '<p><b>'+trustLine+'</b></p>'+
     '<div class="result-actions">'+
-      ''+
+      '<a class="course-cta" href="'+LINKS.course+'" target="_blank" rel="noopener noreferrer">'+t('courseHint')+'</a>'+
     '</div>'+
     (run.replay?'<div class="replay-note">'+t('replayNote')+'</div>':'')+
     (run.leer?'<div class="replay-note tired">'+t('kraftAbzug').replace('{p}',Math.abs(KRAFT_STRAFE))+'</div>':'')+

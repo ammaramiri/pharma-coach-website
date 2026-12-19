@@ -40,9 +40,12 @@ var WT={
   /* Plantafel (Bedienung, kein Fachtext) */
   planOk:['Plan bestätigen','Confirm the plan','تأكيد الخطة'],
   keineWarnung:['Keine Warnung.','No warnings.','لا توجد تحذيرات.'],
-  tafelHilfe:['Feld antippen = füllen oder leeren · über eine Zeile wischen = mehrere Felder. Zum Blättern über die Uhrzeiten oder eine graue Zeile wischen.',
-              'Tap a slot to fill or clear it · swipe along a row for several slots. To scroll, swipe over the times or a grey row.',
-              'اضغط على خانة لتملأها أو تفرغها · اسحب إصبعك على الصف لتملأ عدة خانات. ولتحريك الجدول اسحب على شريط الساعات أو على صف رمادي.'],
+  tafelHilfe:['Füllen: Feld antippen oder über eine Zeile wischen. Radieren nur mit dem Radieren-Knopf. Der Plan geht bis 18:30 – mit den Pfeilen oder über die Uhrzeiten wischen, um alles zu sehen.',
+              'Fill: tap a slot or swipe along a row. Erasing only with the Erase button. The plan runs to 18:30 – use the arrows or swipe over the times to see it all.',
+              'التعبئة: اضغط خانة أو اسحب على الصف. والمحو فقط بزر المحو. الخطة حتى 18:30 – استخدم الأسهم أو اسحب على شريط الساعات لرؤية الكل.'],
+  fuellen:['Füllen','Fill','تعبئة'],
+  radieren:['Radieren','Erase','محو'],
+  planLeer:['Der Plan ist noch leer. Fülle zuerst Felder aus.','The plan is still empty. Fill some slots first.','الخطة ما زالت فارغة. املأ بعض الخانات أولًا.'],
   pauseHilfe:['Pause in die Zeile von {n} ziehen, oder antippen und dann ein Feld wählen.',
               'Drag the break into {n}\'s row, or tap it and then pick a slot.',
               'اسحب الاستراحة إلى صف {n}، أو اضغط عليها ثم اختر خانة.'],
@@ -129,7 +132,7 @@ function geruest(){
   root.replaceChildren();
   var wrap=el('div','tm-wrap',root);
   kopf=el('header','tm-kopf',wrap);
-  var zu=knopf('✕',function(){ if(window.confirm(w('abbrechen'))) raus(); },kopf,'tm-zu'); zu.setAttribute('aria-label','close');
+  var zu=knopf('✕',function(){ if(typeof uiConfirm==='function') uiConfirm(w('abbrechen'),raus); else if(window.confirm(w('abbrechen'))) raus(); },kopf,'tm-zu'); zu.setAttribute('aria-label','close');
   el('span','tm-titel',kopf, T? tr(T.title) : '');
   L && (L.fortschrittEl=el('span','tm-dots',kopf));
   var spalte=el('div','tm-spalte',wrap);
@@ -588,9 +591,16 @@ function tafelSchritt(s){
   bild.classList.add('flach');
   bildSetzen(s.img,0);
   absatz(text,tr(s.text),'tm-p tm-rede');
-  var M=tafelModell(s), fertig=false, scharf=false;
+  var M=tafelModell(s), fertig=false, scharf=false, modus='fuellen';
   var pName=M.pid? tr(person(M,M.pid).name) : '';
   el('p','tb-hilfe',text,w('tafelHilfe'));
+  var modusZeile=el('div','tb-modus',text);
+  var fuellKnopf=knopf(w('fuellen'),function(){ modus='fuellen'; modusMalen(); },modusZeile,'tb-modusknopf an');
+  var radierKnopf=knopf(w('radieren'),function(){ modus='radieren'; modusMalen(); },modusZeile,'tb-modusknopf');
+  var linksKnopf=knopf('‹',function(){ if(ansicht) ansicht.rahmen.scrollBy({left:-170,behavior:'smooth'}); },modusZeile,'tb-modusknopf tb-pfeil');
+  var rechtsKnopf=knopf('›',function(){ if(ansicht) ansicht.rahmen.scrollBy({left:170,behavior:'smooth'}); },modusZeile,'tb-modusknopf tb-pfeil');
+  linksKnopf.setAttribute('aria-label','scroll left'); rechtsKnopf.setAttribute('aria-label','scroll right');
+  function modusMalen(){ fuellKnopf.classList.toggle('an',modus==='fuellen'); radierKnopf.classList.toggle('an',modus==='radieren'); }
   var host=el('div','tb-host',text);
   var info=el('div','tb-info',text);
   var ablage=el('div','tb-ablage',text), chip=null;
@@ -636,7 +646,7 @@ function tafelSchritt(s){
     if(!z.classList.contains('frei')) return;
     var pid=z.dataset.p, i=+z.dataset.i;
     if(pid===M.pid && M.pause===i){ zug={art:'pause',x:ev.clientX,y:ev.clientY,id:ev.pointerId,bewegt:false}; }
-    else zug={art:'malen',pid:pid,i:i,an:!M.arbeit[pid][i],x:ev.clientX,y:ev.clientY,id:ev.pointerId,bewegt:false,besucht:{}};
+    else zug={art:'malen',pid:pid,i:i,an:modus==='fuellen',x:ev.clientX,y:ev.clientY,id:ev.pointerId,bewegt:false,besucht:{}};
     try{ host.setPointerCapture(ev.pointerId); }catch(e){}
   });
   host.addEventListener('pointermove',function(ev){
@@ -710,8 +720,11 @@ function tafelSchritt(s){
   malen();
 
   function bestaetigen(){
-    if(fertig) return; fertig=true; scharf=false; zeigeInfo('');
-    host.classList.add('fest'); ok.parentNode.remove(); ablage.remove();
+    if(fertig) return;
+    var hatFelder=Object.keys(M.arbeit).some(function(pid){ return M.arbeit[pid].some(Boolean); });
+    if(!hatFelder){ zeigeInfo(w('planLeer')); try{ navigator.vibrate&&navigator.vibrate(30); }catch(e){} return; }
+    fertig=true; scharf=false; zeigeInfo('');
+    host.classList.add('fest'); ok.parentNode.remove(); ablage.remove(); modusZeile.remove();
     text.querySelector('.tb-hilfe').remove();
     var A=tafelAlarme(M), anzahl=Object.keys(A.typen).length;
     var pkt=Math.max(0,(s.points||0)-(s.penaltyPerAlarm||0)*anzahl);
@@ -1306,7 +1319,7 @@ var STIL=[
 '#teamScreen.active{display:block}',
 '.tm-wrap{height:100%;display:flex;flex-direction:column;align-items:center;padding-top:env(safe-area-inset-top,0px)}',
 '.tm-kopf{width:100%;max-width:600px;display:flex;align-items:center;gap:8px;padding:6px 10px;min-height:44px;font:600 13px Inter,system-ui,sans-serif}',
-'.tm-zu{border:1.5px solid #E5E0D8;background:#fff;color:#23272E;border-radius:10px;padding:6px 10px;font:700 12px Inter,sans-serif;cursor:pointer}',
+'.tm-zu{position:relative;z-index:5;min-width:44px;min-height:44px;border:1.5px solid #E5E0D8;background:#fff;color:#23272E;border-radius:10px;padding:6px 10px;font:700 12px Inter,sans-serif;cursor:pointer}',
 '.tm-titel{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:800 14px Montserrat,Inter,sans-serif}',
 '.tm-dots{display:flex;gap:4px}.tm-dot{width:7px;height:7px;border-radius:50%;background:#E5E0D8}.tm-dot.fertig{background:#16B8A6}.tm-dot.jetzt{background:#E8192B}',
 '.tm-spalte{width:100%;max-width:600px;flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 10px 24px}',
@@ -1340,10 +1353,14 @@ var STIL=[
 /* Plantafel */
 '.tm-bild.flach{aspect-ratio:16/6}',
 '.tb-hilfe{font-size:12.5px;color:#4B5563;margin:4px 0 6px}',
-'.tb-host{--tbName:66px;--tbZelle:26px;margin:4px 0}',
+'.tb-host{--tbName:58px;--tbZelle:22px;margin:4px 0}',
+'.tb-modus{display:flex;gap:8px;align-items:center;margin:6px 0}',
+'.tb-modusknopf{font:800 13px Inter,sans-serif;border:2px solid #D9D3C8;border-radius:10px;padding:8px 14px;background:#fff;color:#4B5563;cursor:pointer;min-height:40px}',
+'.tb-modusknopf.an{border-color:#0E6F64;background:#0E6F64;color:#fff}',
+'.tb-pfeil{margin-inline-start:auto;padding:8px 12px}.tb-pfeil+.tb-pfeil{margin-inline-start:0}',
 /* breiter Bildschirm: der ganze Tag ohne Blaettern */
 '@media (min-width:600px){.tb-host{--tbName:60px;--tbZelle:24px}}',
-'.tb-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border:1.5px solid #E5E0D8;border-radius:12px;background:#fff;overscroll-behavior-x:contain}',
+'.tb-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border:1.5px solid #E5E0D8;border-radius:12px;background:#fff;overscroll-behavior-x:contain;scrollbar-width:thin}',
 '.tb-grid{display:grid;grid-auto-rows:34px;width:100%;position:relative}',
 '.tb-grid>div{border-bottom:1px solid #F0ECE5}',
 '.tb-ecke,.tb-name{position:sticky;inset-inline-start:0;z-index:3;background:#fff;grid-column:1;border-inline-end:1.5px solid #E5E0D8}',
