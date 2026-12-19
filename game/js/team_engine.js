@@ -79,7 +79,14 @@ var WT={
   w_rauschen:['Laut, aber nebensächlich','Loud, but minor','صاخب لكنه ثانوي'],
   aufZettel:['auf dem Zettel','on the note','على الورقة'],
   fehlte:['Nicht auf dem Zettel:','Not on the note:','لم يُكتب على الورقة:'],
-  gerettet:['Beim Zurücklesen fiel ein Punkt noch auf:','Reading back brought one item back:','عند إعادة القراءة عاد أمر منسي:']
+  gerettet:['Beim Zurücklesen fiel ein Punkt noch auf:','Reading back brought one item back:','عند إعادة القراءة عاد أمر منسي:'],
+  /* PLAN03 · Stundenplan (Bedienung, kein Fachtext) */
+  spWoche:['Woche {n}','Week {n}','الأسبوع {n}'],
+  spMax:['max. {x} Std.','max. {x} h','{x} كحد أقصى'],
+  spHilfe:['Feld antippen: 0 → 2 → 4 → 6 → 8 Stunden. Unten die Lücke: Feld antippen, dann die Person wählen.',
+           'Tap a box: 0 → 2 → 4 → 6 → 8 hours. Below, the gap: tap a box, then choose the person.',
+           'اضغط على الخانة: 0 ← 2 ← 4 ← 6 ← 8 ساعات. وفي الأسفل الثغرة: اضغط على الخانة ثم اختر الشخص.'],
+  spLegende:['Rot = über dem Plan · Grün = genau der Plan','Red = above the plan · Green = exactly the plan','أحمر = فوق الخطة · أخضر = الخطة تماماً']
 };
 function li(){ return state.lang==='en'?1:(state.lang==='ar'?2:0); }
 function w(k){ var v=WT[k]; return v? v[li()] : k; }
@@ -159,6 +166,7 @@ function weiterSchritt(){
   if(s.type==='evidence') return evidenceSchritt(s);
   if(s.type==='timeskip') return zeitsprungSchritt(s);
   if(s.type==='urlaubskalender') return urlaubsKalender(s);
+  if(s.type==='stundenplan') return stundenPlan(s);
   if(s.type==='timer') return wahlSchritt(s,true);
   if(s.type==='choice') return wahlSchritt(s,false);
   if(s.type==='dialog') return dialogSchritt(s);
@@ -171,6 +179,9 @@ function introSchritt(s){
   textLeeren(); bild.classList.remove('flach');
   bildSetzen(s.img,0);
   if(s.notes) zettelZeigen(s.notes);
+  /* PLAN03: planRows als Tabelle unter dem Bild. Als Ebene im Bild waere
+     die Schrift bei 390 px rund 4 px hoch (Spalte ~80 px breit). */
+  if(s.planRows) planZeilen(text,s.planRows);
   absatz(text,tr(s.text));
   knopf(w('weiter'),weiterSchritt,text,'tm-btn tm-haupt');
 }
@@ -1121,6 +1132,116 @@ function urlaubsKalender(s){
     tageJahr:tageJahr };
 }
 
+/* =====================================================================
+   stundenplan (PLAN03 §3, Brief v001 14.12.2026)
+   Vier Wochen x fuenf Tage, Karims Stunden. Antippen schaltet reihum
+   durch hourOptions. Ueber planMax rot, gleich gruen, darunter neutral.
+   Zusatzzeile gap: zwei Zellen (Woche gap.week, Tage gap.days), Auswahl
+   je Tag aus gap.options. Fertig immer aktiv; Auswertung nach checks.
+===================================================================== */
+function planZeilen(eltern,rows){
+  var t=el('div','sp-plan',eltern);
+  rows.forEach(function(r){
+    var teile=tr(r).split(' · '), z=el('div','sp-pz',t);
+    el('b',null,z,teile[0]); el('span',null,z,teile.slice(1).join(' · '));
+  });
+}
+function stdText(n){
+  if(state.lang!=='ar') return String(n);
+  return n===2?'ساعتان':(n===1?'ساعة':n+' ساعات');
+}
+function stundenPlan(s){
+  textLeeren(); bild.classList.add('flach');
+  bildSetzen(s.img,0);
+  absatz(text,tr(s.text),'tm-p tm-rede');
+  el('p','tb-hilfe',text,w('spHilfe'));
+  var opts=s.hourOptions||[0,2,4,6,8], tage=s.days[state.lang]||s.days.de, G=s.gap, fertig=false;
+  var std={}; s.weeks.forEach(function(wk){ std[wk.id]=tage.map(function(){ return s.startHours; }); });
+  var luecke={}; G.days.forEach(function(d){ luecke[d]=null; });
+  var gOpts=mischen(G.options);
+  var gitter=el('div','sp-gitter',text);
+  el('div','sp-ecke',gitter);
+  tage.forEach(function(t){ el('div','sp-tag',gitter,t); });
+  var zellen=[];
+  s.weeks.forEach(function(wk){
+    var n=el('div','sp-woche',gitter);
+    el('b',null,n,w('spWoche').replace('{n}',wk.id));
+    var mx=el('span',null,n); mx.textContent=w('spMax').replace('{x}',stdText(wk.planMax));
+    tage.forEach(function(t,d){
+      var z=el('button','sp-z',gitter); z.type='button'; z._w=wk; z._d=d;
+      z.setAttribute('aria-label',w('spWoche').replace('{n}',wk.id)+' '+t);
+      z.addEventListener('click',function(){ if(fertig) return;
+        var v=std[wk.id][d], i=opts.indexOf(v); std[wk.id][d]=opts[(i+1)%opts.length]; malen(); });
+      zellen.push(z);
+    });
+  });
+  /* Zusatzzeile als eigener Block unter der Tafel: zwei breite Felder,
+     damit die Namen bei 390 px nicht mitten im Wort brechen */
+  var gBox=el('div','sp-gbox',text); el('div','sp-gkopf',gBox,tr(G.label));
+  var gReihe=el('div','sp-greihe',gBox), gZellen=[];
+  G.days.forEach(function(d){
+    var z=el('button','sp-z sp-g',gReihe); z.type='button'; z._d=d;
+    z.setAttribute('aria-label',tr(G.label)+' '+tage[d]);
+    el('small',null,z,tage[d]); z._n=el('span',null,z,'?');
+    z.addEventListener('click',function(){ if(!fertig) wahl(d); });
+    gZellen.push(z);
+  });
+  var wahlBox=el('div','sp-wahl',text); wahlBox.hidden=true;
+  var leg=el('p','tm-klein',null,w('spLegende')); gitter.parentNode.insertBefore(leg,gitter.nextSibling);
+  function wahl(d){
+    wahlBox.hidden=false; wahlBox.replaceChildren();
+    el('div','sp-wkopf',wahlBox,tr(G.label)+' · '+tage[d]);
+    var r=el('div','sp-wreihe',wahlBox);
+    gOpts.forEach(function(o){
+      var b=knopf(tr(o.name),function(){ luecke[d]=o.id; wahlBox.hidden=true; malen(); },r,'tm-option sp-wopt'+(luecke[d]===o.id?' gewaehlt':''));
+      b._o=o;
+    });
+    gZellen.forEach(function(z){ z.classList.toggle('scharf',z._d===d); });
+  }
+  function name(id){ var o=G.options.filter(function(x){ return x.id===id; })[0]; return o?tr(o.name):''; }
+  function malen(){
+    zellen.forEach(function(z){
+      var v=std[z._w.id][z._d], mx=z._w.planMax;
+      z.textContent=String(v); z.dir='ltr';
+      z.classList.toggle('ueber',v>mx); z.classList.toggle('gleich',v===mx);
+    });
+    gZellen.forEach(function(z){ var id=luecke[z._d]; z._n.textContent=id?name(id):'?'; z.classList.toggle('voll',!!id); if(wahlBox.hidden) z.classList.remove('scharf'); });
+  }
+  malen();
+  var erg=el('div',null,text);
+  var fert=knopf(w('fertig'),auswerten,text,'tm-btn tm-haupt');
+  function auswerten(){
+    if(fertig) return; fertig=true; fert.remove(); wahlBox.hidden=true; gitter.classList.add('fest'); gBox.classList.add('fest'); malen();
+    var alle=[]; s.weeks.forEach(function(wk){ std[wk.id].forEach(function(v){ alle.push({v:v,mx:wk.planMax}); }); });
+    var lw=G.days.map(function(d){ return luecke[d]; });
+    var E={};
+    E.plan = alle.some(function(a){ return a.v>a.mx; }) ? 'fail' : (alle.every(function(a){ return a.v===a.mx; }) ? 'ok' : 'teil');
+    E.nicht_besetzung = lw.indexOf('karim')<0 ? 'ok' : 'fail';
+    E.luecke = lw.every(function(x){ return x==='vertretung'; }) ? 'ok'
+             : (lw.every(function(x){ return !!x; }) && lw.indexOf('karim')<0 && lw.indexOf('emre')>=0) ? 'teil' : 'fail';
+    var ul=el('ul','at-checks',erg), p=0;
+    s.checks.forEach(function(c){
+      var st=E[c.id]||'fail', pk=st==='ok'?(c.points||0):(st==='teil'?(c.partial||0):0); p+=pk;
+      var li=el('li',st==='ok'?'ok':(st==='teil'?'teil':'fail'),ul);
+      var cp=el('bdi','at-cp',li,'+'+pk); cp.dir='ltr';
+      el('span',null,li,tr(st==='ok'?c.ok:(st==='teil'?c.partialText:c.fail)));
+    });
+    L.punkte[s.id]=p; L.stunden={std:std, luecke:luecke, ergebnis:E};
+    var max=s.points || s.checks.reduce(function(a,c){ return a+(c.points||0); },0);
+    var k=el('div','tm-folge '+(p>=max?'gruen':(p>=max/2?'gelb':'rot')),erg);
+    pktZeile(k,p);
+    var nx=el('div','tm-reihe',erg);
+    knopf(w('weiter'),function(){ bild.classList.remove('flach'); weiterSchritt(); },nx,'tm-btn tm-haupt');
+    try{ ul.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){}
+  }
+  L.aktuell={
+    setzen:function(wid,d,h){ std[wid][d]=h; malen(); },
+    tippen:function(wid,d){ var z=zellen.filter(function(x){ return x._w.id===wid && x._d===d; })[0]; if(z) z.click(); },
+    luecke:function(d,id){ var z=gZellen.filter(function(x){ return x._d===d; })[0]; if(!z) return; z.click();
+      var b=[].slice.call(wahlBox.querySelectorAll('button')).filter(function(x){ return x._o.id===id; })[0]; if(b) b.click(); },
+    fertig:auswerten, std:std, lueckeWerte:luecke };
+}
+
 /* ---------- Abschluss ---------- */
 function epilog(){
   if(!T.epilogue) return zusammenfassung();
@@ -1337,6 +1458,25 @@ var STIL=[
 '.ue-gkopf{font:800 12.5px Inter,sans-serif;margin-bottom:4px}',
 '.ue-erg{display:flex;justify-content:space-between;gap:8px;font:500 13.5px/1.4 Inter,sans-serif;padding:4px 0;border-top:1px solid rgba(0,0,0,.06)}',
 '.ue-erg.drauf{font-weight:700}.ue-eneben{display:flex;gap:6px;align-items:baseline;white-space:nowrap}.ue-tag{font:700 11.5px Inter,sans-serif;color:#0E6F64}.ue-epkt{font:800 12.5px Inter,sans-serif}',
+/* PLAN03 · Stundenplan und Plan der Aerztin */
+'.sp-plan{background:#fff;border:1.5px solid #D9D3C8;border-radius:10px;padding:4px 12px;margin:0 0 10px}',
+'.sp-pz{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #EEE9E0;font:600 14px Inter,sans-serif}.sp-pz:first-child{border-top:0}',
+'.sp-pz b{font-weight:800;white-space:nowrap}.sp-pz span{text-align:end}',
+'.sp-gitter{display:grid;grid-template-columns:minmax(74px,1.25fr) repeat(5,minmax(0,1fr));gap:4px;margin:8px 0 4px;font:600 12px Inter,sans-serif}',
+'.sp-tag{text-align:center;font:800 11px Inter,sans-serif;color:#5B6470;padding:2px 0;white-space:nowrap;overflow:hidden}',
+'.sp-woche{display:flex;flex-direction:column;justify-content:center;min-width:0;padding-inline-end:2px}',
+'.sp-woche b{font:800 12.5px Inter,sans-serif;white-space:nowrap}.sp-woche span{font:700 10px/1.2 Inter,sans-serif;color:#5B6470}',
+'.sp-z{border:2px solid #E5E0D8;background:#fff;border-radius:9px;min-height:42px;padding:0 2px;font:800 17px Montserrat,Inter,sans-serif;color:#23272E;cursor:pointer;min-width:0}',
+'.sp-z.ueber{border-color:#E8192B;background:#FDECEE;color:#B3121F}.sp-z.gleich{border-color:#16B8A6;background:#E9FBF8;color:#0E6F64}',
+'.sp-gbox{margin:10px 0 4px}.sp-gkopf{font:800 12.5px Inter,sans-serif;margin-bottom:5px}',
+'.sp-greihe{display:grid;grid-template-columns:1fr 1fr;gap:8px}',
+'.sp-z.sp-g{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 13px/1.2 Inter,sans-serif;color:#8A8F98;border-style:dashed;min-height:52px}',
+'.sp-z.sp-g small{font:700 10.5px Inter,sans-serif;color:#5B6470}',
+'.sp-gbox.fest .sp-z{cursor:default}',
+'.sp-z.sp-g.voll{color:#23272E;border-style:solid;border-color:#23272E}.sp-z.sp-g.scharf{box-shadow:0 0 0 3px #E8192B}',
+'.sp-gitter.fest .sp-z{cursor:default}',
+'.sp-wahl{background:#fff;border:2px solid #23272E;border-radius:12px;padding:8px 10px;margin:8px 0}',
+'.sp-wkopf{font:800 12.5px Inter,sans-serif;margin-bottom:4px}.sp-wreihe{display:flex;flex-direction:column;gap:6px}.sp-wopt{margin:0}',
 /* TEAM03 · Zeitsprung */
 '.ts-gross{font:800 22px Montserrat,Inter,sans-serif;text-align:center;margin:18px 0}',
 '.tm-klein{font-size:12.5px;color:#4B5563}.tm-quelle{font-size:11.5px;color:#6B7280;margin-top:14px;word-break:break-word}.tm-quelle a{color:#16B8A6}'

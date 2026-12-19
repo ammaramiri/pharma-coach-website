@@ -1040,5 +1040,293 @@ Mech.bilanz=function(host, d, done){
   host.querySelector('#auWeiter').addEventListener('click', function(){ done(0,0); });
 };
 
+/* =====================================================================
+   Stufe pruef_heilung_01 · «Drei Stifte» · Technik 19.12.2026
+   Neue Mechanik: rueckfrage (Anrufmarken). Erweiterung von rezept:
+     rezept  d.doc.type==='m16heil'  rotes Muster 16 (m16.js), ganzes Blatt.
+             ohne d.griffe: Stellen im Arztstempel antippen (d.ziele =
+             data-val im Stempel), dann eine von drei Aktionen.
+             mit  d.griffe: drei Griffe nacheinander (Ort, Stift, Zeichen),
+             Korrektur sofort, Punkte je Griff nur beim ersten Versuch.
+             Ein Griff mit verliert:true beendet den Schritt mit 0.
+   Alle Bedientexte kommen aus den Daten (Stufendatei Abschnitt 9).
+===================================================================== */
+var CSS4=[
+'.rf-marken{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;margin:8px 0;position:sticky;top:6px;z-index:5}',
+'.rf-marken b{font-size:14px}',
+'.rf-marken .rf-rest{font-size:12px;color:var(--soft)}',
+'.rf-m{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6d77a,#c99a2e 70%,#8a6418);display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}',
+'.rf-m svg{width:16px;height:16px;fill:#5a3e0c}',
+'.rf-m.weg{background:#d9d6d0;box-shadow:none}.rf-m.weg svg{fill:#a8a49c}',
+'.rf-hinweis{font-size:13px;font-weight:700;margin:6px 0}',
+'.rf-karte{background:#fff;border:2px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}',
+'.rf-karte.ok{border-color:#2C7A78}.rf-karte.no{border-color:#E63946}',
+'.rf-kopf{display:flex;gap:10px;padding:8px 10px;align-items:flex-start}',
+'.rf-kopf img{width:38%;flex:none;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line)}',
+'.rf-zeilen{min-width:0;font-size:13px;line-height:1.4}',
+'.rf-art{font-size:11px;color:var(--soft);font-weight:700}',
+'.rf-am{font-weight:800;font-size:14px}',
+'.rf-mangel{color:#b3121f;font-weight:700}',
+'.rf-lage{color:var(--soft)}',
+'.rf-akt{display:flex;flex-direction:column;gap:6px;padding:0 10px 10px}',
+'.rf-akt button{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:13px;text-align:start;cursor:pointer;color:var(--ink)}',
+'.rf-akt button:disabled{cursor:default}',
+'.rf-akt button.correct{border-color:#2C7A78;background:#dff3ef}',
+'.rf-akt button.wrong{border-color:#E63946;background:#fde2e4}',
+'.rf-akt button.leer{border-color:#888;background:#eceae6}',
+'.rf-grund{margin:0 10px 10px;border-radius:9px;padding:7px 9px;font-size:12.5px;font-weight:700;background:#fde2e4;color:#8b0f1a}',
+'.rf-grund.marke{background:#eceae6;color:#333}',
+'.rf-pkt{margin:0 10px 10px;font-size:12px;font-weight:800;color:#1f6b5c}',
+'.hk-lage{background:#fff;border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.5;margin:10px 0 6px}',
+'body.rtl .hk-lage{border-left:1px solid var(--line);border-right:4px solid var(--ink)}',
+'.hk-griff{margin:12px 0 0}',
+'.hk-opt{display:flex;flex-direction:column;gap:7px}',
+'.hk-opt button{display:flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:13.5px;text-align:start;cursor:pointer;color:var(--ink)}',
+'.hk-opt button:disabled{cursor:default}',
+'.hk-opt button.correct{border-color:#2C7A78;background:#dff3ef}',
+'.hk-opt button.wrong{border-color:#E63946;background:#fde2e4}',
+'.hk-opt button.halb{border-color:#D89A2C;background:#fff1d6}',
+'.hk-sw{width:26px;height:8px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.25)}',
+'.hk-sw.roller{background:repeating-linear-gradient(90deg,#fff 0 4px,#ddd 4px 8px)}',
+'.m16r-rahmen .m16r .hk-ok{outline:.35cqw solid #2C7A78;background:rgba(78,205,196,.18)}',
+'.m16r-rahmen .m16r .hk-no{outline:.35cqw solid #E63946;background:rgba(230,57,70,.14)}',
+'.m16r-rahmen.hk-rand{outline:3px solid #E63946;outline-offset:-3px}',
+'.m16r .hk-hand{font-style:italic;font-family:"Segoe Script","Bradley Hand","Snell Roundhand","Comic Sans MS","Chalkboard SE",cursive;font-weight:400!important}',
+'.hk-blatt .m16r .stempel .box{justify-content:space-evenly;gap:0}',
+'.hk-blatt .m16r .stempel .box span{font-size:2.3cqw;padding:.45cqw 2cqw;border-radius:.6cqw}',
+'.m16r .hk-hz{font-family:"Segoe Script","Bradley Hand","Snell Roundhand","Comic Sans MS",cursive;font-size:2cqw;display:inline-block;transform:rotate(-6deg);margin-inline-start:1cqw}'
+].join('\n');
+function stil4(){
+  stil3();
+  if(document.getElementById('hkStil')) return;
+  var s=document.createElement('style'); s.id='hkStil'; s.textContent=CSS4; document.head.appendChild(s);
+}
+var HOERER='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+function nachUnten(el){ try{ el.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
+
+/* ---------------------------------------------------------------------
+   rueckfrage · Anrufmarken
+   d = {p, punkteJe, marken, bilder, hinweis, markenText, eineText, keineText,
+        aktionen:[{t}x3], karten:[{id,art,am,mangel,lage,img,richtig,grund}],
+        imgNach, expl}
+   Alle Karten offen vor der ersten Entscheidung, Reihenfolge gemischt,
+   Aktionen immer A·B·C. B kostet eine Marke; ohne Marke wird B angenommen,
+   0 Punkte, Meldung keineText. Richtig: punkteJe, kein Abzug.
+--------------------------------------------------------------------- */
+Mech.rueckfrage=function(host, d, done){
+  stil4();
+  var je=d.punkteJe||12, rest=d.marken||2, p=0, n=0, richtigN=0, fin=false;
+  var karten=mischen(d.karten);
+  var marken=''; for(var i=0;i<rest;i++) marken+='<span class="rf-m">'+HOERER+'</span>';
+  host.innerHTML=kopf(d, bilderReihe(d.bilder)+
+    '<div class="rf-hinweis">'+d.hinweis+'</div>'+
+    '<div class="rf-marken"><b>'+d.markenText+'</b>'+marken+'<span class="rf-rest" id="rfRest"></span></div>'+
+    karten.map(function(k){
+      return '<div class="rf-karte" data-k="'+k.id+'"><div class="rf-kopf"><img src="'+k.img+'" alt="">'+
+        '<div class="rf-zeilen"><div class="rf-art"><bdi>'+k.art+'</bdi></div><div class="rf-am"><bdi>'+k.am+'</bdi></div>'+
+        '<div class="rf-mangel">'+k.mangel+'</div><div class="rf-lage">'+k.lage+'</div></div></div>'+
+        '<div class="rf-akt">'+d.aktionen.map(function(a,j){
+          return '<button type="button" data-a="'+j+'">'+a.t+'</button>'; }).join('')+'</div></div>';
+    }).join('')+'<div id="rfNach"></div>');
+  function restZeigen(){
+    host.querySelectorAll('.rf-m').forEach(function(m,i){ m.classList.toggle('weg', i>=rest); });
+    host.querySelector('#rfRest').textContent = rest===1 ? d.eineText : '';
+  }
+  function waehle(kid, a){
+    if(fin) return;
+    var k=karten.filter(function(x){ return x.id===kid; })[0], el=host.querySelector('.rf-karte[data-k="'+kid+'"]');
+    if(!k || !el || el.dataset.fertig) return;
+    el.dataset.fertig='1';
+    var btns=el.querySelectorAll('.rf-akt button'), keine=false;
+    btns.forEach(function(b){ b.disabled=true; });
+    if(a===1){ if(rest>0){ rest--; restZeigen(); } else keine=true; }
+    var ok=(a===k.richtig) && !keine;
+    btns[k.richtig].classList.add('correct');
+    if(keine) btns[a].classList.add('leer'); else if(!ok) btns[a].classList.add('wrong');
+    el.classList.add(ok?'ok':'no');
+    var unten='';
+    if(keine) unten+='<div class="rf-grund marke">'+d.keineText+'</div>';
+    if(a!==k.richtig) unten+='<div class="rf-grund">'+k.grund+'</div>';
+    if(ok){ p+=je; richtigN++; unten+='<div class="rf-pkt"><bdi dir="ltr">+'+je+'</bdi></div>'; }
+    el.insertAdjacentHTML('beforeend', unten);
+    try{ (ok?SND.good:SND.bad)(); }catch(e){}
+    n++;
+    if(n>=karten.length) ende();
+  }
+  function ende(){
+    fin=true;
+    host.querySelector('#rfNach').innerHTML=bild(d.imgNach);
+    fbBlock(host.querySelector('#fbz'), richtigN>=karten.length-1,
+      '<bdi dir="ltr">'+richtigN+' / '+karten.length+'</bdi> · +'+p, d.expl, function(){ done(p,0); });
+    try{ host.querySelector('#rfNach').scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
+  }
+  host.querySelectorAll('.rf-karte').forEach(function(el){
+    el.querySelectorAll('.rf-akt button').forEach(function(b){
+      b.addEventListener('click', function(){ waehle(+el.dataset.k, +b.dataset.a); });
+    });
+  });
+  restZeigen();
+  host._rf={karten:karten, waehle:waehle, rest:function(){ return rest; }};
+};
+
+/* ---------------------------------------------------------------------
+   rezept · m16heil
+--------------------------------------------------------------------- */
+var rezeptAlt3=Mech.rezept;
+Mech.rezept=function(host, d, done){
+  if(!(d.doc && d.doc.type==='m16heil')) return rezeptAlt3(host, d, done);
+  stil4(); host._hk=null;
+  if(d.griffe) return heilGriffe(host, d, done);
+  host.innerHTML=kopf(d, bilderReihe(d.bilder)+'<p class="pa-folge">'+d.text+'</p><div class="pf-m16"></div><div id="hkAkt"></div>');
+  var pF=d.pFelder||10, pA=0, gefunden={}, falsch={}, fin=false, I=null;
+  m16Bauen(host, d, function(inst){
+    if(!inst) return fbBlock(host.querySelector('#fbz'), false, '—', '', function(){ done(0,0); });
+    I=inst;
+    I.rahmen.addEventListener('click', function(e){
+      e.stopPropagation(); e.preventDefault();
+      if(fin || Object.keys(gefunden).length>=d.ziele.length) return;
+      var z=ziel(e.target, e.clientY); if(!z) return;
+      if(d.ziele.indexOf(z.id)>=0){
+        if(gefunden[z.id]) return;
+        gefunden[z.id]=true; z.el.classList.remove('hk-no'); z.el.classList.add('hk-ok'); try{ SND.good(); }catch(x){}
+        if(Object.keys(gefunden).length>=d.ziele.length) aktionen();
+        return;
+      }
+      z.el.classList.remove('hk-no'); void z.el.offsetWidth; z.el.classList.add('hk-no');
+      if(!falsch[z.id]){ falsch[z.id]=true; pF=Math.max(0,pF-5); try{ SND.bad(); }catch(x){} fbNote(host, '<b>'+U2('abzug')+'</b>'); }
+    }, true);
+  });
+  function aktionen(){
+    var box=host.querySelector('#hkAkt');
+    box.innerHTML='<div class="hk-lage">'+d.lage+'</div><p class="pa-folge">'+d.aufgabe2+'</p><div class="hk-opt"></div>';
+    var o=box.querySelector('.hk-opt');
+    d.aktionen.forEach(function(a,j){
+      var b=document.createElement('button'); b.type='button'; b.innerHTML=a.t;
+      b.addEventListener('click', function(){
+        if(fin) return; fin=true;
+        o.querySelectorAll('button').forEach(function(x,i){ x.disabled=true; if(i===d.richtig) x.classList.add('correct'); });
+        var ok=(j===d.richtig); if(!ok) b.classList.add('wrong');
+        pA=ok?(d.pAktion||15):0;
+        var p=pF+pA;
+        fbBlock(host.querySelector('#fbz'), ok && p>=(d.p||25)-5, d.aktionen[d.richtig].t+' · +'+p, d.expl, function(){ done(p,0); });
+        try{ host.querySelector('#fbz').scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
+      });
+      o.appendChild(b);
+    });
+    nachUnten(box);
+  }
+  host._hk={tippe:function(id){ var e=I&&I.el.querySelector(id.indexOf('st')===0?'[data-val="'+id+'"]':'[data-field="'+id+'"]'); if(!e) return; var r=e.getBoundingClientRect();
+              e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2})); },
+            aktion:function(j){ var b=host.querySelectorAll('#hkAkt .hk-opt button')[j]; if(b) b.click(); }};
+};
+/* Ziel eines Griffs auf dem Blatt: Zeile im Stempel (data-val) oder Feld */
+function ziel(t, y){
+  var s=t.closest('.stempel');
+  if(s){
+    /* Stempelzeilen sind auf dem Telefon nur wenige Pixel hoch: jeder Griff
+       in den Stempel zaehlt fuer die naechstgelegene Zeile */
+    var best=null, ab=1e9;
+    if(y!=null) s.querySelectorAll('[data-val]').forEach(function(e){
+      if(!e.textContent) return;
+      var r=e.getBoundingClientRect(), m=Math.abs(y-(r.top+r.height/2));
+      if(m<ab){ ab=m; best=e; } });
+    if(!best) best=t.closest('[data-val]');
+    if(best) return {id:best.dataset.val, el:best};
+    return {id:'stempel', el:s.querySelector('[data-field="stempel"]')||s};
+  }
+  var f=t.closest('[data-field]'); if(f) return {id:f.dataset.field, el:f};
+  return null;
+}
+function m16Bauen(host, d, fertig){
+  pcM16Laden(function(fehler){
+    var wrap=host.querySelector('.pf-m16'); if(!wrap || !document.body.contains(wrap)) return;
+    if(fehler || !(window.M16 && M16.rot)) return fertig(null);
+    var I=M16.rot.create(wrap); I.rahmen.classList.add('hk-blatt');
+    I.clear(); I.set(d.doc.set||{});
+    (d.doc.checks||[]).forEach(function(c){ I.check(c,true); });
+    fertig(I);
+  });
+}
+
+/* Schritt 7: drei Griffe auf dem Muster 16 */
+function heilGriffe(host, d, done){
+  host.innerHTML=kopf(d, '<div class="pf-m16"></div><div id="hkG"></div>');
+  var p=0, fin=false, I=null, gi=0, farbe=null, E=d.ergaenzung||{};
+  var box=host.querySelector('#hkG'), waehle=function(){};
+  m16Bauen(host, d, function(inst){
+    if(!inst) return fbBlock(host.querySelector('#fbz'), false, '—', '', function(){ done(0,0); });
+    I=inst;
+    I.rahmen.addEventListener('click', function(e){
+      e.stopPropagation(); e.preventDefault();
+      var G=d.griffe[gi]; if(fin || !G || G.art!=='ort' || G._fertig) return;
+      var z=ziel(e.target, e.clientY), id=null;
+      if(z && (z.id==='stempel' || /^st\d$/.test(z.id))) id='stempel';
+      else if(e.target.closest('.tr')) id='tax';
+      if(id) waehle(id);
+    }, true);
+    griff();
+  });
+  function zone(id){
+    if(!I) return null;
+    if(id==='stempel') return I.el.querySelector('[data-field="stempel"]');
+    if(id==='tax') return I.el.querySelector('.tr');
+    return null;
+  }
+  function hand(){
+    if(!I || !farbe) return;
+    var c=' style="color:'+farbe+'"';
+    var s2=I.el.querySelector('[data-val="st2"]'), s5=I.el.querySelector('[data-val="st5"]');
+    if(s2) s2.innerHTML='Dr. med. <span class="hk-hand"'+c+'>'+E.vorname+'</span> Hellwig';
+    if(s5) s5.innerHTML='Tel. <span class="hk-hand"'+c+'>'+E.tel+'</span>';
+  }
+  function griff(){
+    var G=d.griffe[gi];
+    var div=document.createElement('div'); div.className='hk-griff';
+    div.innerHTML=(G.bild?bild(G.bild):'')+bilderReihe(G.bilder)+'<p class="pa-folge">'+G.frage+'</p><div class="hk-opt"></div>';
+    box.appendChild(div);
+    var o=div.querySelector('.hk-opt'), opts=mischen(G.optionen);
+    opts.forEach(function(op){
+      var b=document.createElement('button'); b.type='button'; b.dataset.id=op.id;
+      b.innerHTML=(G.art==='stift'?'<span class="hk-sw'+(op.farbe?'':' roller')+'"'+(op.farbe?' style="background:'+op.farbe+'"':'')+'></span>':'')+'<span>'+op.t+'</span>';
+      b.addEventListener('click', function(){ waehle(op.id); });
+      o.appendChild(b);
+    });
+    waehle=function(id){
+      if(fin || G._fertig) return; G._fertig=true;
+      var op=G.optionen.filter(function(x){ return x.id===id; })[0]; if(!op) return;
+      var best=G.optionen.reduce(function(a,b){ return (b.p>a.p)?b:a; });
+      o.querySelectorAll('button').forEach(function(x){ x.disabled=true;
+        var xi=x.dataset.id;
+        if(xi===best.id) x.classList.add('correct');
+        else if(xi===id) x.classList.add(op.p>0?'halb':'wrong'); });
+      p+=op.p||0;
+      try{ (op.p>=G.p?SND.good:SND.bad)(); }catch(e){}
+      if(G.art==='ort'){
+        var zr=zone('stempel'); if(zr) zr.classList.add('hk-ok');
+        if(id==='tax'){ var zt=zone('tax'); if(zt) zt.classList.add('hk-no'); }
+        if(id==='rand' && I) I.rahmen.classList.add('hk-rand');
+      }
+      if(G.art==='stift'){
+        if(op.verliert){ p=0; return ende(false); }
+        farbe=op.farbe; hand();
+      }
+      if(G.art==='zeichen' && I){
+        var s5=I.el.querySelector('[data-val="st5"]');
+        var c=farbe?' style="color:'+farbe+'"':'';
+        if(s5 && id!=='nichts') s5.insertAdjacentHTML('beforeend', '<span class="hk-hz"'+c+'>'+E.hz+(id==='hzdatum'?' '+((d.doc.set||{}).datum||''):'')+'</span>');
+      }
+      gi++;
+      if(gi<d.griffe.length) setTimeout(function(){ griff(); nachUnten(box.lastElementChild); }, 350);
+      else ende(true);
+    };
+    host._hk={waehle:function(id){ waehle(id); }, griff:function(){ return d.griffe[gi]; }};
+  }
+  function ende(normal){
+    fin=true;
+    fbBlock(host.querySelector('#fbz'), normal && p>=(d.p||25)-5, d.okH+' · +'+p, d.expl, function(){ done(p,0); });
+    try{ host.querySelector('#fbz').scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
+  }
+}
+
 window.PF_ENGINE=3;
 })();
