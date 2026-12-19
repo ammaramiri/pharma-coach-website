@@ -4149,13 +4149,16 @@ function pcTrimCustAtlases(keep){
 function pcLoadCustAtlas(id){
  var set=PC_CUSTOMER_ATLASES[id];if(!set)return;set.used=Date.now();pcTrimCustAtlases(id);pcIdleBlatt('cus_'+id+'_idle');if(set.started)return;
  var keys=PC_KUNDE_BLAETTER.filter(function(k){return set[k];});
- set.started=true;set.pending=keys.length;
+ set.started=true;set.pending=keys.length;set.tries=(set.tries||0)+1;
  var watchdog=setTimeout(function(){if(!set.ready)set.failed=true;},12000);
  keys.forEach(function(key){
   var a=set[key],im=new Image();im.decoding='async';
   im.onerror=function(){
    /* Neue Blaetter (schraeg, Drehen) duerfen fehlen: dann gelten die alten. */
-   if(key==='down'||key==='side'||key==='up'){set.failed=true;clearTimeout(watchdog);return;}
+   if(key==='down'||key==='side'||key==='up'){set.failed=true;clearTimeout(watchdog);
+    /* Spaeter im Hintergrund noch einmal; der Kunde ist laengst da. */
+    if(set.tries<3)setTimeout(function(){if(!set.ready){set.started=false;set.failed=false;pcLoadCustAtlas(id);}},5000);
+    return;}
    delete set[key]; if(--set.pending===0){set.ready=true;clearTimeout(watchdog);pcTrimCustAtlases(id);}
   };
   im.onload=function(){var ready=function(){a.image=im;if(--set.pending===0){set.ready=true;clearTimeout(watchdog);pcTrimCustAtlases(id);}};if(im.decode)im.decode().then(ready,ready);else ready();};
@@ -4211,12 +4214,15 @@ function custPreload(id){
   var old=pcCustomerLoads[id];
   if(old && (old.loading || Date.now()<old.retryAt))return;
   pcCustomersLoaded=true; CUS_LOAD.total++;
-  var record={loading:true,retryAt:0,img:new Image()};pcCustomerLoads[id]=record;
+  var record={loading:true,retryAt:0,tries:(old?old.tries||0:0)+1,img:new Image()};pcCustomerLoads[id]=record;
   var im=record.img;im.decoding='async';
   var settled=false, watchdog=setTimeout(fail,15000);
   function fail(){
     if(settled)return;settled=true;clearTimeout(watchdog);record.loading=false;record.retryAt=Date.now()+5000;
     CUS_LOAD.fail++;if(!CUS_LOAD.ersterFehler)CUS_LOAD.ersterFehler=custSrc(id);
+    /* Im Hintergrund erneut versuchen, damit die Silhouette nicht
+       stehen bleibt; der Kunde wartet nicht darauf. */
+    if(record.tries<5)setTimeout(function(){custPreload(id);},5000);
   }
   function ready(){
     if(settled)return;settled=true;clearTimeout(watchdog);record.loading=false;CUS_IMG[id]=im.src;CUS_LOAD.ok++;
@@ -4357,11 +4363,13 @@ function custArrive(){
   var besetzt=CUS.list.some(function(c){ return c.state==='in' && c.pos && c.pos.y>36; });
   if(besetzt){ CUS.t=Math.max(CUS.t, 3); return; }
   var lv=CUS.pendingLv || custPickLevel(); if(!lv) return;
-  CUS.pendingLv=lv;custPreload(lv.persona);
-  var aset=PC_CUSTOMER_ATLASES[lv.persona];
-  if(!CUS_IMG[lv.persona] || (aset&&!aset.ready&&!aset.failed)){
-    CUS.t=0.3;pcCustomerNotice(true,!!(pcCustomerLoads[lv.persona] && pcCustomerLoads[lv.persona].retryAt));return;
-  }
+  custPreload(lv.persona);
+  /* Kein Warten aufs Bild (Ammar 19.12.2026): Der Kunde kommt sofort
+     herein, notfalls als Silhouette (CUS_BLANK in custDraw). Bild und
+     Atlas laden im Hintergrund weiter und ersetzen die Silhouette,
+     sobald sie da sind; custDraw merkt das am sig. Vorher hielt diese
+     Stelle den Kunden draussen, bis Einzelbild UND Atlas fertig waren,
+     und bei einem Ladefehler blieb die Offizin leer stehen. */
   CUS.pendingLv=null;pcCustomerNotice(false);
   pcFallVorladen(lv.topic);
   var path=CUS_IN.concat([CUS_SLOT[slot]]).map(function(c){ return {x:c[0],y:c[1]}; });
