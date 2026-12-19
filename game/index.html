@@ -1221,6 +1221,45 @@ body.rtl .rv-nav{flex-direction:row-reverse}
 .w-char,.w-cust{will-change:transform}
 .pc-customer-notice{text-align:center;font-size:13px;padding:6px 12px;color:var(--soft)}
 @media(max-width:900px){.w-char,.w-cust,.w-cust.mad{filter:none}}
+
+/* ===== Tuerklingel (Ammar 19.12.2026) =====
+   Glastuer am Eingang unten: zwei Schiebefluegel in den Farben der
+   Windfaenge, oeffnen bei jedem Kunden, dazu ein leiser Zweiklang
+   und ein kurzes Klingelzeichen ueber der Tuer. Kein Buerotelefon:
+   von Ammar gestrichen, weil es ohne eigene Stufe nur verwirrt. */
+#pcDoor{position:absolute;z-index:10;pointer-events:none;overflow:hidden}
+#pcDoor .fluegel{position:absolute;top:0;bottom:0;width:50.5%;
+  background:linear-gradient(105deg,rgba(210,228,224,.34) 0%,rgba(240,248,246,.13) 38%,rgba(190,214,208,.30) 62%,rgba(235,245,242,.16) 100%);
+  border:3px solid rgba(105,112,104,.92);box-sizing:border-box;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -18px 24px rgba(90,100,95,.18);
+  transition:transform .85s cubic-bezier(.45,0,.25,1)}
+#pcDoor .fluegel.links{left:0;border-right-width:2px}
+#pcDoor .fluegel.rechts{right:0;border-left-width:2px}
+#pcDoor .fluegel::before{content:'';position:absolute;top:0;bottom:0;width:34%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent)}
+#pcDoor .fluegel.links::before{left:12%} #pcDoor .fluegel.rechts::before{right:12%}
+#pcDoor .fluegel::after{content:'';position:absolute;top:46%;width:5px;height:17%;border-radius:3px;
+  background:linear-gradient(90deg,#7d857d,#c9cec9,#7d857d);box-shadow:0 1px 3px rgba(0,0,0,.35)}
+#pcDoor .fluegel.links::after{right:7px} #pcDoor .fluegel.rechts::after{left:7px}
+#pcDoor.offen .fluegel.links{transform:translateX(-92%)}
+#pcDoor.offen .fluegel.rechts{transform:translateX(92%)}
+#pcDoor .schwelle{position:absolute;left:0;right:0;bottom:0;height:4px;
+  background:linear-gradient(90deg,#8b928b,#d4d8d2,#8b928b)}
+#pcDoorBell{position:absolute;z-index:11;pointer-events:none;width:34px;height:34px;
+  transform:translate(-50%,-115%) scale(.6);opacity:0;transition:opacity .18s,transform .18s;
+  color:#0f766e;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
+#pcDoorBell.klingelt{opacity:1;transform:translate(-50%,-115%) scale(1)}
+#pcDoorBell svg{width:100%;height:100%;display:block}
+#pcDoorBell .welle{position:absolute;inset:-7px;border:2px solid rgba(22,184,166,0);
+  border-radius:50%}
+#pcDoorBell.klingelt .welle{animation:pcBellWelle 1s ease-out 2}
+#pcDoorBell.klingelt .welle.w2{animation-delay:.3s}
+@keyframes pcBellWelle{0%{transform:scale(.55);border-color:rgba(22,184,166,.9)}
+  100%{transform:scale(1.5);border-color:rgba(22,184,166,0)}}
+@media(prefers-reduced-motion:reduce){
+  #pcDoor .fluegel{transition:none}
+  #pcDoorBell.klingelt .welle{animation:none;border-color:rgba(22,184,166,.7)}
+}
 </style>
 <style>
 /* Revision v2: every project selector is scoped; the legacy rv-* review is untouched. */
@@ -1319,6 +1358,8 @@ body.rtl .rv-nav{flex-direction:row-reverse}
     <div class="w-shadow" id="wShadow"></div>
     <canvas class="w-char" id="wChar" width="1" height="1" aria-label="Pharmacist"></canvas>
     <div class="w-custlayer" id="wCustLayer"></div>
+    <div id="pcDoor" aria-hidden="true" style="display:none"><div class="fluegel links"></div><div class="fluegel rechts"></div><div class="schwelle"></div></div>
+    <div id="pcDoorBell" aria-hidden="true" style="display:none"><span class="welle"></span><span class="welle w2"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
     <div class="ph-say" id="wSay" style="display:none"></div>
     <div class="w-tap" id="wTap"></div>
     <div class="w-walk" id="wWalk" role="status"></div>
@@ -4290,6 +4331,16 @@ function custPreload(id){
   im.onload=function(){if(im.decode)im.decode().then(ready,fail);else ready();};
   im.onerror=fail;im.src=custSrc(id);
 }
+/* Sichtbar wird ein Kunde erst mit dekodiertem Bild (Ammar 19.12.2026:
+   kein Silhouetten-Blitz beim ersten Kunden). Atlas-Bilder werden erst
+   nach decode() in a.image gesetzt, CUS_IMG erst nach decode() des
+   Einzelbilds; beides ist hier also wirklich zeichenfertig. */
+function pcCustVisual(id){
+  var set=PC_CUSTOMER_ATLASES[id];
+  if(set&&set.ready) return 'atlas';
+  if(CUS_IMG[id]) return 'static';
+  return null;
+}
 var CUS_BLANK = '<svg viewBox="0 0 40 96" xmlns="http://www.w3.org/2000/svg">'+
   '<path d="M20 20c-9 0-14 6-14 15v28c0 4 2 6 5 6h18c3 0 5-2 5-6V35c0-9-5-15-14-15Z" fill="#5A6B7A"/>'+
   '<path d="M13 69h6v22h-6zM21 69h6v22h-6z" fill="#3E4A56"/>'+
@@ -4299,7 +4350,7 @@ var CUS_BLANK_MAD = CUS_BLANK.replace('#5A6B7A','#8C4A45').replace('#3E4A56','#5
 function custStart(){
   custPreload();
   if(W.room!=='offizin'){ custStop(); return; }
-  CUS.on=true;
+  CUS.on=true; CUS.bildWartetSeit=0;
   custAbgaenge();
   if(!CUS.list.length){ CUS.t=4; custArrive(); }   /* schon jemand da beim Betreten */
   else custTapHint();
@@ -4423,6 +4474,118 @@ function custRuecken(){
     else if(c.path.length){ c.path[c.path.length-1]=ziel; }
   });
 }
+
+/* =====================================================================
+   TUERKLINGEL (Ammar 19.12.2026)
+   - Bei jedem hereinkommenden Kunden: Glastuer oeffnet, ein weicher
+     Zweiklang, Klingelzeichen ueber der Tuer, Tuer schliesst selbst.
+   - Warum die erste Fassung stumm blieb: Sie erzeugte bei jedem
+     Klingeln einen neuen AudioContext ausserhalb der Beruehrung
+     (Kunde kommt per Timer, nicht per Tipp), rief resume() auf, ohne
+     darauf zu warten, plante die Toene sofort in einen noch
+     schlafenden Kontext und war mit Gain 0,035 am Handy kaum hoerbar.
+   - Jetzt: EIN gemeinsamer Kontext, bei der ersten Beruehrung
+     (pointerdown/touchstart/keydown) erzeugt, entsperrt und mit
+     einem stummen Puffer geweckt; Toene werden erst geplant, wenn
+     der Kontext wirklich laeuft. Ding-Dong E5/C5, Gain 0,035/0,028: klar hoerbar,
+     aber deutlich leiser und weich. Hoechstens alle 3 Sekunden, nie bei Stumm.
+   - Kein Buerotelefon mehr (Ammar: verwirrt ohne eigene Stufe).
+===================================================================== */
+var PC_TP = { ctx:null, beruehrt:false, letzteKlingel:-100000, tuerTimer:0, bellTimer:0 };
+function pcAudioCtx(){
+  if(!PC_TP.ctx){
+    try{ PC_TP.ctx=new (window.AudioContext||window.webkitAudioContext)(); }
+    catch(e){ PC_TP.ctx=null; }
+  }
+  return PC_TP.ctx;
+}
+function pcAudioEntsperren(){
+  PC_TP.beruehrt=true;
+  var a=pcAudioCtx(); if(!a) return;
+  if(a.state==='suspended'){ try{ a.resume(); }catch(e){} }
+  /* Stummer Puffer im Beruehrungsmoment: weckt Android/WebView sicher. */
+  try{
+    var b=a.createBuffer(1,1,22050), src=a.createBufferSource();
+    src.buffer=b; src.connect(a.destination); src.start(0);
+  }catch(e){}
+}
+['pointerdown','touchstart','keydown'].forEach(function(ev){
+  document.addEventListener(ev,pcAudioEntsperren,{passive:true});
+});
+function pcKlingelSpielen(a){
+  /* Sanftes Laden-Ding-Dong (E5 -> C5), deutlich leiser als zuvor:
+     Grundton 0,035/0,028 plus schwache Obertoene, Tiefpass gegen
+     Schaerfe, langer weicher Ausklang wie eine echte Tuerklingel. */
+  var filter=a.createBiquadFilter();
+  filter.type='lowpass'; filter.frequency.value=1800; filter.Q.value=0.5;
+  filter.connect(a.destination);
+  [[659.25,0,0.035,1.1],[523.25,0.28,0.028,1.4]].forEach(function(p){
+    [[1,1],[2,0.28],[3,0.08]].forEach(function(h){
+      var o=a.createOscillator(), g=a.createGain(), t=a.currentTime+p[1]+0.01;
+      o.type='sine'; o.frequency.value=p[0]*h[0];
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(p[2]*h[1],t+0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+p[3]);
+      o.connect(g); g.connect(filter); o.start(t); o.stop(t+p[3]+0.05);
+    });
+  });
+}
+function pcKlingelTon(){
+  if(!PC_TP.beruehrt || state.muted) return;
+  var jetzt=performance.now();
+  if(jetzt-PC_TP.letzteKlingel<3000) return;
+  PC_TP.letzteKlingel=jetzt;
+  var a=pcAudioCtx(); if(!a) return;
+  if(a.state==='running'){ pcKlingelSpielen(a); return; }
+  /* Erst planen, wenn der Kontext wach ist, sonst verpufft der Ton. */
+  try{
+    var p=a.resume();
+    if(p && p.then) p.then(function(){ if(!state.muted) pcKlingelSpielen(a); }).catch(function(){});
+    else setTimeout(function(){ if(a.state==='running'&&!state.muted) pcKlingelSpielen(a); },60);
+  }catch(e){}
+}
+/* Eingang unten zwischen den Windfaengen, Anteile der Kartenflaeche. */
+var PC_DOOR = { x:0.304, y:0.838, w:0.380, h:0.118 };
+function pcDoorLayout(){
+  var door=document.getElementById('pcDoor'),
+      bell=document.getElementById('pcDoorBell');
+  if(!door||typeof W==='undefined'||!W.dw) return;
+  var istOffizin=(W.room==='offizin');
+  door.style.display=istOffizin?'block':'none';
+  if(bell) bell.style.display=istOffizin?'block':'none';
+  if(istOffizin){
+    door.style.left=(W.ox+PC_DOOR.x*W.dw)+'px';
+    door.style.top=(W.oy+PC_DOOR.y*W.dh)+'px';
+    door.style.width=(PC_DOOR.w*W.dw)+'px';
+    door.style.height=(PC_DOOR.h*W.dh)+'px';
+    if(bell){
+      bell.style.left=(W.ox+(PC_DOOR.x+PC_DOOR.w/2)*W.dw)+'px';
+      bell.style.top=(W.oy+PC_DOOR.y*W.dh)+'px';
+    }
+  }
+}
+function pcDoorEntry(){
+  var door=document.getElementById('pcDoor'); if(!door) return;
+  pcDoorLayout();
+  door.classList.add('offen');
+  var bell=document.getElementById('pcDoorBell');
+  if(bell){
+    bell.classList.remove('klingelt'); void bell.offsetWidth;
+    bell.classList.add('klingelt');
+    clearTimeout(PC_TP.bellTimer);
+    PC_TP.bellTimer=setTimeout(function(){ bell.classList.remove('klingelt'); },1600);
+  }
+  pcKlingelTon();
+  clearTimeout(PC_TP.tuerTimer);
+  PC_TP.tuerTimer=setTimeout(function(){ door.classList.remove('offen'); },2100);
+}
+function pcDoorExit(){
+  var door=document.getElementById('pcDoor'); if(!door) return;
+  door.classList.add('offen');
+  clearTimeout(PC_TP.tuerTimer);
+  PC_TP.tuerTimer=setTimeout(function(){ door.classList.remove('offen'); },1800);
+}
+
 function custArrive(){
   var slot=custFreeSlot(); if(slot<0) return;
   /* Niemand betritt den Laden, solange der Vorige noch im Tuerbereich
@@ -4430,20 +4593,39 @@ function custArrive(){
   var besetzt=CUS.list.some(function(c){ return c.state==='in' && c.pos && c.pos.y>36; });
   if(besetzt){ CUS.t=Math.max(CUS.t, 3); return; }
   var lv=CUS.pendingLv || custPickLevel(); if(!lv) return;
+  CUS.pendingLv=lv;
   custPreload(lv.persona);
-  /* Kein Warten aufs Bild (Ammar 19.12.2026): Der Kunde kommt sofort
-     herein, notfalls als Silhouette (CUS_BLANK in custDraw). Bild und
-     Atlas laden im Hintergrund weiter und ersetzen die Silhouette,
-     sobald sie da sind; custDraw merkt das am sig. Vorher hielt diese
-     Stelle den Kunden draussen, bis Einzelbild UND Atlas fertig waren,
-     und bei einem Ladefehler blieb die Offizin leer stehen. */
+  /* Kein Silhouetten-Blitz (Ammar 19.12.2026): Der Kunde bleibt kurz
+     draussen vor der Tuer, bis Atlas oder Einzelbild dekodiert sind.
+     Der erste Kunde wird schon auf dem Startbildschirm vorgeladen
+     (custErstenBereit), darum fuehlt sich der Eintritt sofort an.
+     Notausgang nach 1,8 s: Dann kommt er mit dem, was da ist, damit
+     die Offizin bei einem Ladefehler nie leer stehen bleibt; die
+     Silhouette ist nur noch dieser seltene Fehlerfall. */
+  var visual=pcCustVisual(lv.persona);
+  /* Einzelbild schon da, Atlas noch nicht: bis 600 ms auf den Atlas
+     warten, damit der Kunde animiert hereinkommt statt starr. */
+  if(visual!=='atlas'){
+    if(!CUS.bildWartetSeit) CUS.bildWartetSeit=performance.now();
+    var gewartet=performance.now()-CUS.bildWartetSeit;
+    if(gewartet<(visual==='static'?600:1800)){
+      if(!CUS.bildTimer) CUS.bildTimer=setTimeout(function(){
+        CUS.bildTimer=null; if(CUS.on&&W.room==='offizin') custArrive();
+      },80);
+      return;
+    }
+    if(!visual) visual='blank';
+  }
+  CUS.bildWartetSeit=0;
+  if(CUS.bildTimer){ clearTimeout(CUS.bildTimer); CUS.bildTimer=null; }
   CUS.pendingLv=null;pcCustomerNotice(false);
   pcFallVorladen(lv.topic);
   var path=CUS_IN.concat([CUS_SLOT[slot]]).map(function(c){ return {x:c[0],y:c[1]}; });
   CUS.list.push({ id:'c'+(++CUS.next), p:lv.persona, lv:lv, slot:slot,
     pos:{x:CUS_IN[0][0], y:CUS_IN[0][1]}, path:path.slice(1),
-    tempo:0.82+Math.random()*0.42, halt:0,
+    tempo:0.82+Math.random()*0.42, halt:0, visual:visual, fadeSeit:performance.now(),
     state:'in', dir:'up', geduld:CUS_GEDULD, uebergangen:0, seit:performance.now() });
+  pcDoorEntry();
   custTapHint();
 }
 function custLeave(c, mad){
@@ -4600,6 +4782,7 @@ function custTick(dt){
         else { c.pos.x+=dx/d*sp; c.pos.y+=dy/d*sp; sp=0;
                c.zielDir = pcKundeZiel(c,dx,dy); }
       }
+      if(c.state==='out' && c.pos.y>42 && !c.tuerOffen){ c.tuerOffen=true; pcDoorExit(); }
       if(!c.path.length){
         if(c.state==='in'){ c.animMoving=false;c.state='wait'; c.zielDir='right'; c.seit=performance.now(); }
         else raus.push(c);
@@ -4638,7 +4821,12 @@ function custDraw(){
       layer.appendChild(el);
     }
     var depth = 0.85 + 0.45*(c.pos.y/WORLD_G);
-    var animated=!!(PC_CUSTOMER_ATLASES[c.p]&&PC_CUSTOMER_ATLASES[c.p].ready);
+    /* Darstellung beim Eintritt festhalten: kein Wechsel static->Atlas
+       mitten im Hereinkommen (das war der sichtbare Formwechsel). Nur
+       der Notausgang 'blank' darf spaeter noch aufs echte Bild wechseln. */
+    if(!c.visual) c.visual=pcCustVisual(c.p)||'blank';
+    if(c.visual==='blank'){ var v2=pcCustVisual(c.p); if(v2){ c.visual=v2; c.fadeSeit=jetzt; } }
+    var animated=(c.visual==='atlas');
     var h = W.cell*9.68*depth, w = h*(animated?(PC_CUSTOMER_ATLASES[c.p].width||.9):(400/700));
     var px = W.ox+(c.pos.x+0.5)*W.cell, py = W.oy+(c.pos.y+0.9)*W.cellY;
     /* 09.12.2026 (Ammar: Kunden gehen schwaecher als der Apotheker): gleiche
@@ -4648,11 +4836,11 @@ function custDraw(){
     var bob = animated ? Math.abs(cph)*(W.cell*0.10) : (c.state==='in'||c.state==='out') ? Math.abs(Math.sin(performance.now()/165))*h*0.022 : 0;
     var crot = animated&&c.animMoving ? cph*0.65 + (c.dir.indexOf('right')>=0?1.8:c.dir.indexOf('left')>=0?-1.8:0) : 0;
     var catem = animated&&!c.animMoving&&!pcKundeIdle(c) ? pcAtem(performance.now(),parseInt(String(c.id).slice(1),10)||0) : '';
-    var src = CUS_IMG[c.p];
+    var src = (c.visual==='static') ? CUS_IMG[c.p] : null;
     var mad = (c.state==='mad');
     /* Nur neu zeichnen, wenn sich wirklich etwas geaendert hat. Sonst
        verschwindet das Antippziel zwischen Druck und Loslassen. */
-    var sig = animated+'|'+c.state+'|'+(src||'-')+'|'+state.lang+'|'+(c.uebergangen>0?'u':'z');
+    var sig = animated+'|'+(c.visual||'-')+'|'+c.state+'|'+(src||'-')+'|'+state.lang+'|'+(c.uebergangen>0?'u':'z');
     if(el.dataset.sig !== sig){
       el.dataset.sig = sig;
     var inner = animated ? '<canvas class="cu-sprite"></canvas>' : src ? '<img src="'+src+'" style="width:100%;height:100%">'
@@ -4670,6 +4858,7 @@ function custDraw(){
     if(el._body){ pcStyle(el._body,'transformOrigin','50% 100%');
       pcStyle(el._body,'transform',!animated&&c.dir.indexOf('right')>=0?'scaleX(-1)':(catem||'none')); }
     if(animated)pcDrawCustomer(el.querySelector('canvas'),c,h);
+    pcStyle(el,'opacity',String(Math.min(1,Math.max(0,(jetzt-(c.fadeSeit||0))/180))));
     pcStyle(el,'zIndex',String(mad ? 60 : (10 + Math.round(c.pos.y))));
     if(el._state!==c.state){
       el.classList.toggle('mad', mad);el.classList.toggle('tapp',c.state==='wait');el._state=c.state;
@@ -5825,7 +6014,7 @@ function worldLayout(){
      Zellen hoch, vorn im Bild etwas mehr, weil naeher an der Kamera. */
   var depth = 0.85 + 0.45*(W.pos.y/WORLD_G);
   var h=W.cell*9.68*depth; pcDrawPhar(h);
-  drawSpots(); placeChar();
+  drawSpots(); placeChar(); pcDoorLayout();
 }
 /* =====================================================================
    ARBEITSWAHL
@@ -6321,6 +6510,7 @@ function enterRoom(id, at){
   if(img.complete && img.naturalWidth) worldLayout();
   closePanel();
   if(id==='offizin') custStart(); else custStop();
+  pcDoorLayout();
   var buehne=document.getElementById('wStage');
   if(buehne){ buehne.classList.remove('raum'); void buehne.offsetWidth; buehne.classList.add('raum'); }
   pcWorldStart();
