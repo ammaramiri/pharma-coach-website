@@ -105,6 +105,13 @@ for (const f of dateien(/^(hv_|buero_|btm_|pruef_)/)) {
           else { const pts = o.map(x => (typeof x.p === 'number' ? x.p : 0)); const best = Math.max(...pts); ri = pts.filter(p => p === best).length === 1 ? pts.indexOf(best) : -1; }
           messen(thema, (s.mech || '?') + ' · Schritt ' + i + zusatz, l, o.map(x => x.t), ri);
         }
+        /* aktionen (pruef_heilung_01, 19.12.2026): dieselben drei Aktionen,
+           richtig je Karte (rueckfrage) oder je Schritt (rezept m16heil) */
+        const ak = d.aktionen;
+        if (Array.isArray(ak) && ak.length > 1 && ak.every(x => x && x.t != null)) {
+          if (Array.isArray(d.karten)) d.karten.forEach(k => messen(thema, (s.mech || '?') + ' · Schritt ' + i + ' · Karte ' + k.id, l, ak.map(x => x.t), k.richtig));
+          else messen(thema, (s.mech || '?') + ' · Schritt ' + i + ' · Aktion', l, ak.map(x => x.t), typeof d.richtig === 'number' ? d.richtig : -1);
+        }
       });
     }
   }
@@ -131,7 +138,8 @@ for (const f of dateien(/^rez_\d+\.js$/)) {
   if (!F) { fehler.push(f + ': REZ_FAELLE["' + id + '"] fehlt'); continue; }
   const pa = ((F.pruefen || {}).antworten) || [];
   /* REZ_04 (12.12.2026): auch die Fragen der Stationen ohne Herstellung (arzt, eltern) */
-  for (const st of ['plausi', 'arzt', 'eltern']) {
+  /* REZ_05 (18.12.2026): auch hygieneFrage, vierAugen, gespraech */
+  for (const st of ['plausi', 'arzt', 'eltern', 'hygieneFrage', 'vierAugen', 'gespraech']) {
     const po = ((F[st] || {}).optionen) || [];
     if (po.length > 1) for (const l of ['de', 'en', 'ar'])
       messen('REZ ' + id, st, l, po.map(x => txt(x.text, l)), po.findIndex(x => x.richtig === true));
