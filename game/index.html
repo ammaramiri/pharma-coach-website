@@ -1909,8 +1909,8 @@ var I18N = {
 };
 
 /* ---------------- SPIELANLEITUNG ---------------- */
-/* Baukennung. Steht unten in der Spielanleitung und in der Konsole.
-   Damit ist mit einem Blick klar, welche Datei wirklich laeuft. */
+/* Baukennung. Steht nur noch in der Konsole, nicht mehr in der
+   Spielanleitung. Damit ist mit einem Blick klar, welche Datei laeuft. */
 /* Alle Faelle oeffnen und die Reihenfolge aushaengen. Fuer Spieler aus.
    Zum Durchsehen einmal die Seite mit ?unlock=1 aufrufen, dann bleibt es
    auf diesem Geraet an, bis ?unlock=0 aufgerufen wird. Solange es an ist,
@@ -5869,8 +5869,8 @@ function stufenWahl(o){
 
 /* =====================================================================
    KONTO · Oberflaeche
-   Erscheint im Ergebnis eines Falls, wenn es etwas zu sichern gibt,
-   und in der Anleitung. Nie beim Start.
+   Erscheint nur im Ergebnis eines Falls, wenn es etwas zu sichern gibt.
+   Nie beim Start und nicht in der Anleitung.
 ===================================================================== */
 function kontoHTML(){
   var K=window.PCKonto;
@@ -6708,12 +6708,12 @@ var _gdThen=null;
 function openGuide(then){
   _gdThen=then||null;
   document.getElementById('gdTitle').textContent=t('guide');
-  var kb = CUS_LOAD.ok+'/'+CUS_LOAD.total;
-  if(CUS_LOAD.ersterFehler) kb += ' · '+CUS_LOAD.ersterFehler;
+  /* Entscheidung Ammar 19.12.2026: Die Anleitung bleibt reine Erklaerung.
+     Kein Kontoformular und keine Baukennung vor dem Spiel; das Konto
+     erscheint erst im Ergebnis eines Falls. Nur der Entwickler-Hinweis
+     bei ?unlock=1 bleibt sichtbar, damit er niemandem entgeht. */
   document.getElementById('gdBody').innerHTML=(GUIDE[state.lang]||GUIDE.de)+
-    '<div data-konto></div>'+
-    '<p class="gd-build">Build '+PC_BUILD+'<br>Kunden '+kb+'</p>';
-  try{ kontoZeichnen(); }catch(e){}
+    (UNLOCK_ALL ? '<p class="gd-build">ALLE FÄLLE OFFEN (?unlock=0 zum Ausschalten)</p>' : '');
   document.getElementById('gdClose').textContent=t('weiter');
   document.getElementById('guideModal').classList.add('show');
   state.guideSeen=true; save();
