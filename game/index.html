@@ -125,8 +125,8 @@ body.rtl .returning-chip{left:auto;right:20px}
 .map-top{position:sticky;top:0;z-index:10;background:rgba(247,245,242,.92);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);padding:14px 20px}
 .map-top-inner{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.rank-block{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
-.map-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rank-block{display:flex;align-items:center;gap:12px;min-width:min(250px,100%);flex:1 1 270px}
+.map-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:2 1 470px;min-width:0;justify-content:flex-end}
 .map-nav-btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;
   border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);
   font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.16s}
@@ -135,18 +135,18 @@ body.rtl .returning-chip{left:auto;right:20px}
 .map-nav-btn:active{transform:none}
 .map-nav-cta{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
 .map-nav-cta:hover{background:var(--red);filter:brightness(1.08)}
-@media(max-width:620px){ .map-nav{width:100%} .map-nav-btn{flex:1 1 30%;min-width:0;height:auto;min-height:38px;padding:6px 8px;justify-content:center} .map-nav-btn span{display:inline;font-size:11.5px;line-height:1.15;text-align:center;overflow-wrap:anywhere} }
+@media(max-width:620px){ .map-nav{width:100%;flex-basis:100%;justify-content:flex-start} .map-nav-btn{flex:1 1 30%;min-width:0;height:auto;min-height:38px;padding:6px 8px;justify-content:center} .map-nav-btn span{display:inline;font-size:11.5px;line-height:1.15;text-align:center;overflow-wrap:anywhere} }
 .rank-medal{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--gold),#B8863F);
   display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:var(--shadow)}
 .rank-medal svg{width:27px;height:27px;display:block}
 .rankup .medal svg{width:96px;height:96px;display:block;margin:0 auto}
 .rank-info{min-width:0;flex:1}
-.rank-name{font-family:'Fraunces',serif;font-weight:700;font-size:17px;line-height:1.1}
+.rank-name{font-family:'Fraunces',serif;font-weight:700;font-size:15.5px;line-height:1.1;white-space:nowrap}
 .rank-name small{display:block;font-family:'Inter';font-weight:500;font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
 .xp-track{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:7px;max-width:340px}
 .xp-fill{height:100%;background:linear-gradient(90deg,var(--teal-dark),var(--teal));border-radius:4px;transition:width .6s}
-.xp-label{font-size:10.5px;color:var(--soft);margin-top:4px;font-weight:600}
-.pts-badge{text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 18px;flex-shrink:0}
+.xp-label{font-size:10.5px;color:var(--soft);margin-top:4px;font-weight:600;white-space:nowrap}
+.pts-badge{text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px;flex-shrink:0}
 .pts-badge .l{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--soft)}
 .pts-badge .v{font-family:'Fraunces',serif;font-weight:800;font-size:22px;color:var(--red)}
 .map-menu-btn{background:#fff;border:1px solid var(--line);border-radius:10px;width:40px;height:40px;
