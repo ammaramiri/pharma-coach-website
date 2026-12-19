@@ -1258,8 +1258,8 @@ body.rtl .rv-nav{flex-direction:row-reverse}
 #pcHallFx .ausgabe .licht{position:absolute;left:18%;right:18%;top:0;height:5px;border-radius:4px;background:#2dddc4;opacity:.25}
 #pcHallFx .ausgabe.run .licht{animation:pcBlink .45s ease-in-out 4}
 @keyframes pcBlink{50%{opacity:1;box-shadow:0 0 12px #2dddc4}}
-#pcHallFx .ausgabe .box{position:absolute;left:35.5%;top:44%;width:29%;aspect-ratio:0.47;opacity:0;background-image:url(assets/maps/med_boxes_v005.webp);background-size:600% 100%;background-repeat:no-repeat;background-color:transparent;border:none;border-radius:0;box-shadow:none}
-#pcHallFx .ausgabe.run .box{animation:pcBox 3.8s ease forwards}
+#pcHallFx .ausgabe .box{position:absolute;left:35.5%;top:44%;width:19%;aspect-ratio:0.47;opacity:0;background-image:url(assets/maps/med_boxes_v005.webp);background-size:600% 100%;background-repeat:no-repeat;background-color:transparent;border:none;border-radius:0;box-shadow:none}
+#pcHallFx .ausgabe.run .box{animation:pcBox 2.4s ease forwards}
 @keyframes pcBox{0%{opacity:0;transform:translateX(-70%)}20%{opacity:1;transform:translateX(0)}70%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){#pcHallFx .ausgabe.run .licht,#pcHallFx .ausgabe.run .box{animation:none}}
 </style>
@@ -4569,10 +4569,10 @@ var PC_DOOR = { x:0.304, y:0.838, w:0.380, h:0.118 };
 /* Neue Offizin-Karte (Ammar 19.12.2026): Regale, Fenster, Uhr, Ausgabe.
    Fahrer spaeter: nimmt einen Kundenslot, Eingang wie Kunde, kein Tresenhalt. */
 var PC_SHELVES=[
- {id:'schmerz',x:.84,y:.01,w:.16,h:.13,pos:'92% 4%',de:'Schmerz — zuerst: Wo tut es weh, seit wann?',en:'Pain — first: where does it hurt, since when?',ar:'الألم — أولًا: أين الألم ومنذ متى؟'},
- {id:'erkaeltung',x:.85,y:.14,w:.15,h:.13,pos:'92% 18%',de:'Erkältung — Nase, Husten, Hals getrennt fragen.',en:'Cold — ask nose, cough and throat separately.',ar:'نزلة البرد — اسأل عن الأنف والسعال والحلق منفصلة.'},
- {id:'magen',x:.86,y:.27,w:.14,h:.16,pos:'92% 34%',de:'Magen — Sodbrennen oder Durchfall? Alarmzeichen prüfen.',en:'Stomach — heartburn or diarrhoea? Check alarm signs.',ar:'المعدة — حرقة أم إسهال؟ افحص علامات الخطر.'},
- {id:'kosmetik',x:.12,y:.29,w:.23,h:.15,pos:'24% 36%',de:'Kosmetik — empfindliche Haut: weniger ist mehr.',en:'Cosmetics — sensitive skin: less is more.',ar:'مستحضرات التجميل — البشرة الحساسة: الأقل أفضل.'}];
+ {id:'schmerz',x:.84,y:.008,w:.055,h:.04,pos:'92% 4%',de:'Schmerz — zuerst: Wo tut es weh, seit wann?',en:'Pain — first: where does it hurt, since when?',ar:'الألم — أولًا: أين الألم ومنذ متى؟'},
+ {id:'erkaeltung',x:.888,y:.042,w:.055,h:.05,pos:'92% 18%',de:'Erkältung — Nase, Husten, Hals getrennt fragen.',en:'Cold — ask nose, cough and throat separately.',ar:'نزلة البرد — اسأل عن الأنف والسعال والحلق منفصلة.'},
+ {id:'magen',x:.942,y:.088,w:.05,h:.05,pos:'92% 34%',de:'Magen — Sodbrennen oder Durchfall? Alarmzeichen prüfen.',en:'Stomach — heartburn or diarrhoea? Check alarm signs.',ar:'المعدة — حرقة أم إسهال؟ افحص علامات الخطر.'},
+ {id:'kosmetik',x:.15,y:.35,w:.075,h:.03,pos:'24% 36%',de:'Kosmetik — empfindliche Haut: weniger ist mehr.',en:'Cosmetics — sensitive skin: less is more.',ar:'مستحضرات التجميل — البشرة الحساسة: الأقل أفضل.'}];
 function pcHallFxLayout(){
  var fx=document.getElementById('pcHallFx'); if(!fx||typeof W==='undefined'||!W.dw)return;
  var on=W.room==='offizin'; fx.style.display=on?'block':'none';
@@ -4590,15 +4590,15 @@ function pcHallFxLayout(){
  if(rain)rain.style.opacity=(new Date().getDate()%3===0)?.55:0;
 }
 
-var pcAusgabeLast=0;
-function pcAusgabeRun(){var now=Date.now();if(now-pcAusgabeLast<8000)return;pcAusgabeLast=now;
+var pcAusgabeLast=0; setInterval(function(){if(typeof W!=='undefined'&&W.room==='offizin')pcAusgabeRun();},3000);
+function pcAusgabeRun(){var now=Date.now();if(now-pcAusgabeLast<2600)return;pcAusgabeLast=now;
  var a=document.getElementById('pcAusgabe');if(!a)return;
  var cols=['#16b8a6','#e8192b','#f59e0b','#3b82f6','#8b5cf6','#ec4899'];
  var box=a.querySelector('.box');
  box.style.setProperty('--boxc',cols[Math.floor(Math.random()*cols.length)]);
- var sc=(0.85+Math.random()*0.3).toFixed(2);box.style.width=(29*sc)+'%';box.style.left=((100-29*sc)/2)+'%';box.style.backgroundPosition=(Math.floor(Math.random()*6)*20)+'% 0';
+ var sc=(0.85+Math.random()*0.3).toFixed(2);box.style.width=(19*sc)+'%';box.style.left=((100-19*sc)/2)+'%';box.style.backgroundPosition=(Math.floor(Math.random()*6)*20)+'% 0';
  a.classList.remove('run');void a.offsetWidth;a.classList.add('run');
- setTimeout(function(){a.classList.remove('run')},4000);}
+ setTimeout(function(){a.classList.remove('run')},2600);}
 function pcShelfShow(sh){var c=document.getElementById('pcShelfCard'),lang=(typeof state!=='undefined'&&state.lang)||'de';
  c.innerHTML='<div class="zoom" style="background-position:'+sh.pos+'"></div><b>'+sh.id+'</b><p>'+(sh[lang]||sh.de)+'</p><button onclick="document.getElementById(\'pcShelfCard\').style.display=\'none\'">×</button>';
  c.style.display='block';}
@@ -5968,6 +5968,7 @@ function pcIdleZeichnen(ctx,e,z,width,h,spiegel){
   ctx.restore(); ctx.globalAlpha=1;
 }
 function pcKundeIdle(c){
+  return null; /* Warteschlange: Profil zum Apotheker, kein Front-Idle (Ammar 19.12.2026) */
   var set=PC_CUSTOMER_ATLASES[c.p];
   if(!set||!set.ready||c.animMoving||c.drehtImStand) return null;
   if(c.dir!=='left'&&c.dir!=='right') return null;
