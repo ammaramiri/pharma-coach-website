@@ -1258,9 +1258,9 @@ body.rtl .rv-nav{flex-direction:row-reverse}
 #pcHallFx .ausgabe .licht{position:absolute;left:18%;right:18%;top:0;height:5px;border-radius:4px;background:#2dddc4;opacity:.25}
 #pcHallFx .ausgabe.run .licht{animation:pcBlink .45s ease-in-out 4}
 @keyframes pcBlink{50%{opacity:1;box-shadow:0 0 12px #2dddc4}}
-#pcHallFx .ausgabe .box{position:absolute;left:37%;top:30%;width:26%;aspect-ratio:1.35;opacity:0;transform:translateY(-90%);background-image:url(assets/maps/med_boxes_v003.webp);background-size:600% 100%;background-repeat:no-repeat;background-color:transparent;border:none;border-radius:0;box-shadow:none}
+#pcHallFx .ausgabe .box{position:absolute;left:37%;top:30%;width:26%;aspect-ratio:1.35;opacity:0;transform:translateY(-90%);background-image:url(assets/maps/med_boxes_v004.webp);background-size:600% 100%;background-repeat:no-repeat;background-color:transparent;border:none;border-radius:0;box-shadow:none}
 #pcHallFx .ausgabe.run .box{animation:pcBox 3.8s ease forwards}
-@keyframes pcBox{0%{opacity:0;transform:translate(-70%,55%)}20%{opacity:1;transform:translate(0,55%)}70%{opacity:1;transform:translate(0,55%)}100%{opacity:0;transform:translate(0,55%)}}45%{transform:translate(0,55%)}72%{opacity:1;transform:translate(70%,55%)}100%{opacity:0;transform:translate(110%,55%)}}
+@keyframes pcBox{0%{opacity:0;transform:translate(-70%,55%)}20%{opacity:1;transform:translate(0,55%)}70%{opacity:1;transform:translate(0,55%)}100%{opacity:0;transform:translate(0,55%)}}
 @media(prefers-reduced-motion:reduce){#pcHallFx .ausgabe.run .licht,#pcHallFx .ausgabe.run .box{animation:none}}
 </style>
 <style>
@@ -5978,7 +5978,7 @@ function maskAt(m,x,y){
   return ((nib>>(3-(x%4)))&1)===1;
 }
 function walkable(x,y){ return maskAt(W.mask, Math.round(x), Math.round(y)); }
-function pcPharBlocked(x,y){ return W.room==='offizin' && x>=35 && y<13; }
+function pcPharBlocked(x,y){ return W.room==='offizin' && x>=38 && y<12; }
 
 /* BFS with diagonals */
 function findPath(sx,sy,tx,ty){
