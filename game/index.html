@@ -1258,7 +1258,7 @@ body.rtl .rv-nav{flex-direction:row-reverse}
 #pcHallFx .ausgabe .licht{position:absolute;left:18%;right:18%;top:0;height:5px;border-radius:4px;background:#2dddc4;opacity:.25}
 #pcHallFx .ausgabe.run .licht{animation:pcBlink .45s ease-in-out 4}
 @keyframes pcBlink{50%{opacity:1;box-shadow:0 0 12px #2dddc4}}
-#pcHallFx .ausgabe .box{position:absolute;left:33%;top:24%;width:34%;aspect-ratio:1.35;opacity:0;transform:translateY(-90%);background-image:url(assets/maps/med_boxes_v002.webp);background-size:600% 100%;background-repeat:no-repeat;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.45))}
+#pcHallFx .ausgabe .box{position:absolute;left:37%;top:30%;width:26%;aspect-ratio:1.35;opacity:0;transform:translateY(-90%);background-image:url(assets/maps/med_boxes_v003.webp);background-size:600% 100%;background-repeat:no-repeat;background-color:transparent;border:none;border-radius:0;box-shadow:none}
 #pcHallFx .ausgabe.run .box{animation:pcBox 3.8s ease forwards}
 @keyframes pcBox{0%{opacity:0;transform:translate(-70%,55%)}20%{opacity:1;transform:translate(0,55%)}70%{opacity:1;transform:translate(0,55%)}100%{opacity:0;transform:translate(0,55%)}}45%{transform:translate(0,55%)}72%{opacity:1;transform:translate(70%,55%)}100%{opacity:0;transform:translate(110%,55%)}}
 @media(prefers-reduced-motion:reduce){#pcHallFx .ausgabe.run .licht,#pcHallFx .ausgabe.run .box{animation:none}}
@@ -1360,7 +1360,7 @@ body.rtl .rv-nav{flex-direction:row-reverse}
     <div class="w-shadow" id="wShadow"></div>
     <canvas class="w-char" id="wChar" width="1" height="1" aria-label="Pharmacist"></canvas>
     <div class="w-custlayer" id="wCustLayer"></div>
-    <div id="pcHallFx" style="display:none"><div class="win"></div><div class="rain"></div><div class="ausgabe" id="pcAusgabe"><div class="licht"></div><div class="box"><i></i><b></b></div></div></div><div id="pcShelfCard"></div><div id="pcDoor" aria-hidden="true" style="display:none"><div class="fluegel links"></div><div class="fluegel rechts"></div><div class="schwelle"></div></div>
+    <div id="pcHallFx" style="display:none"><div class="win"></div><div class="rain"></div><div class="ausgabe" id="pcAusgabe"><div class="licht"></div><div class="box"></div></div></div><div id="pcShelfCard"></div><div id="pcDoor" aria-hidden="true" style="display:none"><div class="fluegel links"></div><div class="fluegel rechts"></div><div class="schwelle"></div></div>
     <div class="ph-say" id="wSay" style="display:none"></div>
     <div class="w-tap" id="wTap"></div>
   </div>
@@ -4587,7 +4587,7 @@ function pcAusgabeRun(){var now=Date.now();if(now-pcAusgabeLast<8000)return;pcAu
  var cols=['#16b8a6','#e8192b','#f59e0b','#3b82f6','#8b5cf6','#ec4899'];
  var box=a.querySelector('.box');
  box.style.setProperty('--boxc',cols[Math.floor(Math.random()*cols.length)]);
- var sc=(0.85+Math.random()*0.3).toFixed(2);box.style.width=(34*sc)+'%';box.style.left=((100-34*sc)/2)+'%';box.style.backgroundPosition=(Math.floor(Math.random()*6)*20)+'% 0';
+ var sc=(0.85+Math.random()*0.3).toFixed(2);box.style.width=(26*sc)+'%';box.style.left=((100-26*sc)/2)+'%';box.style.backgroundPosition=(Math.floor(Math.random()*6)*20)+'% 0';
  a.classList.remove('run');void a.offsetWidth;a.classList.add('run');
  setTimeout(function(){a.classList.remove('run')},4000);}
 function pcShelfShow(sh){var c=document.getElementById('pcShelfCard'),lang=(typeof state!=='undefined'&&state.lang)||'de';
