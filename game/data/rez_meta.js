@@ -27,7 +27,11 @@ window.REZ_META = {
     /* REZ_04 (12.12.2026): Bufexamac, Fall ohne Herstellung. Karte = Ankunft an der Theke, beschnitten wie bei REZ_02. */
     { id:"04", level:"R4", src:"data/rez_04.js",
       karte:"assets/rezeptur/PCG_REZ04_SCENE_THEKE_ANKUNFT_v001.webp",
-      titel:{ de:"Bufexamac-Creme 5 %", en:"Bufexamac cream 5%", ar:"كريم Bufexamac 5 %" } }
+      titel:{ de:"Bufexamac-Creme 5 %", en:"Bufexamac cream 5%", ar:"كريم Bufexamac 5 %" } },
+    /* REZ_05 (18.12.2026): sterile Augentropfen. Karte = Einstiegsszene wie REZ_04 */
+    { id:"05", level:"R5", src:"data/rez_05.js",
+      karte:"assets/rezeptur/PCG_REZ05_SCENE_INTRO_v001.webp",
+      titel:{ de:"Atropin-Augentropfen 0,01 %", en:"Atropine eye drops 0.01%", ar:"قطرات Atropin للعين 0,01 %" } }
   ],
 
   /* Sterne wie bei allen Faellen (finishLevel in index.html). */
