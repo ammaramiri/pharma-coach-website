@@ -956,6 +956,7 @@ body.rtl .rx-hint{right:auto;left:14px}
 .replay-note{margin:10px 0 0;font-size:12px;color:var(--soft);background:var(--sand);
   border-radius:10px;padding:8px 12px}
 .replay-note.tired{color:var(--red);background:#FDECEE}
+.arch-explain{grid-column:1/-1;font-size:13.5px;line-height:1.55;opacity:.85;padding:2px 4px 8px}
 .arch-empty{grid-column:1/-1;text-align:center;color:var(--soft);font-size:13.5px;
   padding:34px 18px;background:var(--sand);border-radius:14px}
 .fb-right{color:var(--teal-dark)}
@@ -1787,7 +1788,7 @@ var I18N = {
     skipJa:"Überspringen", skipNein:"Weiter versuchen",
     skipDoneH:"Übersprungen · 0 Punkte",
     skipResult:"{n} von {g} Schritten übersprungen.",
-    archivBack:"\u2190 Alle Gruppen", archivCount:"{a} von {b} abgeschlossen",
+    archivBack:"\u2190 Alle Gruppen", archivCount:"{a} abgeschlossen", archivExplain:"Punkte heben deinen Rang. Sterne zeigen, wie gut ein Fall gelöst wurde. Ein erreichter Rang geht nie verloren.",
     archiv:"Fälle & Fortschritt", archivEmpty:"Noch keine abgeschlossenen Fälle. Was du abschließt, sammelt sich hier.", correctIs:"Richtig wäre:", startGame:"Die Apotheke betreten",
     nmTitle:"Wie sollen dich die Kolleginnen nennen?",
     nmDesc:"Nur der Vorname genügt. Er steht später in den Gesprächen im Team und auf deiner Urkunde.",
@@ -1860,7 +1861,7 @@ var I18N = {
     skipJa:"Skip", skipNein:"Keep trying",
     skipDoneH:"Skipped · 0 points",
     skipResult:"{n} of {g} steps skipped.",
-    archivBack:"\u2190 All groups", archivCount:"{a} of {b} completed",
+    archivBack:"\u2190 All groups", archivCount:"{a} completed", archivExplain:"Points raise your rank. Stars show how well a case was solved. A rank you have reached is never lost.",
     archiv:"Cases & Progress", archivEmpty:"No completed cases yet. Everything you complete is collected here.", correctIs:"The correct answer would be:", startGame:"Enter the pharmacy",
     nmTitle:"What should your colleagues call you?",
     nmDesc:"A first name is enough. It appears later in the team conversations and on your certificate.",
@@ -1933,7 +1934,7 @@ var I18N = {
     skipJa:"تخطَّ", skipNein:"سأحاول مرة أخرى",
     skipDoneH:"تخطيتها · صفر نقاط",
     skipResult:"تخطيت {n} من {g} خطوات.",
-    archivBack:"\u2190 كل المجموعات", archivCount:"{a} من {b}",
+    archivBack:"\u2190 كل المجموعات", archivCount:"أنجزت {a}", archivExplain:"النقاط ترفع رتبتك، والنجوم تُظهر جودة حلّك للحالة، والرتبة التي بلغتها لا تتراجع أبدًا.",
     archiv:"الحالات والتقدم", archivEmpty:"لا حالات منجزة بعد. كل ما تنهيه يُحفظ هنا.", correctIs:"الإجابة الصحيحة:", startGame:"ادخل الصيدلية",
     nmTitle:"بماذا يناديك زملاؤك؟",
     nmDesc:"يكفي الاسم الأول. سيظهر في أحاديث الفريق وعلى شهادتك.",
@@ -4828,6 +4829,9 @@ function renderMap(only){
   if(only!==undefined) ARCHIV.gruppe=null;    /* von aussen: immer oben anfangen */
   var grid=document.getElementById('levelsGrid'); grid.innerHTML='';
   var gruppen=archivGruppen();
+  var erkl=document.createElement('div');
+  erkl.className='arch-explain'; erkl.textContent=t('archivExplain');
+  grid.appendChild(erkl);
 
   if(!gruppen.length){
     var leer=document.createElement('div');
@@ -4868,7 +4872,7 @@ function renderMap(only){
     b.style.animationDelay=(i*0.05)+'s';
     b.innerHTML='<img src="'+k.bild+'" alt="" loading="lazy">'+
       '<span class="ag-body"><span class="ag-name">'+locName(k)+'</span>'+
-      '<span class="ag-zahl">'+t('archivCount').replace('{a}',fertig).replace('{b}',alle)+'</span>'+
+      '<span class="ag-zahl">'+t('archivCount').replace('{a}',fertig)+'</span>'+
       '<span class="ag-bar"><span class="ag-fill" style="width:'+
         Math.round(fertig/alle*100)+'%"></span></span></span>';
     b.addEventListener('click',function(){ ARCHIV.gruppe=k.id; renderMap(); });
@@ -7303,7 +7307,7 @@ var introCards=[
   }
 ];
 Object.assign(words,{
- title:['Selbstinspektion','Self-inspection','التفتيش الذاتي'],chapters:['Kapitel','Chapters','الفصول'],start:['Selbstinspektion beginnen','Start self-inspection','ابدأ التفتيش'],skip:['Überspringen','Skip','تخطَّ'],previous:['Zurück','Previous','السابق'],restart:['Neue Selbstinspektion','New self-inspection','تفتيش ذاتي جديد'],confirm:['Möchtest du eine neue Selbstinspektion beginnen? Der aktuelle Projektstand wird ersetzt.','Start a new self-inspection? The current project will be replaced.','هل أبدأ تفتيشاً جديداً؟ سيُستبدل المشروع الحالي.'],local:['Dein Fortschritt wird nur auf diesem Gerät gespeichert. Melde dich an, um ihn online zu sichern.','Progress is saved on this device only. Sign in to save it online.','تقدّمي محفوظ على هذا الجهاز فقط. أسجّل الدخول لحفظه على الحساب.'],voll:['Voll erfüllt','Fully met','مستوفى كلياً'],teil:['Teilweise erfüllt','Partly met','مستوفى جزئياً'],nicht:['Nicht erfüllt','Not met','غير مستوفى'],who:['Verantwortlich','Responsible person','المسؤول'],when:['Frist','Deadline','المهلة'],report:['Selbstinspektionsbericht','Self-inspection report','تقرير التفتيش الذاتي'],sign:['Bericht unterschreiben','Sign report','توقيع التقرير'],yes:['Ja','Yes','نعم'],no:['Nein','No','لا'],visit:['Besuch des Sachverständigen','Inspector visit','زيارة المفتّش'],double:['Doppelter Mangel','Double deficiency','نقص مضاعف'],letter:['Schreiben der Behörde','Authority letter','خطاب الدائرة'],number:['Nummer','Number','الرقم'],deviation:['Abweichung','Deviation','النقص'],required:['Erforderliche Maßnahme','Required correction','الإجراء المطلوب'],empty:['Keine Abweichungen','No deviations','لا نواقص'],error:['Daten konnten nicht geladen werden. Bitte versuche es erneut.','Could not load data. Please try again.','تعذّر تحميل البيانات. أحاول مجدداً.'],loading:['Wird geladen…','Loading…','جارٍ التحميل…'],area:['Bereich','Area','المجال'],onsite:['Tippe auf die Stelle im Bild.','Tap the location in the image.','ألمس موضع الإثبات في الصورة.'],checklist:['Checkliste','Checklist','قائمة التحقق'],unanswered:['Noch offen','Not answered yet','لم أُجب بعد'],noAnswer:['Keine Angabe','No answer','لم أحدد إجابة'],stars:['Sterne','Stars','نجومي'],total:['Projektpunkte','Project points','نقاط مشروعي']});
+ title:['Selbstinspektion','Self-inspection','التفتيش الذاتي'],chapters:['Kapitel','Chapters','الفصول'],start:['Selbstinspektion beginnen','Start self-inspection','ابدأ التفتيش'],skip:['Überspringen','Skip','تخطَّ'],previous:['Zurück','Previous','السابق'],restart:['Neue Selbstinspektion','New self-inspection','تفتيش ذاتي جديد'],confirm:['Möchtest du eine neue Selbstinspektion beginnen? Der aktuelle Projektstand wird ersetzt.','Start a new self-inspection? The current project will be replaced.','هل أبدأ تفتيشاً جديداً؟ سيُستبدل المشروع الحالي.'],local:['Dein Fortschritt wird nur auf diesem Gerät gespeichert. Melde dich an, um ihn online zu sichern.','Progress is saved on this device only. Sign in to save it online.','تقدّمي محفوظ على هذا الجهاز فقط. أسجّل الدخول لحفظه على الحساب.'],voll:['Voll erfüllt','Fully met','مستوفى كلياً'],teil:['Teilweise erfüllt','Partly met','مستوفى جزئياً'],nicht:['Nicht erfüllt','Not met','غير مستوفى'],who:['Verantwortlich','Responsible person','المسؤول'],when:['Frist','Deadline','المهلة'],report:['Selbstinspektionsbericht','Self-inspection report','تقرير التفتيش الذاتي'],sign:['Bericht unterschreiben','Sign report','توقيع التقرير'],yes:['Ja','Yes','نعم'],no:['Nein','No','لا'],visit:['Besuch des Sachverständigen','Inspector visit','زيارة المفتّش'],double:['Doppelter Mangel','Double deficiency','نقص مضاعف'],letter:['Schreiben der Behörde','Authority letter','خطاب الدائرة'],number:['Nummer','Number','الرقم'],deviation:['Abweichung','Deviation','النقص'],required:['Erforderliche Maßnahme','Required correction','الإجراء المطلوب'],empty:['Keine Abweichungen','No deviations','لا نواقص'],error:['Daten konnten nicht geladen werden. Bitte versuche es erneut.','Could not load data. Please try again.','تعذّر تحميل البيانات. أحاول مجدداً.'],loading:['Wird geladen…','Loading…','جارٍ التحميل…'],area:['Bereich','Area','المجال'],onsite:['Tippe auf die Stelle im Bild.','Tap the location in the image.','ألمس موضع الإثبات في الصورة.'],checklist:['Checkliste','Checklist','قائمة التحقق'],unanswered:['Noch offen','Not answered yet','لم أُجب بعد'],noAnswer:['Keine Angabe','No answer','لم أحدد إجابة'],doneWord:['abgeschlossen','completed','أنجزت'],stars:['Sterne','Stars','نجومي'],total:['Projektpunkte','Project points','نقاط مشروعي']});
 Object.assign(words,{resPartial:['Teilweise richtig','Partly right','صحيح جزئياً'],noAction:['Keine Maßnahme angegeben','I did not write a correction','لم أكتب إجراءً'],
 whyInspector:['Der Sachverständige wird fragen:','The inspector will ask:','سيسأل المفتّش:'],
 wip:['In Vorbereitung','In preparation','قيد الإعداد'],
@@ -7355,7 +7359,7 @@ function evidenceIcon(k,parent,color){var holder=node('span',null,parent,'rvs-ic
 function shake(el){el.classList.remove('rvs-shake');void el.offsetWidth;el.classList.add('rvs-shake');}
 function fallback(box,label){box.replaceChildren();var f=node('div',label,box,'rvs-fallback');return f;}
 function imageInto(box,src,label,pack){var img=new Image();img.alt=label;img.onload=function(){box.replaceChildren(img);};img.onerror=function(){if(pack){box.replaceChildren();var f=node('div',label,box);f.style.cssText='min-height:96px;display:grid;place-items:center;background:#23272E;color:white;border:2px solid #2DDDC4;padding:16px';}else fallback(box,label);};img.src=src;return img;}
-function open(){closePanel();openPanel(w('title'),w('loading'),[]);return load().then(function(){openPanel(w('title'),'',[{t:t('closeBtn'),fn:closePanel}]);var host=document.getElementById('wpText'),grid=node('div',null,host,'wk-grid');AKTEN_PACKS.forEach(function(pack){var card=button('',null,grid,'wk-card');card.dataset.pack=pack.id;card.style.position='relative';card.setAttribute('aria-label',w(pack.name)+(pack.locked?' · '+w('soon'):''));var box=node('div',null,card);if(pack.img)imageInto(box,pack.img,w(pack.name),true);else{box.className='rvs-pack-solid';node('strong',w(pack.name),box);node('span',w('soon'),box);}var content=node('div',null,card,'wk-body');node('div',w(pack.name),content,'wk-name');var info=node('div',null,content,'wk-meta'),p=r(),done=items.filter(function(i){var a=p&&p.items&&p.items[i.id];return a&&(a.checked||a.submitted);}).length;node('span',pack.locked?w('soon'):done+' / '+items.length,info);if(pack.id==='qms'){var bar=node('span',null,info,'wk-bar');var fill=node('span',null,bar,'wk-fill');fill.style.width='0%';card.onclick=function(){closePanel();qmsStarten();};}else if(!pack.locked){var bar=node('span',null,info,'wk-bar');var fill=node('span',null,bar,'wk-fill');fill.style.width=(items.length?done/items.length*100:0)+'%';card.onclick=enter;}else{card.setAttribute('aria-disabled','true');var shade=node('div',null,card);shade.style.cssText='position:absolute;inset:0;background:rgba(100,110,120,.30);display:flex;align-items:center;justify-content:center;gap:8px;color:#23272E;pointer-events:none';var lock=icon('lock',shade);lock.style.cssText='width:30px;height:30px;background:white;border-radius:8px';node('strong',w('soon'),shade).style.cssText='background:white;padding:6px 12px;border-radius:20px';card.onclick=function(){card.style.animation='none';void card.offsetWidth;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)card.style.animation='rvsShake .3s';};}});}).catch(function(){openPanel(w('title'),w('error'),[{t:t('closeBtn')}]);});}
+function open(){closePanel();openPanel(w('title'),w('loading'),[]);return load().then(function(){openPanel(w('title'),'',[{t:t('closeBtn'),fn:closePanel}]);var host=document.getElementById('wpText'),grid=node('div',null,host,'wk-grid');AKTEN_PACKS.forEach(function(pack){var card=button('',null,grid,'wk-card');card.dataset.pack=pack.id;card.style.position='relative';card.setAttribute('aria-label',w(pack.name)+(pack.locked?' · '+w('soon'):''));var box=node('div',null,card);if(pack.img)imageInto(box,pack.img,w(pack.name),true);else{box.className='rvs-pack-solid';node('strong',w(pack.name),box);node('span',w('soon'),box);}var content=node('div',null,card,'wk-body');node('div',w(pack.name),content,'wk-name');var info=node('div',null,content,'wk-meta'),p=r(),done=items.filter(function(i){var a=p&&p.items&&p.items[i.id];return a&&(a.checked||a.submitted);}).length;node('span',pack.locked?w('soon'):(pack.id==='qms'?'':done+' '+w('doneWord')),info);if(pack.id==='qms'){var bar=node('span',null,info,'wk-bar');var fill=node('span',null,bar,'wk-fill');fill.style.width='0%';card.onclick=function(){closePanel();qmsStarten();};}else if(!pack.locked){var bar=node('span',null,info,'wk-bar');var fill=node('span',null,bar,'wk-fill');fill.style.width=(items.length?done/items.length*100:0)+'%';card.onclick=enter;}else{card.setAttribute('aria-disabled','true');var shade=node('div',null,card);shade.style.cssText='position:absolute;inset:0;background:rgba(100,110,120,.30);display:flex;align-items:center;justify-content:center;gap:8px;color:#23272E;pointer-events:none';var lock=icon('lock',shade);lock.style.cssText='width:30px;height:30px;background:white;border-radius:8px';node('strong',w('soon'),shade).style.cssText='background:white;padding:6px 12px;border-radius:20px';card.onclick=function(){card.style.animation='none';void card.offsetWidth;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)card.style.animation='rvsShake .3s';};}});}).catch(function(){openPanel(w('title'),w('error'),[{t:t('closeBtn')}]);});}
 function enter(){closePanel();migrate();detail=null;if(!r().introSeen){introIndex=0;introReturn='resume';view='intro';}else resume();render();}
 function resume(){var p=r();view=p.phase===2?'report':p.phase===3?'visit':p.phase===4?'checklist':p.cursor?'item':'chapters';if(view==='item'){var i=item(p.cursor);if(i&&p.items[i.id].awaitingMigrationCheck&&complete(p.items[i.id])&&!p.items[i.id].checked){checked(i);freshResult=i.id;}}}
 function currentChapter(){if(view==='item'&&r().cursor)return item(r().cursor)?.ch;if(view==='result'&&detail)return item(detail)?.ch;if(view==='summary')return r().lastChapter;return null;}
