@@ -75,9 +75,9 @@ TOPICS.pc_testkauf_gyn = {
    {q:"Welche Marke hatte sie beim letzten Mal?",a:"Weiß ich nicht mehr. Irgendwas aus der Apotheke.",val:0},
    {q:"Möchten Sie lieber die 3-Tages-Therapie?",a:"Die 1-Tages ist doch praktischer, oder?",val:0},
    {q:"Hat sie schon Hausmittel probiert, Joghurt oder Teebaumöl?",a:"Nicht dass ich wüsste.",val:0},
-   {q:"Zahlen Sie mit Karte?",a:"Ja.",val:0},
+   {q:"Hat sie Fieber, Unterbauchschmerzen, eine Blutung oder Brennen beim Wasserlassen?",a:"Nein, nichts davon.",val:5},
    {q:"Hat Ihre Frau oft Stress?",a:"Wer nicht.",val:0}],
-  expl:"Selbstmedikation bei Scheidenpilz kommt nur in Frage, wenn ein Arzt ihn schon einmal festgestellt hat und die Beschwerden jetzt gleich sind. Deshalb frage ich nach der früheren Diagnose, den genauen Beschwerden, einer Schwangerschaft und der Häufigkeit. Die Gebrauchsinformation schickt zum Arzt beim ersten Auftreten und bei mehr als vier Pilzinfektionen in zwölf Monaten."}},
+  expl:"Selbstmedikation bei Scheidenpilz kommt nur in Frage, wenn ein Arzt ihn schon einmal festgestellt hat und die Beschwerden jetzt gleich sind. Deshalb frage ich nach der früheren Diagnose, den genauen Beschwerden, einer Schwangerschaft und der Häufigkeit – und nach Warnzeichen wie Fieber, Unterbauchschmerzen, Blutung oder Brennen beim Wasserlassen, die sofort zum Arzt gehören. Die Gebrauchsinformation schickt zum Arzt beim ersten Auftreten und bei mehr als vier Pilzinfektionen in zwölf Monaten. Diabetes, Antibiotika, neuer Partner und Verhütung bleiben über den Ehemann nur begrenzt klärbar; das gehört in die ärztliche Abklärung."}},
 
  {mech:"mcq",data:{kicker:"Szene 4 · Grau, dünn, fischig",
   title:"„Grau und dünn, und es riecht fischig.“ Was bedeutet das?",
@@ -85,7 +85,7 @@ TOPICS.pc_testkauf_gyn = {
   timeoutH:"Zeit abgelaufen", timeoutX:"Der Geruch ist der wichtigste Satz dieses Gesprächs.",
   options:[
    {t:"Das passt eher zu einer bakteriellen Vaginose als zu einem Pilz.",p:25,tr:6,ok:true,h:"Richtig gedeutet",
-    x:"Typisch für Scheidenpilz sind Juckreiz, Brennen und weißlich-krümeliger Ausfluss ohne auffälligen Geruch. Grau-dünner Ausfluss mit fischigem Geruch spricht für eine bakterielle Vaginose. Gegen diese Bakterien hilft Clotrimazol nicht."},
+    x:"Typisch für Scheidenpilz sind Juckreiz, Brennen und weißlich-krümeliger Ausfluss ohne auffälligen Geruch. Grau-dünner Ausfluss mit fischigem Geruch spricht für eine bakterielle Vaginose – Juckreiz und Brennen sind dafür aber untypisch und passen eher zum Pilz. Es kann also auch ein Mischbild sein, und genau deshalb gehört es untersucht statt aus der Ferne gedeutet. Gegen die Bakterien einer Vaginose hilft Clotrimazol nicht."},
    {t:"Das ist ein typischer Pilz, die Beschwerden kennt sie ja.",p:0,tr:-4,h:"Übersehen",
     x:"Sie kennt Juckreiz und Brennen. Ausfluss und Geruch sind diesmal anders. Genau das zählt."},
    {t:"Wahrscheinlich ein Mischbild. Ein Kombipräparat deckt beides ab.",p:5,tr:-2,h:"Halbe Deutung",
@@ -99,11 +99,11 @@ TOPICS.pc_testkauf_gyn = {
   timeoutH:"Zeit abgelaufen", timeoutX:"Er geht mit einem Mittel nach Hause, das gegen ihre Beschwerden nicht hilft.",
   options:[
    {t:"Kein Canesten. Ich rate zur Frauenärztin in den nächsten Tagen.",p:50,tr:10,ok:true,h:"Grenze der Selbstmedikation erkannt",
-    x:"Die Beschwerden passen nicht zur früheren Pilzinfektion. Eine bakterielle Vaginose wird ärztlich festgestellt und verschreibungspflichtig behandelt. Ich erkläre ihm kurz den Grund, damit er nicht in die nächste Apotheke geht. Sofort in die Notaufnahme muss sie nicht, solange kein Fieber, keine Unterbauchschmerzen und keine Blutung dazukommen."},
+    x:"Die Beschwerden passen nicht zur früheren Pilzinfektion. Eine bakterielle Vaginose wird ärztlich festgestellt; die wirksame Behandlung ist in der Regel verschreibungspflichtig (Metronidazol oder Clindamycin). Ein antiseptisches Mittel mit Dequaliniumchlorid ist zwar apothekenpflichtig und eine Alternative in der Leitlinie, ersetzt hier aber keine Untersuchung, weil das Bild nicht eindeutig ist und ich nur über den Ehemann berate. Ich erkläre ihm kurz den Grund, damit er nicht in die nächste Apotheke geht. Sofort in die Notaufnahme muss sie nicht, solange kein Fieber, keine Unterbauchschmerzen und keine Blutung dazukommen."},
    {t:"Ich gebe Canesten mit. Schaden kann es ja auf keinen Fall.",p:0,tr:-8,h:"Falsche Sicherheit",
     x:"Es hilft nicht, verzögert den Arztbesuch und verschleiert das Bild bei der Untersuchung."},
-   {t:"Statt Canesten Milchsäure-Zäpfchen, die regeln den pH-Wert wieder.",p:10,tr:-2,h:"Ausweg statt Lösung",
-    x:"Milchsäure kann unterstützen, ersetzt aber keine Diagnose und keine Behandlung."},
+   {t:"Statt Canesten Milchsäure-Zäpfchen, die regeln den pH-Wert wieder.",p:5,tr:-2,h:"Ausweg statt Lösung",
+    x:"Milchsäure heilt eine bakterielle Vaginose nach Studienlage nicht zuverlässig – sie ersetzt weder Diagnose noch Behandlung."},
    {t:"Canesten Gyn Kombi, dann ist der Partner mitbehandelt.",p:0,tr:-8,h:"Am Problem vorbei",
     x:"Mehr Antimykotikum hilft nicht gegen Bakterien."}]}},
 
@@ -113,9 +113,9 @@ TOPICS.pc_testkauf_gyn = {
   okH:"Gute Zusatzinformation", badH:"Lücken in der Information",
   items:[
    {t:"Scheidenspülungen helfen gegen den Geruch.",ok:false,why:"Spülungen stören die Scheidenflora und können eine Vaginose begünstigen."},
-   {t:"In der Schwangerschaft gehört jede Scheideninfektion zur Frauenärztin.",ok:true,why:"Auch ein Pilz wird in der Schwangerschaft ärztlich bestätigt."},
-   {t:"Clotrimazol-Creme kann Kondome aus Latex unsicher machen.",ok:true,why:"Laut Gebrauchsinformation können die Hilfsstoffe Latex schädigen. Für die Dauer der Anwendung anders verhüten."},
-   {t:"Den Partner kann er gleich selbst mit Canesten mitbehandeln.",ok:false,why:"Canesten wirkt gegen Pilze, nicht gegen die Bakterien der Vaginose. Ob der Partner mitbehandelt wird, entscheidet die Ärztin; neuere Daten sprechen bei wiederkehrender Vaginose dafür, aber mit Antibiotika auf Rezept."},
+   {t:"In der Schwangerschaft sollte jede Scheideninfektion ärztlich abgeklärt werden.",ok:true,why:"Die Gebrauchsinformation verlangt in der Schwangerschaft ärztliche Aufsicht – auch bei einem Pilz."},
+   {t:"Clotrimazol-Creme kann Kondome aus Latex unsicher machen.",ok:true,why:"Laut Gebrauchsinformation können die Hilfsstoffe Latex schädigen. Während einer Scheideninfektion und ihrer Behandlung am besten auf Geschlechtsverkehr verzichten, sonst anders verhüten."},
+   {t:"Den Partner kann er gleich selbst mit Canesten mitbehandeln.",ok:false,why:"Canesten wirkt gegen Pilze, nicht gegen die Bakterien der Vaginose. Ob der Partner mitbehandelt wird, entscheidet die Ärztin; neuere Daten (NEJM 2025) sprechen bei wiederkehrender Vaginose dafür, aber mit Antibiotika auf Rezept – routinemäßig empfiehlt die deutsche S2k-Leitlinie es noch nicht."},
    {t:"Kommen Fieber oder Unterbauchschmerzen dazu, ist das ein Grund, sofort zum Arzt zu gehen.",ok:true,why:"Das kann auf eine aufsteigende Infektion hinweisen."}],
   expl:"Gute Beratung endet nicht mit dem Nein zum Produkt. Er bekommt zwei, drei Sätze mit, die er seiner Frau sagen kann: keine Spülungen, Frauenärztin in den nächsten Tagen, bei Fieber oder Schmerzen sofort."}},
 
@@ -123,8 +123,8 @@ TOPICS.pc_testkauf_gyn = {
   title:"Er steckt nichts ein. Er holt einen Ausweis aus der Mappe.", cta:"Weiter →",
   visual:{seq:[{img:PC23_IMG.d, ms:2200}]},
   bubbles:[{who:"Kunde",txt:"Danke. Darf ich Ihnen jetzt etwas verraten?"},
-           {who:"Testkäufer",txt:"Mein Einkauf war ein Testkauf im Auftrag der Apothekerkammer. Ich bin selbst Apotheker."},
-           {who:"Testkäufer",txt:"Haben Sie fünf Minuten für ein kurzes Feedback?"}]}},
+           {who:"Testkäufer",txt:"Mein Einkauf war ein Testkauf im Rahmen des Pseudo-Customer-Konzepts. Ich bin selbst Apotheker."},
+           {who:"Testkäufer",txt:"Haben Sie fünf Minuten für ein kurzes Feedback? Gern abseits der Schlange, damit niemand mithört."}]}},
 
  {mech:"gespraech",data:{kicker:"Szene 8 · Ein Testkäufer",
   title:"Mein Puls geht hoch. Was sage ich?",
@@ -142,7 +142,7 @@ TOPICS.pc_testkauf_gyn = {
    {t:"„Und? Sagen Sie schon ehrlich, habe ich bestanden?“",p:10,tr:0,img:PC23_IMG.talk,
     a:"„Es geht nicht ums Bestehen. Lassen Sie uns zusammen draufschauen.“",
     h:"Verständlich, aber falscher Blick",x:"Ein Pseudo-Customer-Besuch ist Fortbildung, keine Prüfung mit Note."}],
-  expl:"Beim Pseudo-Customer-Konzept folgt auf den Testkauf immer ein Feedbackgespräch. In Westfalen-Lippe findet es direkt vor Ort statt. Am meisten nimmt mit, wer offen zuhört."}},
+  expl:"Beim Pseudo-Customer-Konzept folgt auf den Testkauf immer ein Feedbackgespräch, direkt vor Ort und abseits der Schlange. Die Apotheke meldet sich freiwillig an; organisiert wird das Konzept über Avoxa, und die Kammer erfährt weder, welche Apotheken teilnehmen, noch deren Ergebnisse – es bleibt anonym. Am meisten nimmt mit, wer offen zuhört."}},
 
  {mech:"feedbackbogen",data:{kicker:"Szene 9 · Der Feedbackbogen",
   title:"Er legt den Bogen auf den Tisch und geht ihn mit mir durch.",
@@ -156,7 +156,7 @@ TOPICS.pc_testkauf_gyn = {
     mittel:"„Sie haben nachgefragt, aber ohne zu sagen, warum. Ein kurzer Satz vorweg öffnet das Gespräch.“",
     schwach:"„Ich hätte die Packung fast ohne ein Wort bekommen. Ein Produktname ist kein Ende des Gesprächs.“"},
    {krit:"Erfassung der Situation",
-    gut:"„Sie haben gezielt gefragt: frühere Diagnose, Beschwerden, Schwangerschaft, Häufigkeit.“",
+    gut:"„Sie haben gezielt gefragt: frühere Diagnose, Beschwerden, Schwangerschaft, Häufigkeit, Warnzeichen.“",
     mittel:"„Einige wichtige Fragen kamen, andere fehlten. Die vier Kernfragen gehören immer dazu.“",
     schwach:"„Die entscheidenden Fragen fehlten. Bei Beratung über Dritte muss ich mehr fragen, nicht weniger.“"},
    {krit:"Bewertung der Beschwerden",
@@ -189,19 +189,20 @@ TOPICS.pc_testkauf_gyn = {
    {t:"„Das tut mir furchtbar leid, das passiert mir sonst nie.“",p:10,tr:0,img:PC23_IMG.neutral,
     a:"„Kein Grund zur Sorge. Wichtig ist, was Sie daraus machen.“",
     h:"Entschuldigt, aber ohne Plan",x:"Eine Entschuldigung ist gut. Eine konkrete Maßnahme ist besser."}],
-  expl:"Ein Feedbackgespräch ist kein Urteil. Wer zuhört, die Kritik annimmt und eine konkrete Änderung nennt, holt den größten Nutzen heraus. Das Ergebnis bespricht man danach mit dem ganzen Team."}},
+  expl:"Ein Feedbackgespräch ist kein Urteil. Wer zuhört, die Kritik annimmt und eine konkrete Änderung nennt, holt den größten Nutzen heraus. Das Ergebnis bespricht man danach zuerst mit der Apothekenleitung und dann mit dem ganzen Team."}},
 
  {mech:"truefalse",data:{kicker:"Szene 11 · Bevor er geht",
   title:"Was stimmt am Pseudo-Customer-Konzept? Richtig oder falsch?",
   scene:PC23_IMG.e, trueLabel:"Richtig", falseLabel:"Falsch",
   okH:"Das Konzept verstanden", badH:"Missverständnisse",
   items:[
-   {t:"Der Testkäufer ist beim Pseudo-Customer-Konzept immer selbst Apotheker.",ok:true,why:"Er kann die Beratung fachlich bewerten."},
-   {t:"Die Apotheke meldet sich freiwillig dafür an.",ok:true,why:"Es ist eine Fortbildungs- und Qualitätsmaßnahme."},
-   {t:"Das Ergebnis geht an die Aufsichtsbehörde und kann ein Bußgeld auslösen.",ok:false,why:"Es ist Fortbildung. Ziel ist, die eigene Beratung zu verbessern."},
-   {t:"Am Anfang zu klären, ob der Kunde selbst der Patient ist, gehört zu den Bewertungspunkten.",ok:true,why:"Für wen das Arzneimittel ist, ändert alle weiteren Fragen."},
-   {t:"Bei einem konkreten Produktwunsch muss ich nicht beraten.",ok:false,why:"Der Produktwunsch ersetzt keine Beratung. Gerade hier zeigt sich die Qualität."}],
-  expl:"Das Pseudo-Customer-Konzept der Bundesapothekerkammer ist eine Fortbildung zur Qualitätssicherung der Beratung. Die Apotheke bucht die Besuche freiwillig, der Testkäufer ist Apotheker, und auf den Testkauf folgt immer ein Feedbackgespräch.<br><br><i>„Danke für das offene Gespräch. Sie bekommen den Bogen auch schriftlich.“</i>"}}
+   {t:"Der Testkäufer ist beim Pseudo-Customer-Konzept immer selbst Apotheker.",ok:true,p:4,why:"Er kann die Beratung fachlich bewerten."},
+   {t:"Die Apotheke meldet sich freiwillig dafür an.",ok:true,p:4,why:"Es ist eine Fortbildungs- und Qualitätsmaßnahme."},
+   {t:"Das Ergebnis geht an die Aufsichtsbehörde und kann ein Bußgeld auslösen.",ok:false,p:4,why:"Es ist Fortbildung. Ziel ist, die eigene Beratung zu verbessern."},
+   {t:"Die Kammer erfährt, welche Apotheke teilgenommen hat und wie sie abgeschnitten hat.",ok:false,p:5,why:"Nein – Teilnahme und Ergebnis bleiben anonym; organisiert wird über Avoxa."},
+   {t:"Am Anfang zu klären, ob der Kunde selbst der Patient ist, gehört zu den Bewertungspunkten.",ok:true,p:4,why:"Für wen das Arzneimittel ist, ändert alle weiteren Fragen."},
+   {t:"Bei einem konkreten Produktwunsch muss ich nicht beraten.",ok:false,p:4,why:"Der Produktwunsch ersetzt keine Beratung. Gerade hier zeigt sich die Qualität."}],
+  expl:"Das Pseudo-Customer-Konzept der Bundesapothekerkammer ist eine Fortbildung zur Qualitätssicherung der Beratung. Die Apotheke bucht die Besuche freiwillig, der Testkäufer ist Apotheker, Teilnahme und Ergebnis bleiben gegenüber der Kammer anonym, und auf den Testkauf folgt immer ein Feedbackgespräch.<br><br><i>„Danke für das offene Gespräch. Sie bekommen den Bogen auch schriftlich.“</i>"}}
   ],
 
 /* ============================== ENGLISH ============================== */
@@ -242,9 +243,9 @@ TOPICS.pc_testkauf_gyn = {
    {q:"Which brand did she have last time?",a:"Can't remember. Something from the pharmacy.",val:0},
    {q:"Would you rather have the three-day treatment?",a:"The one-day is more practical, isn't it?",val:0},
    {q:"Has she tried home remedies, yoghurt or tea tree oil?",a:"Not that I know of.",val:0},
-   {q:"Are you paying by card?",a:"Yes.",val:0},
+   {q:"Does she have fever, lower abdominal pain, bleeding, or burning when passing urine?",a:"No, none of that.",val:5},
    {q:"Is your wife often stressed?",a:"Who isn't.",val:0}],
-  expl:"Self-medication for vaginal thrush is only an option if a doctor has diagnosed it before and the symptoms are the same now. So I ask about the earlier diagnosis, the exact symptoms, pregnancy and frequency. The patient leaflet sends women to the doctor the first time it occurs and after more than four fungal infections in twelve months."}},
+  expl:"Self-medication for vaginal thrush is only an option if a doctor has diagnosed it before and the symptoms are the same now. So I ask about the earlier diagnosis, the exact symptoms, pregnancy and frequency – and about red flags such as fever, lower abdominal pain, bleeding or burning when passing urine, which belong straight with a doctor. The patient leaflet sends women to the doctor the first time it occurs and after more than four fungal infections in twelve months. Diabetes, antibiotics, a new partner and contraception can only be clarified to a limited extent via the husband; that belongs in the medical assessment."}},
 
  {mech:"mcq",data:{kicker:"Scene 4 · Grey, thin, fishy",
   title:"“Grey and thin, and it smells fishy.” What does that mean?",
@@ -252,7 +253,7 @@ TOPICS.pc_testkauf_gyn = {
   timeoutH:"Time's up", timeoutX:"The smell is the most important sentence of this conversation.",
   options:[
    {t:"That fits bacterial vaginosis rather than a fungal infection.",p:25,tr:6,ok:true,h:"Read correctly",
-    x:"Typical of thrush are itching, burning and white, crumbly discharge without a notable smell. Grey, thin discharge with a fishy smell points to bacterial vaginosis. Clotrimazole does not help against these bacteria."},
+    x:"Typical of thrush are itching, burning and white, crumbly discharge without a notable smell. Grey, thin discharge with a fishy smell points to bacterial vaginosis – but itching and burning are atypical for it and fit thrush better. So it may also be a mixed picture, and exactly therefore it needs examination rather than remote interpretation. Clotrimazole does not help against the bacteria of vaginosis."},
    {t:"That's typical thrush, she already knows these symptoms well.",p:0,tr:-4,h:"Missed",
     x:"She knows the itching and burning. The discharge and smell are different this time. That is what counts."},
    {t:"Probably mixed. A combination product covers both.",p:5,tr:-2,h:"Only half read",
@@ -266,11 +267,11 @@ TOPICS.pc_testkauf_gyn = {
   timeoutH:"Time's up", timeoutX:"He goes home with a product that won't help her symptoms.",
   options:[
    {t:"No Canesten. I recommend the gynaecologist in the next few days.",p:50,tr:10,ok:true,h:"Limit of self-medication recognised",
-    x:"The symptoms don't match the earlier fungal infection. Bacterial vaginosis is diagnosed by a doctor and treated with prescription medicines. I briefly explain why, so he doesn't just go to the next pharmacy. She doesn't need A&E as long as there is no fever, lower abdominal pain or bleeding."},
+    x:"The symptoms don't match the earlier fungal infection. Bacterial vaginosis is diagnosed by a doctor; effective treatment is usually prescription-only (metronidazole or clindamycin). An antiseptic with dequalinium chloride is pharmacy-only and a guideline alternative, but here it does not replace an examination, because the picture is not clear-cut and I am counselling via the husband only. I briefly explain why, so he doesn't just go to the next pharmacy. She doesn't need A&E as long as there is no fever, lower abdominal pain or bleeding."},
    {t:"I hand over Canesten. It can't do any harm either way, after all.",p:0,tr:-8,h:"False reassurance",
     x:"It won't help, delays the doctor's visit and blurs the picture at the examination."},
-   {t:"Lactic acid pessaries instead, they put the pH right.",p:10,tr:-2,h:"A way out, not a solution",
-    x:"Lactic acid can help, but it replaces neither a diagnosis nor treatment."},
+   {t:"Lactic acid pessaries instead, they put the pH right.",p:5,tr:-2,h:"A way out, not a solution",
+    x:"Lactic acid does not reliably cure bacterial vaginosis in studies – it replaces neither diagnosis nor treatment."},
    {t:"Canesten Gyn combi, so the partner is treated as well.",p:0,tr:-8,h:"Misses the point",
     x:"More antifungal doesn't help against bacteria."}]}},
 
@@ -280,9 +281,9 @@ TOPICS.pc_testkauf_gyn = {
   okH:"Good extra information", badH:"Gaps in the information",
   items:[
    {t:"Vaginal douches help against the smell.",ok:false,why:"Douches disturb the vaginal flora and can favour vaginosis."},
-   {t:"In pregnancy every vaginal infection belongs with the gynaecologist.",ok:true,why:"Even thrush is confirmed by a doctor in pregnancy."},
-   {t:"Clotrimazole cream can make latex condoms unsafe.",ok:true,why:"According to the leaflet, the excipients can damage latex. Use other contraception during treatment."},
-   {t:"As her partner, he can treat himself with Canesten right away.",ok:false,why:"Canesten works against fungi, not against the bacteria of vaginosis. Whether the partner is treated is the doctor's decision; newer data support it for recurrent vaginosis, but with prescription antibiotics."},
+   {t:"In pregnancy every vaginal infection should be assessed by a doctor.",ok:true,why:"The patient leaflet requires medical supervision in pregnancy – even for thrush."},
+   {t:"Clotrimazole cream can make latex condoms unsafe.",ok:true,why:"According to the leaflet, the excipients can damage latex. During a vaginal infection and its treatment, abstain from intercourse if possible, otherwise use other contraception."},
+   {t:"As her partner, he can treat himself with Canesten right away.",ok:false,why:"Canesten works against fungi, not against the bacteria of vaginosis. Whether the partner is treated is the doctor's decision; newer data (NEJM 2025) support it for recurrent vaginosis, but with prescription antibiotics – the German S2k guideline does not yet recommend it routinely."},
    {t:"Fever or lower abdominal pain is a reason to see a doctor right away.",ok:true,why:"It can indicate an ascending infection."}],
   expl:"Good counselling doesn't end with saying no to the product. He takes two or three sentences home for his wife: no douches, gynaecologist in the next few days, straight away with fever or pain."}},
 
@@ -290,8 +291,8 @@ TOPICS.pc_testkauf_gyn = {
   title:"He doesn't put anything away. He takes an ID card out of his folder.", cta:"Continue →",
   visual:{seq:[{img:PC23_IMG.d, ms:2200}]},
   bubbles:[{who:"Customer",txt:"Thank you. May I tell you something now?"},
-           {who:"Test buyer",txt:"My purchase was a test purchase on behalf of the Chamber of Pharmacists. I'm a pharmacist myself."},
-           {who:"Test buyer",txt:"Do you have five minutes for some brief feedback?"}]}},
+           {who:"Test buyer",txt:"My purchase was a test purchase under the pseudo-customer concept. I'm a pharmacist myself."},
+           {who:"Test buyer",txt:"Do you have five minutes for some brief feedback? Away from the queue, so nobody overhears."}]}},
 
  {mech:"gespraech",data:{kicker:"Scene 8 · A test buyer",
   title:"My pulse goes up. What do I say?",
@@ -309,7 +310,7 @@ TOPICS.pc_testkauf_gyn = {
    {t:"“So, be honest with me now: did I actually pass or not?”",p:10,tr:0,img:PC23_IMG.talk,
     a:"“It's not about passing. Let's look at it together.”",
     h:"Understandable, but the wrong angle",x:"A pseudo-customer visit is training, not an exam with a grade."}],
-  expl:"In the pseudo-customer concept, every test purchase is followed by a feedback talk. In Westphalia-Lippe it takes place right there in the pharmacy. Those who listen openly gain the most."}},
+  expl:"In the pseudo-customer concept, every test purchase is followed by a feedback talk, on site and away from the queue. The pharmacy signs up voluntarily; the concept is organised via Avoxa, and the chamber learns neither which pharmacies take part nor their results – it stays anonymous. Those who listen openly gain the most."}},
 
  {mech:"feedbackbogen",data:{kicker:"Scene 9 · The feedback form",
   title:"He puts the form on the table and goes through it with me.",
@@ -323,7 +324,7 @@ TOPICS.pc_testkauf_gyn = {
     mittel:"“You asked, but without saying why. A short sentence first opens the conversation.”",
     schwach:"“I almost got the pack without a word. A product name doesn't end the conversation.”"},
    {krit:"Assessing the situation",
-    gut:"“You asked specifically: earlier diagnosis, symptoms, pregnancy, frequency.”",
+    gut:"“You asked specifically: earlier diagnosis, symptoms, pregnancy, frequency, red flags.”",
     mittel:"“Some key questions came, others were missing. The four core questions always belong in it.”",
     schwach:"“The decisive questions were missing. With a third person I must ask more, not less.”"},
    {krit:"Judging the symptoms",
@@ -356,19 +357,20 @@ TOPICS.pc_testkauf_gyn = {
    {t:"“I'm terribly sorry, that normally never ever happens to me.”",p:10,tr:0,img:PC23_IMG.neutral,
     a:"“No need to worry. What matters is what you do with it.”",
     h:"Apology, but no plan",x:"An apology is good. A concrete measure is better."}],
-  expl:"A feedback talk is not a verdict. Listening, accepting the criticism and naming a concrete change gets the most out of it. Afterwards the result is discussed with the whole team."}},
+  expl:"A feedback talk is not a verdict. Listening, accepting the criticism and naming a concrete change gets the most out of it. Afterwards the result is discussed first with the pharmacy management and then with the whole team."}},
 
  {mech:"truefalse",data:{kicker:"Scene 11 · Before he leaves",
   title:"What is true about the pseudo-customer concept? True or false?",
   scene:PC23_IMG.e, trueLabel:"True", falseLabel:"False",
   okH:"Concept understood", badH:"Misunderstandings",
   items:[
-   {t:"In the pseudo-customer concept the test buyer is always a pharmacist.",ok:true,why:"He can judge the counselling professionally."},
-   {t:"The pharmacy signs up for it voluntarily.",ok:true,why:"It is a training and quality measure."},
-   {t:"The result goes to the supervisory authority and can lead to a fine.",ok:false,why:"It is training. The aim is to improve one's own counselling."},
-   {t:"Clarifying at the start whether the customer is the patient is one of the assessment points.",ok:true,why:"Who the medicine is for changes every further question."},
-   {t:"With a specific product request I don't have to counsel.",ok:false,why:"The request doesn't replace counselling. That's exactly where quality shows."}],
-  expl:"The German Federal Chamber of Pharmacists' pseudo-customer concept is training for quality assurance in counselling. The pharmacy books the visits voluntarily, the test buyer is a pharmacist, and every test purchase is followed by a feedback talk.<br><br><i>“Thank you for the open conversation. You'll also get the form in writing.”</i>"}}
+   {t:"In the pseudo-customer concept the test buyer is always a pharmacist.",ok:true,p:4,why:"He can judge the counselling professionally."},
+   {t:"The pharmacy signs up for it voluntarily.",ok:true,p:4,why:"It is a training and quality measure."},
+   {t:"The result goes to the supervisory authority and can lead to a fine.",ok:false,p:4,why:"It is training. The aim is to improve one's own counselling."},
+   {t:"The chamber learns which pharmacy took part and how it scored.",ok:false,p:5,why:"No – participation and results stay anonymous; it is organised via Avoxa."},
+   {t:"Clarifying at the start whether the customer is the patient is one of the assessment points.",ok:true,p:4,why:"Who the medicine is for changes every further question."},
+   {t:"With a specific product request I don't have to counsel.",ok:false,p:4,why:"The request doesn't replace counselling. That's exactly where quality shows."}],
+  expl:"The German Federal Chamber of Pharmacists' pseudo-customer concept is training for quality assurance in counselling. The pharmacy books the visits voluntarily, the test buyer is a pharmacist, participation and results stay anonymous towards the chamber, and every test purchase is followed by a feedback talk.<br><br><i>“Thank you for the open conversation. You'll also get the form in writing.”</i>"}}
   ],
 
 /* =============================== العربية =============================== */
@@ -409,9 +411,9 @@ TOPICS.pc_testkauf_gyn = {
    {q:"أي ماركة أخذت في المرة الماضية؟",a:"لا أذكر. شيء من الصيدلية.",val:0},
    {q:"هل تفضّل علاج الأيام الثلاثة؟",a:"علاج اليوم الواحد أسهل، أليس كذلك؟",val:0},
    {q:"هل جرّبت وصفات منزلية، كاللبن أو زيت شجرة الشاي؟",a:"لا أظن.",val:0},
-   {q:"هل تدفع بالبطاقة؟",a:"نعم.",val:0},
+   {q:"هل عندها حمّى أو ألم أسفل البطن أو نزيف أو حرقة عند التبول؟",a:"لا، لا شيء من ذلك.",val:5},
    {q:"هل زوجتك متوترة كثيراً؟",a:"ومن ليس كذلك.",val:0}],
-  expl:"العلاج الذاتي للفطر المهبلي لا يصلح إلا إذا شخّصه طبيب من قبل وكانت الأعراض الآن مثلها. لذلك أسأل عن التشخيص السابق، والأعراض بالضبط، والحمل، وعدد المرات. ونشرة الدواء ترسل إلى الطبيب عند الإصابة الأولى، وعند أكثر من أربع إصابات فطرية في اثني عشر شهراً."}},
+  expl:"العلاج الذاتي للفطر المهبلي لا يصلح إلا إذا شخّصه طبيب من قبل وكانت الأعراض الآن مثلها. لذلك أسأل عن التشخيص السابق، والأعراض بالضبط، والحمل، وعدد المرات، وعن علامات الخطر كالحمّى وألم أسفل البطن والنزيف والحرقة عند التبول، فهذه مكانها الطبيب فوراً. ونشرة الدواء ترسل إلى الطبيب عند الإصابة الأولى، وعند أكثر من أربع إصابات فطرية في اثني عشر شهراً. أما السكري والمضادات الحيوية والشريك الجديد ومنع الحمل فلا تُعرف عبر الزوج إلا بحدود، وهي من فحص الطبيب."}},
 
  {mech:"mcq",data:{kicker:"المشهد 4 · رمادية، رقيقة، رائحة سمك",
   title:"«رمادية ورقيقة، ولها رائحة سمك.» ماذا يعني ذلك؟",
@@ -419,7 +421,7 @@ TOPICS.pc_testkauf_gyn = {
   timeoutH:"انتهى الوقت", timeoutX:"الرائحة أهم جملة في هذا الحديث.",
   options:[
    {t:"هذا يناسب التهاب المهبل الجرثومي أكثر من الفطر.",p:25,tr:6,ok:true,h:"قرأتها صحيحاً",
-    x:"النمطي في الفطر المهبلي حكّة وحرقة وإفرازات بيضاء متخثّرة بلا رائحة لافتة. أما الإفرازات الرمادية الرقيقة برائحة السمك فتدلّ على التهاب المهبل الجرثومي (bakterielle Vaginose). والكلوتريمازول لا يفيد ضد هذه البكتيريا."},
+    x:"النمطي في الفطر المهبلي حكّة وحرقة وإفرازات بيضاء متخثّرة بلا رائحة لافتة. أما الإفرازات الرمادية الرقيقة برائحة السمك فتدلّ على التهاب المهبل الجرثومي (bakterielle Vaginose)، لكن الحكّة والحرقة ليستا نمطيتين له وتناسبان الفطر أكثر. فقد تكون الصورة مختلطة أيضاً، ولهذا بالذات تحتاج إلى فحص، لا إلى تفسير عن بعد. والكلوتريمازول لا يفيد ضد بكتيريا الالتهاب الجرثومي."},
    {t:"هذا فطر نمطي، فهي تعرف هذه الأعراض من قبل.",p:0,tr:-4,h:"فاتني",
     x:"هي تعرف الحكّة والحرقة. لكن الإفرازات والرائحة مختلفة هذه المرة، وهذا ما يهمّ."},
    {t:"على الأغلب مختلط، والمستحضر المركّب يغطّي الاثنين.",p:5,tr:-2,h:"نصف قراءة",
@@ -433,11 +435,11 @@ TOPICS.pc_testkauf_gyn = {
   timeoutH:"انتهى الوقت", timeoutX:"يعود إلى البيت بدواء لا يفيد أعراضها.",
   options:[
    {t:"لا أصرف Canesten، وأنصح بطبيبة النساء خلال أيام.",p:50,tr:10,ok:true,h:"عرفت حدود العلاج الذاتي",
-    x:"الأعراض لا تطابق إصابة الفطر السابقة. التهاب المهبل الجرثومي يشخّصه الطبيب ويُعالج بأدوية تحتاج وصفة. أشرح له السبب باختصار كي لا يذهب إلى صيدلية أخرى. ولا داعي للطوارئ ما لم تظهر حمّى أو ألم أسفل البطن أو نزيف."},
+    x:"الأعراض لا تطابق إصابة الفطر السابقة. التهاب المهبل الجرثومي يشخّصه الطبيب، وعلاجه الفعّال يحتاج وصفة في العادة (Metronidazol أو Clindamycin). وهناك مطهّر فيه Dequaliniumchlorid يُصرف من الصيدلية دون وصفة وهو بديل في الدليل العلاجي، لكنه لا يحل هنا محل الفحص، لأن الصورة غير واضحة تماماً وأنا أنصح عبر الزوج فقط. أشرح له السبب باختصار كي لا يذهب إلى صيدلية أخرى. ولا داعي للطوارئ ما لم تظهر حمّى أو ألم أسفل البطن أو نزيف."},
    {t:"أصرف له Canesten، فهو لن يضرّ في كل الأحوال.",p:0,tr:-8,h:"أمان زائف",
     x:"لن يفيد، ويؤخّر زيارة الطبيب، ويشوّش الصورة عند الفحص."},
-   {t:"بدل Canesten تحاميل حمض اللبن، فهي تضبط الحموضة.",p:10,tr:-2,h:"مخرج لا حلّ",
-    x:"حمض اللبن قد يساعد، لكنه لا يحلّ محلّ التشخيص ولا العلاج."},
+   {t:"بدل Canesten تحاميل حمض اللبن، فهي تضبط الحموضة.",p:5,tr:-2,h:"مخرج لا حلّ",
+    x:"حمض اللبن لا يشفي التهاب المهبل الجرثومي بثقة بحسب الدراسات، فلا يحل محل التشخيص ولا العلاج."},
    {t:"Canesten Gyn المركّب، فيُعالج الزوج معها أيضاً.",p:0,tr:-8,h:"بعيد عن المشكلة",
     x:"مزيد من مضاد الفطر لا يفيد ضد البكتيريا."}]}},
 
@@ -447,9 +449,9 @@ TOPICS.pc_testkauf_gyn = {
   okH:"معلومات إضافية جيدة", badH:"ثغرات في المعلومات",
   items:[
    {t:"الغسول المهبلي يفيد ضد الرائحة.",ok:false,why:"الغسول يخلّ بالفلورا المهبلية وقد يساعد على الالتهاب الجرثومي."},
-   {t:"في الحمل، كل التهاب مهبلي مكانه طبيبة النساء.",ok:true,why:"حتى الفطر يؤكّده الطبيب في الحمل."},
-   {t:"كريم الكلوتريمازول قد يجعل الواقي الذكري المطاطي غير آمن.",ok:true,why:"بحسب النشرة قد تضرّ المواد المساعدة المطاط. وسيلة منع أخرى خلال العلاج."},
-   {t:"يستطيع أن يعالج نفسه كزوج بـCanesten مباشرة.",ok:false,why:"Canesten يعمل ضد الفطر، لا ضد بكتيريا الالتهاب الجرثومي. وعلاج الزوج قرار الطبيبة؛ والبيانات الأحدث تؤيّده عند تكرار الالتهاب، لكن بمضادات حيوية بوصفة."},
+   {t:"في الحمل، ينبغي أن يفحص الطبيب كل التهاب مهبلي.",ok:true,why:"نشرة الدواء تطلب إشراف الطبيب في الحمل، حتى مع الفطر."},
+   {t:"كريم الكلوتريمازول قد يجعل الواقي الذكري المطاطي غير آمن.",ok:true,why:"بحسب النشرة قد تضرّ المواد المساعدة المطاط. وخلال الالتهاب المهبلي وعلاجه الأفضل ترك الجماع، وإلا فوسيلة منع أخرى."},
+   {t:"يستطيع أن يعالج نفسه كزوج بـCanesten مباشرة.",ok:false,why:"Canesten يعمل ضد الفطر، لا ضد بكتيريا الالتهاب الجرثومي. وعلاج الزوج قرار الطبيبة؛ والبيانات الأحدث (NEJM 2025) تؤيّده عند تكرار الالتهاب، لكن بمضادات حيوية بوصفة، والدليل العلاجي الألماني S2k لا يوصي به روتينياً بعد."},
    {t:"الحمّى أو ألم أسفل البطن سبب للذهاب إلى الطبيب فوراً.",ok:true,why:"قد يدلّ على عدوى صاعدة."}],
   expl:"الاستشارة الجيدة لا تنتهي برفض الدواء. يأخذ معه جملتين أو ثلاثاً يقولها لزوجته: لا غسول، طبيبة النساء خلال أيام، وفوراً إن ظهرت حمّى أو ألم."}},
 
@@ -457,8 +459,8 @@ TOPICS.pc_testkauf_gyn = {
   title:"لا يضع شيئاً في جيبه. يُخرج بطاقة من حافظته.", cta:"متابعة ←",
   visual:{seq:[{img:PC23_IMG.d, ms:2200}]},
   bubbles:[{who:"الزبون",txt:"شكراً. هل لي أن أخبرك بشيء الآن؟"},
-           {who:"الزبون المتخفّي",txt:"كان شرائي شراءً اختبارياً بتكليف من نقابة الصيادلة. أنا صيدلاني أيضاً."},
-           {who:"الزبون المتخفّي",txt:"هل لديك خمس دقائق لملاحظات قصيرة؟"}]}},
+           {who:"الزبون المتخفّي",txt:"كان شرائي شراءً اختبارياً ضمن مفهوم الزبون المتخفّي (Pseudo-Customer). أنا صيدلاني أيضاً."},
+           {who:"الزبون المتخفّي",txt:"هل لديك خمس دقائق لملاحظات قصيرة؟ بعيداً عن الطابور، كي لا يسمع أحد."}]}},
 
  {mech:"gespraech",data:{kicker:"المشهد 8 · زبون متخفٍّ",
   title:"يتسارع نبضي. ماذا أقول؟",
@@ -476,7 +478,7 @@ TOPICS.pc_testkauf_gyn = {
    {t:"«قل لي بصراحة إذن: هل نجحت أم رسبت؟»",p:10,tr:0,img:PC23_IMG.talk,
     a:"«الأمر ليس نجاحاً أو رسوباً. لننظر إليه معاً.»",
     h:"مفهوم، لكن الزاوية خاطئة",x:"زيارة الزبون المتخفّي تدريب، لا امتحان بعلامة."}],
-  expl:"في مفهوم الزبون المتخفّي يتبع كلَّ شراء اختباري حديثُ ملاحظات. في Westfalen-Lippe يجري في الصيدلية نفسها مباشرة. ومن يستمع بانفتاح يستفيد أكثر."}},
+  expl:"في مفهوم الزبون المتخفّي يتبع كلَّ شراء اختباري حديثُ ملاحظات، في الصيدلية نفسها وبعيداً عن الطابور. والصيدلية تسجّل طوعاً، وينظّم المفهومَ Avoxa، ولا تعرف النقابة أي الصيدليات تشارك ولا نتائجها، فيبقى الأمر مجهول الهوية. ومن يستمع بانفتاح يستفيد أكثر."}},
 
  {mech:"feedbackbogen",data:{kicker:"المشهد 9 · ورقة الملاحظات",
   title:"يضع الورقة على الطاولة ويمرّ عليها معي.",
@@ -490,7 +492,7 @@ TOPICS.pc_testkauf_gyn = {
     mittel:"«سألت، لكن دون أن تقول لماذا. جملة قصيرة في البداية تفتح الحديث.»",
     schwach:"«كدت أحصل على العلبة دون كلمة. اسم الدواء ليس نهاية الحديث.»"},
    {krit:"فهم الحالة",
-    gut:"«سألت بدقة: التشخيص السابق، الأعراض، الحمل، عدد المرات.»",
+    gut:"«سألت بدقة: التشخيص السابق، الأعراض، الحمل، عدد المرات، علامات الخطر.»",
     mittel:"«جاءت بعض الأسئلة المهمة وغابت أخرى. الأسئلة الأربعة الأساسية لا تغيب.»",
     schwach:"«غابت الأسئلة الحاسمة. مع شخص ثالث أسأل أكثر، لا أقلّ.»"},
    {krit:"تقييم الأعراض",
@@ -523,18 +525,19 @@ TOPICS.pc_testkauf_gyn = {
    {t:"«أنا آسف جداً، هذا لا يحدث معي أبداً عادةً.»",p:10,tr:0,img:PC23_IMG.neutral,
     a:"«لا داعي للقلق. المهم ماذا تفعل بعد ذلك.»",
     h:"اعتذار بلا خطة",x:"الاعتذار جيد، والإجراء المحدد أفضل."}],
-  expl:"حديث الملاحظات ليس حكماً. من يستمع ويقبل النقد ويذكر تغييراً محدداً يستفيد أكثر. وبعدها تُناقش النتيجة مع الفريق كله."}},
+  expl:"حديث الملاحظات ليس حكماً. من يستمع ويقبل النقد ويذكر تغييراً محدداً يستفيد أكثر. وبعدها تُناقش النتيجة أولاً مع إدارة الصيدلية، ثم مع الفريق كله."}},
 
  {mech:"truefalse",data:{kicker:"المشهد 11 · قبل أن يغادر",
   title:"ما الصحيح في مفهوم الزبون المتخفّي؟ صحيح أم خطأ؟",
   scene:PC23_IMG.e, trueLabel:"صحيح", falseLabel:"خطأ",
   okH:"فهمت المفهوم", badH:"سوء فهم",
   items:[
-   {t:"في مفهوم الزبون المتخفّي يكون المختبِر صيدلانياً دائماً.",ok:true,why:"كي يقيّم الاستشارة مهنياً."},
-   {t:"الصيدلية تسجّل فيه طوعاً.",ok:true,why:"هو إجراء تدريب وضمان جودة."},
-   {t:"النتيجة تذهب إلى جهة الرقابة وقد تسبّب غرامة.",ok:false,why:"هو تدريب، وهدفه تحسين الاستشارة."},
-   {t:"توضيح إن كان الزبون هو المريض نفسه في البداية من نقاط التقييم.",ok:true,why:"لمن الدواء يغيّر كل الأسئلة بعده."},
-   {t:"إذا طلب الزبون دواء بالاسم فلا داعي للاستشارة.",ok:false,why:"الطلب بالاسم لا يغني عن الاستشارة، وهنا تظهر الجودة بالذات."}],
-  expl:"مفهوم الزبون المتخفّي لدى نقابة الصيادلة الاتحادية تدريب لضمان جودة الاستشارة. الصيدلية تحجز الزيارات طوعاً، والمختبِر صيدلاني، ويتبع كلَّ شراء اختباري حديثُ ملاحظات.<br><br><i>«شكراً على الحديث المنفتح. ستصلك الورقة مكتوبة أيضاً.»</i>"}}
+   {t:"في مفهوم الزبون المتخفّي يكون المختبِر صيدلانياً دائماً.",ok:true,p:4,why:"كي يقيّم الاستشارة مهنياً."},
+   {t:"الصيدلية تسجّل فيه طوعاً.",ok:true,p:4,why:"هو إجراء تدريب وضمان جودة."},
+   {t:"النتيجة تذهب إلى جهة الرقابة وقد تسبّب غرامة.",ok:false,p:4,why:"هو تدريب، وهدفه تحسين الاستشارة."},
+   {t:"تعرف النقابة أي صيدلية شاركت وكيف كانت نتيجتها.",ok:false,p:5,why:"لا، المشاركة والنتيجة تبقيان مجهولتين، والتنظيم عبر Avoxa."},
+   {t:"توضيح إن كان الزبون هو المريض نفسه في البداية من نقاط التقييم.",ok:true,p:4,why:"لمن الدواء يغيّر كل الأسئلة بعده."},
+   {t:"إذا طلب الزبون دواء بالاسم فلا داعي للاستشارة.",ok:false,p:4,why:"الطلب بالاسم لا يغني عن الاستشارة، وهنا تظهر الجودة بالذات."}],
+  expl:"مفهوم الزبون المتخفّي لدى نقابة الصيادلة الاتحادية تدريب لضمان جودة الاستشارة. الصيدلية تحجز الزيارات طوعاً، والمختبِر صيدلاني، والمشاركة والنتيجة تبقيان مجهولتين عند النقابة، ويتبع كلَّ شراء اختباري حديثُ ملاحظات.<br><br><i>«شكراً على الحديث المنفتح. ستصلك الورقة مكتوبة أيضاً.»</i>"}}
   ]
 };

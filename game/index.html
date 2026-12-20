@@ -1258,9 +1258,13 @@ body.rtl .rv-nav{flex-direction:row-reverse}
 #pcHallFx .ausgabe .licht{position:absolute;left:18%;right:18%;top:0;height:5px;border-radius:4px;background:#2dddc4;opacity:.25}
 #pcHallFx .ausgabe.run .licht{animation:pcBlink .45s ease-in-out 4}
 @keyframes pcBlink{50%{opacity:1;box-shadow:0 0 12px #2dddc4}}
-#pcHallFx .ausgabe .box{position:absolute;left:40.25%;top:50%;width:9.5%;transform-origin:50% 50%;aspect-ratio:0.47;opacity:0;background-image:url(assets/maps/med_boxes_v005.webp);background-size:600% 100%;background-repeat:no-repeat;background-color:transparent;border:none;border-radius:0;box-shadow:none}
-#pcHallFx .ausgabe.run .box{animation:pcBox 2.4s ease forwards}
-@keyframes pcBox{0%{opacity:0;transform:translateY(-65%) scale(.55)}25%{opacity:1;transform:translateY(-25%) scale(.82)}70%{opacity:1;transform:translateY(35%) scale(1.05)}100%{opacity:0;transform:translateY(95%) scale(1.18)}}
+#pcHallFx .ausgabe .korb,#pcHallFx .ausgabe .korb-front{position:absolute;left:-24%;top:105%;width:118%;aspect-ratio:640/472;background-image:url(assets/maps/kommissionier_basket_v001.webp);background-size:contain;background-repeat:no-repeat;pointer-events:none}
+#pcHallFx .ausgabe .korb{z-index:1;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4))}
+#pcHallFx .ausgabe .korb-front{z-index:3;clip-path:inset(45.5% 0 0 0)}
+#pcHallFx .ausgabe .licht{z-index:4}
+#pcHallFx .ausgabe .box{position:absolute;z-index:2;left:31.75%;top:50%;width:6.5%;transform-origin:50% 50%;aspect-ratio:0.47;opacity:0;background-image:url(assets/maps/med_boxes_v005.webp);background-size:600% 100%;background-repeat:no-repeat;background-color:transparent;border:none;border-radius:0;box-shadow:none}
+#pcHallFx .ausgabe.run .box{animation:pcBox 2.8s ease forwards}
+@keyframes pcBox{0%{opacity:0;transform:translateY(-180%) scale(.55)}22%{opacity:1;transform:translateY(-40%) scale(.8)}68%{opacity:1;transform:translateY(480%) scale(1)}88%{opacity:1;transform:translateY(780%) scale(1.02)}100%{opacity:0;transform:translateY(780%) scale(1.02)}}
 @media(prefers-reduced-motion:reduce){#pcHallFx .ausgabe.run .licht,#pcHallFx .ausgabe.run .box{animation:none}}
 </style>
 <style>
@@ -1360,7 +1364,7 @@ body.rtl .rv-nav{flex-direction:row-reverse}
     <div class="w-shadow" id="wShadow"></div>
     <canvas class="w-char" id="wChar" width="1" height="1" aria-label="Pharmacist"></canvas>
     <div class="w-custlayer" id="wCustLayer"></div>
-    <div id="pcHallFx" style="display:none"><div class="win"></div><div class="rain"></div><div class="ausgabe" id="pcAusgabe"><div class="licht"></div><div class="box"></div></div></div><div id="pcShelfCard"></div><div id="pcDoor" aria-hidden="true" style="display:none"><div class="fluegel links"></div><div class="fluegel rechts"></div><div class="schwelle"></div></div>
+    <div id="pcHallFx" style="display:none"><div class="win"></div><div class="rain"></div><div class="ausgabe" id="pcAusgabe"><div class="licht"></div><div class="korb"></div><div class="box"></div><div class="korb-front"></div></div></div><div id="pcShelfCard"></div><div id="pcDoor" aria-hidden="true" style="display:none"><div class="fluegel links"></div><div class="fluegel rechts"></div><div class="schwelle"></div></div>
     <div class="ph-say" id="wSay" style="display:none"></div>
     <div class="w-tap" id="wTap"></div>
   </div>
@@ -1741,23 +1745,31 @@ var PKG = {
    Applied at runtime -> works for DE/EN/AR without touching level data. */
 var SHELF_FORMS = {
   kopfschmerzen_kind:  ["PKG01_WHITE","PKG02","PKG01_BLUE","PKG06","PKG08_WHITE","PKG07"],
-  halsschmerzen_selbst:["PKG08_TEAL","PKG08_WHITE","PKG01_RED","PKG01_GREEN","PKG07","PKG05_BLUE"],
-  sodbrennen_eilig:    ["PKG01_BLUE","PKG01_GREEN","PKG01_RED","PKG08_TEAL","PKG07","PKG01_WHITE"],
+  halsschmerzen_selbst:["PKG08_TEAL","PKG08_WHITE","PKG01_RED","PKG08_TEAL","PKG07","PKG02"],
+  sodbrennen_eilig:    ["PKG01_BLUE","PKG01_GREEN","PKG01_RED","PKG01_GREEN","PKG07","PKG01_WHITE"],
   reisediarrhoe_misstrau:["PKG07","PKG01_BLUE","PKG01_RED","PKG01_WHITE","PKG01_GREEN","PKG07"],
-  schlafstoerung_vielred:["PKG01_GREEN","PKG01_WHITE","PKG01_RED","PKG01_BLUE","PKG01_GREEN","PKG04"],
+  schlafstoerung_vielred:["PKG01_GREEN","PKG01_WHITE","PKG01_RED","PKG01_BLUE","PKG01_GREEN","PKG02"],
   erkaeltung_chronik:  ["PKG03","PKG07","PKG03","PKG01_RED","PKG01_WHITE","PKG01_GREEN"],
-  fusspilz_sportler:   ["PKG05_WHITE","PKG05_BLUE","PKG05_WHITE","PKG05_WHITE","PKG07","PKG04"],
-  rueckenschmerzen_handwerk:["PKG05_BLUE","PKG01_RED","PKG01_WHITE","PKG01_GREEN","PKG05_WHITE","PKG01_BLUE"],
-  insektenstich_panisch:["PKG05_WHITE","PKG04","PKG01_BLUE","PKG05_BLUE","PKG01_GREEN","PKG01_RED"],
-  verstopfung_senior:["PKG07","PKG01_GREEN","PKG01_RED","PKG06","PKG01_BLUE","PKG08_WHITE"],
-  augenroetung_screen:["PKG04","PKG04","PKG01_RED","PKG05_WHITE","PKG01_GREEN","PKG01_BLUE"],
-  heuschnupfen_fahrer:["PKG01_BLUE","PKG01_RED","PKG03","PKG04","PKG01_GREEN","PKG01_WHITE"],
-  rauchstopp_entschl:["PKG08_TEAL","PKG01_BLUE","PKG08_WHITE","PKG01_GREEN","PKG01_RED","PKG07"],
-  aphthen_student:["PKG04","PKG05_WHITE","PKG08_WHITE","PKG04","PKG01_GREEN","PKG01_RED"],
-  reiseapotheke_planer:["PKG07","PKG01_BLUE","PKG05_WHITE","PKG01_RED","PKG01_GREEN","PKG08_TEAL"],
-  haemorrhoiden_zurueck:["PKG05_WHITE","PKG06","PKG05_BLUE","PKG01_GREEN","PKG07","PKG01_RED"],
-  husten_raucher:["PKG02","PKG01_BLUE","PKG08_WHITE","PKG02","PKG01_GREEN","PKG01_RED"],
-  sonnenschutz_urlaub:["PKG05_WHITE","PKG05_BLUE","PKG01_GREEN","PKG05_WHITE","PKG01_RED","PKG04"]
+  fusspilz_sportler:   ["PKG05_WHITE","PKG05_BLUE","PKG05_WHITE","PKG05_WHITE","PKG01_WHITE","PKG04"],
+  rueckenschmerzen_handwerk:["PKG05_BLUE","PKG01_RED","PKG01_WHITE","PKG01_GREEN","PKG01_RED","PKG01_BLUE"],
+  insektenstich_panisch:["PKG05_WHITE","PKG05_BLUE","PKG02","PKG05_BLUE","PKG01_GREEN","PKG05_WHITE"],
+  verstopfung_senior:["PKG07","PKG02","PKG01_RED","PKG06","PKG07","PKG07"],
+  augenroetung_screen:["PKG04","PKG04","PKG04","PKG05_WHITE","PKG04","PKG02"],
+  heuschnupfen_fahrer:["PKG01_BLUE","PKG01_RED","PKG01_GREEN","PKG03","PKG04","PKG03"],
+  rauchstopp_entschl:["PKG08_TEAL","PKG08_WHITE","PKG01_GREEN","PKG01_RED","PKG01_WHITE","PKG07"],
+  aphthen_student:["PKG05_BLUE","PKG05_WHITE","PKG02","PKG04","PKG05_BLUE","PKG05_WHITE"],
+  reiseapotheke_planer:["PKG07","PKG01_BLUE","PKG05_WHITE","PKG01_RED","PKG01_GREEN","PKG01_WHITE"],
+  haemorrhoiden_zurueck:["PKG05_WHITE","PKG06","PKG07","PKG05_BLUE","PKG01_GREEN","PKG07"],
+  husten_raucher:["PKG02","PKG02","PKG01_WHITE","PKG02","PKG01_GREEN","PKG05_WHITE"],
+  sonnenschutz_urlaub:["PKG05_WHITE","PKG05_BLUE","PKG05_WHITE","PKG05_BLUE","PKG05_WHITE","PKG03"]
+};
+/* Connect items carry their pack image in the data; these two stages had
+   form mismatches there (melatonin lozenge carton, beer as syrup bottle,
+   metformin lozenge carton). "" removes the image (colour thumb instead),
+   null keeps the data image. Applied in startLevelJetzt like SHELF_FORMS. */
+var CONNECT_FORMS = {
+  schlafstoerung_vielred:[null,null,null,"PKG01_BLUE",null,""],
+  verstopfung_senior:[null,null,null,null,null,"PKG01_WHITE"]
 };
 
 /* ---------------- RANKS ---------------- */
@@ -2062,11 +2074,15 @@ var GUIDE = {
 var PERSONAS = {
   /* Der Angehoerige holt das BtM-Pflaster fuer seinen Vater. Kein
      Eigenname: die Rolle traegt die Figur, nicht der Name auf dem
-     Rezept. Nur 'neutral' wird gezeichnet; die uebrigen Bildfelder
-     der alten Comic-Fassung sind tot und bleiben deshalb leer. */
+     Rezept. Gesichter wie ANGEH_TRUST.faces in den Falldaten, damit
+     der Ergebnisbildschirm nicht auf eine fremde Persona faellt. */
   angeh: {
     de:"Der Angehörige", en:"The Relative", ar:"المرافق",
-    img:{ neutral:"assets/PCG_CU_CUS021_P04_CU-NEUTRAL_v001.webp" },
+    img:{ neutral:"assets/PCG_CU_CUS021_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS021_P05_CU-TALK_v001.webp",
+          happy:"assets/PCG_CU_CUS021_P06_CU-HAPPY_v001.webp",
+          upset:"assets/PCG_CU_CUS021_P07_CU-UPSET_v001.webp",
+          worried:"assets/PCG_CU_CUS021_P04_CU-NEUTRAL_v001.webp" },
     trustStart:55, minLevelRank:0
   },
   /* CUS022 · erste Stufe der Rezeptbelieferung (Ammar 16.11.2026) */
@@ -3736,44 +3752,44 @@ TOPICS.kopfschmerzen_kind = { de:"Kopfschmerzen beim Kind", en:"Headache in a ch
     ], src:"data/hv_01_kopfschmerzen_kind.js" };
 TOPICS.halsschmerzen_selbst = { de:"Halsschmerzen", en:"Sore throat", ar:"التهاب الحلق", persona:"selbst", banner:"assets/PCG_CARD_CUS002_v003.webp", badges:[
       {icon:"🗣️",de:"Diplomat",en:"Diplomat",ar:"الدبلوماسي",cond:function(s){return s.step1>=25;}},
-      {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(){return true;}},
-      {icon:"👂",de:"Zuhörer",en:"Good Listener",ar:"المستمع الجيد",cond:function(s){return s.total>=55;}},
+      {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(s){return s.step3>=25;}},
+      {icon:"👂",de:"Zuhörer",en:"Good Listener",ar:"المستمع الجيد",cond:function(s){return s.total>=140;}},
       {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
     ], src:"data/hv_02_halsschmerzen_selbst.js" };
 TOPICS.sodbrennen_eilig = { de:"Sodbrennen", en:"Heartburn", ar:"حرقة المعدة", persona:"eilig", banner:"assets/PCG_CARD_CUS003_v003.webp", badges:[
    {icon:"⚡",de:"Tempo-Berater",en:"Speed Advisor",ar:"مستشار السرعة",cond:function(s){return s.step1>=25;}},
    {icon:"🎯",de:"Eine-Frage-Meister",en:"One-Question Master",ar:"سيد السؤال الواحد",cond:function(s){return s.step2>=25;}},
-   {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(){return true;}},
+   {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(s){return s.step2>=25;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
   ], src:"data/hv_03_sodbrennen_eilig.js" };
 TOPICS.reisediarrhoe_misstrau = { de:"Reisediarrhö", en:"Traveller's diarrhoea", ar:"إسهال المسافر", persona:"misstrau", banner:"assets/PCG_CARD_CUS004_v003.webp", badges:[
    {icon:"🤝",de:"Skeptiker-Flüsterer",en:"Sceptic Whisperer",ar:"مروّض المتشككين",cond:function(s){return s.step1>=25;}},
-   {icon:"🔬",de:"Fakten-Checker",en:"Fact Checker",ar:"مدقق الحقائق",cond:function(s){return s.total>=60;}},
-   {icon:"💶",de:"Transparenz-Profi",en:"Transparency Pro",ar:"محترف الشفافية",cond:function(s){return s.step3>=25;}},
-   {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(){return true;}}
+   {icon:"🔬",de:"Fakten-Checker",en:"Fact Checker",ar:"مدقق الحقائق",cond:function(s){return s.total>=140;}},
+   {icon:"💶",de:"Transparenz-Profi",en:"Transparency Pro",ar:"محترف الشفافية",cond:function(s){return s.step4>=25;}},
+   {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(s){return s.step6>=25;}}
   ], src:"data/hv_04_reisediarrhoe_misstrau.js" };
 TOPICS.schlafstoerung_vielred = { de:"Schlafstörungen", en:"Sleep problems", ar:"اضطرابات النوم", persona:"vielred", banner:"assets/PCG_CARD_CUS005_v003.webp", badges:[
    {icon:"🎙️",de:"Gesprächsleiter",en:"Conversation Lead",ar:"قائد الحوار",cond:function(s){return s.step1>=25;}},
-   {icon:"👂",de:"Aktiver Zuhörer",en:"Active Listener",ar:"المستمع الفاعل",cond:function(s){return s.total>=60;}},
+   {icon:"👂",de:"Aktiver Zuhörer",en:"Active Listener",ar:"المستمع الفاعل",cond:function(s){return s.total>=135;}},
    {icon:"⚠️",de:"Interaktions-Wächter",en:"Interaction Guard",ar:"حارس التفاعلات",cond:function(s){return s.step4>=20;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
   ], src:"data/hv_05_schlafstoerung_vielred.js" };
 TOPICS.erkaeltung_chronik = { de:"Erkältung bei Bluthochdruck", en:"Cold with hypertension", ar:"زكام مع ارتفاع الضغط", persona:"chronik", banner:"assets/PCG_CARD_CUS007_v003.webp", badges:[
    {icon:"⚠️",de:"Interaktions-Wächter",en:"Interaction Guard",ar:"حارس التفاعلات",cond:function(s){return s.step1>=25;}},
-   {icon:"🫀",de:"Herz-Bewusst",en:"Heart Aware",ar:"واعٍ لصحة القلب",cond:function(s){return s.step4>=20;}},
-   {icon:"🗣️",de:"Erklärer",en:"Explainer",ar:"المُفسِّر",cond:function(s){return s.step3>=25;}},
-   {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
+   {icon:"🫀",de:"Herz-Bewusst",en:"Heart Aware",ar:"واعٍ لصحة القلب",cond:function(s){return s.step5>=20;}},
+   {icon:"🗣️",de:"Erklärer",en:"Explainer",ar:"المُفسِّر",cond:function(s){return s.step4>=25;}},
+   {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=90;}}
   ], src:"data/hv_07_erkaeltung_chronik.js" };
 TOPICS.fusspilz_sportler = { de:"Fußpilz", en:"Athlete's foot", ar:"سعفة القدم", persona:"sportler", banner:"assets/PCG_CARD_CUS008_v003.webp", badges:[
    {icon:"🔍",de:"Diagnose-Prüfer",en:"Diagnosis Checker",ar:"مدقق التشخيص",cond:function(s){return s.step1>=25;}},
-   {icon:"⏱️",de:"Adhärenz-Coach",en:"Adherence Coach",ar:"مدرّب الالتزام",cond:function(s){return s.step4>=20;}},
-   {icon:"🛡️",de:"Rezidiv-Verhinderer",en:"Recurrence Preventer",ar:"مانع الانتكاس",cond:function(s){return s.step5>=25;}},
+   {icon:"⏱️",de:"Adhärenz-Coach",en:"Adherence Coach",ar:"مدرّب الالتزام",cond:function(s){return s.step5>=20;}},
+   {icon:"🛡️",de:"Rezidiv-Verhinderer",en:"Recurrence Preventer",ar:"مانع الانتكاس",cond:function(s){return s.step7>=25;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
   ], src:"data/hv_08_fusspilz_sportler.js" };
 TOPICS.rueckenschmerzen_handwerk = { de:"Rückenschmerzen", en:"Back pain", ar:"آلام الظهر", persona:"handwerk", banner:"assets/PCG_CARD_CUS009_v003.webp", badges:[
    {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(s){return s.step1>=25;}},
-   {icon:"🛡️",de:"Magen-Schützer",en:"Stomach Guard",ar:"حامي المعدة",cond:function(s){return s.step3>=20;}},
-   {icon:"🏃",de:"Bewegungs-Coach",en:"Movement Coach",ar:"مدرّب الحركة",cond:function(s){return s.step4>=25;}},
+   {icon:"🛡️",de:"Magen-Schützer",en:"Stomach Guard",ar:"حامي المعدة",cond:function(s){return s.step4>=20;}},
+   {icon:"🏃",de:"Bewegungs-Coach",en:"Movement Coach",ar:"مدرّب الحركة",cond:function(s){return s.step5>=25;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
   ], src:"data/hv_09_rueckenschmerzen_handwerk.js" };
 TOPICS.insektenstich_panisch = { de:"Insektenstich beim Kind", en:"Insect sting in a child", ar:"لدغة حشرة عند طفل", persona:"panisch", banner:"assets/PCG_CARD_CUS010_v003.webp", badges:[
@@ -3784,43 +3800,43 @@ TOPICS.insektenstich_panisch = { de:"Insektenstich beim Kind", en:"Insect sting 
   ], src:"data/hv_10_insektenstich_panisch.js" };
 TOPICS.verstopfung_senior = { de:"Verstopfung", en:"Constipation", ar:"الإمساك", persona:"senior", banner:"assets/PCG_CARD_CUS011_v003.webp", badges:[
    {icon:"💊",de:"Medikations-Detektiv",en:"Medication Detective",ar:"محقق الأدوية",cond:function(s){return s.step1>=25;}},
-   {icon:"🚩",de:"Alarmzeichen-Profi",en:"Warning-Sign Pro",ar:"خبير علامات الإنذار",cond:function(s){return s.step3>=25;}},
+   {icon:"🚩",de:"Alarmzeichen-Profi",en:"Warning-Sign Pro",ar:"خبير علامات الإنذار",cond:function(s){return s.step5>=25;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}},
-   {icon:"🧭",de:"Arzt-Brücke",en:"Doctor Liaison",ar:"جسر الطبيب",cond:function(s){return s.step5>=25;}}
+   {icon:"🧭",de:"Arzt-Brücke",en:"Doctor Liaison",ar:"جسر الطبيب",cond:function(s){return s.step7>=25;}}
   ], src:"data/hv_11_verstopfung_senior.js" };
 TOPICS.augenroetung_screen = { de:"Augenrötung", en:"Red eye", ar:"احمرار العين", persona:"screen", banner:"assets/PCG_CARD_CUS012_v003.webp", badges:[
    {icon:"👁️",de:"Augen-Wächter",en:"Eye Guard",ar:"حارس العين",cond:function(s){return s.step1>=25;}},
-   {icon:"🔍",de:"Linsen-Detektiv",en:"Lens Detective",ar:"محقق العدسات",cond:function(s){return s.step2>=25;}},
-   {icon:"🧭",de:"Klare Überweisung",en:"Clear Referral",ar:"إحالة واضحة",cond:function(s){return s.step3>=25;}},
+   {icon:"🔍",de:"Linsen-Detektiv",en:"Lens Detective",ar:"محقق العدسات",cond:function(s){return s.step2>=60;}},
+   {icon:"🧭",de:"Klare Überweisung",en:"Clear Referral",ar:"إحالة واضحة",cond:function(s){return s.step4>=25;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
   ], src:"data/hv_12_augenroetung_screen.js" };
 TOPICS.heuschnupfen_fahrer = { de:"Heuschnupfen", en:"Hay fever", ar:"حمى القش", persona:"fahrer", banner:"assets/PCG_CARD_CUS013_v004.webp", badges:[
    {icon:"🚛",de:"Fahrtüchtigkeits-Wächter",en:"Fitness-to-Drive Guard",ar:"حارس أهلية القيادة",cond:function(s){return s.step1>=25;}},
-   {icon:"🫁",de:"Etagenwechsel-Detektor",en:"Asthma-Progression Detector",ar:"كاشف تحوّل الحساسية",cond:function(s){return s.step4>=25;}},
-   {icon:"📅",de:"Dauertherapie-Coach",en:"Continuous-Therapy Coach",ar:"مدرّب العلاج المستمر",cond:function(s){return s.step5>=25;}},
+   {icon:"🫁",de:"Etagenwechsel-Detektor",en:"Asthma-Progression Detector",ar:"كاشف تحوّل الحساسية",cond:function(s){return s.step5>=25;}},
+   {icon:"📅",de:"Dauertherapie-Coach",en:"Continuous-Therapy Coach",ar:"مدرّب العلاج المستمر",cond:function(s){return s.step6>=25;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
   ], src:"data/hv_13_heuschnupfen_fahrer.js" };
 TOPICS.rauchstopp_entschl = { de:"Rauchstopp", en:"Smoking cessation", ar:"الإقلاع عن التدخين", persona:"entschl", banner:"assets/PCG_CARD_CUS014_v003.webp", badges:[
-   {icon:"🔢",de:"Dosis-Rechner",en:"Dose Calculator",ar:"حاسب الجرعة",cond:function(s){return s.step3>=20;}},
+   {icon:"🔢",de:"Dosis-Rechner",en:"Dose Calculator",ar:"حاسب الجرعة",cond:function(s){return s.step4>=20;}},
    {icon:"🤲",de:"Motivations-Coach",en:"Motivation Coach",ar:"مدرّب التحفيز",cond:function(s){return s.step1>=25;}},
-   {icon:"🔁",de:"Rückfall-Realist",en:"Relapse Realist",ar:"واقعي الانتكاس",cond:function(s){return s.step5>=25;}},
+   {icon:"🔁",de:"Rückfall-Realist",en:"Relapse Realist",ar:"واقعي الانتكاس",cond:function(s){return s.step6>=25;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
   ], src:"data/hv_14_rauchstopp_entschl.js" };
 TOPICS.aphthen_student = { de:"Aphthen im Mund", en:"Mouth ulcers", ar:"القُلاع الفموي", persona:"student", banner:"assets/PCG_CARD_CUS017_v004.webp", badges:[
    {icon:"🔬",de:"Differenzial-Denker",en:"Differential Thinker",ar:"مفكّر تفريقي",cond:function(s){return s.step1>=25;}},
-   {icon:"🔁",de:"Rezidiv-Aufklärer",en:"Recurrence Investigator",ar:"محقق الانتكاس",cond:function(s){return s.step4>=25;}},
-   {icon:"📅",de:"Zwei-Wochen-Regel",en:"Two-Week Rule",ar:"قاعدة الأسبوعين",cond:function(s){return s.step5>=25;}},
+   {icon:"🔁",de:"Rezidiv-Aufklärer",en:"Recurrence Investigator",ar:"محقق الانتكاس",cond:function(s){return s.step5>=25;}},
+   {icon:"📅",de:"Zwei-Wochen-Regel",en:"Two-Week Rule",ar:"قاعدة الأسبوعين",cond:function(s){return s.step7>=25;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
   ], src:"data/hv_17_aphthen_student.js" };
 TOPICS.reiseapotheke_planer = { de:"Reiseapotheke", en:"Travel kit", ar:"حقيبة السفر الدوائية", persona:"planer", banner:"assets/PCG_CARD_CUS018_v003.webp", badges:[
    {icon:"🧭",de:"Reise-Berater",en:"Travel Adviser",ar:"مستشار السفر",cond:function(s){return s.step1>=25;}},
    {icon:"✂️",de:"Listen-Kürzer",en:"List Pruner",ar:"مُنقّح القائمة",cond:function(s){return s.step2>=25;}},
-   {icon:"💊",de:"Dauermedikations-Profi",en:"Chronic-Meds Pro",ar:"خبير الأدوية المزمنة",cond:function(s){return s.step4>=25;}},
+   {icon:"💊",de:"Dauermedikations-Profi",en:"Chronic-Meds Pro",ar:"خبير الأدوية المزمنة",cond:function(s){return s.step5>=25;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
   ], src:"data/hv_18_reiseapotheke_planer.js" };
 TOPICS.haemorrhoiden_zurueck = { de:"Hämorrhoidalleiden", en:"Haemorrhoids", ar:"البواسير", persona:"zurueck", banner:"assets/PCG_CARD_CUS006_v003.webp", badges:[
    {icon:"🤫",de:"Diskretions-Profi",en:"Discretion Pro",ar:"محترف الخصوصية",cond:function(s){return s.step1>=25;}},
-   {icon:"🩸",de:"Blutungs-Wächter",en:"Bleeding Guard",ar:"حارس النزف",cond:function(s){return s.step5>=25;}},
+   {icon:"🩸",de:"Blutungs-Wächter",en:"Bleeding Guard",ar:"حارس النزف",cond:function(s){return s.step6>=25;}},
    {icon:"🎯",de:"Ursachen-Denker",en:"Root-Cause Thinker",ar:"مفكّر السبب",cond:function(s){return s.step3>=25;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
   ], src:"data/hv_06_haemorrhoiden_zurueck.js" };
@@ -3828,7 +3844,7 @@ TOPICS.husten_raucher = { de:"Husten", en:"Cough", ar:"السعال", persona:"r
    {icon:"⏳",de:"Dauer-Detektiv",en:"Duration Detective",ar:"محقق المدة",cond:function(s){return s.step1>=25;}},
    {icon:"🫁",de:"Alarmzeichen-Profi",en:"Warning-Sign Pro",ar:"خبير علامات الإنذار",cond:function(s){return s.step3>=25;}},
    {icon:"🕊️",de:"Ohne Vorwurf",en:"No Blame",ar:"بلا لوم",cond:function(s){return s.trust>=60;}},
-   {icon:"🚪",de:"Offene Tür",en:"Open Door",ar:"الباب المفتوح",cond:function(s){return s.step5>=25;}}
+   {icon:"🚪",de:"Offene Tür",en:"Open Door",ar:"الباب المفتوح",cond:function(s){return s.step6>=25;}}
   ], src:"data/hv_19_husten_raucher.js" };
 TOPICS.sonnenschutz_urlaub = { de:"Sonnenschutz", en:"Sun protection", ar:"الوقاية من الشمس", persona:"urlaub", banner:"assets/PCG_CARD_CUS020_v003.webp", badges:[
    {icon:"☀️",de:"UV-Wächter",en:"UV Guard",ar:"حارس الأشعة",cond:function(s){return s.step1>=25;}},
@@ -4189,7 +4205,8 @@ var ICONS = (function(){
     '\u26A1':'bolt', '\uD83D\uDCB6':'euro', '\uD83D\uDD0D':'lens', '\uD83D\uDD0E':'lens',
     '\uD83D\uDD75':'lens', '\uD83D\uDD2C':'lens', '\uD83D\uDCDA':'book', '\uD83D\uDD12':'lock',
     '\uD83D\uDD13':'unlock', '\uD83D\uDD1C':'clock', '\uD83C\uDF19':'moon', '\u2615':'coffee',
-    '\uD83D\uDD0A':'sound', '\uD83D\uDD07':'mute', '\uD83D\uDEA9':'flag', '\u2713':'check'
+    '\uD83D\uDD0A':'sound', '\uD83D\uDD07':'mute', '\uD83D\uDEA9':'flag', '\u2713':'check',
+    '\u23F1':'clock', '\u23F3':'clock', '\u2605':'target', '\u25C6':'shield', '\u25B2':'flag', '\u25CF':'check'
   };
   function draw(key, cls){
     var p = P[key] || P.target;
@@ -4198,6 +4215,7 @@ var ICONS = (function(){
   }
   function forEmoji(e, cls){
     if(!e) return '';
+    if(P[e]) return draw(e, cls);   /* named icon key from newer data */
     var k = MAP[e] || MAP[e.charAt(0)+e.charAt(1)] || MAP[e.replace(/\uFE0F/g,'')];
     return draw(k || 'target', cls);
   }
@@ -4596,9 +4614,9 @@ function pcAusgabeRun(){var now=Date.now();if(now-pcAusgabeLast<7000)return;pcAu
  var cols=['#16b8a6','#e8192b','#f59e0b','#3b82f6','#8b5cf6','#ec4899'];
  var box=a.querySelector('.box');
  box.style.setProperty('--boxc',cols[Math.floor(Math.random()*cols.length)]);
- var sc=(0.85+Math.random()*0.3).toFixed(2);box.style.width=(9.5*sc)+'%';box.style.left=((100-9.5*sc)/2)+'%';box.style.backgroundPosition=(Math.floor(Math.random()*6)*20)+'% 0';
+ var sc=(0.85+Math.random()*0.3).toFixed(2);box.style.width=(6.5*sc)+'%';box.style.left=(35-6.5*sc/2)+'%';box.style.backgroundPosition=(Math.floor(Math.random()*6)*20)+'% 0';
  a.classList.remove('run');void a.offsetWidth;a.classList.add('run');
- setTimeout(function(){a.classList.remove('run')},2600);}
+ setTimeout(function(){a.classList.remove('run')},3000);}
 function pcShelfShow(sh){var c=document.getElementById('pcShelfCard'),lang=(typeof state!=='undefined'&&state.lang)||'de';
  c.innerHTML='<div class="zoom" style="background-position:'+sh.pos+'"></div><b>'+sh.id+'</b><p>'+(sh[lang]||sh.de)+'</p><button onclick="document.getElementById(\'pcShelfCard\').style.display=\'none\'">×</button>';
  c.style.display='block';}
@@ -5298,6 +5316,14 @@ function startLevelJetzt(lv, resume){
     if(s.mech==='shelf' && s.data && s.data.boxes)
       s.data.boxes.forEach(function(b,i){ if(forms[i] && PKG[forms[i]]) b.img=PKG[forms[i]]; });
   });
+  var cforms = CONNECT_FORMS[lv.topic];
+  if(cforms) langSteps.forEach(function(s){
+    if(s.mech==='connect' && s.data && s.data.items)
+      s.data.items.forEach(function(it,i){
+        if(cforms[i]==="") delete it.img;
+        else if(cforms[i] && PKG[cforms[i]]) it.img=PKG[cforms[i]];
+      });
+  });
   /* Hybrid loading: fetch every image this level needs, in the background,
      while the player is still reading the opening comic panel. */
   preloadLevel(langSteps.slice(0,2), persona);
@@ -5615,8 +5641,8 @@ function finishLevel(){
   }).join('');
   // persona end image (happy/upset) - fallback worried
   var pimg = run.persona.img||{};
-  var endImg = tr>=60 ? (pimg.happy||pimg.worried||'assets/vater_worried.webp')
-                      : (pimg.upset||pimg.worried||'assets/vater_worried.webp');
+  var endImg = tr>=60 ? (pimg.happy||pimg.worried||pimg.neutral||'assets/vater_worried.webp')
+                      : (pimg.upset||pimg.worried||pimg.neutral||'assets/vater_worried.webp');
   var trustLine = run.office ? t('officeDone')
                 : tr>=70 ? t('trustHigh') : tr>=40 ? t('trustMid') : t('trustLow');
   var headVis = run.office

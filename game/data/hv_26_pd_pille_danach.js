@@ -10,7 +10,7 @@
    Punkte: gespraech 25 · triage 30 · gespraech 25 · ask3 20 · mcq 50 ·
    gespraech 25 · truefalse 25 · gespraech 25 · truefalse 25 = 250.
    mcq: 1 von höchstens 3. Keine neue Mechanik. PLAN §63 eingehalten.
-   Info-Regel 26.11.: 21 Stunden, Zyklustag 16 und Johanniskraut stehen
+   Info-Regel 26.11.: 21 Stunden, Zyklustag 11 und Johanniskraut stehen
    ab Szene 6 im kicker.
    Keine erwachsene Frau im Bild: die Freundin ist nur Stimme am Telefon.
 ===================================================================== */
@@ -22,8 +22,6 @@ var PC26_IMG = {
   d:"assets/PCG_SCN_CUS026_D_GEHT_v001.webp",
   handy:"assets/PCG_DET_CUS026_01_HANDY_v001.webp",
   telefon:"assets/PCG_DET_CUS026_02_TELEFON_v001.webp",
-  packungen:"assets/PCG_DET_CUS026_03_PACKUNGEN_v001.webp",
-  infoblatt:"assets/PCG_DET_CUS026_04_INFOBLATT_v001.webp",
   neutral:"assets/PCG_CU_CUS026_P04_CU-NEUTRAL_v001.webp",
   talk:"assets/PCG_CU_CUS026_P05_CU-TALK_v001.webp",
   happy:"assets/PCG_CU_CUS026_P06_CU-HAPPY_v001.webp",
@@ -85,7 +83,7 @@ TOPICS.pd_pille_danach = {
   options:[
    {t:"„Können Sie sie kurz anrufen? Dann frage ich sie selbst.“",p:25,tr:6,ok:true,img:PC26_IMG.handy,
     a:"„Klar.“ Er wählt, sagt leise ein paar Worte und reicht mir das Handy.",
-    h:"Die Frau erreicht",x:"So spreche ich mit der Frau, um die es geht, ohne dass sie herkommen muss. Sie entscheidet, was sie mir sagt. Ich bitte ihn, nicht auf Lautsprecher zu stellen; in der Beratungsecke hört niemand mit."},
+    h:"Die Frau erreicht",x:"So spreche ich mit der Frau, um die es geht, ohne dass sie herkommen muss. Sie entscheidet, was sie mir sagt. Ich bitte ihn, nicht auf Lautsprecher zu stellen; in der Beratungsecke hört niemand mit. Vorher frage ich sie, ob sie einverstanden ist und frei sprechen kann; das Gespräch dokumentiere ich vertraulich."},
    {t:"„Dann muss Ihre Freundin morgen früh selbst vorbeikommen.“",p:5,tr:-4,img:PC26_IMG.upset,
     a:"„Morgen ist Sonntag. Und sie schämt sich total.“",
     h:"Zeit verschenkt",x:"Die Pille danach wirkt umso besser, je früher sie genommen wird. Eine Nacht Warten ohne Not ist ein echter Nachteil, wenn ein Anruf reicht."},
@@ -97,13 +95,13 @@ TOPICS.pd_pille_danach = {
     h:"Auf Vorrat",x:"Die BAK rät, im Regelfall nicht auf Vorrat abzugeben. Eine zweite Packung beantwortet auch keine der offenen Fragen."}],
   expl:"Ein Telefonat in der Beratungsecke ist der praktische Weg, die Frau selbst zu beraten, wenn sie nicht kommen kann oder will."}},
 
- {mech:"ask3",data:{kicker:"Szene 5 · Seine Freundin am Telefon, leise",
+ {mech:"ask3",data:{kicker:"Szene 5 · Seine Freundin am Telefon, leise · Sie bestätigt selbst: 21 Jahre, keine Stillzeit, keine Allergie, kein schweres Asthma, kein Erbrechen oder Durchfall, kein anderer ungeschützter Verkehr in diesem Zyklus",
   title:"Wähle die vier Fragen, die ich ihr jetzt stelle.",
-  scene:PC26_IMG.telefon, hint:"Noch {n} Fragen übrig.", pick:4, goodVal:5,
+  scene:PC26_IMG.telefon, hint:"Fragen übrig: {n}.", pick:4, goodVal:5,
   okH:"Die richtigen Fragen gestellt", badH:"Wichtige Fragen fehlen",
   questions:[
-   {q:"Wann hat Ihre letzte Periode begonnen, und war sie wie immer?",a:"Vor 16 Tagen, ganz normal. Mein Zyklus hat meistens 28 Tage.",val:5},
-   {q:"Nehmen Sie Arzneimittel, auch pflanzliche oder rezeptfreie?",a:"Nur Johanniskraut, seit drei Wochen. Wegen der Prüfungen.",val:5},
+   {q:"Wann hat Ihre letzte Periode begonnen, und war sie wie immer?",a:"Vor zehn Tagen, ganz normal. Mein Zyklus hat meistens 28 Tage.",val:5},
+   {q:"Nehmen Sie Arzneimittel, auch pflanzliche oder rezeptfreie?",a:"Nur Johanniskraut 600 mg, eine Tablette jeden Morgen seit drei Wochen, keine ausgelassen. Wegen der Prüfungen; die Stimmung ist besser, Gedanken an Selbstverletzung habe ich nicht.",val:5},
    {q:"Haben Sie in diesem Zyklus schon einmal die Pille danach genommen?",a:"Nein, noch nie.",val:5},
    {q:"Haben Sie eine Darmerkrankung oder eine schwere Lebererkrankung?",a:"Nein.",val:5},
    {q:"Warum haben Sie nicht besser aufgepasst?",a:"Sie schweigt einen Moment. „Das Kondom ist gerissen. Das hat er doch gesagt.“",val:0},
@@ -111,15 +109,15 @@ TOPICS.pd_pille_danach = {
    {q:"Welche Kondommarke war es?",a:"Keine Ahnung, ehrlich.",val:0},
    {q:"Wohnen Sie hier in der Nähe?",a:"Zehn Minuten zu Fuß.",val:0},
    {q:"Studieren Sie?",a:"Ja, Lehramt.",val:0}],
-  expl:"Zyklustag 16 bei etwa 28 Tagen: Der Eisprung ist nah, die Zeit drängt. Die letzte Periode war normal, eine bestehende Schwangerschaft ist unwahrscheinlich. Und: Johanniskraut. Ihr Freund hatte gesagt, sie nehme nichts."}},
+  expl:"Zyklustag 11 bei etwa 28 Tagen: Der Eisprung steht voraussichtlich noch bevor, ist aber nie sicher vorhersagbar; die Zeit drängt trotzdem. Die letzte Periode war normal und kein anderer ungeschützter Verkehr in diesem Zyklus, eine bestehende Schwangerschaft ist damit unwahrscheinlich. Und: Johanniskraut in fester Dosierung seit drei Wochen. Ihr Freund hatte gesagt, sie nehme nichts."}},
 
- {mech:"mcq",data:{kicker:"Szene 6 · Vor 21 Stunden · Zyklustag 16 · Johanniskraut seit drei Wochen",
+ {mech:"mcq",data:{kicker:"Szene 6 · Vor 21 Stunden · Zyklustag 11 · Johanniskraut seit drei Wochen",
   title:"Was empfehle ich?",
-  scene:PC26_IMG.packungen, seconds:60,
+  scene:PC26_IMG.neutral, seconds:60,
   timeoutH:"Zeit abgelaufen", timeoutX:"Johanniskraut ist ein Enzyminduktor: Levonorgestrel in doppelter Dosis, also 3 mg.",
   options:[
    {t:"Levonorgestrel doppelt dosiert: zwei Tabletten zusammen.",p:50,tr:8,ok:true,h:"Wechselwirkung erkannt",
-    x:"Johanniskraut induziert CYP3A4 und kann die Wirkung von Levonorgestrel und Ulipristalacetat senken, noch bis vier Wochen nach dem Absetzen. Für diesen Fall ist die doppelte Dosis Levonorgestrel vorgesehen: zwei Tabletten zu 1,5 mg zusammen, also 3 mg, innerhalb von 72 Stunden. Ulipristalacetat wird bei Enzyminduktoren nicht empfohlen. Ob für sie eine andere Methode in Frage kommt, entscheidet die Frauenärztin, nicht die Apotheke."},
+    x:"Johanniskraut induziert CYP3A4 und kann die Wirkung von Levonorgestrel und Ulipristalacetat senken, noch bis vier Wochen nach dem Absetzen. Für diesen Fall ist die doppelte Dosis Levonorgestrel vorgesehen: zwei Tabletten zu 1,5 mg aus zwei Einzelpackungen zusammen, also 3 mg, innerhalb von 72 Stunden und so früh wie möglich. Levonorgestrel wirkt nur vor dem Eisprung beziehungsweise vor dem LH-Anstieg; am Zyklustag 11 ist das voraussichtlich noch der Fall, garantieren kann das niemand. Ulipristalacetat wird bei Enzyminduktoren nicht empfohlen. Ob für sie eine andere Methode in Frage kommt, entscheidet die Frauenärztin, nicht die Apotheke; ich empfehle kein ärztliches Verfahren."},
    {t:"Ulipristalacetat, weil es kurz vor dem Eisprung am besten wirkt.",p:10,tr:0,h:"Ohne Johanniskraut richtig",
     x:"Kurz vor dem Eisprung wirkt Ulipristalacetat tatsächlich zuverlässiger als Levonorgestrel. Mit einem Enzyminduktor sinkt aber gerade seine Wirkung, und eine höhere Dosis ist dafür nicht vorgesehen."},
    {t:"Levonorgestrel 1,5 mg; Johanniskraut ist ja nur pflanzlich.",p:0,tr:-4,h:"Pflanzlich ist nicht harmlos",
@@ -127,13 +125,13 @@ TOPICS.pd_pille_danach = {
    {t:"Heute keine Abgabe, mit Johanniskraut erst zur Frauenärztin.",p:5,tr:-4,h:"Zu vorsichtig",
     x:"Die doppelte Dosis Levonorgestrel ist für genau diesen Fall vorgesehen und kann heute Abend genommen werden. Auf einen Termin zu warten kostet Wirkung."}]}},
 
- {mech:"gespraech",data:{kicker:"Szene 7 · Vor 21 Stunden · Zyklustag 16 · Johanniskraut · Sie zögert am Telefon",
+ {mech:"gespraech",data:{kicker:"Szene 7 · Vor 21 Stunden · Zyklustag 11 · Johanniskraut · Sie zögert am Telefon",
   title:"„Ist das nicht so etwas wie eine Abtreibung?“ Was antworte ich?",
   scene:PC26_IMG.neutral, wer:"Stimme am Telefon",
   options:[
-   {t:"„Nein. Sie hält den Eisprung auf und beendet nichts.“",p:25,tr:6,ok:true,img:PC26_IMG.happy,
+   {t:"„Nein. Sie kann den Eisprung verzögern und beendet nichts.“",p:25,tr:6,ok:true,img:PC26_IMG.happy,
     a:"„Okay. Das wusste ich nicht. Dann nehme ich sie.“",
-    h:"Sachlich und klar",x:"Levonorgestrel verzögert oder verhindert den Eisprung. Hat er schon stattgefunden, wirkt die Pille danach nicht mehr; einer bestehenden Schwangerschaft schadet sie nicht. Mit dem Mittel für den Schwangerschaftsabbruch hat sie nichts zu tun."},
+    h:"Sachlich und klar",x:"Levonorgestrel verzögert oder verhindert den Eisprung, wenn es vor dem LH-Anstieg beziehungsweise Eisprung genommen wird. Hat er schon stattgefunden, wirkt die Pille danach nicht mehr. Für eine bestehende Schwangerschaft gibt es keinen Hinweis auf einen Schaden durch die Einzeldosis; ausgeschlossen und gegebenenfalls kontrolliert werden muss sie trotzdem. Mit dem Mittel für den Schwangerschaftsabbruch hat sie nichts zu tun."},
    {t:"„Ein bisschen schon, deshalb ist sie ja so umstritten.“",p:0,tr:-8,img:PC26_IMG.upset,
     a:"„Dann weiß ich nicht, ob ich das will.“",
     h:"Falsche Information",x:"Ein Mythos, den ich bestätige, kann sie von einer wirksamen Notfallverhütung abhalten."},
@@ -145,17 +143,17 @@ TOPICS.pd_pille_danach = {
     h:"Aufgeschoben",x:"Die Antwort kenne ich, und Zeit ist hier das Wichtigste."}],
   expl:"Viele Frauen verwechseln die Pille danach mit der Abtreibungspille. Eine klare Antwort in einem Satz nimmt die Angst."}},
 
- {mech:"truefalse",data:{kicker:"Szene 8 · Zwei Tabletten Levonorgestrel 1,5 mg · Zyklustag 16 · Johanniskraut",
+ {mech:"truefalse",data:{kicker:"Szene 8 · Zwei Einzelpackungen Levonorgestrel 1,5 mg · Zyklustag 11 · Johanniskraut",
   title:"Was sage ich ihr zur Einnahme? Richtig oder falsch?",
-  scene:PC26_IMG.infoblatt, trueLabel:"Richtig", falseLabel:"Falsch",
+  scene:PC26_IMG.telefon, trueLabel:"Richtig", falseLabel:"Falsch",
   okH:"Alles Wichtige mitgegeben", badH:"Lücken",
   items:[
-   {t:"Sie nimmt beide Tabletten zusammen, so schnell wie möglich, am besten nach einem kleinen Essen.",ok:true,why:"Je früher, desto besser. Etwas zu essen vorher mindert die Übelkeit."},
-   {t:"Erbricht sie innerhalb von drei Stunden, braucht sie eine neue Dosis und meldet sich bei uns.",ok:true,why:"Dann ist der Wirkstoff womöglich nicht aufgenommen worden."},
-   {t:"Danach ist sie für den Rest des Zyklus geschützt.",ok:false,why:"Die Pille danach wirkt nur für den Verkehr davor. Bis zur nächsten Periode verhüten sie mit Kondom."},
-   {t:"Bleibt die nächste Periode mehr als sieben Tage aus, macht sie einen Schwangerschaftstest.",ok:true,why:"Auch eine ungewöhnlich schwache Blutung ist ein Grund für einen Test."},
+   {t:"Sie nimmt beide Tabletten jetzt zusammen, nicht eine später, so schnell wie möglich; ein kleines Essen vorher nur, wenn es die Einnahme nicht verzögert.",ok:true,why:"Je früher, desto besser. Etwas zu essen kann die Übelkeit mindern, darf die Einnahme aber nicht hinausschieben."},
+   {t:"Erbricht sie innerhalb von drei Stunden, nimmt sie sofort zwei weitere Tabletten zusammen und sucht noch in der Nacht ärztlichen Rat, wenn sie auch diese nicht bei sich behält.",ok:true,why:"Wegen des Enzyminduktors sind es zwei weitere Tabletten, nicht eine. Bei anhaltendem Erbrechen hilft der ärztliche Bereitschaftsdienst (116117) oder eine gynäkologische Notfallversorgung, nicht Abwarten bis morgen."},
+   {t:"Danach ist sie für den Rest des Zyklus geschützt.",ok:false,why:"Die Pille danach wirkt nur für den Verkehr davor. Bis zur nächsten Periode verhüten sie mit Kondom; eine hormonelle Verhütung kann sie nach Levonorgestrel wieder beginnen beziehungsweise fortsetzen, dann aber zusätzlich sieben Tage mit Kondom, und wegen des Johanniskrauts nur nach ärztlicher Rücksprache."},
+   {t:"Bleibt die nächste Periode mehr als fünf Tage aus, macht sie einen Schwangerschaftstest.",ok:true,why:"Auch eine ungewöhnlich schwache oder sonst auffällige Blutung oder Schwangerschaftszeichen sind ein Grund für einen Test. Bei starken Bauch- oder Schulterschmerzen oder Ohnmacht sofort 112 beziehungsweise in die Notaufnahme, zum Ausschluss einer Eileiterschwangerschaft. Nach dem gerissenen Kondom besprechen sie außerdem einen Test auf sexuell übertragbare Infektionen."},
    {t:"Später kann sie die normale Pille ohne Bedenken neben Johanniskraut nehmen.",ok:false,why:"Johanniskraut schwächt auch hormonelle Verhütungsmittel. Das bespricht sie mit ihrer Frauenärztin."}],
-  expl:"Ich gebe ihm die schriftliche Patienteninformation für sie mit und schreibe dazu, was heute anders ist: zwei Tabletten auf einmal, wegen des Johanniskrauts."}},
+  expl:"Ich gebe ihm die schriftliche Patienteninformation für sie mit und schreibe dazu, was heute anders ist: zwei Einzelpackungen, beide Tabletten jetzt zusammen und nicht eine später, wegen des Johanniskrauts. Die beiden Packungen heute sind ihre Dosis, kein Vorrat."}},
 
  {mech:"gespraech",data:{kicker:"Szene 9 · Er steckt das Handy ein",
   title:"„Kann ich gleich eine für das nächste Mal mitnehmen?“ Was sage ich?",
@@ -166,7 +164,7 @@ TOPICS.pd_pille_danach = {
     h:"Kein Vorrat, aber ein Plan",x:"Die BAK rät, die Pille danach im Regelfall nicht auf Vorrat abzugeben. Ich nenne ihm, was wirklich schützt: Kondome richtig anwenden, und für seine Freundin ein Gespräch über Verhütung bei der Frauenärztin, auch wegen des Johanniskrauts."},
    {t:"„Klar, dann haben Sie im Notfall gleich eine Packung zu Hause.“",p:0,tr:0,img:PC26_IMG.happy,
     a:"„Praktisch.“",
-    h:"Vorrat abgegeben",x:"Eine Packung im Schrank wird ohne Beratung genommen, ohne Blick auf Zyklus und Arzneimittel. Gerade heute hätte die Standarddosis nicht gereicht."},
+    h:"Vorrat abgegeben",x:"Eine Packung im Schrank wird ohne Beratung genommen, ohne Blick auf Zyklus und Arzneimittel. Gerade heute hätte die Standarddosis nicht gereicht. Die zwei Packungen für heute sind die verordnete Einzeldosis; eine weitere Packung wäre Vorrat."},
    {t:"„Nein, die Pille danach ist kein Verhütungsmittel für jede Woche.“",p:5,tr:-6,img:PC26_IMG.upset,
     a:"„Hab ich auch nicht gesagt.“",
     h:"Belehrt statt geholfen",x:"Inhaltlich richtig, im Ton eine Rüge. Er geht mit Scham, nicht mit einem Plan."},
@@ -182,7 +180,7 @@ TOPICS.pd_pille_danach = {
   items:[
    {t:"Ein Gesetz verbietet, die Pille danach an Männer abzugeben.",ok:false,why:"Eine gesetzliche Regel gibt es nicht. Die BAK empfiehlt die Beratung der Frau persönlich, schließt Dritte aber nicht aus."},
    {t:"Die BAK empfiehlt, die Frau persönlich zu beraten und ihr die Packung zu geben.",ok:true,why:"Das ist der Regelfall. Kann sie nicht kommen, ist ein Telefonat der praktische Weg."},
-   {t:"Ich darf einen Ausweis verlangen, um das Alter zu prüfen.",ok:false,why:"Es zählt die Selbstauskunft. Habe ich Zweifel an der Einsichtsfähigkeit, kann ich die Abgabe verweigern; einen Ausweis verlangt die Apotheke nicht."},
+   {t:"Ich darf einen Ausweis verlangen, um das Alter zu prüfen.",ok:false,why:"Die Selbstauskunft genügt; ein Ausweis ist nicht erforderlich. Habe ich Zweifel an der Einsichtsfähigkeit, kann ich die Abgabe verweigern und ärztliche Hilfe empfehlen."},
    {t:"An Mädchen unter 14 Jahren gebe ich ohne Erziehungsberechtigte nicht ab.",ok:true,why:"So empfiehlt es die BAK; dazu rate ich zum Arztbesuch."},
    {t:"Bei Minderjährigen halte ich Datum, Uhrzeit, Beratung und Abgabe schriftlich fest.",ok:true,why:"Das empfiehlt die BAK, die Checkliste hilft dabei."}],
   expl:"Die Pille danach ist seit 2015 rezeptfrei. Die Verantwortung liegt bei der Beratung, nicht bei einer Hürde.<br><br><i>Drei Wochen später kauft er Kondome und sagt leise: „Alles gut. Danke für den Anruf damals.“</i>"}}
@@ -235,7 +233,7 @@ TOPICS.pd_pille_danach = {
   options:[
    {t:"“Could you give her a quick call? Then I'll ask her myself.”",p:25,tr:6,ok:true,img:PC26_IMG.handy,
     a:"“Sure.” He dials, says a few quiet words and hands me the phone.",
-    h:"Reached the woman",x:"This way I talk to the woman it's about, without her having to come in. She decides what she tells me. I ask him not to use the speaker; nobody can hear us in the consultation corner."},
+    h:"Reached the woman",x:"This way I talk to the woman it's about, without her having to come in. She decides what she tells me. I ask him not to use the speaker; nobody can hear us in the consultation corner. First I ask her whether she agrees and can speak freely; I document the conversation confidentially."},
    {t:"“Then your girlfriend will have to come in herself tomorrow.”",p:5,tr:-4,img:PC26_IMG.upset,
     a:"“Tomorrow's Sunday. And she's really embarrassed.”",
     h:"Time wasted",x:"The earlier the morning-after pill is taken, the better it works. Waiting a night for no reason is a real disadvantage when a phone call would do."},
@@ -247,13 +245,13 @@ TOPICS.pd_pille_danach = {
     h:"Stockpiling",x:"The Federal Chamber of Pharmacists advises against dispensing for stock as a rule. A second pack doesn't answer any of the open questions either."}],
   expl:"A phone call from the consultation corner is the practical way to counsel the woman herself when she can't or won't come in."}},
 
- {mech:"ask3",data:{kicker:"Scene 5 · His girlfriend on the phone, quietly",
+ {mech:"ask3",data:{kicker:"Scene 5 · His girlfriend on the phone, quietly · She confirms herself: 21 years old, not breastfeeding, no allergy, no severe asthma, no vomiting or diarrhoea, no other unprotected intercourse this cycle",
   title:"Pick the four questions I ask her now.",
-  scene:PC26_IMG.telefon, hint:"{n} questions left.", pick:4, goodVal:5,
+  scene:PC26_IMG.telefon, hint:"Questions left: {n}.", pick:4, goodVal:5,
   okH:"The right questions asked", badH:"Important questions missing",
   questions:[
-   {q:"When did your last period start, and was it as usual?",a:"16 days ago, completely normal. My cycle is usually 28 days.",val:5},
-   {q:"Do you take any medicines, including herbal or over-the-counter ones?",a:"Only St John's wort, for three weeks. Because of my exams.",val:5},
+   {q:"When did your last period start, and was it as usual?",a:"Ten days ago, completely normal. My cycle is usually 28 days.",val:5},
+   {q:"Do you take any medicines, including herbal or over-the-counter ones?",a:"Only St John's wort 600 mg, one tablet every morning for three weeks, none missed. Because of the exams; my mood is better and I have no thoughts of harming myself.",val:5},
    {q:"Have you already taken the morning-after pill this cycle?",a:"No, never.",val:5},
    {q:"Do you have a bowel disease or a severe liver disease?",a:"No.",val:5},
    {q:"Why weren't you more careful?",a:"She's silent for a moment. “The condom broke. He told you that.”",val:0},
@@ -261,15 +259,15 @@ TOPICS.pd_pille_danach = {
    {q:"Which brand of condom was it?",a:"No idea, honestly.",val:0},
    {q:"Do you live nearby?",a:"Ten minutes' walk.",val:0},
    {q:"Are you a student?",a:"Yes, teacher training.",val:0}],
-  expl:"Cycle day 16 of about 28: ovulation is close, time is pressing. Her last period was normal, an existing pregnancy is unlikely. And: St John's wort. Her boyfriend had said she takes nothing."}},
+  expl:"Cycle day 11 with a cycle of about 28 days: ovulation is probably still ahead, but it can never be predicted with certainty; time still matters. Her last period was normal and there was no other unprotected intercourse this cycle, so an existing pregnancy is unlikely. And: St John's wort at a fixed dose for three weeks. Her boyfriend had said she takes nothing."}},
 
- {mech:"mcq",data:{kicker:"Scene 6 · 21 hours ago · cycle day 16 · St John's wort for three weeks",
+ {mech:"mcq",data:{kicker:"Scene 6 · 21 hours ago · Cycle day 11 · St John's wort for three weeks",
   title:"What do I recommend?",
-  scene:PC26_IMG.packungen, seconds:60,
+  scene:PC26_IMG.neutral, seconds:60,
   timeoutH:"Time's up", timeoutX:"St John's wort is an enzyme inducer: a double dose of levonorgestrel, i.e. 3 mg.",
   options:[
    {t:"Double-dose levonorgestrel: two tablets taken together.",p:50,tr:8,ok:true,h:"Interaction spotted",
-    x:"St John's wort induces CYP3A4 and can reduce the effect of levonorgestrel and ulipristal acetate, for up to four weeks after stopping. For exactly this case a double dose of levonorgestrel is intended: two 1.5 mg tablets together, i.e. 3 mg, within 72 hours. Ulipristal acetate is not recommended with enzyme inducers. Whether another method is an option for her is for the gynaecologist to decide, not the pharmacy."},
+    x:"St John's wort induces CYP3A4 and can reduce the effect of levonorgestrel and ulipristal acetate, for up to four weeks after stopping. For this case the double dose of levonorgestrel is intended: two 1.5 mg tablets from two single packs together, 3 mg in total, within 72 hours and as early as possible. Levonorgestrel works only before ovulation or before the LH surge; on cycle day 11 that is probably still the case, but nobody can guarantee it. Ulipristal acetate is not recommended with enzyme inducers. Whether another method is an option for her is decided by the gynaecologist, not the pharmacy; I do not recommend a medical procedure."},
    {t:"Ulipristal acetate, because it works best just before ovulation.",p:10,tr:0,h:"Right without St John's wort",
     x:"Just before ovulation, ulipristal acetate really is more reliable than levonorgestrel. But an enzyme inducer lowers exactly its effect, and a higher dose isn't intended for that."},
    {t:"Levonorgestrel 1.5 mg; St John's wort is only herbal anyway.",p:0,tr:-4,h:"Herbal isn't harmless",
@@ -277,13 +275,13 @@ TOPICS.pd_pille_danach = {
    {t:"Nothing today; with St John's wort she must see a gynaecologist first.",p:5,tr:-4,h:"Too cautious",
     x:"The double dose of levonorgestrel is intended for exactly this case and can be taken tonight. Waiting for an appointment costs effectiveness."}]}},
 
- {mech:"gespraech",data:{kicker:"Scene 7 · 21 hours ago · cycle day 16 · St John's wort · She hesitates on the phone",
+ {mech:"gespraech",data:{kicker:"Scene 7 · 21 hours ago · Cycle day 11 · St John's wort · She hesitates on the phone",
   title:"“Isn't that something like an abortion?” What do I answer?",
   scene:PC26_IMG.neutral, wer:"Voice on the phone",
   options:[
-   {t:"“No. It delays ovulation and doesn't end a pregnancy.”",p:25,tr:6,ok:true,img:PC26_IMG.happy,
+   {t:"“No. It can delay ovulation and it does not end anything.”",p:25,tr:6,ok:true,img:PC26_IMG.happy,
     a:"“Okay. I didn't know that. Then I'll take it.”",
-    h:"Factual and clear",x:"Levonorgestrel delays or prevents ovulation. If ovulation has already happened, the morning-after pill no longer works; it does not harm an existing pregnancy. It has nothing to do with the drug used for abortion."},
+    h:"Factual and clear",x:"Levonorgestrel delays or prevents ovulation when taken before the LH surge or ovulation. If ovulation has already happened, the morning-after pill no longer works. There is no evidence that the single dose harms an existing pregnancy; it still has to be excluded and, if necessary, monitored. It has nothing to do with the medicine used to end a pregnancy."},
    {t:"“A little, yes, that's why it's so controversial.”",p:0,tr:-8,img:PC26_IMG.upset,
     a:"“Then I don't know if I want it.”",
     h:"Wrong information",x:"A myth I confirm can keep her from effective emergency contraception."},
@@ -295,17 +293,17 @@ TOPICS.pd_pille_danach = {
     h:"Postponed",x:"I know the answer, and time is what matters most here."}],
   expl:"Many women confuse the morning-after pill with the abortion pill. A clear answer in one sentence takes away the fear."}},
 
- {mech:"truefalse",data:{kicker:"Scene 8 · Two tablets of levonorgestrel 1.5 mg · cycle day 16 · St John's wort",
+ {mech:"truefalse",data:{kicker:"Scene 8 · Two single packs of levonorgestrel 1.5 mg · Cycle day 11 · St John's wort",
   title:"What do I tell her about taking it? True or false?",
-  scene:PC26_IMG.infoblatt, trueLabel:"True", falseLabel:"False",
+  scene:PC26_IMG.telefon, trueLabel:"True", falseLabel:"False",
   okH:"Everything important passed on", badH:"Gaps",
   items:[
-   {t:"She takes both tablets together, as soon as possible, ideally after a small snack.",ok:true,why:"The sooner the better. Eating something first reduces nausea."},
-   {t:"If she vomits within three hours, she needs a new dose and contacts us.",ok:true,why:"The active ingredient may not have been absorbed."},
-   {t:"Afterwards she's protected for the rest of the cycle.",ok:false,why:"The morning-after pill only covers the sex before it. Until her next period they use condoms."},
-   {t:"If her next period is more than seven days late, she does a pregnancy test.",ok:true,why:"An unusually light bleed is also a reason for a test."},
+   {t:"She takes both tablets together now, not one later, as soon as possible; a small meal beforehand only if it does not delay taking them.",ok:true,why:"The earlier, the better. Eating something can reduce nausea but must not postpone taking it."},
+   {t:"If she vomits within three hours, she immediately takes two more tablets together and seeks medical advice that same night if she cannot keep those down either.",ok:true,why:"Because of the enzyme inducer it is two more tablets, not one. With persistent vomiting, the medical on-call service (116117) or gynaecological emergency care helps, not waiting until tomorrow."},
+   {t:"Afterwards she's protected for the rest of the cycle.",ok:false,why:"The morning-after pill works only for the intercourse before it. They use condoms until her next period; she can start or resume hormonal contraception after levonorgestrel, but then with condoms for an additional seven days, and because of the St John's wort only after medical advice."},
+   {t:"If her next period is more than five days late, she takes a pregnancy test.",ok:true,why:"Unusually light or otherwise abnormal bleeding or signs of pregnancy are also a reason to test. With severe abdominal or shoulder pain or fainting, call 112 or go to emergency care at once to exclude an ectopic pregnancy. After the torn condom they also discuss testing for sexually transmitted infections."},
    {t:"Later she can take the normal pill alongside St John's wort without concern.",ok:false,why:"St John's wort also weakens hormonal contraceptives. She discusses this with her gynaecologist."}],
-  expl:"I give him the written patient information for her and add what's different today: two tablets at once, because of the St John's wort."}},
+  expl:"I give him the written patient information for her and add what is different today: two single packs, both tablets together now and not one later, because of the St John's wort. Today's two packs are her dose, not a stockpile."}},
 
  {mech:"gespraech",data:{kicker:"Scene 9 · He puts his phone away",
   title:"“Can I take one for next time too?” What do I say?",
@@ -316,7 +314,7 @@ TOPICS.pd_pille_danach = {
     h:"No stock, but a plan",x:"The Federal Chamber of Pharmacists advises against dispensing the morning-after pill for stock as a rule. I tell him what really protects: using condoms correctly, and for his girlfriend a talk about contraception with her gynaecologist, also because of the St John's wort."},
    {t:"“Sure, then you'll have one at home for emergencies.”",p:0,tr:0,img:PC26_IMG.happy,
     a:"“Handy.”",
-    h:"Stock dispensed",x:"A pack in the cupboard gets taken without counselling, without a look at cycle and medicines. Today of all days, the standard dose wouldn't have been enough."},
+    h:"Stock dispensed",x:"A pack in the cupboard gets taken without counselling, without a look at cycle and medicines. Today of all days, the standard dose wouldn't have been enough. Today's two packs are the single dose; a further pack would be a stockpile."},
    {t:"“No, the morning-after pill isn't a weekly contraceptive.”",p:5,tr:-6,img:PC26_IMG.upset,
     a:"“I never said it was.”",
     h:"Lectured instead of helped",x:"Right in substance, a telling-off in tone. He leaves with shame, not with a plan."},
@@ -332,7 +330,7 @@ TOPICS.pd_pille_danach = {
   items:[
    {t:"A law forbids dispensing the morning-after pill to men.",ok:false,why:"There is no legal rule. The Federal Chamber of Pharmacists recommends counselling the woman in person but doesn't rule out third parties."},
    {t:"The Federal Chamber of Pharmacists recommends counselling the woman in person and handing her the pack.",ok:true,why:"That's the norm. If she can't come in, a phone call is the practical way."},
-   {t:"I may ask for ID to check the age.",ok:false,why:"Her own statement counts. If I doubt her capacity to understand, I can refuse; pharmacies don't ask for ID."},
+   {t:"I may ask for ID to check the age.",ok:false,why:"Self-declaration is sufficient; ID is not required. If I doubt her capacity to understand, I can refuse to dispense and recommend medical help."},
    {t:"I don't dispense to girls under 14 without a parent or guardian.",ok:true,why:"That's the Chamber's recommendation; I also advise seeing a doctor."},
    {t:"For minors, I record date, time, counselling and dispensing in writing.",ok:true,why:"The Chamber recommends it; the checklist helps."}],
   expl:"The morning-after pill has been non-prescription since 2015. The responsibility lies in the counselling, not in a hurdle.<br><br><i>Three weeks later he buys condoms and says quietly: “All good. Thanks for that phone call.”</i>"}}
@@ -385,7 +383,7 @@ TOPICS.pd_pille_danach = {
   options:[
    {t:"«هل تتصل بها قليلاً؟ فأسألها أنا بنفسي الآن.»",p:25,tr:6,ok:true,img:PC26_IMG.handy,
     a:"«طبعاً.» يتصل، ويقول لها كلمات قليلة بصوت خافت، ثم يناولني الهاتف.",
-    h:"وصلت إلى المرأة",x:"هكذا أكلّم المرأة المعنية دون أن تضطر إلى المجيء، وهي تقرّر ماذا تقول لي. أطلب منه ألا يشغّل مكبّر الصوت، ولا أحد يسمعنا في ركن الاستشارة."},
+    h:"وصلت إلى المرأة",x:"هكذا أكلّم المرأة المعنية دون أن تضطر إلى المجيء، وهي تقرّر ماذا تقول لي. أطلب منه ألا يشغّل مكبّر الصوت، ولا أحد يسمعنا في ركن الاستشارة. وقبل ذلك أسألها إن كانت موافقة وتستطيع الكلام بحرية؛ وأوثّق الحديث بسرية."},
    {t:"«إذن يجب أن تأتي صديقتك بنفسها صباح الغد.»",p:5,tr:-4,img:PC26_IMG.upset,
     a:"«غداً الأحد. وهي تخجل جداً.»",
     h:"أضعت الوقت",x:"كلما أُخذت حبة الصباح التالي (Pille danach) أبكر كانت أنجع. وانتظار ليلة كاملة بلا داعٍ خسارة حقيقية، ما دامت مكالمة تكفي."},
@@ -397,13 +395,13 @@ TOPICS.pd_pille_danach = {
     h:"صرف للتخزين",x:"توصي نقابة الصيادلة الاتحادية بألا تُصرف الحبة للتخزين في العادة. والعلبة الثانية لا تجيب عن أي سؤال مفتوح."}],
   expl:"المكالمة من ركن الاستشارة هي الطريق العملي لاستشارة المرأة نفسها، حين لا تستطيع المجيء أو لا تريده."}},
 
- {mech:"ask3",data:{kicker:"المشهد 5 · صديقته على الهاتف، بصوت منخفض",
+ {mech:"ask3",data:{kicker:"المشهد 5 · صديقته على الهاتف، بصوت منخفض · تؤكد بنفسها: عمرها 21 سنة، لا رضاعة، لا حساسية، لا ربو شديد، لا قيء ولا إسهال، ولا جماع غير محمي آخر في هذه الدورة",
   title:"أختار الأسئلة الأربعة التي أطرحها عليها الآن.",
-  scene:PC26_IMG.telefon, hint:"بقي {n} أسئلة.", pick:4, goodVal:5,
+  scene:PC26_IMG.telefon, hint:"أسئلة متبقية: {n}.", pick:4, goodVal:5,
   okH:"طرحت الأسئلة الصحيحة", badH:"غابت أسئلة مهمة",
   questions:[
-   {q:"متى بدأت دورتك الأخيرة، وهل كانت كالمعتاد؟",a:"قبل 16 يوماً، طبيعية تماماً. دورتي في الغالب 28 يوماً.",val:5},
-   {q:"هل تأخذين أدوية، ولو عشبية أو بلا وصفة؟",a:"فقط نبتة سانت جون (Johanniskraut)، منذ ثلاثة أسابيع، بسبب الامتحانات.",val:5},
+   {q:"متى بدأت دورتك الأخيرة، وهل كانت كالمعتاد؟",a:"قبل عشرة أيام، طبيعياً تماماً. دورتي غالباً 28 يوماً.",val:5},
+   {q:"هل تأخذين أدوية، ولو عشبية أو بلا وصفة؟",a:"فقط Johanniskraut 600 mg، قرص كل صباح منذ ثلاثة أسابيع، ولم يفتني أي قرص. بسبب الامتحانات؛ والمزاج أفضل، وليست عندي أفكار إيذاء النفس.",val:5},
    {q:"هل أخذتِ حبة الصباح التالي (Pille danach) من قبل في هذه الدورة؟",a:"لا، أبداً.",val:5},
    {q:"هل عندك مرض معوي أو مرض كبدي شديد؟",a:"لا.",val:5},
    {q:"لماذا لم تنتبها أكثر؟",a:"تصمت لحظة. «تمزّق الواقي. لقد قال لك ذلك.»",val:0},
@@ -411,15 +409,15 @@ TOPICS.pd_pille_danach = {
    {q:"ما نوع الواقي الذي استعملتماه؟",a:"لا أعرف، بصراحة.",val:0},
    {q:"هل تسكنين قريباً من هنا؟",a:"عشر دقائق مشياً.",val:0},
    {q:"هل تدرسين؟",a:"نعم، إعداد المعلّمين.",val:0}],
-  expl:"اليوم 16 من دورة طولها نحو 28 يوماً: الإباضة قريبة والوقت ضيّق. والدورة الأخيرة كانت طبيعية، فالحمل القائم مستبعد. ثم نبتة سانت جون (Johanniskraut)، وقد قال صديقها إنها لا تأخذ شيئاً."}},
+  expl:"اليوم 11 من دورة نحو 28 يوماً: الإباضة غالباً لم تحدث بعد، لكنها لا تُتنبأ بيقين أبداً؛ والوقت مهم مع ذلك. حيضها الأخير طبيعي ولا جماع غير محمي آخر في هذه الدورة، فالحمل القائم غير مرجح. وأيضاً: Johanniskraut بجرعة ثابتة منذ ثلاثة أسابيع. وصديقها قال إنها لا تأخذ شيئاً."}},
 
- {mech:"mcq",data:{kicker:"المشهد 6 · قبل 21 ساعة · اليوم 16 من الدورة · نبتة سانت جون منذ ثلاثة أسابيع",
+ {mech:"mcq",data:{kicker:"المشهد 6 · قبل 21 ساعة · اليوم 11 من الدورة · Johanniskraut منذ ثلاثة أسابيع",
   title:"بماذا أنصح؟",
-  scene:PC26_IMG.packungen, seconds:60,
+  scene:PC26_IMG.neutral, seconds:60,
   timeoutH:"انتهى الوقت", timeoutX:"نبتة سانت جون محرّض للإنزيمات: ليفونورجستريل بجرعة مضاعفة، أي 3 ملغ.",
   options:[
    {t:"ليفونورجستريل بجرعة مضاعفة: حبتان تُؤخذان معاً.",p:50,tr:8,ok:true,h:"عرفت التداخل",
-    x:"نبتة سانت جون (Johanniskraut) تحرّض CYP3A4، وقد تُضعف مفعول الليفونورجستريل والأوليبريستال أسيتات، حتى أربعة أسابيع بعد التوقّف عنها. ولهذه الحالة بالذات تُعتمد الجرعة المضاعفة من الليفونورجستريل: حبتان من 1.5 ملغ معاً، أي 3 ملغ، خلال 72 ساعة. أما الأوليبريستال أسيتات فلا يُنصح به مع محرّضات الإنزيمات. وهل تناسبها وسيلة أخرى؟ هذا تقرّره طبيبة النساء لا الصيدلية."},
+    x:"يحرّض Johanniskraut إنزيم CYP3A4 وقد ينقص أثر Levonorgestrel وUlipristalacetat، حتى أربعة أسابيع بعد إيقافه. ولهذه الحالة الجرعة المضاعفة من Levonorgestrel مقررة: قرصان 1,5 mg من عبوتين منفردتين معاً، أي 3 mg، خلال 72 ساعة وبأسرع ما يمكن. يعمل Levonorgestrel فقط قبل الإباضة أو قبل ارتفاع LH؛ وفي اليوم 11 هذا مرجح غالباً، لكن لا أحد يضمنه. ولا يُنصح بـUlipristalacetat مع محفزات الإنزيم. وهل تناسبها طريقة أخرى تقرره طبيبة النساء، لا الصيدلية؛ وأنا لا أوصي بإجراء طبي."},
    {t:"أوليبريستال أسيتات، لأنه الأنجع قبيل الإباضة مباشرة.",p:10,tr:0,h:"صحيح لولا نبتة سانت جون",
     x:"قبيل الإباضة يكون الأوليبريستال أسيتات فعلاً أوثق من الليفونورجستريل. لكن محرّض الإنزيمات يُضعف مفعوله هو بالذات، وزيادة جرعته غير معتمدة."},
    {t:"ليفونورجستريل 1.5 ملغ، فنبتة سانت جون عشبية في النهاية.",p:0,tr:-4,h:"العشبي ليس بريئاً",
@@ -427,13 +425,13 @@ TOPICS.pd_pille_danach = {
    {t:"لا أصرف اليوم، فمع نبتة سانت جون تذهب أولاً إلى الطبيبة.",p:5,tr:-4,h:"حذر زائد",
     x:"الجرعة المضاعفة من الليفونورجستريل معتمدة لهذه الحالة بالذات، ويمكن أخذها الليلة. وانتظار موعد يكلّف من الفعالية."}]}},
 
- {mech:"gespraech",data:{kicker:"المشهد 7 · قبل 21 ساعة · اليوم 16 · نبتة سانت جون · تتردّد على الهاتف",
+ {mech:"gespraech",data:{kicker:"المشهد 7 · قبل 21 ساعة · اليوم 11 من الدورة · Johanniskraut · تتردد على الهاتف",
   title:"«أليست هذه نوعاً من الإجهاض؟» بماذا أجيب؟",
   scene:PC26_IMG.neutral, wer:"الصوت على الهاتف",
   options:[
-   {t:"«لا. إنها تؤخّر الإباضة ولا تُنهي حملاً.»",p:25,tr:6,ok:true,img:PC26_IMG.happy,
+   {t:"«لا. قد تؤخر الإباضة ولا تنهي شيئاً.»",p:25,tr:6,ok:true,img:PC26_IMG.happy,
     a:"«حسناً. لم أكن أعرف هذا. سآخذها إذن.»",
-    h:"بوضوح وعلى أساس علمي",x:"الليفونورجستريل يؤخّر الإباضة أو يمنعها. فإن كانت قد حدثت، لم تعد الحبة تعمل، ولا تضرّ حملاً قائماً. ولا علاقة لها بالدواء الذي يُستعمل للإجهاض."},
+    h:"بوضوح وعلى أساس علمي",x:"يؤخر Levonorgestrel الإباضة أو يمنعها إذا أُخذ قبل ارتفاع LH أو الإباضة. فإذا حدثت الإباضة لم تعد حبة ما بعد الجماع تعمل. ولا دليل على أن الجرعة الواحدة تضر حملاً قائماً؛ لكن يجب استبعاده ومتابعته عند الحاجة مع ذلك. ولا علاقة لها بدواء إنهاء الحمل."},
    {t:"«قليلاً نعم، ولهذا هي مثار جدل كبير.»",p:0,tr:-8,img:PC26_IMG.upset,
     a:"«إذن لا أعرف هل أريدها.»",
     h:"معلومة خاطئة",x:"خرافة أؤكّدها قد تُبعدها عن وسيلة فعّالة لمنع الحمل الطارئ."},
@@ -445,17 +443,17 @@ TOPICS.pd_pille_danach = {
     h:"أجّلت",x:"أعرف الجواب، والوقت هنا أهمّ شيء."}],
   expl:"كثير من النساء يخلطن بين حبة الصباح التالي (Pille danach) وحبة الإجهاض. وجواب واضح في جملة واحدة يزيل الخوف."}},
 
- {mech:"truefalse",data:{kicker:"المشهد 8 · حبتا ليفونورجستريل 1.5 ملغ · اليوم 16 · نبتة سانت جون",
+ {mech:"truefalse",data:{kicker:"المشهد 8 · عبوتان منفردتان Levonorgestrel 1,5 mg · اليوم 11 من الدورة · Johanniskraut",
   title:"ماذا أقول لها عن طريقة الأخذ؟ صحيح أم خطأ؟",
-  scene:PC26_IMG.infoblatt, trueLabel:"صحيح", falseLabel:"خطأ",
+  scene:PC26_IMG.telefon, trueLabel:"صحيح", falseLabel:"خطأ",
   okH:"أعطيت كل ما يلزم", badH:"ثغرات",
   items:[
-   {t:"تأخذ الحبتين معاً في أسرع وقت، ويُفضّل بعد وجبة خفيفة.",ok:true,why:"كلما كان أبكر كان أفضل، والأكل قبلها يخفّف الغثيان."},
-   {t:"إن تقيّأت خلال ثلاث ساعات، تحتاج جرعة جديدة وتتواصل معنا.",ok:true,why:"ربما لم يُمتصّ الدواء."},
-   {t:"بعدها تكون محمية بقية الدورة.",ok:false,why:"الحبة تشمل الجماع الذي سبقها فقط. وحتى الدورة القادمة يستعملان الواقي."},
-   {t:"إن تأخّرت دورتها القادمة أكثر من سبعة أيام، تُجري اختبار حمل.",ok:true,why:"والنزف الضعيف على غير العادة سبب للاختبار أيضاً."},
+   {t:"تأخذ القرصين معاً الآن، لا واحداً لاحقاً، بأسرع ما يمكن؛ ووجبة صغيرة قبلها فقط إن لم تؤخر الأخذ.",ok:true,why:"كلما كان أبكر كان أفضل. والأكل قد ينقص الغثيان، لكنه لا يؤجل الأخذ."},
+   {t:"إن تقيأت خلال ثلاث ساعات تأخذ فوراً قرصين إضافيين معاً وتطلب مشورة طبية في الليلة نفسها إن لم تستطع الاحتفاظ بهما أيضاً.",ok:true,why:"بسبب محفز الإنزيم هما قرصان إضافيان، لا قرص واحد. وعند استمرار القيء تساعد خدمة المناوبة الطبية (116117) أو طوارئ النساء، لا الانتظار حتى الغد."},
+   {t:"بعدها تكون محمية بقية الدورة.",ok:false,why:"حبة ما بعد الجماع تعمل فقط للجماع قبلها. ويستعملان الواقي حتى حيضها التالي؛ وتستطيع بدء وسيلة هرمونية أو متابعتها بعد Levonorgestrel، لكن مع الواقي سبعة أيام إضافية، وبسبب Johanniskraut بعد مشورة طبية فقط."},
+   {t:"إن تأخر حيضها التالي أكثر من خمسة أيام تجري اختبار حمل.",ok:true,why:"والنزف الخفيف على غير العادة أو أي نزف غير طبيعي أو علامات حمل سبب للاختبار أيضاً. وعند ألم شديد في البطن أو الكتف أو إغماء الاتصال فوراً بـ112 أو الذهاب إلى الطوارئ لاستبعاد حمل خارج الرحم. وبعد تمزق الواقي يناقشان أيضاً اختبار العدوى المنقولة جنسياً."},
    {t:"لاحقاً تستطيع أن تأخذ حبوب منع الحمل العادية مع نبتة سانت جون دون قلق.",ok:false,why:"نبتة سانت جون تُضعف موانع الحمل الهرمونية أيضاً، وتناقش ذلك مع طبيبة النساء."}],
-  expl:"أعطيه نشرة المعلومات المكتوبة لها، وأكتب عليها ما هو مختلف اليوم: حبتان معاً، بسبب نبتة سانت جون."}},
+  expl:"أعطيه معلومات المريضة المكتوبة لها وأكتب ما يختلف اليوم: عبوتان منفردتان، والقرصان معاً الآن لا واحداً لاحقاً، بسبب Johanniskraut. وعبوتا اليوم جرعتها، لا مخزون."}},
 
  {mech:"gespraech",data:{kicker:"المشهد 9 · يضع هاتفه في جيبه",
   title:"«هل آخذ معي واحدة للمرة القادمة؟» ماذا أقول؟",
@@ -466,7 +464,7 @@ TOPICS.pd_pille_danach = {
     h:"لا تخزين، بل خطة",x:"توصي نقابة الصيادلة الاتحادية بألا تُصرف حبة الصباح التالي (Pille danach) للتخزين في العادة. وأذكر له ما يحمي فعلاً: استعمال الواقي استعمالاً صحيحاً، ولصديقته حديث عن وسائل منع الحمل مع طبيبة النساء، ولا سيما بسبب نبتة سانت جون."},
    {t:"«طبعاً، فتكون عندك واحدة في البيت للطوارئ.»",p:0,tr:0,img:PC26_IMG.happy,
     a:"«عملي.»",
-    h:"صرفت للتخزين",x:"العلبة في الخزانة تؤخذ بلا استشارة، ودون نظر إلى الدورة والأدوية. واليوم بالذات ما كانت الجرعة العادية لتكفي."},
+    h:"صرفت للتخزين",x:"العلبة في الخزانة تؤخذ بلا استشارة، ودون نظر إلى الدورة والأدوية. واليوم بالذات ما كانت الجرعة العادية لتكفي. وعبوتا اليوم هما الجرعة الواحدة؛ وعبوة إضافية ستكون مخزوناً."},
    {t:"«لا، هذه الحبة ليست وسيلة أسبوعية.»",p:5,tr:-6,img:PC26_IMG.upset,
     a:"«لم أقل هذا أصلاً.»",
     h:"وعظت بدل أن أساعد",x:"المضمون صحيح، لكن النبرة توبيخ. فيخرج بالخجل لا بخطة."},
@@ -482,7 +480,7 @@ TOPICS.pd_pille_danach = {
   items:[
    {t:"يوجد قانون يمنع صرف حبة الصباح التالي (Pille danach) للرجال.",ok:false,why:"لا قاعدة قانونية في ذلك. توصي نقابة الصيادلة الاتحادية باستشارة المرأة نفسها، لكنها لا تستبعد الطرف الثالث."},
    {t:"توصي نقابة الصيادلة الاتحادية باستشارة المرأة نفسها وإعطائها العلبة شخصياً.",ok:true,why:"هذه هي القاعدة المعتادة، وإن لم تستطع المجيء فالمكالمة هي الطريق العملي."},
-   {t:"يحقّ لي طلب الهوية للتحقق من العمر.",ok:false,why:"المعتبر ما تقوله هي. وإن شككت في قدرتها على الإدراك فلي أن أرفض الصرف، لكن الصيدلية لا تطلب هوية."},
+   {t:"يحقّ لي طلب الهوية للتحقق من العمر.",ok:false,why:"التصريح الذاتي يكفي؛ والهوية غير مطلوبة. وإن شككت في قدرتها على الفهم أستطيع رفض الصرف والنصح بمساعدة طبية."},
    {t:"لا أصرف للفتيات دون 14 عاماً بلا وليّ أمر.",ok:true,why:"هكذا توصي النقابة، وأنصح أيضاً بزيارة الطبيب."},
    {t:"مع القاصرات أدوّن كتابةً التاريخ والساعة والاستشارة والصرف.",ok:true,why:"توصي النقابة بذلك، وقائمة التحقق تساعد."}],
   expl:"حبة الصباح التالي (Pille danach) تُصرف بلا وصفة منذ 2015. والمسؤولية في الاستشارة، لا في وضع العوائق.<br><br><i>بعد ثلاثة أسابيع يشتري واقيات ويقول بصوت خافت: «كل شيء بخير. شكراً على تلك المكالمة.»</i>"}}

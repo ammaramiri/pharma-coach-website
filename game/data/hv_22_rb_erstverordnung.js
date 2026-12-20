@@ -16,7 +16,7 @@ var RB22_REZ = {
   vname:"Asante", vvorname:"Joseph", vstrasse:"Lindenkamp 9", vort:"33428 Harsewinkel",
   geb:"14.03.68",
   rx1:"Ramipril 2,5 mg Tabletten   50 St.   N2",
-  rx2:"Dj: 1-0-0",
+  rx2:"1-0-0",
   st1:"Dr. med. H. Brenner", st2:"Fachärztin für Allgemeinmedizin",
   st3:"Mühlenstraße 4", st4:"33428 Harsewinkel", st5:"Tel. 05247 000000"
 };
@@ -47,7 +47,7 @@ TOPICS.rb_erstverordnung = {
 /* ============================== DEUTSCH ============================== */
   steps:[
  {mech:"comic",data:{kicker:"Szene 1 · Der Kunde kommt",
-  title:"Ein Mann kommt mit einem rosa Rezept herein", cta:"Reagieren →",
+  title:"Ein Mann kommt mit einem roten Muster-16-Rezept herein", cta:"Reagieren →",
   visual:{seq:[{img:RB22_IMG.a, ms:1700},{img:RB22_IMG.rez, ms:1800}]},
   bubbles:[{who:"Kunde",txt:"Guten Morgen. Ich hab hier ein Rezept."},
            {who:"Kunde",txt:"Geht das schnell? Ich komm grad von der Nachtschicht."}]}},
@@ -55,7 +55,7 @@ TOPICS.rb_erstverordnung = {
  {mech:"rezept",data:{kicker:"Szene 2 · Erst lesen, dann fragen",
   title:"Bevor ich frage, lese ich das Rezept. Ein Feld beantwortet schon eine Frage, die ich ihm sonst stellen müsste. Tippe es an.",
   hint:"Was der Arzt aufgeschrieben hat, bestätige ich. Ich frage es nicht neu ab.",
-  scene:RB22_IMG.rez, doc:RB22_DOC, answer:"rx2", loesung:"Dosierungsangabe „Dj: 1-0-0“",
+  scene:RB22_IMG.rez, doc:RB22_DOC, answer:"rx2", loesung:"Dosierungsangabe „1-0-0“",
   p:25, p2:10, tries:3,
   okH:"Die Dosierungsangabe", badH:"Keine Frage an den Kunden",
   missNote:"Dieses Feld beantwortet keine Frage, die ich ihm stellen müsste.",
@@ -65,23 +65,23 @@ TOPICS.rb_erstverordnung = {
          rx1:"Was abgegeben wird. Wie es eingenommen wird, steht eine Zeile tiefer.",
          stempel:"Wer verordnet hat. Gefragt ist, was er gesagt hat.",
          autidem_1:"Das Kreuz regelt den Austausch, nicht die Einnahme."},
-  expl:"Seit November 2020 muss auf jeder Verordnung eine Dosierungsangabe stehen oder der Hinweis, dass ein Medikationsplan oder eine schriftliche Dosieranweisung vorliegt (§2 Abs. 1 Nr. 7 AMVV). Hier steht <b>Dj: 1-0-0</b>. Die Frage „Was hat der Arzt zur Dosierung gesagt?“ wird damit zur Bestätigung: „Eine Tablette morgens, so hat er es Ihnen auch erklärt?“ Der Name beantwortet dagegen nicht, für wen das Arzneimittel ist. Vor mir kann ebenso gut der Sohn oder der Nachbar stehen. Welche Fragen bei jeder Rezeptbelieferung gestellt werden, kommt in Szene 3."}},
+  expl:"Seit November 2020 muss auf jeder Verordnung eine Dosierungsangabe stehen oder der Hinweis, dass ein Medikationsplan oder eine schriftliche Dosieranweisung vorliegt (§2 Abs. 1 Nr. 7 AMVV). Hier steht die Dosierung selbst: <b>1-0-0</b>. Stünde dort nur <b>Dj</b>, hieße das etwas anderes: Eine schriftliche Dosieranweisung oder ein Medikationsplan liegt vor – „Dj“ allein ist keine Dosierung, und „Dj: 1-0-0“ ist keine übliche Schreibweise. Die Frage „Was hat der Arzt zur Dosierung gesagt?“ wird damit zur Bestätigung: „Eine Tablette morgens, so hat er es Ihnen auch erklärt?“ Der Name beantwortet dagegen nicht, für wen das Arzneimittel ist. Vor mir kann ebenso gut der Sohn oder der Nachbar stehen. Welche Fragen bei jeder Rezeptbelieferung gestellt werden, kommt in Szene 3. Herstellerwahl (Rabattvertrag, aut idem) und Gültigkeit des Muster-16-Rezepts prüfe ich bei der Abgabe im System – in dieser Stufe geht es um die Beratung."}},
 
- {mech:"ask3",data:{kicker:"Szene 3 · Die Pflichtfragen",
-  title:"Er will schnell weg. Wähle die fünf Fragen, die bei jeder Rezeptbelieferung gestellt werden.",
+ {mech:"ask3",data:{kicker:"Szene 3 · Die fünf Fragen dieser Stufe",
+  title:"Er will schnell weg. Wähle die fünf Fragen, die in dieser Stufe bei jeder Rezeptbelieferung gestellt werden.",
   scene:RB22_IMG.b, hint:"Noch {n} Fragen übrig.", pick:5, goodVal:5,
-  okH:"Die fünf Pflichtfragen gestellt", badH:"Fragen verschenkt",
+  okH:"Die fünf Fragen gestellt", badH:"Fragen verschenkt",
   questions:[
    {q:"Ist das Arzneimittel für Sie selbst?",a:"Ja, für mich.",val:5},
    {q:"Wogegen hat der Arzt es Ihnen verschrieben?",a:"Blutdruck. Die Wassertablette reicht wohl nicht mehr, sagt der Doktor.",val:5},
    {q:"Bekommen Sie das zum ersten Mal?",a:"Das hier ja. Die Wassertablette nehm ich seit letztem Jahr.",val:5},
    {q:"Wie hat der Arzt Ihnen die Einnahme erklärt?",a:"Eine morgens. Mehr hat er nicht gesagt.",val:5},
-   {q:"Wissen Sie schon, wie Sie damit umgehen?",a:"Schlucken, oder? Was soll man da wissen.",val:5},
+   {q:"Haben Sie Allergien gegen Medikamente?",a:"Nicht dass ich wüsste.",val:5},
    {q:"Wie hoch war Ihr Blutdruck genau?",a:"Weiß ich nicht mehr. Irgendwas mit hundertsechzig.",val:0},
    {q:"Haben Sie Ihre Versichertenkarte dabei?",a:"Wieso, das Rezept ist doch da.",val:0},
    {q:"Möchten Sie lieber ein pflanzliches Mittel?",a:"Der Arzt hat das hier aufgeschrieben.",val:0},
    {q:"Rauchen Sie?",a:"Seit zehn Jahren nicht mehr.",val:0}],
-  expl:"Die fünf Fragen der Rezeptbelieferung: für wen · wogegen · zum ersten Mal oder schon länger · was der Arzt zur Dosierung gesagt hat · wie man mit dem Arzneimittel zurechtkommt. „Zum ersten Mal“ entscheidet den Umfang: Beim ersten Mal wird vollständig beraten, bei einer Folgeverordnung nach Erfahrung und Nebenwirkungen gefragt. Blutdruckwerte sind Sache des Arztes, Karte und Kosten sind Verwaltung."}},
+  expl:"Die fünf Fragen dieser Stufe – kein fester Kanon des BAK-Leitfadens, der für wen, Erst- oder Wiederholungsverordnung und wogegen als Kern nennt: für wen · wogegen · zum ersten Mal oder schon länger · was der Arzt zur Dosierung gesagt hat · Allergien. Die Frage nach anderen Mitteln, auch ohne Rezept, kommt gleich in Szene 4 dazu und ist genauso Pflicht. „Zum ersten Mal“ entscheidet den Umfang: Beim ersten Mal wird vollständig beraten, bei einer Folgeverordnung nach Erfahrung und Nebenwirkungen gefragt. Blutdruckwerte sind Sache des Arztes, Karte und Kosten sind Verwaltung."}},
 
  {mech:"gespraech",data:{kicker:"Szene 4 · Was nimmt er sonst?",
   title:"Ich will wissen, ob er noch andere Mittel nimmt. Was sage ich?",
@@ -123,8 +123,8 @@ TOPICS.rb_erstverordnung = {
   scene:RB22_IMG.b, seconds:60,
   timeoutH:"Zeit abgelaufen", timeoutX:"Er geht mit Wassertablette, Ramipril und Ibuprofen nach Hause, und niemand hat es angesprochen.",
   options:[
-   {t:"Abgeben, Ibuprofen stoppen, Praxis heute informieren, Rücken zum Arzt.",p:50,tr:10,ok:true,h:"Die richtige Entscheidung",
-    x:"Es gibt kein Abgabehindernis: Ramipril wird abgegeben. Unter Diuretikum plus ACE-Hemmer soll aber kein NSAR laufen. Ich rate vom täglichen Ibuprofen ab und gebe die zweite Packung nicht mit. Ibuprofen täglich über Wochen überschreitet ohnehin die Grenze der Selbstmedikation: ohne ärztlichen Rat höchstens vier Tage gegen Schmerzen. Der Arzt weiß vom Ibuprofen vermutlich nichts. Ich informiere die Praxis heute, sobald der Tresen frei ist. Den Rücken klärt er dort; Nierenwerte und Kalium gehören in den ersten Wochen kontrolliert."},
+   {t:"Abgeben, Ibuprofen stoppen, Praxis heute mit seinem Wissen informieren, Rücken zum Arzt.",p:50,tr:10,ok:true,h:"Die richtige Entscheidung",
+    x:"Es gibt kein Abgabehindernis: Ramipril wird abgegeben. Unter Diuretikum plus ACE-Hemmer soll aber kein NSAR laufen. Ich rate vom täglichen Ibuprofen ab und gebe die zweite Packung nicht mit. Ibuprofen täglich über Wochen überschreitet ohnehin die Grenze der Selbstmedikation: ohne ärztlichen Rat höchstens vier Tage gegen Schmerzen. Der Arzt weiß vom Ibuprofen vermutlich nichts. Ich sage dem Kunden, dass ich die Praxis heute informiere, sobald der Tresen frei ist – mit seinem Wissen, nicht hinter seinem Rücken. Den Rücken klärt er dort; bis dahin lasse ich ihn nicht ohne Plan: Wärme und Bewegung, Paracetamol nur in der erlaubten Dosis und wenn nichts dagegen spricht, und beim Arzt eine tragfähige Schmerzbehandlung, etwa Physiotherapie. Nierenwerte und Kalium gehören ein bis zwei Wochen nach Beginn kontrolliert. Die niedrige Anfangsdosis von 2,5 mg ist unter dem Diuretikum sinnvoll; ob die Wassertablette angepasst wird, entscheidet der Arzt."},
    {t:"Ramipril erst abgeben, wenn ich den Arzt erreicht habe.",p:5,tr:-8,h:"Überreaktion",
     x:"Die Abgabe zu verweigern lässt den Blutdruck unbehandelt. Das Problem ist das Ibuprofen, nicht das Ramipril. Die Praxis informiere ich, ohne ihn warten zu lassen."},
    {t:"Ramipril abgeben, Ibuprofen gegen Diclofenac tauschen, das ist stärker.",p:0,tr:-10,h:"Gleiches Problem, größer",
@@ -133,11 +133,11 @@ TOPICS.rb_erstverordnung = {
     x:"Erkennen ohne Handeln ist das teuerste Versäumnis. Zwei Sätze kosten keine Minute."}]}},
 
  {mech:"dose",data:{kicker:"Szene 7 · Jeden Morgen",
-  title:"„Und wenn ich nichts merke?“ Ab wann ist mit der vollen Blutdrucksenkung zu rechnen? Stelle die Zeit in Wochen ein.",
+  title:"„Und wenn ich nichts merke?“ Ab wie vielen Wochen ist mit der vollen Blutdrucksenkung zu rechnen? Stelle die Zeit in Wochen ein.",
   scene:RB22_IMG.morgen,
-  min:0,max:12,step:1,unit:"Wochen",target:3,tol:1,right:"2–4",starts:[0,1,10,12],cta:"Bestätigen",
-  exactH:"Genau richtig",exactX:"Die volle Wirkung baut sich über etwa zwei bis vier Wochen auf. Bluthochdruck spürt man meist nicht, also spürt man auch die Senkung nicht. Genau deshalb setzen viele nach einer Woche ab. Der Satz dagegen: „Sie merken nichts, und trotzdem wirkt es.“",
-  closeH:"Richtige Größenordnung",closeX:"Zwei bis vier Wochen. Sag es ihm in Wochen, nicht als „bald“.",
+  min:0,max:12,step:1,unit:"Wochen",target:3,tol:1,right:"3–4",starts:[0,1,10,12],cta:"Bestätigen",
+  exactH:"Genau richtig",exactX:"Die volle Wirkung baut sich über etwa drei bis vier Wochen auf; ab drei Wochen ist mit ihr zu rechnen. Bluthochdruck spürt man meist nicht, also spürt man auch die Senkung nicht. Genau deshalb setzen viele nach einer Woche ab. Der Satz dagegen: „Sie merken nichts, und trotzdem wirkt es.“",
+  closeH:"Richtige Größenordnung",closeX:"Drei bis vier Wochen bis zur vollen Wirkung. Sag es ihm in Wochen, nicht als „bald“.",
   wrongH:"Absetzen programmiert",highX:"Zu lang. Eine Wirkung ist schon nach Tagen messbar.",lowX:"Zu kurz. Wer sofortige Wirkung erwartet, hält es für wirkungslos und hört auf."}},
 
  {mech:"truefalse",data:{kicker:"Szene 8 · Beim Bezahlen",
@@ -147,16 +147,16 @@ TOPICS.rb_erstverordnung = {
   items:[
    {t:"Trockener Reizhusten ist ein Grund, die Tabletten sofort wegzulassen.",ok:false,why:"Er ist ein Grund, den Arzt anzusprechen. Es gibt Alternativen, aber nicht ohne Arzt."},
    {t:"Schwellen Lippen oder Zunge an, ist das ein Notfall: 112.",ok:true,why:"Angioödem. Selten, aber lebensbedrohlich."},
-   {t:"In den ersten Tagen kann beim Aufstehen Schwindel auftreten.",ok:true,why:"Langsam aufstehen. Hält es an, zum Arzt."},
+   {t:"In den ersten Tagen kann beim Aufstehen Schwindel auftreten.",ok:true,why:"Besonders bei der ersten Dosis und zusammen mit der Wassertablette. Langsam aufstehen, nach der Nachtschicht nicht gleich Auto fahren. Hält es an, zum Arzt."},
    {t:"Salzersatz mit Kalium ist unbedenklich, weil er kein Kochsalz enthält.",ok:false,why:"ACE-Hemmer erhöhen das Kalium. Kaliumsalz verstärkt das."},
    {t:"Bei Durchfall, Erbrechen oder Fieber melde ich mich beim Arzt.",ok:true,why:"Flüssigkeitsverlust trifft die Niere zusätzlich zu Wassertablette und ACE-Hemmer. Ob etwas pausiert wird, entscheidet der Arzt."}],
-  expl:"Beim ersten ACE-Hemmer: Reizhusten ist häufig und ein Grund für den Arzt, nicht für eigenmächtiges Absetzen. Schwellungen an Lippen, Zunge oder Rachen sind ein Notfall. Schwindel beim Aufstehen kommt in den ersten Tagen vor. Kaliumhaltige Salzersatzmittel meiden. Bei Durchfall, Erbrechen oder Fieber den Arzt anrufen, denn Wassertablette und ACE-Hemmer machen die Niere empfindlich für Flüssigkeitsverlust. Die Tablette jeden Morgen zur gleichen Zeit.<br><br><i>„Danke. Dann lass ich das Ibuprofen jetzt mal weg und sag's dem Doktor.“</i>"}}
+  expl:"Beim ersten ACE-Hemmer: Reizhusten ist häufig und ein Grund für den Arzt, nicht für eigenmächtiges Absetzen. Schwellungen an Lippen, Zunge oder Rachen sind ein Notfall. Schwindel beim Aufstehen kommt in den ersten Tagen vor, vor allem bei der ersten Dosis unter dem Diuretikum – langsam aufstehen und nach der Morgendosis nicht gleich fahren. Kaliumhaltige Salzersatzmittel meiden. Bei Durchfall, Erbrechen oder Fieber den Arzt anrufen, denn Wassertablette und ACE-Hemmer machen die Niere empfindlich für Flüssigkeitsverlust. Die Tablette jeden Morgen zur gleichen Zeit.<br><br><i>„Danke. Dann lass ich das Ibuprofen jetzt mal weg und sag's dem Doktor.“</i>"}}
   ],
 
 /* ============================== ENGLISH ============================== */
   steps_en:[
  {mech:"comic",data:{kicker:"Scene 1 · The customer arrives",
-  title:"A man comes in with a pink prescription", cta:"React →",
+  title:"A man comes in with a red Muster 16 prescription", cta:"React →",
   visual:{seq:[{img:RB22_IMG.a, ms:1700},{img:RB22_IMG.rez, ms:1800}]},
   bubbles:[{who:"Customer",txt:"Morning. I've got a prescription here."},
            {who:"Customer",txt:"Can we be quick? I've just come off the night shift."}]}},
@@ -164,7 +164,7 @@ TOPICS.rb_erstverordnung = {
  {mech:"rezept",data:{kicker:"Scene 2 · Read first, then ask",
   title:"Before I ask, I read the prescription. One field already answers a question I would otherwise have to ask him. Tap it.",
   hint:"What the doctor wrote down, I confirm. I don't ask it again.",
-  scene:RB22_IMG.rez, doc:RB22_DOC, answer:"rx2", loesung:"Dosage instruction \"Dj: 1-0-0\"",
+  scene:RB22_IMG.rez, doc:RB22_DOC, answer:"rx2", loesung:"Dosage instruction \"1-0-0\"",
   p:25, p2:10, tries:3,
   okH:"The dosage instruction", badH:"No question for the customer",
   missNote:"This field answers no question I would have to ask him.",
@@ -174,23 +174,23 @@ TOPICS.rb_erstverordnung = {
          rx1:"What is dispensed. How it is taken is one line below.",
          stempel:"Who prescribed. The question is what he said.",
          autidem_1:"This box governs substitution, not intake."},
-  expl:"Since November 2020 every German prescription must carry a dosage instruction or a note that a medication plan or written instruction exists (§2(1) no. 7 AMVV). Here it says <b>Dj: 1-0-0</b>. So the question about what the doctor said becomes a confirmation: \"One tablet in the morning, is that how he explained it?\" The name does not tell you who the medicine is for: the son or the neighbour could just as well be standing there. Which questions are asked with every prescription comes in scene 3."}},
+  expl:"Since November 2020 every German prescription must carry a dosage instruction or a note that a medication plan or written instruction exists (§2(1) no. 7 AMVV). Here the dosage itself is written: <b>1-0-0</b>. If it said only <b>Dj</b>, that would mean something else: a written dosage instruction or medication plan exists – “Dj” alone is not a dosage, and “Dj: 1-0-0” is not standard notation. So the question about what the doctor said becomes a confirmation: \"One tablet in the morning, is that how he explained it?\" The name does not tell you who the medicine is for: the son or the neighbour could just as well be standing there. Which questions are asked with every prescription comes in scene 3. Manufacturer choice (discount contract, aut idem) and the validity of the Muster 16 prescription are checked in the system at dispensing – this stage is about counselling."}},
 
- {mech:"ask3",data:{kicker:"Scene 3 · The mandatory questions",
-  title:"He wants to leave quickly. Pick the five questions asked with every prescription.",
+ {mech:"ask3",data:{kicker:"Scene 3 · The five questions of this stage",
+  title:"He wants to leave quickly. Pick the five questions this stage asks with every prescription.",
   scene:RB22_IMG.b, hint:"{n} questions left.", pick:5, goodVal:5,
-  okH:"The five mandatory questions asked", badH:"Questions wasted",
+  okH:"The five questions asked", badH:"Questions wasted",
   questions:[
    {q:"Is the medicine for you?",a:"Yes, for me.",val:5},
    {q:"What did the doctor prescribe it for?",a:"Blood pressure. The water tablet isn't enough any more, the doctor says.",val:5},
    {q:"Is this the first time you're getting it?",a:"This one, yes. I've been on the water tablet since last year.",val:5},
    {q:"How did the doctor explain taking it?",a:"One in the morning. That's all he said.",val:5},
-   {q:"Do you know how to handle it?",a:"Swallow it, right? What's there to know.",val:5},
+   {q:"Do you have any drug allergies?",a:"Not that I know of.",val:5},
    {q:"What exactly was your blood pressure?",a:"Can't remember. Something like a hundred and sixty.",val:0},
    {q:"Do you have your insurance card?",a:"Why, the prescription is right here.",val:0},
    {q:"Would you prefer a herbal remedy?",a:"The doctor wrote this one.",val:0},
    {q:"Do you smoke?",a:"Not for ten years.",val:0}],
-  expl:"The five questions: for whom · for what · first time or repeat · what the doctor said about the dose · how the patient handles the medicine. \"First time\" decides the scope: full counselling the first time, experience and side effects on a repeat. Blood pressure values are the doctor's business; card and cost are administration."}},
+  expl:"The five questions of this stage – not a fixed canon of the BAK guideline, whose core is for whom, first or repeat prescription, and for what: for whom · for what · first time or repeat · what the doctor said about the dose · allergies. The question about other products, including over-the-counter ones, follows in scene 4 and is just as mandatory. \"First time\" decides the scope: full counselling the first time, experience and side effects on a repeat. Blood pressure values are the doctor's business; card and cost are administration."}},
 
  {mech:"gespraech",data:{kicker:"Scene 4 · What else does he take?",
   title:"I want to know whether he takes anything else. What do I say?",
@@ -232,8 +232,8 @@ TOPICS.rb_erstverordnung = {
   scene:RB22_IMG.b, seconds:60,
   timeoutH:"Time's up", timeoutX:"He goes home with water tablet, ramipril and ibuprofen and nobody said a word.",
   options:[
-   {t:"Dispense, stop ibuprofen, inform the practice, back pain to the GP.",p:50,tr:10,ok:true,h:"The right decision",
-    x:"There is no reason not to dispense: ramipril is handed over. But no NSAID should run alongside a diuretic plus an ACE inhibitor. I advise against daily ibuprofen and don't hand over the second pack. Daily ibuprofen for weeks exceeds the limits of self-medication anyway: without medical advice at most four days for pain. The doctor probably doesn't know about the ibuprofen. I inform the practice today, as soon as the counter is free. He sorts out the back there; kidney values and potassium should be checked in the first weeks."},
+   {t:"Dispense, stop ibuprofen, inform the practice today with his knowledge, back pain to the GP.",p:50,tr:10,ok:true,h:"The right decision",
+    x:"There is no reason not to dispense: ramipril is handed over. But no NSAID should run alongside a diuretic plus an ACE inhibitor. I advise against daily ibuprofen and don't hand over the second pack. Daily ibuprofen for weeks exceeds the limits of self-medication anyway: without medical advice at most four days for pain. The doctor probably doesn't know about the ibuprofen. I tell the customer I will inform the practice today, as soon as the counter is free – with his knowledge, not behind his back. He sorts out the back there; until then I don't leave him without a plan: heat and movement, paracetamol only within the permitted dose and if nothing speaks against it, and a sustainable pain plan from the doctor, such as physiotherapy. Kidney values and potassium should be checked one to two weeks after starting. The low 2.5 mg starting dose makes sense alongside the diuretic; whether the water tablet is adjusted is the doctor's decision."},
    {t:"Dispense ramipril only after I've reached the prescribing doctor.",p:5,tr:-8,h:"Overreaction",
     x:"Refusing leaves the hypertension untreated. The problem is the ibuprofen, not the ramipril. I inform the practice without making him wait."},
    {t:"Dispense ramipril, swap ibuprofen for diclofenac, it's stronger.",p:0,tr:-10,h:"Same problem, only bigger",
@@ -242,11 +242,11 @@ TOPICS.rb_erstverordnung = {
     x:"Recognising without acting is the costliest omission. Two sentences take less than a minute."}]}},
 
  {mech:"dose",data:{kicker:"Scene 7 · Every morning",
-  title:"\"And if I don't feel anything?\" When is the full blood pressure effect reached? Set the time in weeks.",
+  title:"\"And if I don't feel anything?\" From how many weeks is the full blood pressure effect expected? Set the time in weeks.",
   scene:RB22_IMG.morgen,
-  min:0,max:12,step:1,unit:"weeks",target:3,tol:1,right:"2–4",starts:[0,1,10,12],cta:"Confirm",
-  exactH:"Exactly right",exactX:"The full effect builds over about two to four weeks. High blood pressure usually isn't felt, so neither is its lowering. That is why many stop after a week. The sentence against it: \"You won't feel anything, and it still works.\"",
-  closeH:"Right order of magnitude",closeX:"Two to four weeks. Say it in weeks, not \"soon\".",
+  min:0,max:12,step:1,unit:"weeks",target:3,tol:1,right:"3–4",starts:[0,1,10,12],cta:"Confirm",
+  exactH:"Exactly right",exactX:"The full effect builds over about three to four weeks; expect it from three weeks. High blood pressure usually isn't felt, so neither is its lowering. That is why many stop after a week. The sentence against it: \"You won't feel anything, and it still works.\"",
+  closeH:"Right order of magnitude",closeX:"Three to four weeks to the full effect. Say it in weeks, not \"soon\".",
   wrongH:"Discontinuation built in",highX:"Too long. An effect is measurable within days.",lowX:"Too short. Anyone who expects an instant effect thinks it doesn't work and stops."}},
 
  {mech:"truefalse",data:{kicker:"Scene 8 · At the till",
@@ -256,16 +256,16 @@ TOPICS.rb_erstverordnung = {
   items:[
    {t:"A dry cough is a reason to stop the tablets right away.",ok:false,why:"It is a reason to see the doctor. Alternatives exist, but not without the doctor."},
    {t:"If lips or tongue swell, it's an emergency: call 112.",ok:true,why:"Angioedema. Rare but life-threatening."},
-   {t:"In the first days you may feel dizzy when standing up.",ok:true,why:"Stand up slowly. If it persists, see the doctor."},
+   {t:"In the first days you may feel dizzy when standing up.",ok:true,why:"Especially with the first dose and together with the water tablet. Stand up slowly, and don't drive straight after the night shift. If it persists, see the doctor."},
    {t:"Potassium salt substitute is harmless because it has no table salt.",ok:false,why:"ACE inhibitors raise potassium. Potassium salt adds to it."},
    {t:"With diarrhoea, vomiting or fever, I contact the doctor.",ok:true,why:"Fluid loss hits the kidney on top of the water tablet and the ACE inhibitor. Whether anything is paused is the doctor's decision."}],
-  expl:"First ACE inhibitor: a dry cough is common and a reason to see the doctor, not to stop alone. Swelling of lips, tongue or throat is an emergency. Dizziness on standing up occurs in the first days. Avoid potassium salt substitutes. With diarrhoea, vomiting or fever call the doctor: water tablet and ACE inhibitor make the kidney sensitive to fluid loss. One tablet every morning at the same time.<br><br><i>\"Thanks. I'll leave the ibuprofen for now and tell the doctor.\"</i>"}}
+  expl:"First ACE inhibitor: a dry cough is common and a reason to see the doctor, not to stop alone. Swelling of lips, tongue or throat is an emergency. Dizziness on standing up occurs in the first days, above all with the first dose alongside the diuretic – stand up slowly and don't drive straight after the morning dose. Avoid potassium salt substitutes. With diarrhoea, vomiting or fever call the doctor: water tablet and ACE inhibitor make the kidney sensitive to fluid loss. One tablet every morning at the same time.<br><br><i>\"Thanks. I'll leave the ibuprofen for now and tell the doctor.\"</i>"}}
   ],
 
 /* =============================== العربية =============================== */
   steps_ar:[
  {mech:"comic",data:{kicker:"المشهد 1 · وصول الزبون",
-  title:"رجل يدخل ومعه وصفة وردية", cta:"تصرّف ←",
+  title:"رجل يدخل ومعه وصفة Muster 16 حمراء", cta:"تصرّف ←",
   visual:{seq:[{img:RB22_IMG.a, ms:1700},{img:RB22_IMG.rez, ms:1800}]},
   bubbles:[{who:"الزبون",txt:"صباح الخير. معي وصفة."},
            {who:"الزبون",txt:"هل يمكن أن نسرع؟ خرجت للتو من الوردية الليلية."}]}},
@@ -273,7 +273,7 @@ TOPICS.rb_erstverordnung = {
  {mech:"rezept",data:{kicker:"المشهد 2 · أقرأ أولاً ثم أسأل",
   title:"قبل أن أسأل، أقرأ الوصفة. خانة واحدة تجيب مسبقاً عن سؤال كنت سأطرحه عليه. اضغط عليها.",
   hint:"ما كتبه الطبيب تأكيده، ولا أسأل عنه من جديد.",
-  scene:RB22_IMG.rez, doc:RB22_DOC, answer:"rx2", loesung:"بيان الجرعة «Dj: 1-0-0»",
+  scene:RB22_IMG.rez, doc:RB22_DOC, answer:"rx2", loesung:"بيان الجرعة «1-0-0»",
   p:25, p2:10, tries:3,
   okH:"بيان الجرعة", badH:"ليس سؤالاً للزبون",
   missNote:"هذه الخانة لا تجيب عن سؤال كنت سأطرحه عليه.",
@@ -283,10 +283,10 @@ TOPICS.rb_erstverordnung = {
          rx1:"ماذا يُصرف. أما كيف يُؤخذ ففي السطر الذي تحته.",
          stempel:"من وصف الدواء. والسؤال عمّا قاله.",
          autidem_1:"هذه الخانة تنظّم الاستبدال، لا طريقة الأخذ."},
-  expl:"منذ نوفمبر 2020 يجب أن تحمل كل وصفة في ألمانيا بيان الجرعة، أو إشارة إلى وجود خطة دوائية أو تعليمات جرعة مكتوبة (§2 Abs. 1 Nr. 7 AMVV). هنا مكتوب <b>Dj: 1-0-0</b>. فيصير سؤالي عمّا قاله الطبيب عن الجرعة تأكيداً لا استفهاماً: «قرص صباحاً، هكذا شرح لك؟». أما الاسم فلا يجيب لمن الدواء، فقد يقف أمامي الابن أو الجار. أما الأسئلة التي تُطرح عند صرف كل وصفة فتأتي في المشهد 3."}},
+  expl:"منذ نوفمبر 2020 يجب أن تحمل كل وصفة في ألمانيا بيان الجرعة، أو إشارة إلى وجود خطة دوائية أو تعليمات جرعة مكتوبة (§2 Abs. 1 Nr. 7 AMVV). هنا مكتوبة الجرعة نفسها: <b>1-0-0</b>. ولو كان مكتوباً <b>Dj</b> وحدها لكان المعنى غير ذلك: توجد تعليمات جرعة مكتوبة أو خطة أدوية، فـ«Dj» وحدها ليست جرعة، و«Dj: 1-0-0» ليست كتابة معتادة. فيصير سؤالي عمّا قاله الطبيب عن الجرعة تأكيداً لا استفهاماً: «قرص صباحاً، هكذا شرح لك؟». أما الاسم فلا يجيب لمن الدواء، فقد يقف أمامي الابن أو الجار. أما الأسئلة التي تُطرح عند صرف كل وصفة فتأتي في المشهد 3. أما اختيار الشركة المصنّعة (Rabattvertrag وaut idem) وصلاحية وصفة Muster 16 فأفحصهما في النظام عند الصرف، فهذه المرحلة للاستشارة."}},
 
- {mech:"ask3",data:{kicker:"المشهد 3 · الأسئلة الإلزامية",
-  title:"يريد أن يمضي بسرعة. أختار الأسئلة الخمسة التي تُطرح عند صرف كل وصفة.",
+ {mech:"ask3",data:{kicker:"المشهد 3 · أسئلة هذه المرحلة الخمسة",
+  title:"يريد أن يمضي بسرعة. أختار الأسئلة الخمسة التي تطرحها هذه المرحلة عند صرف كل وصفة.",
   scene:RB22_IMG.b, hint:"بقي {n} أسئلة.", pick:5, goodVal:5,
   okH:"طرحت الأسئلة الخمسة", badH:"أضعت أسئلة",
   questions:[
@@ -294,12 +294,12 @@ TOPICS.rb_erstverordnung = {
    {q:"لأي شكوى وصفه لك الطبيب؟",a:"للضغط. يقول الطبيب إن حبة الماء لم تعد تكفي.",val:5},
    {q:"هل هذه أول مرة تأخذه؟",a:"هذا نعم. أما حبة الماء فآخذها منذ السنة الماضية.",val:5},
    {q:"كيف شرح لك الطبيب طريقة الأخذ؟",a:"قرص صباحاً. لم يقل أكثر.",val:5},
-   {q:"هل تعرف كيف تتعامل معه؟",a:"أبلعه، أليس كذلك؟ ماذا هناك لأعرفه.",val:5},
+   {q:"هل عندك حساسية من أدوية؟",a:"لا أعرف شيئاً من ذلك.",val:5},
    {q:"كم كان ضغطك بالضبط؟",a:"لا أذكر. شيء فيه مئة وستون.",val:0},
    {q:"هل معك بطاقة التأمين؟",a:"لماذا؟ الوصفة هنا.",val:0},
    {q:"هل تفضّل دواءً عشبياً؟",a:"الطبيب كتب هذا.",val:0},
    {q:"هل تدخّن؟",a:"لا، منذ عشر سنوات.",val:0}],
-  expl:"أسئلة صرف الوصفة الخمسة: لمن · لأي شكوى · أول مرة أم متكرر · ماذا قال الطبيب عن الجرعة · كيف يتعامل مع الدواء. سؤال «أول مرة» يحدّد حجم الاستشارة: شرح كامل في المرة الأولى، وسؤال عن التجربة والأعراض الجانبية في المرات التالية. قيم الضغط شأن الطبيب، والبطاقة والتكلفة إدارة لا استشارة."}},
+  expl:"أسئلة هذه المرحلة الخمسة، وليست قائمة ثابتة في دليل BAK الذي يجعل الأساس: لمن، وأول مرة أم تكرار، ولأي شكوى: لمن · لأي شكوى · أول مرة أم متكرر · ماذا قال الطبيب عن الجرعة · الحساسية. وسؤال الأدوية الأخرى، ولو بلا وصفة، يأتي في المشهد 4 وهو إلزامي مثله. سؤال «أول مرة» يحدّد حجم الاستشارة: شرح كامل في المرة الأولى، وسؤال عن التجربة والأعراض الجانبية في المرات التالية. قيم الضغط شأن الطبيب، والبطاقة والتكلفة إدارة لا استشارة."}},
 
  {mech:"gespraech",data:{kicker:"المشهد 4 · ماذا يأخذ غيره؟",
   title:"أريد أن أعرف إن كان يأخذ شيئاً آخر. ماذا أقول؟",
@@ -341,8 +341,8 @@ TOPICS.rb_erstverordnung = {
   scene:RB22_IMG.b, seconds:60,
   timeoutH:"انتهى الوقت", timeoutX:"خرج بحبة الماء والراميبريل والإيبوبروفين ولم يقل له أحد شيئاً.",
   options:[
-   {t:"أصرف، أوقف الإيبوبروفين، أبلغ العيادة اليوم، والظهر عند الطبيب.",p:50,tr:10,ok:true,h:"القرار الصحيح",
-    x:"لا مانع من الصرف: أصرف الراميبريل. لكن لا يصحّ أن يجري NSAR مع مدرّ للبول ومثبّط ACE. أنصحه بترك الإيبوبروفين اليومي، ولا أصرف له العلبة الثانية. والإيبوبروفين يومياً لأسابيع يتجاوز أصلاً حدود العلاج الذاتي: بلا استشارة طبيب أربعة أيام على الأكثر للألم. والطبيب على الأرجح لا يعرف بالإيبوبروفين، فأبلغ العيادة اليوم حين يفرغ الكاونتر. ويُعالج الظهر هناك، ووظائف الكلية والبوتاسيوم تُفحص في الأسابيع الأولى."},
+   {t:"أصرف، أوقف الإيبوبروفين، أبلغ العيادة اليوم بعلمه، والظهر عند الطبيب.",p:50,tr:10,ok:true,h:"القرار الصحيح",
+    x:"لا مانع من الصرف: أصرف الراميبريل. لكن لا يصحّ أن يجري NSAR مع مدرّ للبول ومثبّط ACE. أنصحه بترك الإيبوبروفين اليومي، ولا أصرف له العلبة الثانية. والإيبوبروفين يومياً لأسابيع يتجاوز أصلاً حدود العلاج الذاتي: بلا استشارة طبيب أربعة أيام على الأكثر للألم. والطبيب على الأرجح لا يعرف بالإيبوبروفين، فأقول للزبون إنني سأبلغ العيادة اليوم حين يفرغ الكاونتر، بعلمه لا من وراء ظهره. ويُعالج الظهر هناك، وحتى ذلك الحين لا أتركه بلا خطة: حرارة وحركة، وباراسيتامول بالجرعة المسموحة فقط وإن لم يمنع منه شيء، وخطة ألم ثابتة عند الطبيب كالعلاج الطبيعي. ووظائف الكلية والبوتاسيوم تُفحص بعد أسبوع إلى أسبوعين من البدء. وجرعة البدء الصغيرة 2,5 mg منطقية مع مدرّ البول، أما تعديل حبة الماء فقرار الطبيب."},
    {t:"لا أصرف الراميبريل قبل أن أصل إلى الطبيب الذي وصفه.",p:5,tr:-8,h:"ردّ فعل مبالغ",
     x:"رفض الصرف يترك الضغط بلا علاج. المشكلة في الإيبوبروفين لا في الراميبريل. أبلغ العيادة دون أن أُبقيه منتظراً."},
    {t:"أصرف الراميبريل وأبدّل الإيبوبروفين بديكلوفيناك، فهو أقوى.",p:0,tr:-10,h:"المشكلة نفسها وأكبر",
@@ -351,11 +351,11 @@ TOPICS.rb_erstverordnung = {
     x:"أن أرى ولا أتصرف هو أغلى إهمال. جملتان لا تأخذان دقيقة."}]}},
 
  {mech:"dose",data:{kicker:"المشهد 7 · كل صباح",
-  title:"«وإن لم أشعر بشيء؟» متى يبلغ خفض الضغط أثره الكامل؟ أضبط المدة بالأسابيع.",
+  title:"«وإن لم أشعر بشيء؟» من كم أسبوع يُتوقع الأثر الكامل لخفض الضغط؟ أضبط المدة بالأسابيع.",
   scene:RB22_IMG.morgen,
-  min:0,max:12,step:1,unit:"أسابيع",target:3,tol:1,right:"2–4",starts:[0,1,10,12],cta:"تأكيد",
-  exactH:"تماماً",exactX:"يكتمل الأثر خلال أسبوعين إلى أربعة تقريباً. ارتفاع الضغط لا يُحَسّ عادة، فانخفاضه لا يُحَسّ أيضاً. لذلك يتوقف كثيرون بعد أسبوع. والجملة التي أقولها: «لن تشعر بشيء، ومع ذلك هو يعمل».",
-  closeH:"المقدار صحيح تقريباً",closeX:"أسبوعان إلى أربعة. أقولها بالأسابيع، لا بـ«قريباً».",
+  min:0,max:12,step:1,unit:"أسابيع",target:3,tol:1,right:"3–4",starts:[0,1,10,12],cta:"تأكيد",
+  exactH:"تماماً",exactX:"يكتمل الأثر خلال ثلاثة إلى أربعة أسابيع تقريباً، ويُتوقع من الأسبوع الثالث. ارتفاع الضغط لا يُحَسّ عادة، فانخفاضه لا يُحَسّ أيضاً. لذلك يتوقف كثيرون بعد أسبوع. والجملة التي أقولها: «لن تشعر بشيء، ومع ذلك هو يعمل».",
+  closeH:"المقدار صحيح تقريباً",closeX:"ثلاثة إلى أربعة أسابيع حتى الأثر الكامل. أقولها بالأسابيع، لا بـ«قريباً».",
   wrongH:"التوقف مبرمج",highX:"أطول مما ينبغي. يُقاس أثر ما خلال أيام.",lowX:"أقصر مما ينبغي. من ينتظر أثراً فورياً يظنه بلا فائدة فيتوقف."}},
 
  {mech:"truefalse",data:{kicker:"المشهد 8 · عند الدفع",
@@ -365,9 +365,9 @@ TOPICS.rb_erstverordnung = {
   items:[
    {t:"السعال الجاف سبب لترك الأقراص فوراً.",ok:false,why:"هو سبب لمراجعة الطبيب. البدائل موجودة، لكن ليس بلا طبيب."},
    {t:"إن تورّمت الشفتان أو اللسان فهي حالة إسعافية: 112.",ok:true,why:"وذمة وعائية. نادرة لكنها مهدِّدة للحياة."},
-   {t:"قد يحدث دوار عند النهوض في الأيام الأولى.",ok:true,why:"أنهض ببطء، وإن استمر فإلى الطبيب."},
+   {t:"قد يحدث دوار عند النهوض في الأيام الأولى.",ok:true,why:"خصوصاً مع الجرعة الأولى ومع حبة الماء. أنهض ببطء، ولا أقود مباشرة بعد الوردية الليلية. وإن استمر فإلى الطبيب."},
    {t:"ملح البوتاسيوم البديل آمن لأنه بلا ملح طعام.",ok:false,why:"مثبّطات ACE ترفع البوتاسيوم، وملح البوتاسيوم يزيده."},
    {t:"عند الإسهال أو القيء أو الحمّى أتصل بالطبيب.",ok:true,why:"فقد السوائل يضرب الكلية فوق حبة الماء ومثبّط ACE. أما إيقاف شيء مؤقتاً فقرار الطبيب."}],
-  expl:"مع أول مثبّط ACE: السعال الجاف شائع، وهو سبب لمراجعة الطبيب لا للتوقف الذاتي. تورّم الشفتين أو اللسان أو الحلق حالة إسعافية. الدوار عند النهوض يحدث في الأيام الأولى. تُتجنَّب بدائل الملح الغنية بالبوتاسيوم. عند الإسهال أو القيء أو الحمّى أتصل بالطبيب، فحبة الماء ومثبّط ACE يجعلان الكلية حساسة لفقد السوائل. قرص كل صباح في الوقت نفسه.<br><br><i>«شكراً. سأترك الإيبوبروفين الآن وأخبر الطبيب.»</i>"}}
+  expl:"مع أول مثبّط ACE: السعال الجاف شائع، وهو سبب لمراجعة الطبيب لا للتوقف الذاتي. تورّم الشفتين أو اللسان أو الحلق حالة إسعافية. الدوار عند النهوض يحدث في الأيام الأولى، خصوصاً مع الجرعة الأولى مع مدرّ البول، فأنهض ببطء ولا أقود مباشرة بعد جرعة الصباح. تُتجنَّب بدائل الملح الغنية بالبوتاسيوم. عند الإسهال أو القيء أو الحمّى أتصل بالطبيب، فحبة الماء ومثبّط ACE يجعلان الكلية حساسة لفقد السوائل. قرص كل صباح في الوقت نفسه.<br><br><i>«شكراً. سأترك الإيبوبروفين الآن وأخبر الطبيب.»</i>"}}
   ]
 };

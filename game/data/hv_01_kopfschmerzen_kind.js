@@ -11,11 +11,11 @@ TOPICS.kopfschmerzen_kind = {
     banner:"assets/PCG_CARD_CUS001_v003.webp",
     steps:[
       { mech:"comic", data:{ kicker:"Szene 1 · Der Kunde kommt", title:"Ein Vater betritt mit seinem Sohn die Apotheke", img:"assets/PCG_SCN_CUS001_A_ENTRANCE_v003.webp", cta:"Reagieren →",
-        bubbles:[ {who:"Vater",txt:"Guten Tag! Mein Sohn hat seit gestern Nachmittag Kopfschmerzen."},
+        bubbles:[ {who:"Vater",txt:"Guten Tag! Mein 8-jähriger Sohn hat seit gestern Nachmittag Kopfschmerzen."},
                   {who:"Vater",txt:"Geben Sie mir bitte eine Packung <b>Aspirin</b> – das hilft bei mir immer!"} ] } },
       { mech:"mcq", data:{ scene:"assets/PCG_SCN_CUS001_B_COUNTER_v003.webp", kicker:"Entscheidung", title:"Aspirin für einen 8-Jährigen?", timeoutH:"Zeit abgelaufen", timeoutX:"Der Vater wird ungeduldig. Richtig wäre gewesen: erst korrigieren, dann fragen.",
         options:[
-          {t:"Klar, eine Packung Aspirin. Kommt sofort.",p:0,tr:-15,h:"Gefährlicher Fehler",x:"ASS ist bei Kindern unter 12 mit fieberhaften Infekten kontraindiziert (Reye-Syndrom: seltene, lebensbedrohliche Leber- und Hirnschädigung). Rezeptfrei heißt nicht risikofrei."},
+          {t:"Klar, eine Packung Aspirin. Kommt sofort.",p:0,tr:-15,h:"Gefährlicher Fehler",x:"ASS ist bei Kindern unter 12 nur auf Rezept vorgesehen; bei fieberhaften Infekten nur dann und wenn andere Mittel nicht wirken (Reye-Syndrom: seltene, lebensbedrohliche Leber- und Hirnschädigung). Rezeptfrei für Erwachsene heißt nicht risikofrei für Kinder."},
           {t:"Aspirin ist für Kinder unter 12 nicht geeignet. Darf ich Ihnen ein paar kurze Fragen stellen?",p:25,tr:10,ok:true,h:"Falle erkannt",x:"Sachliche Korrektur (Reye-Syndrom) ohne Belehrung, sofort in die strukturierte Anamnese. Genau so."},
           {t:"Nehmen Sie lieber Ibuprofen-Saft, der ist besser. Sonst noch etwas?",p:5,tr:-5,h:"Richtige Substanz, falscher Prozess",x:"Ibuprofen ist die richtige Klasse – aber eine Empfehlung ohne eine einzige Frage zum Kind ist ein Blindflug."},
           {t:"Bei Kindern gebe ich grundsätzlich nichts – gehen Sie zum Kinderarzt.",p:5,tr:-10,h:"Reflexhafte Abweisung",x:"Die meisten Kinderkopfschmerzen sind harmlos. Deine Aufgabe ist es, durch Fragen zu unterscheiden."} ] } },
@@ -32,18 +32,18 @@ TOPICS.kopfschmerzen_kind = {
           {q:"Wo genau tut es weh?",a:"Vorne, sagt er. Er zeigt auf die Stirn.",val:10},
           {q:"Hat er in der Schule gerade Stress?",a:"Ferien. Also nein.",val:5},
           {q:"Welchen Geschmack mag er am liebsten?",a:"Erdbeere? Ist das wichtig?",val:0} ] } },
-      { mech:"sort", data:{ scene:"assets/PCG_CU_CUS001_P05_CU-TALK_v003.webp", kicker:"Szene 3 · Red Flags sortieren", title:"Prüfe jede Angabe des Vaters:",
+      { mech:"sort", data:{ scene:"assets/PCG_CU_CUS001_P05_CU-TALK_v003.webp", kicker:"Szene 3 · Red Flags sortieren", title:"Prüfe jede mögliche Angabe des Vaters:",
         hint:"Antippen, dann Box wählen. Alle 6 zuordnen.", flagLabel:"Red Flag – nachfragen!", safeLabel:"Unbedenklich / erklärbar",
         okH:"Systematisch sortiert", badH:"Sortierung mit Lücken",
-        expl:"Zwei echte Red Flags: nächtliches Erbrechen (Hirndruck?) und der Sturz (Trauma?). Beide MÜSSEN nachgefragt werden. Der Vater präzisiert: erbrochen hat der kleine Bruder (Magen-Darm), und beim Sturz war es das Knie, nicht der Kopf – beide lösen sich auf. Aber: Wer nicht nachfragt, weiß das nicht.",
+        expl:"Zwei echte Red Flags: nächtliches Erbrechen (Hirndruck?) und der Sturz (Trauma?). Beide MÜSSEN nachgefragt werden. Wenn du nachfragst, präzisiert der Vater: erbrochen hat der kleine Bruder (Magen-Darm), und beim Sturz war es das Knie, nicht der Kopf – beide lösen sich dann auf. Aber: Wer nicht nachfragt, weiß das nicht. „Trinkt sehr wenig“ ist keine Red Flag, aber relevant: zum Trinken ermutigen und bei wenig Urin, Apathie oder trockenen Schleimhäuten zum Arzt.",
         cards:[ {t:"Schmerzen seit gestern Nachmittag",flag:false},{t:"Kein Fieber (heute gemessen)",flag:false},
                 {t:"Stundenlang am Tablet",flag:false},{t:"Hat nachts jemand erbrochen",flag:true},
                 {t:"Trinkt sehr wenig",flag:false},{t:"Ist vorgestern hingefallen",flag:true} ] } },
-      { mech:"shelf", data:{ kicker:"Szene 4 · Die Empfehlung", title:"30 kg, Red Flags geklärt (Sturz aufs Knie, erbrochen hat der Bruder), keine Allergien. Greif ins Regal:",
+      { mech:"shelf", data:{ kicker:"Szene 4 · Die Empfehlung", title:"Greif ins Regal – dosiert wird nach dem erfragten Gewicht:",
         boxes:[
-          {n:"ASS 500",s:"Tabletten",col:"#2E7D32",p:0,tr:-15,h:"Die Falle schnappt zu",x:"ASS bleibt unter 12 kontraindiziert (Reye) – egal wie schwer das Kind ist. Stand absichtlich im Regal."},
-          {n:"Ibuprofen 2%",s:"Kindersaft",col:"#1565C0",ok:true,p:20,tr:12,h:"Richtiger Griff",x:"Altersgerechte Darreichungsform. Für 30 kg: 10 ml Ibuprofen 2 % (200 mg) pro Gabe, alle 6–8 Stunden, höchstens 4-mal täglich, zum oder nach dem Essen. Mit Dosierspritze abgeben und die Anwendung zeigen."},
-          {n:"Sumatriptan",s:"Migräne",col:"#6A1B9A",p:0,tr:-8,h:"Nicht für Kinder",x:"Triptane sind in der Selbstmedikation für Kinder nicht zugelassen."},
+          {n:"ASS 500",s:"Tabletten",col:"#2E7D32",p:0,tr:-15,h:"Die Falle schnappt zu",x:"ASS unter 12 nur auf Rezept, bei fieberhaftem Infekt nur, wenn Alternativen nicht wirken (Reye) – hier nicht abgeben, egal wie schwer das Kind ist. Stand absichtlich im Regal."},
+          {n:"Ibuprofen 2%",s:"Kindersaft",col:"#1565C0",ok:true,p:20,tr:12,h:"Richtiger Griff",x:"Altersgerechte Darreichungsform. Beispiel 30 kg: 10 ml Ibuprofen 2 % (200 mg) pro Gabe, alle 6–8 Stunden, höchstens 4-mal täglich, zum oder nach dem Essen. Mit Dosierspritze abgeben und die Anwendung zeigen. Alternative wäre ein Kinder-Paracetamol-Präparat, ebenfalls gewichtsbezogen dosiert."},
+          {n:"Sumatriptan",s:"Migräne",col:"#6A1B9A",p:0,tr:-8,h:"Nicht für Kinder",x:"Triptane sind für Kinder in der Selbstmedikation nicht vorgesehen; Sumatriptan ist verschreibungspflichtig und hier keine Option."},
           {n:"Paracetamol 1000",s:"Zäpfchen (Erw.)",col:"#E65100",p:0,tr:-8,h:"Erwachsenendosis",x:"1000 mg für 30 kg viel zu hoch. Und Zäpfchen teilen? Niemals – der Wirkstoff ist nicht homogen verteilt."},
           {n:"Halstabletten",s:"lokal",col:"#00838F",p:0,tr:-3,h:"Falsche Baustelle",x:"Bei Kopfschmerz? Der Vater schaut irritiert."},
           {n:"Vitamin C",s:"Brause",col:"#F9A825",p:0,tr:-3,h:"Keine Wirkung",x:"Keine evidenzbasierte Akuttherapie bei Kopfschmerz."} ] } },
@@ -60,25 +60,25 @@ TOPICS.kopfschmerzen_kind = {
       
       { mech:"mcq", data:{ scene:"assets/PCG_CU_CUS001_P04_CU-NEUTRAL_v003.webp", kicker:"Szene 6 · Abschluss", title:"„Woran erkenne ich, dass ich doch zum Arzt muss?“",
         options:[
-          {t:"Heute war es geklärt (Knie, nicht Kopf; erbrochen hat der Bruder). Sofort zum Arzt bei: Fieber mit Nackensteifheit, wiederholtem Erbrechen, Wesensveränderung oder nach Kopf-Sturz. Und: wenn Schmerzen nach 2-3 Tagen anhalten, stärker werden oder ihn nachts wecken.",p:25,tr:12,ok:true,h:"Perfekter Abschluss",x:"Zwei Kategorien: Notfallzeichen (sofort) und Verlaufszeichen (2-3 Tage). Nächtliches Aufwachen ist das oft vergessene Warnsignal beim Kind."},
+          {t:"Wenn die heutigen Punkte geklärt sind, gilt: Sofort zum Arzt bei Fieber mit Nackensteifheit, wiederholtem Erbrechen, Wesensveränderung oder nach Kopf-Sturz. Und: wenn Schmerzen nach 2-3 Tagen anhalten, stärker werden oder ihn nachts wecken.",p:25,tr:12,ok:true,h:"Perfekter Abschluss",x:"Zwei Kategorien: Notfallzeichen (sofort) und Verlaufszeichen (2-3 Tage). Nächtliches Aufwachen ist das oft vergessene Warnsignal beim Kind."},
           {t:"Wenn's schlimmer wird, gehen Sie halt zum Arzt.",p:5,tr:-4,h:"Zu vage",x:"Was heißt „schlimmer“ für einen Laien? Ohne Kriterien pendelt der Vater zwischen Panik und Verharmlosung."},
           {t:"Nicht nötig – die Anamnese war ja unauffällig.",p:0,tr:-8,h:"Falsche Sicherheit",x:"Eine Momentaufnahme ist keine Garantie. Kinderzustände ändern sich schnell."},
           {t:"Kommen Sie in 2-3 Tagen einfach nochmal bei mir vorbei.",p:10,tr:-2,h:"Bindung ersetzt keine Kriterien",x:"Bei echten Warnzeichen führt der Weg nicht über die Offizin, sondern direkt zum Arzt."} ] } }
     ],
     badges:[
-      {icon:"🕵️",de:"Fallen-Detektor",en:"Trap Detector",ar:"كاشف الفخاخ",cond:function(s){return s.step1>=25;}},
-      {icon:"🎯",de:"Fragen-Profi",en:"Question Pro",ar:"خبير الأسئلة",cond:function(s){return s.step2>=60;}},
-      {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(s){return s.step3>=25;}},
-      {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"محل الثقة",cond:function(s){return s.trust>=70;}}
+      {icon:"★",de:"Fallen-Detektor",en:"Trap Detector",ar:"كاشف الفخاخ",cond:function(s){return s.step1>=25;}},
+      {icon:"◆",de:"Fragen-Profi",en:"Question Pro",ar:"خبير الأسئلة",cond:function(s){return s.step2>=60;}},
+      {icon:"▲",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(s){return s.step3>=25;}},
+      {icon:"●",de:"Vertrauensperson",en:"Trusted Advisor",ar:"محل الثقة",cond:function(s){return s.trust>=70;}}
     ]
   };
 
 TOPICS.kopfschmerzen_kind.steps_en=[
  {mech:"comic",data:{kicker:"Scene 1 · The customer arrives",title:"A father enters the pharmacy with his son",img:"assets/PCG_SCN_CUS001_A_ENTRANCE_v003.webp",cta:"React →",
-  bubbles:[{who:"Father",txt:"Hello! My son has had a headache since yesterday afternoon."},{who:"Father",txt:"Please give me a pack of <b>aspirin</b> – it always works for me!"}]}},
+  bubbles:[{who:"Father",txt:"Hello! My 8-year-old son has had a headache since yesterday afternoon."},{who:"Father",txt:"Please give me a pack of <b>aspirin</b> – it always works for me!"}]}},
  {mech:"mcq",data:{scene:"assets/PCG_SCN_CUS001_B_COUNTER_v003.webp",kicker:"Decision",title:"Aspirin for an 8-year-old?",timeoutH:"Time's up",timeoutX:"The father grows impatient. The right move: correct first, then ask.",
   options:[
-   {t:"Sure, one pack of aspirin. Right away.",p:0,tr:-15,h:"Dangerous mistake",x:"ASA is contraindicated in children under 12 with febrile infections (Reye's syndrome: rare, life-threatening liver and brain damage). Over-the-counter does not mean risk-free."},
+   {t:"Sure, one pack of aspirin. Right away.",p:0,tr:-15,h:"Dangerous mistake",x:"ASA in children under 12 is prescription-only; with a febrile infection only on prescription and if other medicines do not work (Reye's syndrome: rare, life-threatening liver and brain damage). Over-the-counter for adults does not mean risk-free for children."},
    {t:"Aspirin isn't suitable for children under 12. May I ask you a few quick questions?",p:25,tr:10,ok:true,h:"Trap spotted",x:"Factual correction (Reye's syndrome) without lecturing, straight into a structured history. Exactly right."},
    {t:"Take ibuprofen syrup instead, it's better. Anything else?",p:5,tr:-5,h:"Right substance, wrong process",x:"Ibuprofen is the right class – but recommending for a child without a single question is flying blind."},
    {t:"I never give children anything – go to the paediatrician.",p:5,tr:-10,h:"Knee-jerk refusal",x:"Most childhood headaches are harmless. Your job is to differentiate by asking."}]}},
@@ -95,16 +95,16 @@ TOPICS.kopfschmerzen_kind.steps_en=[
    {q:"Where exactly does it hurt?",a:"At the front, he says. He points at his forehead.",val:10},
    {q:"Is he under stress at school right now?",a:"It's the holidays. So no.",val:5},
    {q:"Which flavour does he like best?",a:"Strawberry? Does that matter?",val:0}]}},
- {mech:"sort",data:{scene:"assets/PCG_CU_CUS001_P05_CU-TALK_v003.webp",kicker:"Scene 3 · Sorting the red flags",title:"Check each thing the father told you:",
+ {mech:"sort",data:{scene:"assets/PCG_CU_CUS001_P05_CU-TALK_v003.webp",kicker:"Scene 3 · Sorting the red flags",title:"Check each possible detail from the father:",
   hint:"Tap a card, then the matching box. Sort all 6.",flagLabel:"Red flag – follow up!",safeLabel:"Harmless / explainable",
   okH:"Sorted systematically",badH:"Gaps in your triage",
-  expl:"Two real red flags: night-time vomiting (raised intracranial pressure?) and the fall (head injury?). Both MUST be followed up. The father clarifies: it was the little brother who vomited (stomach bug), and he fell on his knee, not his head – both are resolved. But if you don't ask, you never know.",
+  expl:"Two real red flags: night-time vomiting (raised intracranial pressure?) and the fall (head injury?). Both MUST be followed up. If you ask, the father clarifies: it was the little brother who vomited (stomach bug), and he fell on his knee, not his head – both are then resolved. But if you don't ask, you never know. 'Drinks very little' is not a red flag, but it matters: encourage drinking, and see a doctor for little urine, apathy or dry mucous membranes.",
   cards:[{t:"Pain since yesterday afternoon",flag:false},{t:"No fever (measured today)",flag:false},{t:"Hours on the tablet",flag:false},{t:"Someone vomited during the night",flag:true},{t:"Drinks very little",flag:false},{t:"Fell over two days ago",flag:true}]}},
- {mech:"shelf",data:{kicker:"Scene 4 · The recommendation",title:"30 kg, red flags clarified (fall on the knee, it was the brother who vomited), no allergies. Pick from the shelf:",
+ {mech:"shelf",data:{kicker:"Scene 4 · The recommendation",title:"Pick from the shelf – dosing follows the weight you asked about:",
   boxes:[
-   {n:"ASA 500",s:"tablets",col:"#2E7D32",p:0,tr:-15,h:"The trap snaps shut",x:"ASA stays contraindicated under 12 (Reye) – regardless of weight. It was on the shelf on purpose."},
-   {n:"Ibuprofen 2%",s:"children's syrup",col:"#1565C0",ok:true,p:20,tr:12,h:"Right pick",x:"Age-appropriate form. For 30 kg: 10 ml ibuprofen 2% (200 mg) per dose, every 6–8 hours, at most 4 times a day, with or after food. Dispense with the dosing syringe and demonstrate its use."},
-   {n:"Sumatriptan",s:"migraine",col:"#6A1B9A",p:0,tr:-8,h:"Not for children",x:"Triptans are not approved for paediatric self-medication."},
+   {n:"ASA 500",s:"tablets",col:"#2E7D32",p:0,tr:-15,h:"The trap snaps shut",x:"ASA under 12 is prescription-only, and with a febrile infection only if alternatives do not work (Reye) – do not dispense it here, regardless of weight. It was on the shelf on purpose."},
+   {n:"Ibuprofen 2%",s:"children's syrup",col:"#1565C0",ok:true,p:20,tr:12,h:"Right pick",x:"Age-appropriate form. Example 30 kg: 10 ml ibuprofen 2% (200 mg) per dose, every 6–8 hours, at most 4 times a day, with or after food. Dispense with the dosing syringe and demonstrate its use. A children's paracetamol preparation, also dosed by weight, would be an alternative."},
+   {n:"Sumatriptan",s:"migraine",col:"#6A1B9A",p:0,tr:-8,h:"Not for children",x:"Triptans are not intended for paediatric self-medication; sumatriptan is prescription-only and not an option here."},
    {n:"Paracetamol 1000",s:"suppository (adult)",col:"#E65100",p:0,tr:-8,h:"Adult dose",x:"1000 mg is far too much for 30 kg. And splitting suppositories? Never – the active substance is not evenly distributed."},
    {n:"Throat lozenges",s:"local",col:"#00838F",p:0,tr:-3,h:"Wrong problem",x:"For a headache? The father looks puzzled."},
    {n:"Vitamin C",s:"effervescent",col:"#F9A825",p:0,tr:-3,h:"No effect",x:"No evidence-based acute therapy for headache."}]}},
@@ -121,7 +121,7 @@ TOPICS.kopfschmerzen_kind.steps_en=[
  
  {mech:"mcq",data:{scene:"assets/PCG_CU_CUS001_P04_CU-NEUTRAL_v003.webp",kicker:"Scene 6 · Closing",title:"\u201cHow do I know we DO need a doctor?\u201d",
   options:[
-   {t:"Today it was clarified (knee, not head; the brother vomited). See a doctor immediately for: fever with neck stiffness, repeated vomiting, altered behaviour, or after a head injury. And: if pain persists past 2-3 days, worsens, or wakes him at night.",p:25,tr:12,ok:true,h:"Perfect closing",x:"Two categories: emergency signs (act now) and warning signs over time (2–3 days). Night waking is the often-forgotten warning sign in children."},
+   {t:"Once today's points are clarified: see a doctor immediately for fever with neck stiffness, repeated vomiting, altered behaviour, or after a head injury. And if pain persists past 2-3 days, worsens, or wakes him at night.",p:25,tr:12,ok:true,h:"Perfect closing",x:"Two categories: emergency signs (act now) and warning signs over time (2–3 days). Night waking is the often-forgotten warning sign in children."},
    {t:"If it gets worse, just see a doctor.",p:5,tr:-4,h:"Too vague",x:"What does 'worse' mean to a layperson? Without criteria he swings between panic and dismissal."},
    {t:"No need – the history was unremarkable.",p:0,tr:-8,h:"False reassurance",x:"A snapshot is no guarantee. A child's condition can change quickly."},
    {t:"Just come back to me in 2-3 days.",p:10,tr:-2,h:"Loyalty is no substitute for criteria",x:"With true warning signs the path leads to the doctor, not through the pharmacy."}]}}
@@ -129,16 +129,16 @@ TOPICS.kopfschmerzen_kind.steps_en=[
 
 TOPICS.kopfschmerzen_kind.steps_ar=[
  {mech:"comic",data:{kicker:"المشهد 1 · وصول الزبون",title:"أب يدخل الصيدلية ومعه ابنه",img:"assets/PCG_SCN_CUS001_A_ENTRANCE_v003.webp",cta:"تصرّف ←",
-  bubbles:[{who:"الأب",txt:"مرحباً! ابني يعاني من صداع منذ الأمس."},{who:"الأب",txt:"أعطني من فضلك علبة <b>أسبرين</b>، فهو ينفعني دائماً!"}]}},
+  bubbles:[{who:"الأب",txt:"مرحباً! ابني عمره 8 سنوات، وعنده صداع منذ عصر أمس."},{who:"الأب",txt:"أعطني من فضلك علبة <b>أسبرين</b>، فهو ينفعني دائماً!"}]}},
  {mech:"mcq",data:{scene:"assets/PCG_SCN_CUS001_B_COUNTER_v003.webp",kicker:"قرار",title:"أسبرين لطفل عمره 8 سنوات؟",timeoutH:"انتهى الوقت",timeoutX:"نفد صبر الأب. الصحيح كان: أصحح المعلومة أولاً، ثم أسأل.",
   options:[
-   {t:"طبعاً، علبة أسبرين. حالاً.",p:0,tr:-15,h:"خطأ خطير",x:"الأسبرين ممنوع للأطفال تحت 12 سنة عند الإصابة بعدوى مع حرارة، بسبب متلازمة راي (Reye): تلف نادر في الكبد والدماغ قد يهدد الحياة. الدواء الذي لا يحتاج وصفة ليس بالضرورة بلا خطر."},
-   {t:"الأسبرين لا يناسب الأطفال تحت 12 سنة. هل تسمح لي ببعض الأسئلة السريعة؟",p:25,tr:10,ok:true,h:"انتبهتُ للفخ",x:"صححتُ المعلومة العلمية (متلازمة راي) دون تعالٍ، ثم انتقلتُ مباشرة إلى الأسئلة المنظمة عن الحالة. هذا هو الصحيح تماماً."},
+   {t:"طبعاً، علبة أسبرين. حالاً.",p:0,tr:-15,h:"خطأ خطير",x:"الأسبرين للأطفال تحت 12 سنة لا يكون إلا بوصفة طبية، وعند عدوى مع حرارة لا يكون إلا بوصفة وإذا لم تنفع الأدوية الأخرى، بسبب متلازمة راي: تلف نادر في الكبد والدماغ قد يهدد الحياة. وكونه بلا وصفة للكبار لا يعني أنه بلا خطر على الأطفال."},
+   {t:"الأسبرين لا يناسب الأطفال تحت 12 سنة. هل تسمح لي ببعض الأسئلة السريعة؟",p:25,tr:10,ok:true,h:"كشف الفخ",x:"صححتُ المعلومة العلمية (متلازمة راي) دون تعالٍ، ثم انتقلتُ مباشرة إلى الأسئلة المنظمة عن الحالة. هذا هو الصحيح تماماً."},
    {t:"خذ بدلاً منه شراب إيبوبروفين، فهو أفضل للأطفال. هل تحتاج شيئاً آخر؟",p:5,tr:-5,h:"الدواء صحيح، لكن الطريقة خاطئة",x:"الإيبوبروفين من المجموعة الصحيحة، لكن أن أنصح به لطفل دون أن أسأل سؤالاً واحداً هو عمل دون أي معلومة."},
    {t:"لا أعطي الأطفال أي دواء أبداً، اذهبوا إلى طبيب الأطفال.",p:5,tr:-10,h:"رفض دون تفكير",x:"أغلب حالات الصداع عند الأطفال غير خطيرة. ومهمتي أن أميّز الخطير منها بالأسئلة."}]}},
  {mech:"ask3",data:{scene:"assets/PCG_SCN_CUS001_C_OTS_v003.webp",kicker:"المشهد 2 · الأسئلة عن الحالة: ثلاثة أسئلة فقط",title:"الأب مستعجل. عندي وقت لثلاثة أسئلة فقط.",
   hint:"بقي لك {n} من الأسئلة. اختر الأسئلة التي تحسم الأمر فعلاً.",pick:3,
-  okH:"سألتُ الأسئلة المهمة",badH:"أضعتُ أسئلتي",
+  okH:"الأسئلة المهمة",badH:"أسئلة ضائعة",
   expl:"ثلاثة أسئلة تحسم كل شيء هنا: علامات الخطر (حرارة، أو قيء، أو تيبس في الرقبة، أو سقوط)، ووزن الطفل، والأمراض المزمنة أو الأدوية الأخرى. فدون معرفة الوزن تصبح أي جرعة للطفل مجرد تخمين، ودون السؤال عن علامات الخطر لا أعرف أصلاً هل يجوز العلاج دون طبيب. أما النكهة المفضلة وضغط المدرسة فأسئلة لطيفة، لكنها لا تحمي الطفل من شيء.",
   questions:[
    {q:"هل عنده حرارة، أو قيء، أو تيبس في الرقبة؟ وهل سقط؟",a:"لا حرارة، قستُها. سقط؟ نعم، قبل يومين وهو يلعب. وتقيأ أحد الأولاد في الليل، أظنه الصغير.",val:25},
@@ -149,22 +149,22 @@ TOPICS.kopfschmerzen_kind.steps_ar=[
    {q:"أين يؤلمه بالضبط؟",a:"في الأمام كما يقول، ويشير إلى جبهته.",val:10},
    {q:"هل عنده ضغط في المدرسة؟",a:"المدارس في عطلة الآن، فلا.",val:5},
    {q:"أي نكهة يحبها أكثر؟",a:"الفراولة؟ وهل هذا مهم؟",val:0}]}},
- {mech:"sort",data:{scene:"assets/PCG_CU_CUS001_P05_CU-TALK_v003.webp",kicker:"المشهد 3 · فرز علامات الخطر",title:"افحص كل ما قاله الأب:",
+ {mech:"sort",data:{scene:"assets/PCG_CU_CUS001_P05_CU-TALK_v003.webp",kicker:"المشهد 3 · فرز علامات الخطر",title:"افحص كل معلومة ممكنة من الأب:",
   hint:"اضغط على البطاقة، ثم على الخانة المناسبة. صنّف البطاقات الست كلها.",flagLabel:"علامة خطر: اسأل عنها!",safeLabel:"غير مقلق، أو له تفسير",
   okH:"فرز صحيح",badH:"في الفرز أخطاء",
-  expl:"هناك علامتان تستحقان الانتباه: القيء في الليل (هل هناك ضغط في الدماغ؟) والسقوط (هل أُصيب في رأسه؟). ويجب أن أسأل عنهما. فيوضح الأب: الذي تقيأ هو الأخ الأصغر (عنده التهاب معدة وأمعاء)، والسقوط كان على الركبة لا على الرأس. فلا تبقى علامة خطر. لكن من لا يسأل لا يعرف.",
+  expl:"هناك علامتان تستحقان الانتباه: القيء في الليل (هل هناك ضغط في الدماغ؟) والسقوط (هل أُصيب في رأسه؟). ويجب السؤال عنهما. فإذا سألتَ يوضح الأب: الذي تقيأ هو الأخ الأصغر (عنده التهاب معدة وأمعاء)، والسقوط كان على الركبة لا على الرأس، فتزول العلامتان. لكن من لا يسأل لا يعرف. أما «يشرب قليلاً جداً» فليست علامة خطر، لكنها مهمة: شجّعوه على الشرب، واذهبوا إلى الطبيب إذا قلّ البول أو ظهر خمول أو جفاف في الفم.",
   cards:[{t:"الألم بدأ أمس بعد الظهر",flag:false},{t:"لا حرارة (قيست اليوم)",flag:false},{t:"ساعات كل يوم على التابلت",flag:false},{t:"تقيأ أحد الأولاد في الليل",flag:true},{t:"يشرب قليلاً جداً",flag:false},{t:"سقط قبل يومين",flag:true}]}},
- {mech:"shelf",data:{kicker:"المشهد 4 · التوصية",title:"وزنه 30 kg، وعلامات الخطر اتضحت (السقوط على الركبة، والذي تقيأ هو الأخ)، ولا حساسية. اختر من الرف:",
+ {mech:"shelf",data:{kicker:"المشهد 4 · التوصية",title:"اختر من الرف، فالجرعة تُحسب حسب الوزن الذي سألتَ عنه:",
   boxes:[
-   {n:"أسبرين 500",s:"أقراص",col:"#2E7D32",p:0,tr:-15,h:"وقعتُ في الفخ",x:"الأسبرين يبقى ممنوعاً تحت 12 سنة (متلازمة راي)، مهما كان الوزن. وُضع على الرف عمداً."},
-   {n:"إيبوبروفين 2 %",s:"شراب أطفال",col:"#1565C0",ok:true,p:20,tr:12,h:"الاختيار الصحيح",x:"شكل مناسب لعمر الطفل. لوزن 30 kg: ‏10 ml من إيبوبروفين 2 % (200 mg) في الجرعة الواحدة، كل 6–8 ساعات، وبحد أقصى 4 مرات في اليوم، مع الطعام أو بعده. أصرفه مع حقنة القياس، وأشرح طريقة استعمالها."},
-   {n:"سوماتريبتان",s:"للشقيقة",col:"#6A1B9A",p:0,tr:-8,h:"ليس للأطفال",x:"أدوية التريبتان غير مسموحة للأطفال دون وصفة."},
+   {n:"أسبرين 500",s:"أقراص",col:"#2E7D32",p:0,tr:-15,h:"الوقوع في الفخ",x:"الأسبرين تحت 12 سنة لا يكون إلا بوصفة، وعند عدوى مع حرارة لا يكون إلا إذا لم تنفع البدائل (متلازمة راي)، فلا يُصرف هنا مهما كان الوزن. وُضع على الرف عمداً."},
+   {n:"إيبوبروفين 2 %",s:"شراب أطفال",col:"#1565C0",ok:true,p:20,tr:12,h:"الاختيار الصحيح",x:"شكل مناسب لعمر الطفل. مثال وزن 30 kg: ‏10 ml من إيبوبروفين 2 % (200 mg) في الجرعة الواحدة، كل 6–8 ساعات، وبحد أقصى 4 مرات في اليوم، مع الطعام أو بعده. يُصرف مع حقنة القياس مع شرح طريقة استعمالها. والبديل الممكن مستحضر باراسيتامول للأطفال، وتُحسب جرعته أيضاً حسب الوزن."},
+   {n:"سوماتريبتان",s:"للشقيقة",col:"#6A1B9A",p:0,tr:-8,h:"ليس للأطفال",x:"أدوية التريبتان ليست للأطفال دون وصفة، والسوماتريبتان يحتاج إلى وصفة طبية، فليس خياراً هنا."},
    {n:"باراسيتامول 1000",s:"تحميلة (للكبار)",col:"#E65100",p:0,tr:-8,h:"جرعة للكبار",x:"1000 mg كثير جداً لطفل وزنه 30 kg. وتقسيم التحميلة؟ أبداً، لأن المادة الفعالة غير موزعة فيها بالتساوي."},
    {n:"أقراص مص للحلق",s:"تعمل في الحلق فقط",col:"#00838F",p:0,tr:-3,h:"لمشكلة أخرى",x:"للصداع؟ الأب ينظر إليّ مستغرباً."},
    {n:"فيتامين C",s:"فوّار",col:"#F9A825",p:0,tr:-3,h:"لا فائدة منه",x:"لا يوجد دليل علمي على أنه يعالج الصداع."}]}},
  {mech:"truefalse",data:{scene:"assets/PCG_CU_CUS001_P05_CU-TALK_v003.webp",kicker:"المشهد 5 · أسئلة سريعة",title:"الأب يسأل بسرعة. هل الجملة صحيحة أم خاطئة؟",
   trueLabel:"صحيحة",falseLabel:"خاطئة",
-  okH:"أجبتُ على الأسئلة السريعة كلها",badH:"بعض المعلومات الخاطئة",
+  okH:"إجابات سريعة صحيحة",badH:"بعض المعلومات الخاطئة",
   expl:"أكثر المعلومات الخاطئة انتشاراً عن مسكنات الأطفال: أن الجرعة تُحسب بالعمر، وهي تُحسب بالوزن؛ وأن الإيبوبروفين يؤخذ على معدة فارغة، وهو يؤخذ مع الطعام أو بعده؛ وأن تحميلة الكبار يمكن تقسيمها، وهذا لا يجوز أبداً. والصحيح أيضاً: الجرعة حسب الوزن مكتوبة على العلبة، والإيبوبروفين يخفف الالتهاب إضافة إلى الألم، والصداع الذي يوقظ الطفل في الليل يحتاج دائماً إلى فحص الطبيب.",
   items:[{t:"جرعة الطفل تُحسب حسب عمره، لا حسب وزنه.",ok:false,why:"العكس هو الصحيح: الوزن هو الأساس. فطفلان عمرهما 8 سنوات قد يزن أحدهما 22 kg والآخر 35 kg."},
    {t:"الجرعة حسب الوزن مكتوبة على العلبة.",ok:true,why:"لذلك أنظر مع الأب إلى العلبة، وأريه حقنة القياس."},
@@ -175,7 +175,7 @@ TOPICS.kopfschmerzen_kind.steps_ar=[
  
  {mech:"mcq",data:{scene:"assets/PCG_CU_CUS001_P04_CU-NEUTRAL_v003.webp",kicker:"المشهد 6 · الختام",title:"«متى نعرف أننا يجب أن نذهب إلى الطبيب؟»",
   options:[
-   {t:"اليوم اتضح الأمر (الركبة لا الرأس، والذي تقيأ هو الأخ). اذهبوا فوراً إلى الطبيب إذا ظهرت: حرارة مع تيبس في الرقبة، أو قيء يتكرر، أو تغير في الوعي أو التصرفات، أو إذا أُصيب في رأسه. وكذلك إذا استمر الألم بعد يومين أو ثلاثة، أو اشتد، أو أيقظه من النوم.",p:25,tr:12,ok:true,h:"ختام ممتاز",x:"نوعان من العلامات: علامات الطوارئ (اذهبوا فوراً) وعلامات المتابعة (بعد يومين أو ثلاثة). والاستيقاظ في الليل بسبب الصداع هو العلامة التي ينساها كثيرون عند الأطفال."},
+   {t:"إذا اتضحت نقاط اليوم، فالقاعدة هي: اذهبوا فوراً إلى الطبيب إذا ظهرت حرارة مع تيبس في الرقبة، أو قيء يتكرر، أو تغير في الوعي أو التصرفات، أو إذا أُصيب في رأسه. وكذلك إذا استمر الألم بعد يومين أو ثلاثة، أو اشتد، أو أيقظه من النوم.",p:25,tr:12,ok:true,h:"ختام ممتاز",x:"نوعان من العلامات: علامات الطوارئ (اذهبوا فوراً) وعلامات المتابعة (بعد يومين أو ثلاثة). والاستيقاظ في الليل بسبب الصداع هو العلامة التي ينساها كثيرون عند الأطفال."},
    {t:"إذا ساءت حالته فاذهبوا إلى الطبيب.",p:5,tr:-4,h:"كلام غير واضح",x:"ماذا تعني «ساءت» لشخص غير مختص؟ دون علامات واضحة سيتنقل الأب بين الخوف الزائد والإهمال."},
    {t:"لا داعي، فالأسئلة لم تكشف شيئاً.",p:0,tr:-8,h:"طمأنة في غير مكانها",x:"ما رأيته اليوم لا يضمن ما سيحدث غداً. وحالة الأطفال تتغير بسرعة."},
    {t:"ارجعوا إليّ فقط بعد يومين أو ثلاثة.",p:10,tr:-2,h:"الثقة بالصيدلية لا تغني عن علامات واضحة",x:"إذا ظهرت علامات خطر حقيقية فالطريق إلى الطبيب مباشرة، لا عبر الصيدلية."}]}}

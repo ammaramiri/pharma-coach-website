@@ -16,10 +16,10 @@
 
 var SP27_REZ = {
   kasse:"Betriebskasse Nordstern", kassen_nr:"103118452", vnr:"K730514286",
-  status:"1000000", bsnr:"379226100", lanr:"771305201", datum:"08.12.26",
+  status:"1000000", bsnr:"379226100", lanr:"771305201", datum:"07.12.26",
   vname:"Kowalczyk", vvorname:"Tomasz", vstrasse:"Am Mühlenbach 12", vort:"33428 Harsewinkel",
   geb:"07.05.81",
-  rx1:"L-Thyroxin 50 µg Tabletten   100 St.   N3",
+  rx1:"Levothyroxin Musterpharma 50 µg Tabletten   50 St.   N2",
   rx2:"Dj: 1-0-0, morgens nüchtern",
   st1:"Dr. med. J. Albers", st2:"Facharzt für Allgemeinmedizin",
   st3:"Lindenstraße 21", st4:"33428 Harsewinkel", st5:"Tel. 05247 000000"
@@ -33,9 +33,7 @@ var SP27_IMG = {
   d:"assets/PCG_SCN_CUS027_D_GEHT_v001.webp",
   rez:"assets/PCG_DET_CUS027_01_REZEPT_v001.webp",
   app:"assets/PCG_DET_CUS027_02_APP_v001.webp",
-  brause:"assets/PCG_DET_CUS027_03_BRAUSE_v001.webp",
   morgen:"assets/PCG_DET_CUS027_04_MORGEN_v001.webp",
-  plan:"assets/PCG_DET_CUS027_05_PLAN_v001.webp",
   neutral:"assets/PCG_CU_CUS027_P04_CU-NEUTRAL_v001.webp",
   talk:"assets/PCG_CU_CUS027_P05_CU-TALK_v001.webp",
   happy:"assets/PCG_CU_CUS027_P06_CU-HAPPY_v001.webp",
@@ -69,12 +67,12 @@ TOPICS.sp_l_thyroxin = {
   wrong:{versicherter:"Wer Patient ist, sehe ich. Verstehen muss er etwas anderes.",
          datum:"Gültigkeit, keine Einnahme.",
          kasse:"Abrechnung, keine Einnahme.",
-         rx1:"Was abgegeben wird. Wie er es nimmt, steht eine Zeile tiefer.",
+         rx1:"Was abgegeben wird. Wichtig: Levothyroxin-Tabletten stehen auf der Substitutionsausschlussliste; eine Verordnung nur mit Wirkstoffname ist so nicht abgabefähig. Es braucht Präparatename und Hersteller oder PZN, sonst kläre ich das vor der Abgabe mit der Praxis. Hier steht das korrigierte Präparat schon auf dem Rezept.",
          stempel:"Wer verordnet hat, nicht wie eingenommen wird.",
          autidem_1:"Austausch, nicht Einnahme."},
-  expl:"„Nüchtern“ ist bei L-Thyroxin keine Nebensache: Mit Frühstück oder Kaffee kommt deutlich weniger Wirkstoff im Blut an. Genau dieses Wort muss über die Sprachgrenze."}},
+  expl:"„Nüchtern“ ist bei L-Thyroxin keine Nebensache: Mit Frühstück oder Kaffee kommt deutlich weniger Wirkstoff im Blut an. Genau dieses Wort muss über die Sprachgrenze. Das Papier-Muster 16 ist hier ein Trainings- beziehungsweise Ausnahmefall; üblich ist inzwischen das eRezept."}},
 
- {mech:"gespraech",data:{kicker:"Szene 3 · L-Thyroxin 50 µg · 1-0-0, morgens nüchtern · Er spricht kaum Deutsch",
+ {mech:"gespraech",data:{kicker:"Szene 3 · Levothyroxin Musterpharma 50 µg, 50 Tabletten · 1-0-0, morgens nüchtern · Er spricht kaum Deutsch",
   title:"Wie fange ich an?",
   scene:SP27_IMG.neutral, wer:"Kunde",
   options:[
@@ -90,7 +88,7 @@ TOPICS.sp_l_thyroxin = {
    {t:"„Eine Tablette morgens, ganz einfach. Okay? Okay.“",p:0,tr:-4,img:SP27_IMG.happy,
     a:"„Okay. Morgen. Mit Kaffee, ja?“",
     h:"Zu einfach",x:"„Morgens“ allein reicht nicht. Das Entscheidende, nüchtern und ohne Kaffee, fehlt, und er ergänzt es sofort falsch."}],
-  expl:"Sprachbarriere ist kein Grund, weniger zu beraten. Sie ist ein Grund, anders zu beraten: mit seiner Sprache, mit Zeigen, mit Bildern."}},
+  expl:"Sprachbarriere ist kein Grund, weniger zu beraten. Sie ist ein Grund, anders zu beraten: mit seiner Sprache, mit Zeigen, mit Bildern. In eine Verbraucher-App tippe ich keine Namen, Geburtsdaten oder sonstigen Identifikatoren."}},
 
  {mech:"gespraech",data:{kicker:"Szene 4 · Ich tippe: „Nehmen Sie die Tablette morgens nüchtern.“ Die App zeigt: „na trzeźwo“",
   title:"Er lacht: „Nein, nein! Ich kein Alkohol!“ Was jetzt?",
@@ -110,33 +108,33 @@ TOPICS.sp_l_thyroxin = {
     h:"Groß ist nicht verständlich",x:"Größere Schrift hilft bei schlechten Augen, nicht bei einer fremden Sprache."}],
   expl:"Übersetzungs-Apps machen genau dort Fehler, wo ein Wort zwei Bedeutungen hat. Deshalb lese ich die Reaktion: Wer lacht oder stutzt, hat etwas anderes verstanden."}},
 
- {mech:"ask3",data:{kicker:"Szene 5 · Mit App, Händen und Uhr",
+ {mech:"ask3",data:{kicker:"Szene 5 · Mit App, Händen und Uhr · Schilddrüsenunterfunktion, TSH kontrolliert · Kein Herzleiden oder Rhythmusstörung, keine Nebenniereninsuffizienz, kein Eisen, PPI, Gallensäurebinder, Orlistat, Sucralfat oder Antazidum, keine Lactoseintoleranz",
   title:"Wähle die vier Fragen, die ich jetzt stelle.",
-  scene:SP27_IMG.c, hint:"Noch {n} Fragen übrig.", pick:4, goodVal:5,
+  scene:SP27_IMG.c, hint:"Fragen übrig: {n}.", pick:4, goodVal:5,
   okH:"Die richtigen Fragen gestellt", badH:"Wichtige Fragen fehlen",
   questions:[
    {q:"Haben Sie diese Tablette schon einmal genommen?",a:"Nein. Neu. Doktor sagt: Schilddrüse.",val:5},
    {q:"Wann trinken Sie morgens Kaffee?",a:"Er zeigt auf die Uhr: „Halb sechs. Sofort. Mit Milch.“",val:5},
    {q:"Wann frühstücken Sie?",a:"Neun Uhr. Baustelle. Brot.",val:5},
-   {q:"Nehmen Sie noch andere Tabletten oder Pulver?",a:"Er holt ein Röhrchen aus der Tasche: „Jeden Morgen. Für Krämpfe. Calcium, Magnesium.“",val:5},
+   {q:"Nehmen Sie noch andere Tabletten oder Pulver?",a:"Er holt ein Röhrchen aus der Tasche: „Jeden Morgen. Für Krämpfe.“ Auf dem Etikett: Calcium 500 mg und Magnesium 250 mg als Brausetablette, natriumhaltig.",val:5},
    {q:"Seit wann sind Sie in Deutschland?",a:"„Zwölf Jahre.“ Er wirkt irritiert.",val:0},
    {q:"Auf welcher Baustelle arbeiten Sie?",a:"Neubau, Gütersloh.",val:0},
    {q:"Sind Sie verheiratet?",a:"Ja … warum?",val:0},
    {q:"Zahlen Sie die Zuzahlung bar?",a:"Ja, bar.",val:0},
    {q:"Brauchen Sie eine Tüte?",a:"Nein, Jacke.",val:0}],
-  expl:"Kaffee mit Milch um 5:30, Frühstück um 9, jeden Morgen eine Calcium-Magnesium-Brausetablette. Zwei davon stören die Aufnahme von L-Thyroxin, wenn sie zu nah an der Tablette liegen."}},
+  expl:"Kaffee mit Milch um 5:30, Frühstück um 9, jeden Morgen eine Calcium-Magnesium-Brausetablette. Zwei davon stören die Aufnahme von L-Thyroxin, wenn sie zu nah an der Tablette liegen. Ob die Brausetablette gegen seine Krämpfe überhaupt hilft, ist nicht belegt; das gehört bei Gelegenheit ärztlich überprüft, auch wegen des Natriumgehalts."}},
 
- {mech:"mcq",data:{kicker:"Szene 6 · L-Thyroxin 50 µg morgens nüchtern · Kaffee mit Milch 5:30 · Calcium-Magnesium-Brausetablette jeden Morgen",
+ {mech:"mcq",data:{kicker:"Szene 6 · L-Thyroxin 50 µg morgens nüchtern · Kaffee mit Milch 5:30 · Brausetablette Calcium 500 mg / Magnesium 250 mg jeden Morgen",
   title:"Was rate ich ihm zur Brausetablette?",
-  scene:SP27_IMG.brause, seconds:60,
+  scene:SP27_IMG.talk, seconds:60,
   timeoutH:"Zeit abgelaufen", timeoutX:"Calcium und Magnesium mit Abstand zum L-Thyroxin, am einfachsten abends.",
   options:[
    {t:"„Die Brausetablette abends, mit Abstand zum L-Thyroxin.“",p:50,tr:8,ok:true,h:"Abstand gefunden",
-    x:"Calcium und Magnesium bilden mit Levothyroxin im Darm schwer lösliche Komplexe, dann kommt weniger im Blut an. Empfohlen werden mindestens zwei Stunden Abstand. Abends ist das für ihn am einfachsten und gegen nächtliche Wadenkrämpfe ohnehin sinnvoll."},
+    x:"Calcium und Magnesium bilden mit Levothyroxin im Darm schwer lösliche Komplexe, dann kommt weniger im Blut an. Empfohlen werden mindestens zwei Stunden Abstand; abends ist das für ihn am einfachsten. Ob die Brausetablette gegen nächtliche Wadenkrämpfe hilft, ist damit nicht gesagt; Indikation und Natriumgehalt gehören bei Gelegenheit überprüft."},
    {t:"„Beides zusammen morgens, dann vergisst er keine von beiden.“",p:0,tr:-4,h:"Bequem, aber wirkungslos",
     x:"Zusammen geschluckt binden sich Calcium und Magnesium an das Levothyroxin. Eine Erinnerungshilfe darf nicht auf Kosten der Wirkung gehen."},
    {t:"„Die Brausetablette ganz weglassen, er braucht sie nicht.“",p:5,tr:-2,h:"Mehr als nötig",
-    x:"Er nimmt sie gegen Krämpfe, und der Abstand löst das Problem. Weglassen muss er sie nicht."},
+    x:"Der Abstand löst das Wechselwirkungsproblem. Ob er sie braucht, entscheidet nicht der Tresen im Vorbeigehen; das wird mit Indikation und Natriumgehalt überprüft."},
    {t:"„Erst die Brausetablette, das L-Thyroxin dann zum Frühstück.“",p:0,tr:-4,h:"Doppelt falsch",
     x:"Dann nimmt er das L-Thyroxin weder nüchtern noch mit Abstand zum Calcium."}]}},
 
@@ -150,7 +148,7 @@ TOPICS.sp_l_thyroxin = {
          "Kaffee mit Milch",
          "9:00 Frühstück auf der Baustelle",
          "Abends: Calcium-Magnesium-Brausetablette"],
-  expl:"Er muss nicht früher aufstehen. Er schiebt nur den Kaffee um eine halbe Stunde und die Brausetablette auf den Abend."}},
+  expl:"Er muss nicht früher aufstehen. Er nimmt die Tablette nur mit Wasser, frühstückt frühestens 30 Minuten später und schiebt den Kaffee so weit nach hinten, wie es verlässlich geht, jeden Tag gleich; die Brausetablette kommt auf den Abend."}},
 
  {mech:"truefalse",data:{kicker:"Szene 8 · L-Thyroxin 50 µg · neu · jeden Morgen",
   title:"Was gehört zur Erstberatung? Richtig oder falsch?",
@@ -158,19 +156,19 @@ TOPICS.sp_l_thyroxin = {
   okH:"Erstberatung sitzt", badH:"Lücken",
   items:[
    {t:"Er nimmt die Tablette jeden Tag, auch am Wochenende.",ok:true,why:"Das Hormon ersetzt, was die Schilddrüse nicht mehr bildet. Es braucht einen gleichmäßigen Spiegel."},
-   {t:"Die volle Wirkung spürt er schon nach wenigen Tagen.",ok:false,why:"Es dauert Wochen. Der Arzt kontrolliert die Blutwerte nach einigen Wochen und passt die Dosis an."},
+   {t:"Die volle Wirkung spürt er schon nach wenigen Tagen.",ok:false,why:"Es dauert Wochen. Der Arzt kontrolliert TSH in der Regel sechs bis acht Wochen nach Beginn, Dosis- oder Präparatewechsel und passt die Dosis an; nicht nach Befinden allein selbst ändern."},
    {t:"Hat er eine Tablette vergessen, nimmt er am nächsten Morgen zwei.",ok:false,why:"Er nimmt am nächsten Morgen ganz normal eine. Bei Unsicherheit fragt er in der Apotheke oder beim Arzt."},
    {t:"Herzrasen, Unruhe, starkes Schwitzen: Dann meldet er sich beim Arzt.",ok:true,why:"Das können Zeichen sein, dass die Dosis zu hoch ist."},
-   {t:"Möglichst bekommt er immer dasselbe Präparat.",ok:true,why:"Schon kleine Unterschiede zwischen Präparaten können die Werte verschieben. Wechsel nur bewusst und mit Kontrolle."}],
+   {t:"Er bekommt immer dasselbe Präparat desselben Herstellers; kein Herstellerwechsel ohne Arzt und Laborkontrolle.",ok:true,why:"Levothyroxin-Tabletten stehen auf der Substitutionsausschlussliste: Schon kleine Unterschiede zwischen Präparaten können die Werte verschieben. Eine Verordnung nur mit Wirkstoffname ist nicht abgabefähig; es braucht Präparat und Hersteller oder PZN. Wechsel nur bewusst, mit Arzt und TSH-Kontrolle."}],
   expl:"Fünf Sätze, die er auch mit wenig Deutsch behalten kann, wenn ich sie zeige: jeden Tag, Geduld, nicht doppelt, Herzrasen melden, dieselbe Packung."}},
 
  {mech:"gespraech",data:{kicker:"Szene 9 · Der Plan: 5:30 Tablette mit Wasser · 30 Minuten · Kaffee · abends Brausetablette",
   title:"Wie prüfe ich, ob er es wirklich verstanden hat?",
-  scene:SP27_IMG.plan, wer:"Kunde",
+  scene:SP27_IMG.talk, wer:"Kunde",
   options:[
    {t:"„Zeigen Sie mir: Was machen Sie morgen um halb sechs?“",p:25,tr:6,ok:true,img:SP27_IMG.happy,
     a:"Er greift ein Glas, tut, als schlucke er eine Tablette, zeigt drei Finger und dann null: „Dreißig. Dann Kaffee.“",
-    h:"Teach-back",x:"Er zeigt es mir selbst. Erst wenn er es richtig vormacht, weiß ich, dass es angekommen ist. Was fehlt, ergänze ich sofort."},
+    h:"Teach-back",x:"Er zeigt es mir selbst. Erst wenn er es richtig vormacht, weiß ich, dass es angekommen ist. Was fehlt, ergänze ich sofort. Ebenso lasse ich ihn zeigen beziehungsweise sagen, was bei vergessener Tablette gilt, welche Warnzeichen er meldet, dass die Packung immer dieselbe bleiben muss und dass eine Blutkontrolle ansteht."},
    {t:"„Haben Sie alles gut verstanden? Ja? Wunderbar.“",p:0,tr:-2,img:SP27_IMG.neutral,
     a:"„Ja, ja.“ Er nickt schnell.",
     h:"Nicken beweist nichts",x:"„Ja“ ist bei einer Sprachbarriere oft Höflichkeit. Diese Frage prüft gar nichts."},
@@ -189,10 +187,10 @@ TOPICS.sp_l_thyroxin = {
   items:[
    {t:"Die Beratungspflicht gilt auch, wenn er kein Deutsch spricht.",ok:true,why:"§ 20 ApBetrO macht keine Ausnahme für Sprache."},
    {t:"Ohne Deutschkenntnisse darf ich die Abgabe verweigern.",ok:false,why:"Die Sprache ist kein Grund, ein verordnetes Arzneimittel nicht abzugeben. Ich suche einen Weg, mich zu verständigen."},
-   {t:"In die App tippe ich kurze Sätze ohne Fachwörter.",ok:true,why:"Je einfacher der Satz, desto sicherer die Übersetzung."},
+   {t:"In die App tippe ich kurze Sätze ohne Fachwörter.",ok:true,why:"Je einfacher der Satz, desto sicherer die Übersetzung. Keine Namen, Geburtsdaten oder Identifikatoren in eine Verbraucher-App."},
    {t:"Ein Plan mit Uhrzeiten und Bildern hilft mehr als ein Text.",ok:true,why:"Uhr, Glas, Tasse und Mond versteht er in jeder Sprache. Piktogramme gibt es auch als fertige Arbeitshilfen."},
    {t:"Lautes, langsames Deutsch ersetzt die Übersetzung.",ok:false,why:"Lauter wird ein fremdes Wort nicht verständlicher."}],
-  expl:"Hilfsmittel gibt es viele: Übersetzungs-Apps, mehrsprachige Beratungsbögen der Kammern, Piktogramme, Wörterbücher für die Apotheke. Entscheidend ist, dass ich am Ende sehe, dass er es verstanden hat.<br><br><i>Vier Wochen später legt er das nächste Rezept hin und zeigt auf die Uhr: „Halb sechs. Wasser. Dreißig. Kaffee.“ Er grinst.</i>"}}
+  expl:"Vier Wochen später kommt er zur Kontrolle beziehungsweise Dosisprüfung mit dem nächsten Rezept; seine 50er-Packung ist noch nicht leer. Er zeigt auf die Uhr: „Halb sechs. Wasser. Dreißig. Kaffee.“ Er grinst."}}
   ],
 
 /* ============================== ENGLISH ============================== */
@@ -214,12 +212,12 @@ TOPICS.sp_l_thyroxin = {
   wrong:{versicherter:"I can see who the patient is. He has to understand something else.",
          datum:"Validity, not intake.",
          kasse:"Billing, not intake.",
-         rx1:"What is dispensed. How he takes it is one line lower.",
+         rx1:"What is dispensed. Important: levothyroxine tablets are on the substitution-exclusion list; a prescription naming only the substance cannot be dispensed as it stands. It needs the product name and manufacturer or PZN, otherwise I clarify it with the practice before dispensing. Here the corrected product is already on the prescription.",
          stempel:"Who prescribed it, not how it's taken.",
          autidem_1:"Substitution, not intake."},
-  expl:"With L-thyroxine, “on an empty stomach” is no detail: with breakfast or coffee, much less active substance reaches the blood. Exactly this word has to cross the language barrier."}},
+  expl:"With L-thyroxine, “on an empty stomach” is no detail: with breakfast or coffee, much less active substance reaches the blood. Exactly this word has to cross the language barrier. The paper Muster 16 form here is a training or exception case; the e-prescription is now the norm."}},
 
- {mech:"gespraech",data:{kicker:"Scene 3 · L-thyroxine 50 µg · 1-0-0, mornings on an empty stomach · He hardly speaks German",
+ {mech:"gespraech",data:{kicker:"Scene 3 · Levothyroxin Musterpharma 50 µg, 50 tablets · 1-0-0, mornings on an empty stomach · He speaks hardly any German",
   title:"How do I start?",
   scene:SP27_IMG.neutral, wer:"Customer",
   options:[
@@ -235,7 +233,7 @@ TOPICS.sp_l_thyroxin = {
    {t:"“One tablet in the morning, very simple. Okay? Okay.”",p:0,tr:-4,img:SP27_IMG.happy,
     a:"“Okay. Morning. With coffee, yes?”",
     h:"Too simple",x:"“In the morning” isn't enough. The key part, empty stomach and no coffee, is missing, and he fills it in wrongly at once."}],
-  expl:"A language barrier is no reason to counsel less. It's a reason to counsel differently: in his language, by pointing, with pictures."}},
+  expl:"A language barrier is no reason to counsel less. It's a reason to counsel differently: in his language, by pointing, with pictures. I do not type names, dates of birth or other identifiers into a consumer app."}},
 
  {mech:"gespraech",data:{kicker:"Scene 4 · I type: “Take the tablet in the morning, nüchtern.” The app shows: “na trzeźwo”",
   title:"He laughs: “No, no! Me no alcohol!” What now?",
@@ -255,33 +253,33 @@ TOPICS.sp_l_thyroxin = {
     h:"Large isn't clear",x:"Bigger print helps poor eyesight, not a foreign language."}],
   expl:"Translation apps fail exactly where a word has two meanings. So I read the reaction: whoever laughs or hesitates has understood something else."}},
 
- {mech:"ask3",data:{kicker:"Scene 5 · With app, hands and clock",
+ {mech:"ask3",data:{kicker:"Scene 5 · With app, hands and clock · Underactive thyroid, TSH checked · No heart disease or rhythm disorder, no adrenal insufficiency, no iron, PPI, bile-acid binder, orlistat, sucralfate or antacid, no lactose intolerance",
   title:"Pick the four questions I ask now.",
-  scene:SP27_IMG.c, hint:"{n} questions left.", pick:4, goodVal:5,
+  scene:SP27_IMG.c, hint:"Questions left: {n}.", pick:4, goodVal:5,
   okH:"The right questions asked", badH:"Important questions missing",
   questions:[
    {q:"Have you taken this tablet before?",a:"No. New. Doctor says: thyroid.",val:5},
    {q:"When do you drink coffee in the morning?",a:"He points at the clock: “Half five. Straight away. With milk.”",val:5},
    {q:"When do you have breakfast?",a:"Nine o'clock. Building site. Bread.",val:5},
-   {q:"Do you take any other tablets or powders?",a:"He takes a tube out of his pocket: “Every morning. For cramps. Calcium, magnesium.”",val:5},
+   {q:"Do you take any other tablets or powders?",a:"He takes a tube out of his pocket: “Every morning. For cramps.” The label says: calcium 500 mg and magnesium 250 mg as an effervescent tablet, containing sodium.",val:5},
    {q:"How long have you been in Germany?",a:"“Twelve years.” He looks irritated.",val:0},
    {q:"Which building site do you work on?",a:"New build, Gütersloh.",val:0},
    {q:"Are you married?",a:"Yes … why?",val:0},
    {q:"Will you pay the co-payment in cash?",a:"Yes, cash.",val:0},
    {q:"Do you need a bag?",a:"No, jacket.",val:0}],
-  expl:"Milky coffee at 5:30, breakfast at 9, a calcium-magnesium effervescent tablet every morning. Two of these interfere with L-thyroxine absorption if they come too close to the tablet."}},
+  expl:"Milky coffee at 5:30, breakfast at 9, a calcium-magnesium effervescent tablet every morning. Two of these interfere with L-thyroxine absorption if they come too close to the tablet. Whether the effervescent tablet helps his cramps at all is not proven; that should be reviewed medically in due course, also because of its sodium content."}},
 
- {mech:"mcq",data:{kicker:"Scene 6 · L-thyroxine 50 µg mornings on an empty stomach · milky coffee 5:30 · calcium-magnesium effervescent tablet every morning",
+ {mech:"mcq",data:{kicker:"Scene 6 · L-thyroxine 50 µg mornings on an empty stomach · Coffee with milk 5:30 · Effervescent tablet calcium 500 mg / magnesium 250 mg every morning",
   title:"What do I advise about the effervescent tablet?",
-  scene:SP27_IMG.brause, seconds:60,
+  scene:SP27_IMG.talk, seconds:60,
   timeoutH:"Time's up", timeoutX:"Calcium and magnesium apart from the L-thyroxine, easiest in the evening.",
   options:[
    {t:"“Effervescent tablet in the evening, apart from L-thyroxine.”",p:50,tr:8,ok:true,h:"Found the gap",
-    x:"Calcium and magnesium form poorly soluble complexes with levothyroxine in the gut, so less reaches the blood. At least two hours apart is recommended. Evenings are easiest for him and make sense against night-time calf cramps anyway."},
+    x:"Calcium and magnesium form poorly soluble complexes with levothyroxine in the gut, so less reaches the blood. At least two hours apart is recommended; in the evening that is easiest for him. That does not mean the effervescent tablet helps night-time calf cramps; its indication and sodium content should be reviewed in due course."},
    {t:"“Both together in the morning, so he forgets neither of them.”",p:0,tr:-4,h:"Convenient but ineffective",
     x:"Swallowed together, calcium and magnesium bind the levothyroxine. A memory aid must not cost the effect."},
    {t:"“Drop the effervescent tablet entirely, he doesn't need it.”",p:5,tr:-2,h:"More than needed",
-    x:"He takes it for cramps, and spacing solves the problem. He doesn't have to stop it."},
+    x:"Spacing solves the interaction problem. Whether he needs it is not decided in passing at the counter; that is reviewed together with its indication and sodium content."},
    {t:"“The effervescent tablet first, then L-thyroxine with breakfast.”",p:0,tr:-4,h:"Wrong twice",
     x:"Then he takes the L-thyroxine neither on an empty stomach nor apart from the calcium."}]}},
 
@@ -295,7 +293,7 @@ TOPICS.sp_l_thyroxin = {
          "Coffee with milk",
          "9:00 Breakfast on the building site",
          "Evening: calcium-magnesium effervescent tablet"],
-  expl:"He doesn't have to get up earlier. He only moves the coffee by half an hour and the effervescent tablet to the evening."}},
+  expl:"He does not have to get up earlier. He takes the tablet with water only, has breakfast at the earliest 30 minutes later and pushes coffee back as far as reliably possible, the same every day; the effervescent tablet moves to the evening."}},
 
  {mech:"truefalse",data:{kicker:"Scene 8 · L-thyroxine 50 µg · new · every morning",
   title:"What belongs in first-prescription counselling? True or false?",
@@ -303,19 +301,19 @@ TOPICS.sp_l_thyroxin = {
   okH:"First counselling done", badH:"Gaps",
   items:[
    {t:"He takes the tablet every day, weekends included.",ok:true,why:"The hormone replaces what the thyroid no longer makes. It needs a steady level."},
-   {t:"He'll feel the full effect after just a few days.",ok:false,why:"It takes weeks. The doctor checks the blood values after a few weeks and adjusts the dose."},
+   {t:"He'll feel the full effect after just a few days.",ok:false,why:"It takes weeks. The doctor usually checks TSH six to eight weeks after starting or after a dose or product change and adjusts the dose; do not change it yourself based on symptoms alone."},
    {t:"If he forgets a tablet, he takes two the next morning.",ok:false,why:"He takes one as normal the next morning. If unsure, he asks at the pharmacy or the doctor's."},
    {t:"Racing heart, restlessness, heavy sweating: then he contacts his doctor.",ok:true,why:"These can be signs that the dose is too high."},
-   {t:"Ideally he always gets the same product.",ok:true,why:"Even small differences between products can shift the values. Switch only deliberately and with a check."}],
+   {t:"He always gets the same product from the same manufacturer; no manufacturer switch without the doctor and a lab check.",ok:true,why:"Levothyroxine tablets are on the substitution-exclusion list: even small differences between products can shift the values. A prescription naming only the substance cannot be dispensed; it needs product and manufacturer or PZN. Switch only deliberately, with the doctor and a TSH check."}],
   expl:"Five sentences he can keep even with little German if I show them: every day, patience, never double, report a racing heart, same pack."}},
 
  {mech:"gespraech",data:{kicker:"Scene 9 · The plan: 5:30 tablet with water · 30 minutes · coffee · effervescent tablet in the evening",
   title:"How do I check that he has really understood?",
-  scene:SP27_IMG.plan, wer:"Customer",
+  scene:SP27_IMG.talk, wer:"Customer",
   options:[
    {t:"“Show me: what will you do tomorrow at half five?”",p:25,tr:6,ok:true,img:SP27_IMG.happy,
     a:"He picks up a glass, mimes swallowing a tablet, shows three fingers and then zero: “Thirty. Then coffee.”",
-    h:"Teach-back",x:"He shows me himself. Only when he acts it out correctly do I know it has landed. Whatever is missing, I add at once."},
+    h:"Teach-back",x:"He shows me himself. Only when he acts it out correctly do I know it has landed. Whatever is missing, I add at once. I also have him show or say what applies if he forgets a tablet, which warning signs he reports, that the pack must always stay the same and that a blood check is due."},
    {t:"“Have you understood everything? Yes? Wonderful.”",p:0,tr:-2,img:SP27_IMG.neutral,
     a:"“Yes, yes.” He nods quickly.",
     h:"Nodding proves nothing",x:"With a language barrier, “yes” is often politeness. This question checks nothing."},
@@ -334,10 +332,10 @@ TOPICS.sp_l_thyroxin = {
   items:[
    {t:"The duty to counsel applies even if he doesn't speak German.",ok:true,why:"The Pharmacy Operations Ordinance (§ 20 ApBetrO) makes no exception for language."},
    {t:"Without German, I may refuse to dispense.",ok:false,why:"Language is no reason not to dispense a prescribed medicine. I find a way to communicate."},
-   {t:"I type short sentences without technical terms into the app.",ok:true,why:"The simpler the sentence, the safer the translation."},
+   {t:"I type short sentences without technical terms into the app.",ok:true,why:"The simpler the sentence, the safer the translation. No names, dates of birth or identifiers in a consumer app."},
    {t:"A plan with times and pictures helps more than text.",ok:true,why:"A clock, a glass, a cup and a moon work in any language. Pictograms also exist as ready-made aids."},
    {t:"Loud, slow German replaces translation.",ok:false,why:"A foreign word doesn't get clearer by being louder."}],
-  expl:"There are plenty of aids: translation apps, multilingual counselling sheets from the chambers, pictograms, pharmacy dictionaries. What matters is that in the end I see he has understood.<br><br><i>Four weeks later he puts down the next prescription and points at the clock: “Half five. Water. Thirty. Coffee.” He grins.</i>"}}
+  expl:"Four weeks later he comes for the check or dose review with the next prescription; his pack of 50 is not empty yet. He points at the clock: “Half past five. Water. Thirty. Coffee.” He grins."}}
   ],
 
 /* =============================== العربية =============================== */
@@ -359,12 +357,12 @@ TOPICS.sp_l_thyroxin = {
   wrong:{versicherter:"أعرف من المريض، لكن عليه أن يفهم شيئاً آخر.",
          datum:"الصلاحية، لا طريقة الأخذ.",
          kasse:"المحاسبة، لا طريقة الأخذ.",
-         rx1:"ما يُصرف. أما كيف يأخذه ففي السطر التالي.",
+         rx1:"ما يُصرف. مهم: أقراص Levothyroxin على قائمة منع الاستبدال؛ ووصفة باسم المادة فقط غير قابلة للصرف كما هي. يلزم اسم المستحضر والشركة أو PZN، وإلا أوضّح الأمر مع العيادة قبل الصرف. وهنا المستحضر المصحّح مكتوب على الوصفة أصلاً.",
          stempel:"من وصف الدواء، لا كيف يؤخذ.",
          autidem_1:"الاستبدال، لا طريقة الأخذ."},
-  expl:"كلمة «على الريق (nüchtern)» ليست تفصيلاً مع الليفوثيروكسين (L-Thyroxin): إن أُخذ مع الفطور أو القهوة وصل إلى الدم أقل بكثير. وهذه الكلمة بالذات يجب أن تعبر حاجز اللغة."}},
+  expl:"كلمة «على الريق (nüchtern)» ليست تفصيلاً مع الليفوثيروكسين (L-Thyroxin): إن أُخذ مع الفطور أو القهوة وصل إلى الدم أقل بكثير. وهذه الكلمة بالذات يجب أن تعبر حاجز اللغة. ونموذج Muster 16 الورقي هنا حالة تدريب أو استثناء؛ والمعتاد الآن eRezept."}},
 
- {mech:"gespraech",data:{kicker:"المشهد 3 · ليفوثيروكسين (L-Thyroxin) 50 ميكروغرام · 1-0-0 صباحاً على الريق (nüchtern) · لا يكاد يتكلم الألمانية",
+ {mech:"gespraech",data:{kicker:"المشهد 3 · Levothyroxin Musterpharma 50 µg، ‏50 قرصاً · 1-0-0 صباحاً على معدة فارغة · يتكلم ألمانية قليلة جداً",
   title:"كيف أبدأ؟",
   scene:SP27_IMG.neutral, wer:"الزبون",
   options:[
@@ -380,7 +378,7 @@ TOPICS.sp_l_thyroxin = {
    {t:"«حبة واحدة في الصباح، بسيط جداً. حسناً؟ حسناً.»",p:0,tr:-4,img:SP27_IMG.happy,
     a:"«حسناً. صباح. مع قهوة، نعم؟»",
     h:"تبسيط مُخلّ",x:"«في الصباح» وحدها لا تكفي. غاب الأهم، أي على الريق (nüchtern) وبلا قهوة، فأكمله هو فوراً بشكل خاطئ."}],
-  expl:"حاجز اللغة ليس سبباً لاستشارة أقل، بل لاستشارة مختلفة: بلغته، وبالإشارة، وبالصور."}},
+  expl:"حاجز اللغة ليس سبباً لاستشارة أقل، بل لاستشارة مختلفة: بلغته، وبالإشارة، وبالصور. ولا أكتب في تطبيق استهلاكي أسماءً أو تواريخ ميلاد أو معرّفات أخرى."}},
 
  {mech:"gespraech",data:{kicker:"المشهد 4 · أكتب في التطبيق «على الريق (nüchtern)»، فتترجمها إلى البولندية: «na trzeźwo»",
   title:"يضحك: «لا، لا! أنا لا كحول!» ماذا أفعل الآن؟",
@@ -400,33 +398,33 @@ TOPICS.sp_l_thyroxin = {
     h:"الكبير ليس مفهوماً",x:"الخط الكبير يساعد ضعيف البصر، لا من يجهل اللغة."}],
   expl:"تطبيقات الترجمة تخطئ في الموضع الذي يكون فيه للكلمة معنيان بالضبط. لذلك أراقب ردّة الفعل: من ضحك أو استغرب فقد فهم شيئاً آخر."}},
 
- {mech:"ask3",data:{kicker:"المشهد 5 · بالتطبيق واليدين والساعة",
+ {mech:"ask3",data:{kicker:"المشهد 5 · بالتطبيق واليدين والساعة · قصور درقية وTSH مفحوص · لا مرض قلب أو اضطراب نظم، ولا قصور كظر، ولا Eisen أو PPI أو رابط أحماض صفراوية أو Orlistat أو Sucralfat أو مضاد حموضة، ولا عدم تحمل Lactose",
   title:"أختار الأسئلة الأربعة التي أطرحها الآن.",
-  scene:SP27_IMG.c, hint:"بقي {n} أسئلة.", pick:4, goodVal:5,
+  scene:SP27_IMG.c, hint:"أسئلة متبقية: {n}.", pick:4, goodVal:5,
   okH:"طرحت الأسئلة الصحيحة", badH:"غابت أسئلة مهمة",
   questions:[
    {q:"هل أخذت هذا الدواء من قبل؟",a:"لا. جديد. الطبيب يقول: الغدة الدرقية.",val:5},
    {q:"متى تشرب القهوة صباحاً؟",a:"يشير إلى الساعة: «الخامسة والنصف. فوراً. مع حليب.»",val:5},
    {q:"متى تفطر؟",a:"التاسعة. الورشة. خبز.",val:5},
-   {q:"هل تأخذ حبوباً أو مساحيق أخرى؟",a:"يُخرج أنبوباً من جيبه: «كل صباح. للتشنّج. كالسيوم، مغنيسيوم.»",val:5},
+   {q:"هل تأخذ حبوباً أو مساحيق أخرى؟",a:"يخرج أنبوباً من جيبه: «كل صباح. للتشنجات.» وعلى الملصق: Calcium 500 mg وMagnesium 250 mg قرصاً فوّاراً، فيه صوديوم.",val:5},
    {q:"منذ متى أنت في ألمانيا؟",a:"«اثنتا عشرة سنة.» ويبدو منزعجاً.",val:0},
    {q:"في أي ورشة تعمل؟",a:"بناء جديد، غوترسلوه.",val:0},
    {q:"هل أنت متزوج؟",a:"نعم… لماذا؟",val:0},
    {q:"هل تدفع المساهمة (Zuzahlung) نقداً؟",a:"نعم، نقداً.",val:0},
    {q:"هل تحتاج كيساً؟",a:"لا، الجاكيت.",val:0}],
-  expl:"قهوة بالحليب في 5:30، وفطور في التاسعة، وقرص فوّار (Brausetablette) من الكالسيوم والمغنيسيوم كل صباح. اثنان من هذه يعيقان امتصاص الليفوثيروكسين (L-Thyroxin) إن اقتربا من موعد الحبة."}},
+  expl:"قهوة بالحليب في 5:30، وفطور في التاسعة، وقرص فوّار (Brausetablette) من الكالسيوم والمغنيسيوم كل صباح. اثنان من هذه يعيقان امتصاص الليفوثيروكسين (L-Thyroxin) إن اقتربا من موعد الحبة. وهل ينفع القرص الفوّار تشنجاته أصلاً غير مثبت؛ ويجب مراجعة ذلك طبياً في وقته، وبسبب محتوى الصوديوم أيضاً."}},
 
- {mech:"mcq",data:{kicker:"المشهد 6 · ليفوثيروكسين (L-Thyroxin) 50 ميكروغرام صباحاً على الريق (nüchtern) · قهوة بالحليب 5:30 · قرص فوّار (Brausetablette) كالسيوم ومغنيسيوم كل صباح",
+ {mech:"mcq",data:{kicker:"المشهد 6 · L-Thyroxin 50 µg صباحاً على معدة فارغة · قهوة بالحليب 5:30 · قرص فوّار Calcium 500 mg / Magnesium 250 mg كل صباح",
   title:"بماذا أنصحه بخصوص القرص الفوّار (Brausetablette)؟",
-  scene:SP27_IMG.brause, seconds:60,
+  scene:SP27_IMG.talk, seconds:60,
   timeoutH:"انتهى الوقت", timeoutX:"الكالسيوم والمغنيسيوم بعيداً عن الليفوثيروكسين (L-Thyroxin)، والأسهل مساءً.",
   options:[
    {t:"«القرص الفوّار مساءً، بعيداً عن الليفوثيروكسين.»",p:50,tr:8,ok:true,h:"وجدت الفاصل",
-    x:"الكالسيوم والمغنيسيوم يكوّنان مع الليفوثيروكسين (L-Thyroxin) في الأمعاء مركّبات عسيرة الذوبان، فيصل إلى الدم أقل. والموصى به فاصل ساعتين على الأقل. والمساء أسهل عليه، وهو أنسب أصلاً لتشنّجات الساقين الليلية."},
+    x:"يكّون Calcium وMagnesium مع Levothyroxin مركّبات صعبة الذوبان في الأمعاء، فيصل أقل إلى الدم. ويُنصح بساعتين على الأقل فاصلاً؛ والمساء أسهل له. ولا يعني هذا أن القرص الفوّار ينفع تشنجات الساق الليلية؛ ويجب مراجعة استطبابه ومحتوى الصوديوم في وقته."},
    {t:"«الاثنان معاً صباحاً، حتى لا ينسى أياً منهما.»",p:0,tr:-4,h:"مريح لكن بلا مفعول",
     x:"إن ابتُلع القرص الفوّار (Brausetablette) مع الحبة ارتبط الكالسيوم والمغنيسيوم بالليفوثيروكسين (L-Thyroxin). والتذكير لا يجوز أن يكون على حساب المفعول."},
    {t:"«يترك القرص الفوّار تماماً، فلا حاجة له به.»",p:5,tr:-2,h:"أكثر من اللازم",
-    x:"يأخذ القرص الفوّار (Brausetablette) للتشنّجات، والفاصل الزمني يحلّ المشكلة، فلا داعي لتركه."},
+    x:"الفاصل يحل مشكلة التداخل. وهل يحتاجها لا يُقرر عابراً على الكاونتر؛ بل يُراجع مع استطبابها ومحتوى الصوديوم."},
    {t:"«القرص الفوّار أولاً، ثم الليفوثيروكسين مع الفطور.»",p:0,tr:-4,h:"خطأ مضاعف",
     x:"عندها لا يأخذ الليفوثيروكسين (L-Thyroxin) على الريق (nüchtern)، ولا بعيداً عن الكالسيوم."}]}},
 
@@ -440,7 +438,7 @@ TOPICS.sp_l_thyroxin = {
          "قهوة بالحليب",
          "9:00 الفطور في الورشة",
          "مساءً: القرص الفوّار (Brausetablette) من الكالسيوم والمغنيسيوم"],
-  expl:"لا يحتاج أن يستيقظ أبكر. يؤخّر القهوة نصف ساعة فقط، وينقل القرص الفوّار (Brausetablette) إلى المساء."}},
+  expl:"لا يحتاج الاستيقاظ أبكر. يأخذ القرص مع الماء فقط، ويفطر بعد 30 دقيقة على الأقل، ويؤخر القهوة قدر ما يستطيع بثبات، بالطريقة نفسها كل يوم؛ والقرص الفوّار ينتقل إلى المساء."}},
 
  {mech:"truefalse",data:{kicker:"المشهد 8 · ليفوثيروكسين (L-Thyroxin) 50 ميكروغرام · جديد · كل صباح",
   title:"ما الذي ينتمي إلى استشارة الوصفة الأولى (Erstverordnung)؟ صحيح أم خطأ؟",
@@ -448,19 +446,19 @@ TOPICS.sp_l_thyroxin = {
   okH:"استشارة الوصفة الأولى كاملة", badH:"ثغرات",
   items:[
    {t:"يأخذ الحبة كل يوم، وفي نهاية الأسبوع أيضاً.",ok:true,why:"الهرمون يعوّض ما لم تعد الغدة الدرقية تصنعه، ويحتاج مستوى ثابتاً."},
-   {t:"يشعر بالمفعول الكامل بعد أيام قليلة.",ok:false,why:"يحتاج أسابيع. والطبيب يفحص الدم بعد بضعة أسابيع ويضبط الجرعة."},
+   {t:"يشعر بالمفعول الكامل بعد أيام قليلة.",ok:false,why:"يحتاج أسابيع. ويفحص الطبيب TSH عادة بعد ستة إلى ثمانية أسابيع من البدء أو تغيير الجرعة أو المستحضر ويعدّل الجرعة؛ ولا تغيّرها بنفسك بالأعراض وحدها."},
    {t:"إن نسي حبة، يأخذ حبتين في الصباح التالي.",ok:false,why:"يأخذ في الصباح التالي حبة واحدة كالمعتاد. وإن تردّد يسأل في الصيدلية أو عند الطبيب."},
    {t:"خفقان القلب والتوتر والتعرّق الشديد: يراجع عندها طبيبه.",ok:true,why:"قد تكون علامات على أن الجرعة أعلى من اللازم."},
-   {t:"الأفضل أن يأخذ المستحضر نفسه دائماً.",ok:true,why:"حتى الفروق الصغيرة بين المستحضرات قد تغيّر القيم. فلا تبديل إلا عن قصد ومع فحص."}],
+   {t:"يحصل دائماً على المستحضر نفسه من الشركة نفسها؛ ولا تبديل شركة بلا طبيب وفحص مخبري.",ok:true,why:"أقراص Levothyroxin على قائمة منع الاستبدال: حتى فروق صغيرة بين المستحضرات قد تغيّر القيم. ووصفة باسم المادة فقط غير قابلة للصرف؛ يلزم المستحضر والشركة أو PZN. والتبديل يكون قصداً فقط، مع الطبيب وفحص TSH."}],
   expl:"خمس جمل يستطيع أن يحفظها ولو بقليل من الألمانية إن أريتها له: كل يوم، صبر، لا مضاعفة، الخفقان يُبلَّغ، العلبة نفسها."}},
 
  {mech:"gespraech",data:{kicker:"المشهد 9 · الخطة: 5:30 الحبة مع ماء · 30 دقيقة · قهوة · القرص الفوّار (Brausetablette) مساءً",
   title:"كيف أتأكّد أنه فهم فعلاً؟",
-  scene:SP27_IMG.plan, wer:"الزبون",
+  scene:SP27_IMG.talk, wer:"الزبون",
   options:[
    {t:"«أرني: ماذا تفعل غداً في الخامسة والنصف؟»",p:25,tr:6,ok:true,img:SP27_IMG.happy,
     a:"يمسك كأساً، ويمثّل ابتلاع حبة، ويُري ثلاثة أصابع ثم صفراً: «ثلاثون. بعدها قهوة.»",
-    h:"يعيد ما فهمه (Teach-back)",x:"هو من يُريني بنفسه. وحين يؤدّيها صحيحة أعرف أن الرسالة وصلت، وما ينقص أكمله فوراً."},
+    h:"يعيد ما فهمه (Teach-back)",x:"هو من يُريني بنفسه. وحين يؤدّيها صحيحة أعرف أن الرسالة وصلت، وما ينقص أكمله فوراً. وأجعله أيضاً يري أو يقول ما يفعل عند نسيان قرص، وأي علامات خطر يبلّغها، وأن العبوة يجب أن تبقى نفسها دائماً، وأن فحص دم قادم."},
    {t:"«هل فهمت كل شيء جيداً؟ نعم؟ رائع إذن.»",p:0,tr:-2,img:SP27_IMG.neutral,
     a:"«نعم، نعم.» ويهزّ رأسه بسرعة.",
     h:"هزّ الرأس لا يثبت شيئاً",x:"«نعم» مع حاجز اللغة كثيراً ما تكون مجاملة، وهذا السؤال لا يتحقق من شيء."},
@@ -479,9 +477,9 @@ TOPICS.sp_l_thyroxin = {
   items:[
    {t:"واجب الاستشارة قائم وإن كان لا يتكلم الألمانية.",ok:true,why:"المادة 20 من نظام تشغيل الصيدليات (§ 20 ApBetrO) لا تستثني أحداً بسبب اللغة."},
    {t:"إن لم يعرف الألمانية يحقّ لي رفض الصرف.",ok:false,why:"اللغة ليست سبباً لعدم صرف دواء موصوف. أبحث عن طريقة للتفاهم."},
-   {t:"أكتب في التطبيق جملاً قصيرة بلا مصطلحات.",ok:true,why:"كلما بسطت الجملة كانت الترجمة أسلم."},
+   {t:"أكتب في التطبيق جملاً قصيرة بلا مصطلحات.",ok:true,why:"كلما بسطت الجملة كانت الترجمة أسلم. لا أسماء ولا تواريخ ميلاد ولا معرّفات في تطبيق استهلاكي."},
    {t:"خطة بالأوقات والصور تفيد أكثر من النص.",ok:true,why:"الساعة والكأس والفنجان والقمر تُفهم بكل لغة، وتوجد أيضاً رسوم توضيحية جاهزة (Piktogramme)."},
    {t:"الألمانية العالية البطيئة تغني عن الترجمة.",ok:false,why:"الكلمة الأجنبية لا تصبح أوضح حين ترتفع."}],
-  expl:"الوسائل المساعدة كثيرة: تطبيقات الترجمة، واستمارات الاستشارة متعددة اللغات من نقابات الصيادلة، والرسوم التوضيحية (Piktogramme)، وقواميس الصيدلية. والمهم أن أرى في النهاية أنه فهم.<br><br><i>بعد أربعة أسابيع يضع الوصفة (Rezept) التالية، ويشير إلى الساعة: «الخامسة والنصف. ماء. ثلاثون. قهوة.» ويبتسم.</i>"}}
+  expl:"بعد أربعة أسابيع يأتي للمتابعة أو مراجعة الجرعة مع الوصفة التالية؛ وعبوة الخمسين عنده لم تفرغ بعد. ويشير إلى الساعة: «الخامسة والنصف. ماء. ثلاثون. قهوة.» ويبتسم."}}
   ]
 };
