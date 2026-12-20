@@ -283,27 +283,27 @@ body.rtl .lc-stars{right:auto;left:10px}
   padding:10px 18px;border-radius:999px;animation:pcTapPulse 1.6s ease-in-out infinite}
 @keyframes pcTapPulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
 /* Raumuebersicht (Punkt 4): alle Raeume auf einen Blick */
-.rm-grid{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.rm-grid{display:flex;flex-direction:column;gap:6px;margin-top:2px}
 .rm-card{position:relative;display:block;width:100%;padding:0;border:2px solid rgba(0,0,0,.1);
   border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;text-align:start;
   font-family:inherit;transition:transform .15s,box-shadow .15s,border-color .15s}
 .rm-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18);border-color:var(--teal-dark)}
 .rm-card.hier{border-color:var(--teal-dark);background:#EAF7F4;cursor:default}
 .rm-card.hier:hover{transform:none;box-shadow:none}
-.rm-card img{width:100%;height:64px;object-fit:cover;object-position:center 30%;display:block}
+.rm-card img{width:100%;height:46px;object-fit:cover;object-position:center 30%;display:block}
 .rm-ord{position:absolute;top:8px;inset-inline-start:8px;min-width:24px;height:24px;padding:0 6px;
   border-radius:999px;background:rgba(28,24,20,.85);color:#fff;font-size:12px;font-weight:800;
   display:flex;align-items:center;justify-content:center}
-.rm-body{padding:9px 12px 11px}
-.rm-name{font-family:'Fraunces',serif;font-weight:700;font-size:15.5px;color:var(--ink);
+.rm-body{padding:6px 10px 7px}
+.rm-name{font-family:'Fraunces',serif;font-weight:700;font-size:14.5px;line-height:1.2;color:var(--ink);
   display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rm-hier{font-family:'Inter',system-ui,sans-serif;font-size:10.5px;font-weight:800;
   color:var(--teal-dark);background:#D9F0EA;border-radius:999px;padding:2px 8px}
-.rm-desc{font-size:12.5px;line-height:1.45;color:var(--soft);margin-top:2px}
-.rm-meta{margin-top:5px;font-size:11.5px;color:var(--soft);display:flex;align-items:center;gap:6px}
+.rm-desc{font-size:11.5px;line-height:1.3;color:var(--soft);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-meta{margin-top:3px;font-size:11.5px;color:var(--soft);display:flex;align-items:center;gap:6px}
 .rm-bar{flex:1 1 auto;height:5px;border-radius:99px;background:#E8E3DA;overflow:hidden}
 .rm-fill{height:100%;background:var(--teal-dark)}
-@media(max-width:760px){ .rm-card img{height:54px} .rm-name{font-size:14.5px} }
+@media(max-width:760px){ .rm-card img{height:38px} .rm-name{font-size:14px} .rm-ord{top:5px;min-width:20px;height:20px;font-size:11px} }
 
 /* ============ GAME SCREEN (reuses prototype mechanics) ============ */
 #gameScreen{background:var(--bg);min-height:100vh}
@@ -1796,7 +1796,7 @@ var I18N = {
     step:"Schritt", closeBtn:"Schließen", lockedPrev:"Erst den vorherigen Fall abschließen",
     roomSwitch:"Andere Räume", roomSwitchHint:"Direkt hinübergehen, ohne zu laufen.",
     roomsTitle:"Die Räume deiner Apotheke",
-    roomsHint:"Die Offizin ist nur der Anfang. In jedem Raum warten eigene Fälle – die Reihenfolge ist ein Vorschlag, du darfst frei wählen.",
+    roomsHint:"Jeder Raum hat eigene Fälle – wähle frei.",
     roomsBtn:"Andere Räume ansehen", roomHere:"Du bist hier", roomGo:"Hingehen",
     roomOrder:"Empfohlene Reihenfolge {n}", stagesDone:"{a} von {b} Stufen gespielt",
     serveNow:"Beraten", backShop:"Zurück an den HV-Tisch", backTo:"Zurück · {r}",
@@ -1868,7 +1868,7 @@ var I18N = {
     step:"Step", closeBtn:"Close", lockedPrev:"Finish the previous case first",
     roomSwitch:"Other rooms", roomSwitchHint:"Go straight over, without walking.",
     roomsTitle:"The rooms of your pharmacy",
-    roomsHint:"The sales floor is only the beginning. Every room holds its own cases – the order is a suggestion, you may choose freely.",
+    roomsHint:"Every room holds its own cases – choose freely.",
     roomsBtn:"See other rooms", roomHere:"You are here", roomGo:"Go there",
     roomOrder:"Suggested order {n}", stagesDone:"{a} of {b} stages played",
     serveNow:"Advise", backShop:"Back to the counter", backTo:"Back · {r}",
@@ -1940,7 +1940,7 @@ var I18N = {
     step:"الخطوة", closeBtn:"إغلاق", lockedPrev:"أنهِ الحالة السابقة أولاً",
     roomSwitch:"بقية الغرف", roomSwitchHint:"انتقل مباشرة دون أن تمشي.",
     roomsTitle:"غرف صيدليتك",
-    roomsHint:"الصالة ليست إلا البداية. في كل غرفة حالاتها الخاصة، والترتيب المقترح مجرد اقتراح، ولك أن تختار بحرية.",
+    roomsHint:"لكل غرفة حالاتها، اختر بحرية.",
     roomsBtn:"شاهد بقية الغرف", roomHere:"أنت هنا", roomGo:"اذهب إلى هناك",
     roomOrder:"الترتيب المقترح {n}", stagesDone:"لعبت {a} من {b} مرحلة",
     serveNow:"ابدأ الاستشارة", backShop:"العودة إلى الكاونتر", backTo:"العودة · {r}",
@@ -2063,7 +2063,7 @@ var PERSONAS = {
      Rezept. Gesichter wie ANGEH_TRUST.faces in den Falldaten, damit
      der Ergebnisbildschirm nicht auf eine fremde Persona faellt. */
   angeh: {
-    de:"Der Angehörige", en:"The Relative", ar:"المرافق",
+    de:"Der Angehörige", en:"The Relative", ar:"قريب المريض",
     img:{ neutral:"assets/PCG_CU_CUS021_P04_CU-NEUTRAL_v001.webp",
           talking:"assets/PCG_CU_CUS021_P05_CU-TALK_v001.webp",
           happy:"assets/PCG_CU_CUS021_P06_CU-HAPPY_v001.webp",
@@ -2972,7 +2972,7 @@ var BTM = {
         stempel:'ختم الطبيب',unterschrift:'توقيع الطبيب',
         apo:'الصيدلية · الاسم والعنوان',abgabedatum:'تاريخ الصرف',
         zeichen:'الأحرف الأولى',vermerk:'ملاحظة',
-        typ:'وصفة مواد مخدّرة',teil:'الجزء',leer:'— غير مملوء —'}
+        typ:'وصفة BtM (دواء خاضع لقانون المخدرات)',teil:'الجزء',leer:'— غير مملوء —'}
   },
   build: function(doc){
     var L=this.L[state.lang]||this.L.de, r=doc.r||{}, open=(doc.open||[]), B=this;
@@ -3736,7 +3736,7 @@ TOPICS.kopfschmerzen_kind = { de:"Kopfschmerzen beim Kind", en:"Headache in a ch
       {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(s){return s.step3>=25;}},
       {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
     ], src:"data/hv_01_kopfschmerzen_kind.js" };
-TOPICS.halsschmerzen_selbst = { de:"Halsschmerzen", en:"Sore throat", ar:"التهاب الحلق", persona:"selbst", banner:"assets/PCG_CARD_CUS002_v003.webp", badges:[
+TOPICS.halsschmerzen_selbst = { de:"Halsschmerzen", en:"Sore throat", ar:"ألم الحلق", persona:"selbst", banner:"assets/PCG_CARD_CUS002_v003.webp", badges:[
       {icon:"🗣️",de:"Diplomat",en:"Diplomat",ar:"الدبلوماسي",cond:function(s){return s.step1>=25;}},
       {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(s){return s.step3>=25;}},
       {icon:"👂",de:"Zuhörer",en:"Good Listener",ar:"المستمع الجيد",cond:function(s){return s.total>=140;}},
@@ -3817,7 +3817,7 @@ TOPICS.aphthen_student = { de:"Aphthen im Mund", en:"Mouth ulcers", ar:"القُ
 TOPICS.reiseapotheke_planer = { de:"Reiseapotheke", en:"Travel kit", ar:"حقيبة السفر الدوائية", persona:"planer", banner:"assets/PCG_CARD_CUS018_v003.webp", badges:[
    {icon:"🧭",de:"Reise-Berater",en:"Travel Adviser",ar:"مستشار السفر",cond:function(s){return s.step1>=25;}},
    {icon:"✂️",de:"Listen-Kürzer",en:"List Pruner",ar:"مُنقّح القائمة",cond:function(s){return s.step2>=25;}},
-   {icon:"💊",de:"Dauermedikations-Profi",en:"Chronic-Meds Pro",ar:"خبير الأدوية المزمنة",cond:function(s){return s.step5>=25;}},
+   {icon:"💊",de:"Dauermedikations-Profi",en:"Long-Term Meds Pro",ar:"خبير الأدوية الدائمة",cond:function(s){return s.step5>=25;}},
    {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
   ], src:"data/hv_18_reiseapotheke_planer.js" };
 TOPICS.haemorrhoiden_zurueck = { de:"Hämorrhoidalleiden", en:"Haemorrhoids", ar:"البواسير", persona:"zurueck", banner:"assets/PCG_CARD_CUS006_v003.webp", badges:[
@@ -6594,21 +6594,21 @@ function locRoom(r){ return locName(ROOMS[r]||{de:r,en:r,ar:r}); }
 ===================================================================== */
 var PC_RAEUME=[
   {id:'offizin',
-   de:'Hier kommen die Kunden herein: Beratung am HV-Tisch, von Schmerz bis Reklamation.',
-   en:'Customers come in here: consultations at the counter, from pain to complaints.',
-   ar:'هنا يدخل الزبائن: الاستشارة عند الكاونتر، من الألم حتى الشكاوى.'},
+   de:'Beratung am HV-Tisch, von Schmerz bis Reklamation.',
+   en:'Consultations at the counter, from pain to complaints.',
+   ar:'الاستشارة عند الكاونتر، من الألم حتى الشكاوى.'},
   {id:'buero',
-   de:'Retax-Bescheide, Rezeptprüfung und im Aktenschrank Revision und QMS.',
-   en:'Claw-back notices, prescription review, and in the file cabinet: self-inspection and QMS.',
-   ar:'خصومات التأمين وفحص الوصفات، وفي خزانة الملفات التفتيش الذاتي وQMS.'},
+   de:'Retax, Rezeptprüfung, Revision und QMS.',
+   en:'Claw-backs, prescription review, self-inspection, QMS.',
+   ar:'خصومات التأمين وفحص الوصفات والتفتيش الذاتي وQMS.'},
   {id:'rezeptur',
-   de:'Salben, Kapseln und sterile Herstellung an Waage und Rührsystem.',
-   en:'Ointments, capsules and sterile compounding at the balance and mixer.',
-   ar:'المراهم والكبسولات والتحضير المعقّم عند الميزان وجهاز الخلط.'},
+   de:'Salben, Kapseln und sterile Herstellung.',
+   en:'Ointments, capsules and sterile compounding.',
+   ar:'المراهم والكبسولات والتحضير المعقّم.'},
   {id:'kueche',
-   de:'Teamgespräche und der Teamplan am Kalender – und die nötige Pause.',
-   en:'Team talks and the team plan on the calendar – and the break you need.',
-   ar:'أحاديث الفريق وخطة الفريق عند التقويم، والاستراحة اللازمة.'}
+   de:'Teamgespräche, Teamplan und Pause.',
+   en:'Team talks, team plan and your break.',
+   ar:'أحاديث الفريق وخطة الفريق والاستراحة.'}
 ];
 function pcRaumStand(id){
   var keys=[];
@@ -6637,9 +6637,9 @@ function pcRaeumeUebersicht(){
       t('roomOrder').replace('{n}', i+1)+' · '+
       t('stagesDone').replace('{a}', stand.fertig).replace('{b}', stand.alle)+
       (hier?' · '+t('roomHere'):' · '+t('roomGo')));
-    var img=document.createElement('img'); img.src=ROOMS[rm.id].img; img.alt='';
+    var img=document.createElement('img'); img.src='assets/maps/banner_'+rm.id+'_v001.webp'; img.alt='';
     img.loading='lazy'; img.decoding='async';
-    img.onerror=function(){ img.remove(); }; card.appendChild(img);
+    img.onerror=function(){ if(img.src.indexOf('banner_')>-1){ img.src=ROOMS[rm.id].img; } else { img.remove(); } }; card.appendChild(img);
     var ord=document.createElement('span'); ord.className='rm-ord';
     ord.textContent=String(i+1); card.appendChild(ord);
     var body=document.createElement('div'); body.className='rm-body'; card.appendChild(body);
