@@ -294,9 +294,9 @@ window.PCQmsChapters.ch02={
               "id": "a",
               "stufe": "richtig",
               "text": {
-                "de": "SOP ergänzen: ein gekennzeichneter, getrennter Quarantänebereich, eine Liste, und wer über Rückgabe oder Entsorgung entscheidet.",
-                "en": "Amend the SOP: a labelled, separate quarantine area, a list, and who decides on return or disposal.",
-                "ar": "أضيف إلى التعليمات: مكان منفصل وعليه علامة واضحة للبضاعة المعزولة، وقائمة بها، ومن يقرر إرجاعها أو إتلافها."
+                "de": "Die Packungen heute aussondern und kennzeichnen; SOP ergänzen: ein gekennzeichneter, getrennter Quarantänebereich, eine Liste, und wer über Rückgabe oder Entsorgung entscheidet.",
+                "en": "Separate and label the packs today; amend the SOP: a labelled, separate quarantine area, a list, and who decides on return or disposal.",
+                "ar": "أعزل العلب اليوم وأضع عليها علامة، وأضيف إلى التعليمات: مكان منفصل وعليه علامة واضحة للبضاعة المعزولة، وقائمة بها، ومن يقرر إرجاعها أو إتلافها."
               },
               "erkl": {
                 "de": "Absondern ist Pflicht; das Verfahren sorgt dafür, dass es jedes Mal gleich passiert.",

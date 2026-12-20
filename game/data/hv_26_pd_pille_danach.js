@@ -16,6 +16,7 @@
 ===================================================================== */
 
 var PC26_IMG = {
+  infoblatt:"assets/PCG_DET_CUS026_04_INFOBLATT_v001.webp",
   a:"assets/PCG_SCN_CUS026_A_ENTRANCE_v001.webp",
   b:"assets/PCG_SCN_CUS026_B_COUNTER_v001.webp",
   c:"assets/PCG_SCN_CUS026_C_ECKE_v001.webp",
@@ -145,7 +146,7 @@ TOPICS.pd_pille_danach = {
 
  {mech:"truefalse",data:{kicker:"Szene 8 · Zwei Einzelpackungen Levonorgestrel 1,5 mg · Zyklustag 11 · Johanniskraut",
   title:"Was sage ich ihr zur Einnahme? Richtig oder falsch?",
-  scene:PC26_IMG.telefon, trueLabel:"Richtig", falseLabel:"Falsch",
+  scene:PC26_IMG.infoblatt, trueLabel:"Richtig", falseLabel:"Falsch",
   okH:"Alles Wichtige mitgegeben", badH:"Lücken",
   items:[
    {t:"Sie nimmt beide Tabletten jetzt zusammen, nicht eine später, so schnell wie möglich; ein kleines Essen vorher nur, wenn es die Einnahme nicht verzögert.",ok:true,why:"Je früher, desto besser. Etwas zu essen kann die Übelkeit mindern, darf die Einnahme aber nicht hinausschieben."},
@@ -295,7 +296,7 @@ TOPICS.pd_pille_danach = {
 
  {mech:"truefalse",data:{kicker:"Scene 8 · Two single packs of levonorgestrel 1.5 mg · Cycle day 11 · St John's wort",
   title:"What do I tell her about taking it? True or false?",
-  scene:PC26_IMG.telefon, trueLabel:"True", falseLabel:"False",
+  scene:PC26_IMG.infoblatt, trueLabel:"True", falseLabel:"False",
   okH:"Everything important passed on", badH:"Gaps",
   items:[
    {t:"She takes both tablets together now, not one later, as soon as possible; a small meal beforehand only if it does not delay taking them.",ok:true,why:"The earlier, the better. Eating something can reduce nausea but must not postpone taking it."},
@@ -445,7 +446,7 @@ TOPICS.pd_pille_danach = {
 
  {mech:"truefalse",data:{kicker:"المشهد 8 · عبوتان منفردتان Levonorgestrel 1,5 mg · اليوم 11 من الدورة · Johanniskraut",
   title:"ماذا أقول لها عن طريقة الأخذ؟ صحيح أم خطأ؟",
-  scene:PC26_IMG.telefon, trueLabel:"صحيح", falseLabel:"خطأ",
+  scene:PC26_IMG.infoblatt, trueLabel:"صحيح", falseLabel:"خطأ",
   okH:"أعطيت كل ما يلزم", badH:"ثغرات",
   items:[
    {t:"تأخذ القرصين معاً الآن، لا واحداً لاحقاً، بأسرع ما يمكن؛ ووجبة صغيرة قبلها فقط إن لم تؤخر الأخذ.",ok:true,why:"كلما كان أبكر كان أفضل. والأكل قد ينقص الغثيان، لكنه لا يؤجل الأخذ."},

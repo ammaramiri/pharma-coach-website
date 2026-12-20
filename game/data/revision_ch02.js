@@ -295,9 +295,9 @@ window.PCRevisionChapters.ch02=[
       "ar": "إعفاء الـPTA من الإشراف"
     },
     "frage": {
-      "de": "Arbeitet ein PTA ohne Aufsicht eines Apothekers: Ist die Befreiung schriftlich erteilt und sind die Voraussetzungen erfüllt – drei Jahre Vollzeit mit Prüfungsnote mindestens „gut“ oder fünf Jahre, plus gültiges Fortbildungszertifikat?",
-      "en": "If a PTA works without a pharmacist's supervision: is the exemption in writing and are the conditions met – three years full-time with an exam grade of at least “good” or five years, plus a valid CPD certificate?",
-      "ar": "إن كان PTA يعمل دون إشراف صيدلي، هل الإعفاء مكتوب؟ وهل الشروط مستوفاة: ثلاث سنوات دوام كامل مع امتحان بتقدير «جيد» على الأقل، أو خمس سنوات، مع شهادة تعليم مستمر سارية؟"
+      "de": "Arbeitet ein PTA ohne Aufsicht eines Apothekers: Sind alle Voraussetzungen erfüllt – drei Jahre Vollzeit mit Prüfungsnote mindestens „gut“ oder fünf Jahre, ein gültiges Fortbildungszertifikat, mindestens ein Jahr unter dieser Leitung und eine schriftliche Festlegung nach Anhörung? Auch mit Befreiung bleibt ein Apotheker in der Apotheke anwesend, und BtM, Stellen oder Verblistern und Parenteralia bleiben unter Aufsicht.",
+      "en": "If a PTA works without a pharmacist's supervision: are all conditions met – three years full-time with an exam grade of at least “good” or five years, a valid continuing-education certificate, at least one year under this manager and a written determination after a hearing? Even with an exemption a pharmacist stays present in the pharmacy, and narcotics, dose dispensing or blistering and parenterals stay supervised.",
+      "ar": "إن كان PTA يعمل دون إشراف صيدلي، فهل الشروط كلها مستوفاة: ثلاث سنوات دوام كامل مع امتحان بتقدير «جيد» على الأقل أو خمس سنوات، وشهادة تعليم مستمر (Fortbildungszertifikat) سارية، وسنة على الأقل تحت إدارتي، وتحديد مكتوب بعد الاستماع إليه؟ وحتى مع الإعفاء يبقى صيدلي حاضراً في الصيدلية، ويبقى صرف المخدرات (BtM) وتحضير جرعات المرضى (Stellen/Verblistern) والمستحضرات الوريدية (Parenteralia) تحت الإشراف."
     },
     "stateText": {
       "voll": {
@@ -311,9 +311,9 @@ window.PCRevisionChapters.ch02=[
         "ar": "الإعفاء مكتوب، لكن شهادة التعليم المستمر خلفه منتهية."
       },
       "nicht": {
-        "de": "Keine Befreiung. Im Dienstplan steht donnerstagabends nur ein PTA.",
-        "en": "No exemption. The rota shows only a PTA on Thursday evenings.",
-        "ar": "لا إعفاء. وفي جدول الدوام مساء الخميس PTA وحده."
+        "de": "Keine Befreiung. Laut Dienstplan arbeitet der PTA donnerstagabends allein in der Rezeptur, ohne Aufsicht.",
+        "en": "No exemption. The rota has the PTA working alone in the compounding area on Thursday evenings, unsupervised.",
+        "ar": "لا إعفاء. وفي جدول الدوام يعمل PTA مساء الخميس وحده في مكان التحضير (Rezeptur)، بلا إشراف."
       }
     },
     "korrektur": {
@@ -331,9 +331,9 @@ window.PCRevisionChapters.ch02=[
       "ar": "سنوات الخبرة وحدها تكفي دون ورقة."
     },
     "inspektor": {
-      "de": "Donnerstagabend steht in Ihrem Dienstplan kein Apotheker. Auf welcher Grundlage?",
-      "en": "Your rota has no pharmacist on Thursday evenings. On what basis?",
-      "ar": "في جدولكم مساء الخميس بلا صيدلي. على أي أساس؟"
+      "de": "Donnerstagabend arbeitet Ihr PTA ohne Aufsicht. Auf welcher Grundlage?",
+      "en": "Your PTA works unsupervised on Thursday evenings. On what basis?",
+      "ar": "يعمل PTA عندكم مساء الخميس بلا إشراف. على أي أساس؟"
     }
   },
   {

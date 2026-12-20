@@ -178,8 +178,8 @@ TOPICS.fentanyl_freitag = {
     why:"Die Bestätigung kommt vom Arzt, auf Teil III."},
    {t:"Den Namen des Arztes und die BtM-Rezeptnummer dokumentiere ich im BtM-Buch.",ok:true,p:5,
     why:"§ 14 Abs. 1 Nr. 5 BtMVV: Karteikarte oder EDV."},
-   {t:"Die korrigierte Beladungsmenge gehört auf Teil III.",ok:false,p:5,
-    why:"Die Korrektur steht auf Teil I und II; der Arzt vermerkt dieselbe Korrektur auf Teil III (§ 12 Abs. 2 Satz 5) – alle drei Teile müssen übereinstimmen."}],
+   {t:"Die korrigierte Beladungsmenge trage ich nur auf Teil III ein.",ok:false,p:5,
+    why:"Ich trage die Korrektur auf Teil I und II ein, nicht nur auf Teil III; der Arzt vermerkt dieselbe Korrektur auf Teil III (§ 12 Abs. 2 Satz 5) – alle drei Teile müssen übereinstimmen."}],
   okH:"Alles am richtigen Ort", badH:"Da liegt etwas falsch",
   expl:"Was ich selbst tue — Notversorgung, Rücksprache, Korrektur der Beladungsmenge — steht auf Teil I und II; der Arzt vermerkt dieselbe Korrektur auf Teil III (§ 12 Abs. 2 Satz 5), damit alle drei Teile übereinstimmen. Die Abgabedaten stehen auf Teil I, der nach § 12 Abs. 4 drei Jahre in der Apotheke bleibt. Und das BtM-Buch trägt Arztnamen und Rezeptnummer."}},
 
@@ -294,8 +294,8 @@ TOPICS.fentanyl_freitag = {
     why:"The confirmation comes from the physician, on part III."},
    {t:"The physician's name and the prescription number go into the narcotics register.",ok:true,p:5,
     why:"§ 14 (1) no. 5 BtMVV: card file or software."},
-   {t:"The corrected drug load belongs on part III.",ok:false,p:5,
-    why:"The correction goes on parts I and II; the physician notes the same correction on part III (§ 12 (2) sentence 5) – all three parts must match."}],
+   {t:"I enter the corrected drug load on part III only.",ok:false,p:5,
+    why:"I enter the correction on parts I and II, not on part III alone; the physician notes the same correction on part III (§ 12 (2) sentence 5) – all three parts must match."}],
   okH:"Everything in its place", badH:"Something is in the wrong place",
   expl:"What I do myself — emergency supply, call-back, corrected drug load — goes on parts I and II; the physician notes the same correction on part III (§ 12 (2) sentence 5) so all three parts match. The dispensing data go on part I, which stays three years in the pharmacy under § 12 (4). The narcotics register carries the physician's name and the prescription number."}},
 
@@ -410,8 +410,8 @@ TOPICS.fentanyl_freitag = {
     why:"التأكيد يأتي من الطبيب، وعلى الجزء III."},
    {t:"اسم الطبيب ورقم وصفة BtM أوثّقهما في سجل BtM.",ok:true,p:5,
     why:"§ 14 Abs. 1 Nr. 5 BtMVV: في الكرت أو في البرنامج."},
-   {t:"كمية المادة في اللصقة بعد التصحيح مكانها الجزء III.",ok:false,p:5,
-    why:"التصحيح على الجزء I والجزء II، والطبيب يدوّن التصحيح نفسه على الجزء III (§ 12 Abs. 2 Satz 5)، فتتطابق الأجزاء الثلاثة."}],
+   {t:"أكتب كمية المادة في اللصقة بعد التصحيح على الجزء III وحده.",ok:false,p:5,
+    why:"أكتب التصحيح على الجزأين I وII، لا على الجزء III وحده، والطبيب يدوّن التصحيح نفسه على الجزء III (§ 12 Abs. 2 Satz 5)، فتتطابق الأجزاء الثلاثة."}],
   okH:"كل شيء في مكانه", badH:"شيء في غير مكانه",
   expl:"ما أفعله أنا — الصرف العاجل والتواصل مع الطبيب وتصحيح كمية المادة في اللصقة — يُكتب على الجزأين I وII، والطبيب يدوّن التصحيح نفسه على الجزء III (§ 12 Abs. 2 Satz 5) فتتطابق الأجزاء الثلاثة. وبيانات الصرف على الجزء I الذي يبقى ثلاث سنوات في الصيدلية بحسب § 12 Abs. 4. وسجل BtM يحمل اسم الطبيب ورقم الوصفة."}},
 

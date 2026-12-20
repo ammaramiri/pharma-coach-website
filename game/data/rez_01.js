@@ -104,11 +104,11 @@ window.REZ_FAELLE["01"] = {
       en:"Calculate the quantities to weigh for 30 g. The correction factor for erythromycin is on the certificate of analysis: 1.050.",
       ar:"احسب الكميات التي ستزنها (Einwaage) لتحضير 30 g. معامل التصحيح لـErythromycin مكتوب في شهادة التحليل: 1,050."
     },
-    hilfe:"Citronensäure-Lösung 0,5 %: 8 g pro 100 g Creme",
+    hilfe:"MCT: 1 g pro 100 g Creme · Citronensäure-Lösung 0,5 %: 8 g pro 100 g Creme",
     erkl:{
-      de:"Erythromycin: 0,30 g × 1,050 = 0,315 g. Citronensäure-Lösung: 8 % von 30 g = 2,40 g. Basiscreme: 30,00 − 0,315 − 0,30 − 2,40 = 26,99 g (ad-Einwaage).",
-      en:"Erythromycin: 0.30 g × 1.050 = 0.315 g. Citric acid solution: 8% of 30 g = 2.40 g. Base cream: 30.00 − 0.315 − 0.30 − 2.40 = 26.99 g (to make up to 30 g).",
-      ar:"\u2066Erythromycin: 0,30 g × 1,050 = 0,315 g\u2069\nمحلول حمض الستريك: 8 % من 30 g = 2,40 g\nالكريم الأساسي: \u206630,00 − 0,315 − 0,30 − 2,40 = 26,99 g\u2069، وهو الكمية التي تكمل الوزن (Einwaage) حتى 30 g."
+      de:"Erythromycin: 0,30 g × 1,050 = 0,315 g. MCT: 1 % von 30 g = 0,30 g. Citronensäure-Lösung: 8 % von 30 g = 2,40 g. Basiscreme: 30,00 − 0,315 − 0,30 − 2,40 = 26,99 g (ad-Einwaage).",
+      en:"Erythromycin: 0.30 g × 1.050 = 0.315 g. MCT: 1% of 30 g = 0.30 g. Citric acid solution: 8% of 30 g = 2.40 g. Base cream: 30.00 − 0.315 − 0.30 − 2.40 = 26.99 g (to make up to 30 g).",
+      ar:"\u2066Erythromycin: 0,30 g × 1,050 = 0,315 g\u2069\nMCT: 1 % من 30 g = 0,30 g\nمحلول حمض الستريك: 8 % من 30 g = 2,40 g\nالكريم الأساسي: \u206630,00 − 0,315 − 0,30 − 2,40 = 26,99 g\u2069، وهو الكمية التي تكمل الوزن (Einwaage) حتى 30 g."
     }
   },
 
@@ -156,7 +156,7 @@ window.REZ_FAELLE["01"] = {
       { id:"zus",    text:"Erythromycin 0,30 g · Mittelkettige Triglyceride · Citronensäure-Lösung 0,5 % · Basiscreme DAC",
         textFalsch:"Erythromycin 0,30 g · Mittelkettige Triglyceride · Basiscreme DAC" },
       { id:"inhalt", text:"Inhalt: 30 g" },
-      { id:"dos",    text:"2 x täglich dünn auftragen" },
+      { id:"dos",    text:"Zur Anwendung auf der Haut · 2 x täglich dünn auftragen" },
       { id:"herg",   text:"Hergestellt am: @heute" },
       { id:"verw2",  text:"Verwendbar bis: @plus2" },
       { id:"verw6",  text:"Verwendbar bis: @plus6", falle:true, auto:true,

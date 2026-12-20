@@ -45,7 +45,7 @@ window.PC_TEAM["team_04"] = {
       text: {
         de: "13:10 Uhr. Levetiracetam war nicht lieferbar und kommt mit der Großhandelslieferung um 16 Uhr. Der Patient hat Tabletten bis morgen früh. Sobald es da ist, muss ihn jemand anrufen.\n13:30 Uhr. Eine Rezeptur ist fertig und freigegeben, sie liegt im Abholfach. Abholung um 17 Uhr.\n14:00 Uhr. Ein Retourenpaket für den Großhandel steht hinten, Abholung um 18 Uhr.",
         en: "1:10 p.m. Levetiracetam was out of stock and comes with the 4 p.m. wholesaler delivery. The patient has tablets until tomorrow morning. Someone has to call him as soon as it arrives.\n1:30 p.m. A compounded preparation is finished and released; it's in the pick-up shelf. Collection at 5 p.m.\n2:00 p.m. A returns parcel for the wholesaler is in the back, pick-up at 6 p.m.",
-        ar: "13:10. Levetiracetam لم يكن متوفراً (Nichtverfügbarkeit)، ويصل مع توصيلة المستودع (Großhandel) في 16:00. المريض معه أقراص حتى صباح الغد. حين يصل الدواء يجب أن يتصل به أحد فوراً.\n13:30. مستحضر من مكان التحضير (Rezeptur) جاهز ومُطلق، في رف الاستلام. صاحبه يأتي في 17:00.\n14:00. طرد مرتجعات لالمستودع في الخلف، يُستلم في 18:00."
+        ar: "13:10. Levetiracetam لم يكن متوفراً (Nichtverfügbarkeit)، ويصل مع توصيلة المستودع (Großhandel) في 16:00. المريض معه أقراص حتى صباح الغد. حين يصل الدواء يجب أن يتصل به أحد فوراً.\n13:30. مستحضر من مكان التحضير (Rezeptur) جاهز ومُطلق، في رف الاستلام. صاحبه يأتي في 17:00.\n14:00. طرد مرتجعات للمستودع في الخلف، يُستلم في 18:00."
       }
     },
 
@@ -66,9 +66,9 @@ window.PC_TEAM["team_04"] = {
         { id: 3, weight: "kritisch", points: 10,
           text: { de: "Levetiracetam kommt 16 Uhr: Patient sofort anrufen", en: "Levetiracetam arrives at 4 p.m.: call the patient", ar: "Levetiracetam يصل 16:00: اتصل بالمريض فوراً" } },
         { id: 4, weight: "mittel", points: 5,
-          text: { de: "Rezeptur liegt im Abholfach, Abholung um 17 Uhr", en: "Compounded cream in the pick-up shelf, collected at 5", ar: "مستحضر التحضير (Rezeptur) في رف الاستلام، يُستلم 17:00" } },
+          text: { de: "Rezeptur liegt im Abholfach, Abholung um 17 Uhr", en: "Compounded preparation in the pick-up shelf, collected at 5", ar: "مستحضر التحضير (Rezeptur) في رف الاستلام، يُستلم 17:00" } },
         { id: 5, weight: "mittel", points: 5,
-          text: { de: "Retourenpaket Großhandel, Abholung 18 Uhr hinten", en: "Wholesaler returns parcel, collected at 6 at the back", ar: "طرد المرتجعات لالمستودع (Großhandel)، يُستلم 18:00 من الخلف" } },
+          text: { de: "Retourenpaket Großhandel, Abholung 18 Uhr hinten", en: "Wholesaler returns parcel, collected at 6 at the back", ar: "طرد المرتجعات للمستودع (Großhandel)، يُستلم 18:00 من الخلف" } },
         { id: 6, weight: "rauschen", points: 0,
           text: { de: "Kaffee ist alle! Dringend neue Bohnen besorgen!", en: "Out of coffee! Get new beans for the kitchen urgently!", ar: "القهوة نفدت! يجب شراء بن جديد للمطبخ فوراً!" } },
         { id: 7, weight: "rauschen", points: 0,
@@ -130,7 +130,7 @@ window.PC_TEAM["team_04"] = {
         { item: 3, imgs: ["assets/Team/PCG_SCN_TEAM04_J_KISTE_v001.webp", "assets/Team/PCG_SCN_TEAM04_I_TELEFON_NACHT_v001.webp"],
           text: { de: "Die Großhandelskiste stand bis zum Abend ungeöffnet am Ende des HV-Tischs. Um 20 Uhr rief der Patient besorgt an, Michael wusste von nichts. Heute früh hat er seine Tabletten bekommen, in letzter Minute.", en: "The wholesaler crate stood unopened at the end of the counter until the evening. At 8 p.m. the patient called, worried; Michael knew nothing about it. He got his tablets this morning, at the last minute.", ar: "بقي صندوق المستودع (Großhandel) مغلقاً عند طرف الطاولة حتى المساء. في 20:00 اتصل المريض قلقاً، ولم يكن Michael يعرف شيئاً. أخذ أقراصه صباح اليوم، في آخر لحظة." } },
         { item: 4, imgs: [],
-          text: { de: "Der Kunde mit der Rezeptur fragte selbst danach. Michael hat sie nach kurzem Suchen gefunden.", en: "The customer with the compounded cream asked for it himself. Michael found it after a short search.", ar: "صاحب المستحضر سأل عنه بنفسه. وجده Michael بعد بحث قصير." } },
+          text: { de: "Der Kunde mit der Rezeptur fragte selbst danach. Michael hat sie nach kurzem Suchen gefunden.", en: "The customer with the compounded preparation asked for it himself. Michael found it after a short search.", ar: "صاحب المستحضر سأل عنه بنفسه. وجده Michael بعد بحث قصير." } },
         { item: 5, imgs: [],
           text: { de: "Der Fahrer des Großhandels fuhr um 18 Uhr ohne das Retourenpaket. Es geht nächste Woche mit.", en: "The wholesaler's driver left at 6 p.m. without the returns parcel. It goes next week.", ar: "سائق المستودع (Großhandel) غادر في 18:00 دون طرد المرتجعات. سيذهب الأسبوع القادم." } }
       ],
@@ -196,9 +196,9 @@ window.PC_TEAM["team_04"] = {
       cards: [
         { id: 1, good: true, points: 10,
           text: { de: "Übergabe nach festem Schema: Lage bis Auftrag.", en: "Handover in a fixed scheme, from situation to task.", ar: "تسليم بترتيب ثابت: من الوضع حتى المطلوب." },
-          why:  { de: "Das ist das SBAR-Schema aus der Klinik, das weltweit meistverwendete Übergabeschema im Gesundheitswesen. Die feste Reihenfolge sorgt dafür, dass der Auftrag nicht verloren geht.", en: "That's the SBAR scheme from hospitals, the most widely used handover scheme in healthcare worldwide. The fixed order makes sure the task doesn't get lost.", ar: "هذا مخطط SBAR من المستشفيات، أكثر مخططات التسليم استعمالاً في القطاع الصحي في العالم. الترتيب الثابت يضمن ألا يضيع المطلوب." } },
+          why:  { de: "Das ist das SBAR-Schema aus der Klinik (Situation, Hintergrund, Einschätzung, Empfehlung), ein im Gesundheitswesen weit verbreitetes Übergabeschema. Die feste Reihenfolge sorgt dafür, dass der Auftrag nicht verloren geht.", en: "That's the SBAR scheme from hospitals (situation, background, assessment, recommendation), a handover scheme widely used in healthcare. The fixed order makes sure the task doesn't get lost.", ar: "هذا مخطط SBAR من المستشفيات (الوضع، الخلفية، التقييم، التوصية)، وهو مخطط تسليم منتشر في القطاع الصحي. الترتيب الثابت يضمن ألا يضيع المطلوب." } },
         { id: 2, good: true, points: 10,
-          text: { de: "Offene Vorgänge ins Kassensystem, nicht auf Zettel.", en: "Open tasks in the pharmacy system, not on notes.", ar: "الأمور المفتوحة في النظام، لا على الأوراق." },
+          text: { de: "Offene Vorgänge ins Apothekensystem, nicht auf Zettel.", en: "Open tasks in the pharmacy system, not on notes.", ar: "الأمور المفتوحة في النظام، لا على الأوراق." },
           why:  { de: "Ein Zettel fällt herunter oder bleibt in der Jackentasche. Ein offener Vorgang im System erscheint beim Kunden selbst.", en: "A note falls off or stays in a jacket pocket. An open task in the system shows up with the customer himself.", ar: "الورقة تسقط أو تبقى في جيب السترة. أما الأمر المفتوح في النظام فيظهر عند الزبون نفسه." } },
         { id: 3, good: true, points: 10,
           text: { de: "Zehn feste Minuten Übergabe, mit Zurücklesen.", en: "Ten fixed minutes for handover, with read-back.", ar: "عشر دقائق ثابتة للتسليم، مع إعادة القراءة." },

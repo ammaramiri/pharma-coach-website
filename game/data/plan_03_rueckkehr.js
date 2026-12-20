@@ -42,14 +42,14 @@ window.PC_PLAN["plan_03"] = {
       id: "angebot", type: "choice",
       img: "assets/Team/PCG_SCN_PLAN03_C_GESPRAECH_v001.webp",
       text: {
-        de: "Karim sitzt in der Küche, den Becher mit dem hellblauen Streifen in beiden Händen. Sieben Wochen in einem Jahr: Was biete ich ihm an?",
-        en: "Karim sits in the kitchen, holding the mug with the light blue band in both hands. Seven weeks within one year: what do I offer him?",
-        ar: "Karim جالس في المطبخ، الفنجان ذو الشريط الأزرق الفاتح بين يديه. سبعة أسابيع في سنة واحدة: ماذا أعرض عليه؟"
+        de: "Karim sitzt in der Küche, den Becher mit dem hellblauen Streifen in beiden Händen. Sieben Wochen in den letzten zwölf Monaten: Was biete ich ihm an?",
+        en: "Karim sits in the kitchen, holding the mug with the light blue band in both hands. Seven weeks within the last twelve months: what do I offer him?",
+        ar: "Karim جالس في المطبخ، الفنجان ذو الشريط الأزرق الفاتح بين يديه. سبعة أسابيع خلال الأشهر الاثني عشر الأخيرة: ماذا أعرض عليه؟"
       },
       options: [
         { id: "a", grade: "green", points: 10,
           text: { de: "„Ich biete dir ein BEM-Gespräch an, du entscheidest.“", en: "\"I'm offering you a BEM meeting; it's your decision.\"", ar: "«أعرض عليك حديث BEM، والقرار لك.»" },
-          result: { de: "Richtig. Wer innerhalb eines Jahres länger als sechs Wochen arbeitsunfähig war, dem muss der Arbeitgeber ein Betriebliches Eingliederungsmanagement anbieten (§ 167 Abs. 2 SGB IX). Für Karim ist es freiwillig: Er muss ausdrücklich zustimmen.", en: "Correct. If someone has been unfit for work for more than six weeks within a year, the employer must offer workplace reintegration management, BEM (§ 167(2) SGB IX). For Karim it's voluntary: he has to agree expressly.", ar: "صحيح. من كان عاجزاً عن العمل أكثر من ستة أسابيع خلال سنة، فعلى صاحب العمل أن يعرض عليه إدارة الإدماج في العمل BEM (§ 167 Abs. 2 SGB IX). وهي لـ Karim اختيارية: يجب أن يوافق صراحةً." } },
+          result: { de: "Richtig. Wer innerhalb der letzten zwölf Monate länger als sechs Wochen arbeitsunfähig war, am Stück oder wiederholt, dem muss der Arbeitgeber ein Betriebliches Eingliederungsmanagement anbieten (§ 167 Abs. 2 SGB IX). Für Karim ist es freiwillig: Er muss ausdrücklich zustimmen.", en: "Correct. If someone has been unfit for work for more than six weeks within the last twelve months, in one stretch or repeatedly, the employer must offer workplace reintegration management, BEM (§ 167(2) SGB IX). For Karim it's voluntary: he has to agree expressly.", ar: "صحيح. من كان عاجزاً عن العمل أكثر من ستة أسابيع خلال الأشهر الاثني عشر الأخيرة، متصلة أو متفرقة، فعلى صاحب العمل أن يعرض عليه إدارة الإدماج في العمل BEM (§ 167 Abs. 2 SGB IX). وهي لـ Karim اختيارية: يجب أن يوافق صراحةً." } },
         { id: "b", grade: "red", points: 0,
           text: { de: "„Erzähl mir zuerst, was genau du eigentlich hattest.“", en: "\"First tell me what exactly it was that you actually had.\"", ar: "«أخبرني أولاً ماذا كان عندك بالضبط.»" },
           result: { de: "Die Diagnose geht mich nichts an. Im BEM muss niemand Angaben zu Diagnosen machen, und sie werden auch nicht eingefordert. Es geht um die Arbeit, nicht um die Krankheit.", en: "The diagnosis is none of my business. In BEM nobody has to disclose a diagnosis, and none is asked for. It's about the work, not the illness.", ar: "التشخيص ليس من شأني. في BEM لا يُطلب من أحد أن يذكر تشخيصه، ولا يُسأل عنه. الموضوع العمل، لا المرض." } },
@@ -85,7 +85,8 @@ window.PC_PLAN["plan_03"] = {
             line:  { de: "„Vollzeit geht nicht, du bist ja noch krank.“", en: "\"Full time is out; you're still ill.\"", ar: "«الدوام الكامل مستحيل، فأنت ما زلت مريضاً.»" },
             reply: { de: "Er sinkt zusammen. Richtig in der Sache, aber „krank“ klingt nach schwach. Der Plan der Ärztin wäre die bessere Begründung gewesen.", en: "He slumps. Right in substance, but \"ill\" sounds like \"weak\". The doctor's plan would have been the better reason.", ar: "ينكمش. الكلام صحيح، لكن كلمة «مريض» تبدو كأنها «ضعيف». خطة الطبيبة كانت تبريراً أفضل." } }
         ]},
-        { options: [
+        { prompt: { de: "Karim: „Und wer im Team erfährt, was ich hatte?“", en: "Karim: \"And who on the team gets to know what I had?\"", ar: "Karim: «ومن في الفريق سيعرف ما كان مرضي؟»" },
+          options: [
           { id: "a", grade: "green", points: 10, face: "zuversichtlich",
             line:  { de: "„Niemand. Das bleibt bei dir, auch vor mir.“", en: "\"Nobody. It stays with you, even from me.\"", ar: "«لا أحد. يبقى عندك، حتى عني أنا.»" },
             reply: { de: "„Danke.“ Gesundheitsdaten aus dem BEM gehören in eine eigene, verschlossene Akte, nicht in die Personalakte und nicht in den Flurfunk.", en: "\"Thank you.\" Health data from BEM belong in a separate locked file, not in the personnel file and not in office gossip.", ar: "«شكراً.» بيانات الصحة من BEM مكانها ملف خاص مقفل، لا ملف الموظف ولا أحاديث الممرات." } },
@@ -225,11 +226,11 @@ window.PC_PLAN["plan_03"] = {
       },
       cards: [
         { id: 1, good: true, points: 10,
-          text: { de: "BEM schriftlich anbieten, Freiwilligkeit nennen.", en: "Offer BEM in writing, stating that it's voluntary.", ar: "عرض BEM كتابةً، مع التنبيه إلى أنه اختياري." },
-          why:  { de: "Das Angebot ist Pflicht und muss sich nachweisen lassen. Die Teilnahme ist freiwillig, und das muss im Angebot stehen.", en: "The offer is mandatory and must be provable. Taking part is voluntary, and the offer has to say so.", ar: "العرض واجب ويجب أن يمكن إثباته. والمشاركة اختيارية، ويجب أن يُذكر ذلك في العرض." } },
+          text: { de: "BEM nachweisbar anbieten: Ziele, Freiwilligkeit, welche Daten, wer beteiligt ist.", en: "Offer BEM in a provable way: aims, voluntariness, which data, who takes part.", ar: "عرض BEM بطريقة يمكن إثباتها: الأهداف، والاختيارية، وأي بيانات تُجمع، ومن يشارك." },
+          why:  { de: "Das Angebot ist Pflicht und muss sich nachweisen lassen, eine feste Form schreibt das Gesetz nicht vor. Ordentlich ist es nur, wenn es Ziele, Freiwilligkeit, die erhobenen Daten und die möglichen Beteiligten nennt; Karim kann eine Vertrauensperson mitbringen.", en: "The offer is mandatory and must be provable; the law prescribes no fixed form. It is only proper if it names the aims, voluntariness, the data collected and who may take part; Karim may bring a person he trusts.", ar: "العرض واجب ويجب أن يمكن إثباته، ولا يفرض القانون له شكلاً محدداً. ولا يكون صحيحاً إلا إذا ذكر الأهداف، والاختيارية، والبيانات التي تُجمع، ومن قد يشارك، ويحق لـ Karim أن يصطحب شخصاً يثق به." } },
         { id: 2, good: true, points: 10,
           text: { de: "BEM-Akte getrennt von der Personalakte, verschlossen.", en: "BEM file separate from personnel file, locked.", ar: "ملف BEM منفصل عن ملف الموظف، ومقفل." },
-          why:  { de: "In die Personalakte gehören nur Angebot und Ergebnis, keine Gesundheitsdaten, keine Gesprächsinhalte, keine Diagnosen.", en: "Only the offer and the outcome go into the personnel file: no health data, no content of the talks, no diagnoses.", ar: "في ملف الموظف لا يدخل إلا العرض والنتيجة: لا بيانات صحية، ولا مضمون الأحاديث، ولا تشخيصات." } },
+          why:  { de: "In die Personalakte gehören nur das Angebot, Karims Zu- oder Absage und die vereinbarten Maßnahmen, keine Gesundheitsdaten, keine Gesprächsinhalte, keine Diagnosen.", en: "Only the offer, Karim's acceptance or refusal and the agreed measures go into the personnel file: no health data, no content of the talks, no diagnoses.", ar: "في ملف الموظف لا يدخل إلا العرض، وقبول Karim أو رفضه، والإجراءات المتفق عليها: لا بيانات صحية، ولا مضمون الأحاديث، ولا تشخيصات." } },
         { id: 3, good: true, points: 10,
           text: { de: "Den Dienstplan so bauen, dass er ohne Rückkehrer trägt.", en: "Build the rota so it holds without the returner.", ar: "بناء جدول الدوام بحيث يصمد بلا العائد." },
           why:  { de: "Während der Wiedereingliederung besteht keine Arbeitspflicht. Jede Stunde des Rückkehrers ist ein Plus, keine Stütze.", en: "During the gradual return there is no duty to work. Every hour of the returner is a bonus, not a pillar.", ar: "خلال العودة التدريجية لا التزام بالعمل. كل ساعة من العائد زيادة، لا عمود." } },
@@ -258,7 +259,7 @@ window.PC_PLAN["plan_03"] = {
     img: "assets/Team/PCG_CU_PLAN03_K_ORDNER_v001.webp",
     heading: { de: "Was ich als Filialleiter gelernt habe", en: "What I learned as branch manager", ar: "ما تعلّمته كمدير فرع" },
     points: [
-      { de: "Über sechs Wochen arbeitsunfähig in einem Jahr: Das BEM-Angebot ist meine Pflicht, die Teilnahme Karims Entscheidung.", en: "More than six weeks unfit for work within a year: offering BEM is my duty, taking part is Karim's decision.", ar: "أكثر من ستة أسابيع عجز عن العمل خلال سنة: عرض BEM واجبي، والمشاركة قرار Karim." },
+      { de: "Über sechs Wochen arbeitsunfähig in den letzten zwölf Monaten: Das BEM-Angebot ist meine Pflicht, die Teilnahme Karims Entscheidung.", en: "More than six weeks unfit for work in the last twelve months: offering BEM is my duty, taking part is Karim's decision.", ar: "أكثر من ستة أسابيع عجز عن العمل خلال الأشهر الاثني عشر الأخيرة: عرض BEM واجبي، والمشاركة قرار Karim." },
       { de: "Während der stufenweisen Wiedereingliederung bleibt er arbeitsunfähig. Der Plan muss ohne ihn tragen.", en: "During the gradual return he remains unfit for work. The plan has to hold without him.", ar: "خلال العودة التدريجية يبقى عاجزاً عن العمل رسمياً. والخطة يجب أن تصمد بدونه." },
       { de: "Die Diagnose gehört ihm. Im BEM wird sie nicht abgefragt, und sie kommt nie in die Personalakte.", en: "The diagnosis is his. BEM doesn't ask for it, and it never goes into the personnel file.", ar: "التشخيص ملكه. لا يُسأل عنه في BEM، ولا يدخل ملف الموظف أبداً." }
     ],

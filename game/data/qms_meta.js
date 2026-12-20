@@ -144,8 +144,8 @@ window.PCQmsMeta={
     {
       "img": "assets/QMS/qms_intro_02.webp",
       "text": {
-        "de": "Zwei Arten von Aufgaben: Bei einem Ereignis triffst du zwei Entscheidungen. Beim Bauen stellst du eine SOP aus Karten zusammen – aber Vorsicht: Nicht jede Karte gehört hinein. Eine Sofortmaßnahme ist gut, ändert aber noch kein System.",
-        "en": "Two kinds of tasks: in an event you make two decisions. In a build you assemble an SOP from cards – but careful: not every card belongs in it. An immediate action is good, but it does not yet change the system.",
+        "de": "Drei Arten von Aufgaben: Bei einem Ereignis triffst du zwei Entscheidungen. Beim Bauen stellst du eine SOP aus Karten zusammen – aber Vorsicht: Nicht jede Karte gehört hinein. Bei der Zuordnung legst du fest, wer welche Aufgabe übernehmen darf. Eine Sofortmaßnahme ist gut, ändert aber noch kein System.",
+        "en": "Three kinds of tasks: in an event you make two decisions. In a build you assemble an SOP from cards – but careful: not every card belongs in it. In the assignment you decide who may take on which task. An immediate action is good, but it does not yet change the system.",
         "ar": "في المرحلة ثلاثة أنواع من المهام. الحدث: أقرأ ما حدث، ثم أجيب عن سؤالين، وبعدهما تظهر النتيجة والشرح. والبناء: أكتب تعليمات عمل من بطاقات، أختار منها ما يجب أن يكون فيها وأرتبه. وانتبه: بين البطاقات فخاخ، وجمل لا فائدة منها. وتوزيع المسؤوليات: أحدد من يجوز له القيام بكل مهمة، ومن لا يجوز له. والقاعدة الأساسية في المرحلة كلها: الإجراء السريع الصحيح يحل مشكلة اليوم، لكنه لا يغير النظام. والنظام لا يتغير إلا بتغيير دليل الجودة."
       }
     }

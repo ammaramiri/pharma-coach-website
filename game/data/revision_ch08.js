@@ -575,9 +575,9 @@ window.PCRevisionChapters.ch08=[
       "ar": "السائق والاستشارة"
     },
     "frage": {
-      "de": "Gehört der Bote zum Apothekenpersonal und ist er unterwiesen – und kann der Patient vor der Lieferung oder telefonisch beraten werden?",
-      "en": "Is the courier pharmacy staff and trained – and can the patient be counselled before delivery or by phone?",
-      "ar": "هل السائق من طاقم الصيدلية ومدرَّب، وهل تُتاح للمريض استشارة قبل التوصيل أو بالهاتف؟"
+      "de": "Ist der Bote unterwiesen, liefert pharmazeutisches Personal, wenn vorher keine Beratung stattfand oder das Rezept nicht in der Apotheke vorlag – und ist die Beratung spätestens bei der Übergabe, auch telefonisch, gesichert?",
+      "en": "Is the courier trained, do pharmaceutical staff deliver when no counselling took place beforehand or the prescription was not presented at the pharmacy – and is counselling secured at handover at the latest, by phone if need be?",
+      "ar": "هل السائق مدرَّب؟ وهل يوصل الدواءَ طاقمٌ صيدلاني إن لم تسبق التوصيلَ استشارة، أو لم تُقدَّم الوصفة في الصيدلية؟ وهل الاستشارة مضمونة عند التسليم على الأكثر، ولو بالهاتف؟"
     },
     "stateText": {
       "voll": {

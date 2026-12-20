@@ -687,9 +687,9 @@ window.PCRevisionChapters.ch05=[
       "ar": "سجلّ المواد الكيميائية المقيّدة"
     },
     "frage": {
-      "de": "Gibt es ein Abgabebuch für beschränkte Chemikalien wie Kaliumpermanganat oder Wasserstoffperoxid ab 12 %, mit Name der sachkundigen Person und gültigem Sachkundenachweis?",
-      "en": "Is there a dispensing register for restricted chemicals such as potassium permanganate or hydrogen peroxide from 12 %, naming the qualified person with valid proof of qualification?",
-      "ar": "هل يوجد سجلّ لصرف المواد (Abgabe) الكيميائية الخاضعة للقيود، مثل برمنغنات البوتاسيوم وبيروكسيد الهيدروجين من تركيز 12%، وفيه اسم الشخص المؤهّل، وتأهيله سارٍ؟"
+      "de": "Gibt es ein Abgabebuch für Chemikalien der Anlage 2 ChemVerbotsV wie Kaliumpermanganat, Methanol oder Wasserstoffperoxid ab 50 %, mit Name der sachkundigen Person und gültigem Sachkundenachweis? Wasserstoffperoxid über 12 % geht an Privatpersonen überhaupt nicht.",
+      "en": "Is there a dispensing register for chemicals in Annex 2 of the Chemicals Prohibition Ordinance, such as potassium permanganate, methanol or hydrogen peroxide from 50 %, naming the qualified person with valid proof of qualification? Hydrogen peroxide above 12 % may not go to private customers at all.",
+      "ar": "هل يوجد سجلّ لصرف المواد الكيميائية المدرجة في الملحق 2 من لائحة حظر الكيماويات (Anlage 2 ChemVerbotsV)، مثل برمنغنات البوتاسيوم والميثانول وبيروكسيد الهيدروجين من تركيز 50%، وفيه اسم الشخص المؤهّل، وإثبات تأهيله (Sachkundenachweis) سارٍ؟ أما بيروكسيد الهيدروجين فوق 12% فلا يُصرف للأفراد أصلاً."
     },
     "stateText": {
       "voll": {

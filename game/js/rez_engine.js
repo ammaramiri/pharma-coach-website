@@ -346,6 +346,10 @@ function fehler(id, wo, detail){
   R.fehler.push({ key:key, id:id, st:def.st, art:def.art, wo:wo||null, detail:detail||null });
   debugMalen();
 }
+/* 20.12.2026: Nur ein offener Fehler, der das Produkt selbst betrifft, verbietet die
+   Freigabe. Leichte Fehler und Fehler der Etikettstation (Etikett wird vor der Abgabe
+   neu gedruckt) sind Abzug, aber kein Grund, das Produkt zu verwerfen. */
+function sperrt(f){ return !f.erledigt && f.art!=='leicht' && f.st!==anzNr(7); }
 function hatFehler(id){ return R.fehler.some(function(f){ return f.id===id; }); }
 function grundText(id){ var g=F.fehler[id].grund; return typeof g==='string'? tr(pfad(g)) : tr(g); }
 function stationsPunkte(){
@@ -365,7 +369,7 @@ function stationsPunkte(){
   }
   out[1]=R.p1; out[2]=R.p2;
   out[3]=minus(3,P.rechnen); out[4]=minus(4,P.wiegen); out[5]=minus(5,P.herstellen);
-  out[6]=minus(6,R.nachbearbeitet? P.pruefen/2 : P.pruefen);
+  out[6]=minus(6,R.nachbearbeitet? P.pruefen-META.abzug.leicht : P.pruefen);
   out[7]=minus(7,P.etikett); out[8]=R.p8;
   if(R.falsch){ out[3]=out[4]=out[5]=out[6]=0; out[8]=0; }
   /* REZ_02 Option b: nach der Weiche keine Station mehr */
@@ -1733,11 +1737,11 @@ function s7Freigabe(){
   var de=state.lang==='de';
   knopf('freigeben'+(de?'':' · '+w('freigeben')),function(){ entscheiden(true); },reihe,'rz-btn rz-haupt');
   knopf('nicht freigeben'+(de?'':' · '+w('nichtFreigeben')),function(){ entscheiden(false); },reihe,'rz-btn rz-warn');
-  R.s8Loesen=function(){ R.uebersprungen[8]=true; entscheiden(!R.fehler.some(function(f){ return !f.erledigt; }) && !R.falsch, true); };
+  R.s8Loesen=function(){ R.uebersprungen[8]=true; entscheiden(!R.fehler.some(sperrt) && !R.falsch, true); };
 }
 function entscheiden(frei, skip){
   if(R.fertig[8]) return; R.fertig[8]=true;
-  var mitFehler = R.fehler.some(function(f){ return !f.erledigt; });
+  var mitFehler = R.fehler.some(sperrt);
   if(R.falsch){ R.p8=0; return falscherWeg(); }
   var richtig = frei? !mitFehler : mitFehler;
   R.p8 = richtig && !skip ? ((F.punkte&&F.punkte.freigabe)||25) : 0;
@@ -2264,6 +2268,8 @@ function laufStarten(hg,werte,ende){
 function laufR(werte,richtig,erstFalsch){
   R.programm=werte.map(function(p){ return {z:p.z,d:p.d}; });
   if(!richtig || erstFalsch) fehler('programm');
+  /* Vor dem Start korrigiert: kleiner Abzug, das Produkt ist in Ordnung */
+  if(richtig && erstFalsch) R.fehler.forEach(function(f){ if(f.id==='programm'){ f.art='leicht'; f.erledigt=true; } });
   R.programmKorrigiert = !!(richtig && erstFalsch);
   var hg=buehne.querySelector('.rz-szene');
   var tp=tippZeile.querySelector('.rz-tipp'); if(tp) tp.style.visibility='hidden';

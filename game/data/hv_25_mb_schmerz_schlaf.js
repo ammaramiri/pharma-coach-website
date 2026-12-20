@@ -12,6 +12,8 @@
 ===================================================================== */
 
 var PC25_IMG = {
+  notiz:"assets/PCG_DET_CUS025_05_NOTIZ_v001.webp",
+  kalender:"assets/PCG_DET_CUS025_04_KALENDER_v001.webp",
   a:"assets/PCG_SCN_CUS025_A_ENTRANCE_v001.webp",
   b:"assets/PCG_SCN_CUS025_B_COUNTER_v001.webp",
   c:"assets/PCG_SCN_CUS025_C_OTS_v001.webp",
@@ -93,7 +95,7 @@ TOPICS.mb_schmerz_schlaf = {
 
  {mech:"mcq",data:{kicker:"Szene 5 · 150 Kopfschmerztabletten (ASS 250 mg / Paracetamol 250 mg / Coffein 50 mg) und 40 Schlaftabletten in sechs Wochen",
   title:"Was hängt hier zusammen?",
-  scene:PC25_IMG.kreis, seconds:60,
+  scene:PC25_IMG.kalender, seconds:60,
   timeoutH:"Zeit abgelaufen", timeoutX:"Jedes der beiden Mittel hält das andere am Laufen.",
   options:[
    {t:"Die Schmerzmittel machen selbst Kopfschmerzen: ein Teufelskreis.",p:25,tr:6,ok:true,h:"Den Kreis erkannt",
@@ -157,7 +159,7 @@ TOPICS.mb_schmerz_schlaf = {
 
  {mech:"truefalse",data:{kicker:"Szene 9 · Er ist zur Konferenz gegangen",
   title:"Was gilt, und was tue ich danach? Richtig oder falsch?",
-  scene:PC25_IMG.karte, trueLabel:"Richtig", falseLabel:"Falsch",
+  scene:PC25_IMG.notiz, trueLabel:"Richtig", falseLabel:"Falsch",
   okH:"Rechtlich und praktisch sauber", badH:"Lücken",
   items:[
    {t:"§ 17 Abs. 8 ApBetrO gilt auch für rezeptfreie Arzneimittel.",ok:true,why:"Einem erkennbaren Missbrauch entgegentreten und bei begründetem Verdacht die Abgabe verweigern: Das gilt für alle Arzneimittel."},
@@ -303,7 +305,7 @@ TOPICS.mb_schmerz_schlaf = {
 
  {mech:"truefalse",data:{kicker:"Scene 9 · He's gone to his conference",
   title:"What applies, and what do I do afterwards? True or false?",
-  scene:PC25_IMG.karte, trueLabel:"True", falseLabel:"False",
+  scene:PC25_IMG.notiz, trueLabel:"True", falseLabel:"False",
   okH:"Legally and practically sound", badH:"Gaps",
   items:[
    {t:"§ 17(8) of the pharmacy regulations also applies to non-prescription medicines.",ok:true,why:"Countering recognisable misuse and refusing to dispense on justified suspicion applies to all medicines."},
@@ -449,7 +451,7 @@ TOPICS.mb_schmerz_schlaf = {
 
  {mech:"truefalse",data:{kicker:"المشهد 9 · ذهب إلى اجتماعه",
   title:"ما القاعدة، وماذا أفعل بعدها؟ صحيح أم خطأ؟",
-  scene:PC25_IMG.karte, trueLabel:"صحيح", falseLabel:"خطأ",
+  scene:PC25_IMG.notiz, trueLabel:"صحيح", falseLabel:"خطأ",
   okH:"سليم قانونياً وعملياً", badH:"ثغرات",
   items:[
    {t:"الفقرة 8 من المادة 17 في لائحة تشغيل الصيدليات تنطبق أيضاً على الأدوية غير الموصوفة.",ok:true,why:"التصدّي لسوء الاستعمال الظاهر، ورفض الصرف عند الشك المبرّر، ينطبقان على كل الأدوية."},

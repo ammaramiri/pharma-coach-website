@@ -27,6 +27,8 @@ var SP27_REZ = {
 var SP27_DOC = { type:"m16r", set:SP27_REZ, checks:["gebuehr_pflicht"] };
 
 var SP27_IMG = {
+  plan:"assets/PCG_DET_CUS027_05_PLAN_v001.webp",
+  brause:"assets/PCG_DET_CUS027_03_BRAUSE_v001.webp",
   a:"assets/PCG_SCN_CUS027_A_ENTRANCE_v001.webp",
   b:"assets/PCG_SCN_CUS027_B_COUNTER_v001.webp",
   c:"assets/PCG_SCN_CUS027_C_OTS_v001.webp",
@@ -74,7 +76,7 @@ TOPICS.sp_l_thyroxin = {
 
  {mech:"gespraech",data:{kicker:"Szene 3 · Levothyroxin Musterpharma 50 µg, 50 Tabletten · 1-0-0, morgens nüchtern · Er spricht kaum Deutsch",
   title:"Wie fange ich an?",
-  scene:SP27_IMG.neutral, wer:"Kunde",
+  scene:SP27_IMG.plan, wer:"Kunde",
   options:[
    {t:"„Polski? English? Ich nehme die Übersetzungs-App dazu.“",p:25,tr:6,ok:true,img:SP27_IMG.happy,
     a:"„Polski! Tak, tak. Gut.“ Er lächelt erleichtert.",
@@ -126,7 +128,7 @@ TOPICS.sp_l_thyroxin = {
 
  {mech:"mcq",data:{kicker:"Szene 6 · L-Thyroxin 50 µg morgens nüchtern · Kaffee mit Milch 5:30 · Brausetablette Calcium 500 mg / Magnesium 250 mg jeden Morgen",
   title:"Was rate ich ihm zur Brausetablette?",
-  scene:SP27_IMG.talk, seconds:60,
+  scene:SP27_IMG.brause, seconds:60,
   timeoutH:"Zeit abgelaufen", timeoutX:"Calcium und Magnesium mit Abstand zum L-Thyroxin, am einfachsten abends.",
   options:[
    {t:"„Die Brausetablette abends, mit Abstand zum L-Thyroxin.“",p:50,tr:8,ok:true,h:"Abstand gefunden",
@@ -219,7 +221,7 @@ TOPICS.sp_l_thyroxin = {
 
  {mech:"gespraech",data:{kicker:"Scene 3 · Levothyroxin Musterpharma 50 µg, 50 tablets · 1-0-0, mornings on an empty stomach · He speaks hardly any German",
   title:"How do I start?",
-  scene:SP27_IMG.neutral, wer:"Customer",
+  scene:SP27_IMG.plan, wer:"Customer",
   options:[
    {t:"“Polski? English? I'll use the translation app.”",p:25,tr:6,ok:true,img:SP27_IMG.happy,
     a:"“Polski! Tak, tak. Good.” He smiles with relief.",
@@ -364,7 +366,7 @@ TOPICS.sp_l_thyroxin = {
 
  {mech:"gespraech",data:{kicker:"المشهد 3 · Levothyroxin Musterpharma 50 µg، ‏50 قرصاً · 1-0-0 صباحاً على معدة فارغة · يتكلم ألمانية قليلة جداً",
   title:"كيف أبدأ؟",
-  scene:SP27_IMG.neutral, wer:"الزبون",
+  scene:SP27_IMG.plan, wer:"الزبون",
   options:[
    {t:"«بولندي؟ إنجليزي؟ وأستعين بتطبيق الترجمة أيضاً.»",p:25,tr:6,ok:true,img:SP27_IMG.happy,
     a:"«بولندي! نعم، نعم. جيد.» ويبتسم مرتاحاً.",

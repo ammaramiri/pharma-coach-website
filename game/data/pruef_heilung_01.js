@@ -20,14 +20,15 @@
 var A="assets/Rezeptpruefung/";
 
 /* Muster 16 des Tutorial-Rezepts (Schritt 2 und 7). Konstruiert.
-   Im Arztstempel fehlen Vorname (st2) und Telefonnummer (st5). */
+   Im Arztstempel fehlen Vorname (st2) und Telefonnummer (st5): als Luecke sichtbar. */
 var REZ={
-  kasse:"NORDWALDT KASSE", kassen_nr:"103411401", vnr:"N520318847", status:"1",
+  kasse:"NORDWALDT KASSE", kassen_nr:"103411401", vnr:"N520318847", status:"5",
   bsnr:"559012300", lanr:"559012311", datum:"18.12.26",
   vname:"Lohmann", vvorname:"Ilse", vstrasse:"Am Mühlbach 3", vort:"33428 Harsewinkel", geb:"14.03.49",
   rx1:"Amlodipin 5 mg 100 Tbl. N3", rx2:"1-0-0",
-  st1:"BSNR 559012300", st2:"Dr. med. Hellwig", st3:"Facharzt für Allgemeinmedizin",
-  st4:"Kirchstraße 14 · 33428 Harsewinkel", st5:"Tel.",
+  st1:"BSNR 559012300", st2:"Dr. med. _______ Hellwig", st3:"Facharzt für Allgemeinmedizin",
+  st4:"Kirchstraße 14 · 33428 Harsewinkel", st5:"Tel. _________",
+  sig:"Hellwig",   /* 20.12.2026: Luecken sichtbar (Ammar fand die zweite Stelle nicht), Unterschrift sichtbar */
   barcode:"559012300"
 };
 /* Was der Spieler in Schritt 7 ergaenzt (eigene Handschrift) */

@@ -63,9 +63,9 @@ window.REZ_FAELLE["03"] = {
      pfad "arzt": Antwort des Arztes, Erklaerung, dann normale Herstellung (c) */
   plausi: {
     cave:{
-      de:"Jonas ist 2 Jahre alt, Körperoberfläche laut Kinderarzt 0,5 m². Tagesdosis Hydrocortison für Kinder laut Fachinformation: 10–15 mg pro m² Körperoberfläche. Füllmittel: Mannitol mit 0,5 % hochdispersem Siliciumdioxid. Es gibt ein Fertigarzneimittel mit Hydrocortison-Granulat für Kinder (Alkindi).",
-      en:"Jonas is 2 years old; body surface area 0.5 m² according to the paediatrician. Daily hydrocortisone dose for children according to the SmPC: 10–15 mg per m² of body surface area. Filler: mannitol with 0.5% colloidal silicon dioxide. A licensed hydrocortisone granule product for children exists (Alkindi).",
-      ar:"عمر Jonas سنتان، ومساحة سطح جسمه 0,5 m² بحسب طبيب الأطفال. الجرعة اليومية للأطفال في النشرة: 10 إلى 15 mg لكل m² من سطح الجسم. المادة المالئة مانيتول مع 0,5 % من ثاني أكسيد السيليكون عالي التشتّت. ويوجد للأطفال مستحضر جاهز (Fertigarzneimittel) على شكل حبيبات (Alkindi)."
+      de:"Jonas ist 2 Jahre alt, Diagnose: Adrenogenitales Syndrom (AGS), Körperoberfläche laut Kinderarzt 0,5 m². Tagesdosis Hydrocortison für Kinder mit AGS laut Fachinformation: 10–15 mg pro m² Körperoberfläche. Füllmittel: Mannitol mit 0,5 % hochdispersem Siliciumdioxid. Es gibt ein Fertigarzneimittel mit Hydrocortison-Granulat für Kinder (Alkindi).",
+      en:"Jonas is 2 years old; diagnosis: congenital adrenal hyperplasia (CAH, German AGS); body surface area 0.5 m² according to the paediatrician. Daily hydrocortisone dose for children with CAH according to the SmPC: 10–15 mg per m² of body surface area. Filler: mannitol with 0.5% colloidal silicon dioxide. A licensed hydrocortisone granule product for children exists (Alkindi).",
+      ar:"عمر Jonas سنتان، وتشخيصه فرط تنسّج الكظر الخلقي (Adrenogenitales Syndrom, AGS)، ومساحة سطح جسمه 0,5 m² بحسب طبيب الأطفال. الجرعة اليومية للأطفال المصابين بهذه المتلازمة في النشرة: 10 إلى 15 mg لكل m² من سطح الجسم. المادة المالئة مانيتول مع 0,5 % من ثاني أكسيد السيليكون عالي التشتّت. ويوجد للأطفال مستحضر جاهز (Fertigarzneimittel) على شكل حبيبات (Alkindi)."
     },
     frage:{ de:"Wie gehe ich mit diesem Rezept um?", en:"How do I handle this prescription?", ar:"كيف أتعامل مع هذه الوصفة؟" },
     optionen: [
@@ -215,7 +215,7 @@ window.REZ_FAELLE["03"] = {
       { id:"name",    text:"Für Jonas Weber" },
       { id:"zus",     text:"Je Kapsel: Hydrocortison 2 mg · Füllmittel: Mannitol, hochdisperses Siliciumdioxid" },
       { id:"inhalt",  text:"Inhalt: 60 Hartkapseln" },
-      { id:"dos",     text:"3 x täglich 1 Kapsel" },
+      { id:"dos",     text:"Zum Einnehmen · 3 x täglich 1 Kapsel" },
       { id:"hinweis", text:"Kapsel öffnen, Inhalt mit reichlich Flüssigkeit geben (mindestens 20-fache Menge)", fehlt:"hinweisFehlt" },
       { id:"herg",    text:"Hergestellt am: @heute" },
       { id:"verw1j",  text:"Verwendbar bis: @plus1j" },

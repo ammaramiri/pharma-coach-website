@@ -13,6 +13,10 @@
 ===================================================================== */
 
 var RK28_IMG = {
+  schublade:"assets/PCG_DET_CUS028_05_SCHUBLADE_v001.webp",
+  protokoll:"assets/PCG_DET_CUS028_04_PROTOKOLL_v001.webp",
+  geraet:"assets/PCG_DET_CUS028_03_GERAET_v001.webp",
+  zwei:"assets/PCG_DET_CUS028_01_ZWEI_v001.webp",
   a:"assets/PCG_SCN_CUS028_A_ENTRANCE_v001.webp",
   b:"assets/PCG_SCN_CUS028_B_COUNTER_v001.webp",
   c:"assets/PCG_SCN_CUS028_C_MESSEN_v001.webp",
@@ -61,7 +65,7 @@ TOPICS.rk_reklamation = {
 
  {mech:"triage",data:{kicker:"Szene 3 · Rezept: Amlodipin 5 mg, Bisoprolol 2,5 mg · abgegeben vor drei Tagen · Rezeptscan und Abgabehistorie liegen vor",
   title:"Ich vergleiche Rezept, Historie und Packungen. Sortiere: Fehler, Ursache oder Folge, oder kein Fehler?",
-  scene:RK28_IMG.lookalike, progress:"{a} von {b}", per:5,
+  scene:RK28_IMG.zwei, progress:"{a} von {b}", per:5,
   okH:"Richtig getrennt", badH:"Nicht alles richtig getrennt",
   trays:[{n:"Kein Fehler"},{n:"Abgabefehler"},{n:"Ursache oder Folge"}],
   items:[
@@ -109,7 +113,7 @@ TOPICS.rk_reklamation = {
 
  {mech:"mcq",data:{kicker:"Szene 6 · Bisoprolol 5 mg statt 2,5 mg seit drei Tagen · Puls 52 · Blutdruck 108/68 · Schwindel beim Aufstehen · kein Sturz, keine Brustschmerzen, keine Atemnot",
   title:"Was ist jetzt richtig?",
-  scene:RK28_IMG.c, seconds:60,
+  scene:RK28_IMG.schublade, seconds:60,
   timeoutH:"Zeit abgelaufen", timeoutX:"Packung gegen 2,5 mg tauschen, heute den Arzt informieren, Warnzeichen nennen.",
   options:[
    {t:"„Mit Ihrer Einwilligung rufe ich heute den Arzt an; erste 2,5 mg morgen um acht, wenn er nichts anderes sagt.“",p:50,tr:8,ok:true,h:"Getauscht und informiert",
@@ -141,7 +145,7 @@ TOPICS.rk_reklamation = {
 
  {mech:"truefalse",data:{kicker:"Szene 8 · Abgabefehler Bisoprolol 5 statt 2,5 mg · Kunde versorgt · Arzt mit seiner Einwilligung informiert · Erste 2,5 mg morgen 8:00",
   title:"Was gehört jetzt dazu? Richtig oder falsch?",
-  scene:RK28_IMG.neutral, trueLabel:"Richtig", falseLabel:"Falsch",
+  scene:RK28_IMG.protokoll, trueLabel:"Richtig", falseLabel:"Falsch",
   okH:"Fehlermanagement sitzt", badH:"Lücken",
   items:[
    {t:"Ich dokumentiere den Fehler im Fehlerprotokoll unseres QMS.",ok:true,why:"Nur was dokumentiert ist, kann ausgewertet und verhindert werden."},
@@ -213,7 +217,7 @@ TOPICS.rk_reklamation = {
 
  {mech:"triage",data:{kicker:"Scene 3 · Prescription: amlodipine 5 mg, bisoprolol 2.5 mg · dispensed three days ago · prescription scan and dispensing history available",
   title:"I compare prescription, history and packs. Sort them: error, cause or consequence, or no error?",
-  scene:RK28_IMG.lookalike, progress:"{a} of {b}", per:5,
+  scene:RK28_IMG.zwei, progress:"{a} of {b}", per:5,
   okH:"Separated correctly", badH:"Not all separated correctly",
   trays:[{n:"No error"},{n:"Dispensing error"},{n:"Cause or consequence"}],
   items:[
@@ -293,7 +297,7 @@ TOPICS.rk_reklamation = {
 
  {mech:"truefalse",data:{kicker:"Scene 8 · Dispensing error bisoprolol 5 instead of 2.5 mg · Customer supplied · Doctor informed with his consent · First 2.5 mg tomorrow 8:00",
   title:"What belongs to it now? True or false?",
-  scene:RK28_IMG.neutral, trueLabel:"True", falseLabel:"False",
+  scene:RK28_IMG.protokoll, trueLabel:"True", falseLabel:"False",
   okH:"Error management done", badH:"Gaps",
   items:[
    {t:"I record the error in our QMS error log.",ok:true,why:"Only what is recorded can be evaluated and prevented."},
@@ -365,7 +369,7 @@ TOPICS.rk_reklamation = {
 
  {mech:"triage",data:{kicker:"المشهد 3 · الوصفة: أملوديبين (Amlodipin) 5 ملغ، بيسوبرولول (Bisoprolol) 2.5 ملغ · صُرفت قبل ثلاثة أيام · صورة الوصفة وسجلّ الصرف أمامي",
   title:"أقارن الوصفة والسجل والعبوات. صنّف: خطأ، أو سبب أو نتيجة، أو ليس خطأ؟",
-  scene:RK28_IMG.lookalike, progress:"{a} من {b}", per:5,
+  scene:RK28_IMG.zwei, progress:"{a} من {b}", per:5,
   okH:"فصلتها فصلاً صحيحاً", badH:"لم يكن الفصل كله صحيحاً",
   trays:[{n:"ليس خطأ"},{n:"خطأ في الصرف"},{n:"سبب أو نتيجة"}],
   items:[
@@ -445,7 +449,7 @@ TOPICS.rk_reklamation = {
 
  {mech:"truefalse",data:{kicker:"المشهد 8 · خطأ صرف Bisoprolol 5 بدل 2,5 mg · الزبون حصل على الدواء · الطبيب أُبلغ بموافقته · أول 2,5 mg غداً 8:00",
   title:"ما الذي يلزم الآن؟ صحيح أم خطأ؟",
-  scene:RK28_IMG.neutral, trueLabel:"صحيح", falseLabel:"خطأ",
+  scene:RK28_IMG.protokoll, trueLabel:"صحيح", falseLabel:"خطأ",
   okH:"إدارة الأخطاء واضحة", badH:"ثغرات",
   items:[
    {t:"أوثّق الخطأ في سجلّ الأخطاء في نظام إدارة الجودة (QMS).",ok:true,why:"ما لا يُوثَّق لا يمكن تحليله ولا منعه."},

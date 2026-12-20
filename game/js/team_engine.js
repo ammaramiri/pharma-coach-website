@@ -70,7 +70,11 @@ var WT={
   offen:['Offen','Open','لم تُوزَّع بعد'],
   hierAblegen:['hier antippen, um die Karte abzulegen','tap here to put the card back','اضغط هنا لإعادة البطاقة'],
   vertretung:['Vertretung','Deputy','البديل'],
+  ukIch:['Meinen eigenen Urlaub plane ich nicht in dieser Runde.','I am not planning my own leave in this round.','إجازتي أنا لا أخططها في هذه الجولة.'],
+  ukNichtBeantragt:['{n} hat diese Tage nicht beantragt. Ich vergebe nur, was beantragt ist.','{n} did not request these days. I only grant what was requested.','{n} لم يطلب هذه الأيام. لا أمنح إلا ما طُلب.'],
   nichtSelbst:['Die Vertretung muss eine andere Person sein.','The deputy must be someone else.','البديل يجب أن يكون شخصاً آخر.'],
+  nochOffen:['Erst jede Aufgabe vergeben: In „Offen“ liegt noch etwas.','Assign every task first: something is still under “Open”.','وزّع كل المهام أولاً: ما زالت هناك مهمة في خانة «مفتوح».'],
+  ueberlastet:['{n} trägt mehr, als möglich ist. Verteile neu.','{n} is carrying more than is possible. Redistribute.','{n} يحمل أكثر من طاقته. أعد التوزيع.'],
   /* TEAM04 · Uebergabezettel und Folgen (Bedienung, kein Fachtext) */
   zettelHilfe:['Karte antippen = auf den Zettel. Noch einmal antippen = zurück.','Tap a card to put it on the note. Tap again to take it back.','اضغط على البطاقة لتكتبها على الورقة. اضغط مرة أخرى لتعيدها.'],
   zettelTitel:['Übergabezettel','Handover note','ورقة التسليم'],
@@ -157,7 +161,7 @@ function raus(){
 }
 
 /* ---------- Ablauf ---------- */
-function weiterSchritt(){
+function schrittStarten(){
   L.idx++; fortschritt();
   var alt=bild && bild.querySelector('.tm-zettel'); if(alt) alt.remove();
   var s=T.steps[L.idx-1];
@@ -178,6 +182,12 @@ function weiterSchritt(){
   if(s.type==='folgen') return folgenSchritt(s);
   weiterSchritt();
 }
+function weiterSchritt(){
+  stepSkipWeg();
+  schrittStarten();
+  var s=T.steps[L.idx-1];
+  if(s && T.steps[L.idx-1]===s) stepSkipZeile(s);
+}
 function introSchritt(s){
   textLeeren(); bild.classList.remove('flach');
   bildSetzen(s.img,0);
@@ -187,6 +197,90 @@ function introSchritt(s){
   if(s.planRows) planZeilen(text,s.planRows);
   absatz(text,tr(s.text));
   knopf(w('weiter'),weiterSchritt,text,'tm-btn tm-haupt');
+}
+
+/* =====================================================================
+   Schritt ueberspringen in der Kueche (Ammar 20.12.2026)
+   Wie im Hauptspiel: sofort sichtbar, eigene Zeile ganz oben im Text,
+   im Textfluss (liegt nie ueber einem Bedienelement). Bestaetigung ueber
+   das gemeinsame Fenster #skipFrage. Folge: 0 Punkte, die richtige
+   Loesung mit Begruendung, dann weiter.
+===================================================================== */
+var SKIP_TYPEN={board:1,aufgabentafel:1,evidence:1,urlaubskalender:1,stundenplan:1,timer:1,choice:1,dialog:1,cards:1,uebergabe:1,folgen:1};
+var stepSkipObs=null;
+function stepSkipWeg(){
+  if(stepSkipObs){ try{ stepSkipObs.disconnect(); }catch(e){} stepSkipObs=null; }
+  if(text) text.querySelectorAll('.skip-zeile').forEach(function(z){ z.remove(); });
+}
+function maxOpt(o){ return (o||[]).reduce(function(m,x){ return Math.max(m,x.points||0); },0); }
+function stepMax(s){
+  if(s.points) return s.points;
+  if(s.options) return maxOpt(s.options);
+  if(s.rounds) return s.rounds.reduce(function(a,r){ return a+maxOpt(r.options); },0);
+  if(s.cards){ var g=s.cards.filter(function(c){ return c.good; }).map(function(c){ return c.points||0; }).sort(function(a,b){ return b-a; });
+    return g.slice(0,s.pick||g.length).reduce(function(a,b){ return a+b; },0); }
+  if(s.items){ var gi=s.items.filter(function(i){ return (i.points||0)>0; }).map(function(i){ return i.points; }).sort(function(a,b){ return b-a; });
+    return gi.slice(0,s.slots||gi.length).reduce(function(a,b){ return a+b; },0); }
+  if(s.checks) return s.checks.reduce(function(a,c){ return a+(c.points||0); },0);
+  return 0;
+}
+function stepLoesung(s){
+  var Z=[];
+  function gruen(o){ return (o||[]).filter(function(x){ return x.grade==='green'; }); }
+  if(s.options) gruen(s.options).forEach(function(o){ Z.push([tr(o.text||o.line), tr(o.result||o.reply)]); });
+  if(s.rounds) s.rounds.forEach(function(r){ gruen(r.options).forEach(function(o){ Z.push([zitat(tr(o.line||o.text)), tr(o.reply||o.result)]); }); });
+  if(s.cards) s.cards.filter(function(c){ return c.good; }).forEach(function(c){ Z.push([tr(c.text), tr(c.why)]); });
+  if(!s.cards && s.items && !s.checks) s.items.filter(function(i){ return (i.points||0)>0; }).forEach(function(i){ Z.push([tr(i.text), tr(i.why)]); });
+  if(s.checks) s.checks.forEach(function(c){ Z.push([tr(c.ok), '']); });
+  return Z;
+}
+function stepSkipZeile(s){
+  if(!SKIP_TYPEN[s.type] || stepMax(s)<=0 || L.fertig) return;
+  var max=stepMax(s);
+  var n0=text.querySelectorAll('.tm-folge,.at-checks').length, noetig=(s.rounds?s.rounds.length:1);
+  function erledigt(){ return text.querySelectorAll('.tm-folge,.at-checks').length>=n0+noetig; }
+  function fragen(){
+    var f=document.getElementById('skipFrage'); if(!f) return;
+    document.getElementById('skipTitel').textContent=t('skipTitel');
+    document.getElementById('skipText').textContent=t('skipText').replace('{p}', max);
+    var ja=document.getElementById('skipJa'), nein=document.getElementById('skipNein');
+    ja.textContent=t('skipJa'); nein.textContent=t('skipNein');
+    ja.onclick=function(){ f.classList.remove('on'); ausfuehren(); };
+    nein.onclick=function(){ f.classList.remove('on'); };
+    f.classList.add('on');
+  }
+  function ausfuehren(){
+    if(T.steps[L.idx-1]!==s) return;
+    stepSkipWeg(); stopUhr();
+    L.skip=L.skip||{}; L.skip[s.id]=true;
+    L.punkte[s.id]=0; L.wahl[s.id]=null; L.aktuell=null;
+    if(s.type==='uebergabe') L.zettel=[];
+    textLeeren(); bild.classList.remove('flach');
+    var k=el('div','tm-folge rot',text);
+    el('p','tm-besser',k,t('skipDoneH'));
+    var Z=stepLoesung(s);
+    if(Z.length){ el('p','tm-besser',k,t('correctIs')); }
+    Z.forEach(function(z){ absatz(k,z[0],'tm-p tm-gruen'); if(z[1]) absatz(k,z[1]); });
+    var nx=el('div','tm-reihe',text);
+    knopf(w('weiter'),function(){
+      if(s.outro){ textLeeren(); bildSetzen(s.outro.img); absatz(text,tr(s.outro.textSonst||s.outro.text)); knopf(w('weiter'),weiterSchritt,text,'tm-btn tm-haupt'); }
+      else weiterSchritt();
+    },nx,'tm-btn tm-haupt');
+  }
+  function setzen(){
+    if(T.steps[L.idx-1]!==s || (L.skip&&L.skip[s.id])){ stepSkipWeg(); return; }
+    var da=text.querySelector('.skip-zeile');
+    if(erledigt()){ if(da) da.remove(); return; }
+    if(da && text.firstChild===da) return;
+    if(da) da.remove();
+    var z=document.createElement('div'); z.className='skip-zeile';
+    var b=document.createElement('button'); b.type='button'; b.textContent=t('skipLink');
+    b.addEventListener('click',fragen); z.appendChild(b);
+    text.insertBefore(z,text.firstChild);
+  }
+  setzen();
+  stepSkipObs=new MutationObserver(function(){ if(stepSkipObs) setzen(); });
+  stepSkipObs.observe(text,{childList:true,subtree:true});
 }
 
 /* ---------- Folgekarte ---------- */
@@ -223,7 +317,9 @@ function wahlSchritt(s, mitUhr){
     folge(zone,o,s.options,o.result,extra);
     var nx=el('div','tm-reihe',zone);
     knopf(w('weiter'),function(){
-      if(s.outro){ textLeeren(); bildSetzen(s.outro.img); absatz(text,tr(s.outro.text)); knopf(w('weiter'),weiterSchritt,text,'tm-btn tm-haupt'); }
+      /* 20.12.2026: outro.text gilt fuer die gruene Wahl; outro.textSonst fuer jede andere */
+      var ot=(s.outro && o.grade!=='green' && s.outro.textSonst)? s.outro.textSonst : (s.outro? s.outro.text : null);
+      if(s.outro){ textLeeren(); bildSetzen(s.outro.img); absatz(text,tr(ot)); knopf(w('weiter'),weiterSchritt,text,'tm-btn tm-haupt'); }
       else weiterSchritt();
     },nx,'tm-btn tm-haupt');
   }
@@ -232,7 +328,7 @@ function wahlSchritt(s, mitUhr){
     /* Die Uhr laeuft erst, wenn Bild und Text vollstaendig da sind. */
     var sek=s.seconds||10;
     geladen.then(function(){
-      if(fertig || T.steps[L.idx-1]!==s) return;
+      if(fertig || T.steps[L.idx-1]!==s || (L.skip&&L.skip[s.id])) return;
       var start=performance.now();
       uhr={raf:0};
       (function tick(){
@@ -261,6 +357,8 @@ function dialogSchritt(s){
   var runde=0; L.punkte[s.id]=0;
   function rundeZeigen(){
     var r=s.rounds[runde];
+    /* 20.12.2026: optionale Frage des Gegenuebers vor einer Runde */
+    if(r.prompt){ var fr=el('div','tm-sprech',verlauf); absatz(fr,tr(r.prompt)); }
     var liste=el('div','tm-optionen',verlauf), fertig=false;
     mischen(r.options).forEach(function(o){
       var b=knopf(tr(o.line),function(){
@@ -407,7 +505,7 @@ function uebergabeSchritt(s){
     try{ k.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){}
   }
   geladen.then(function(){
-    if(fertig || T.steps[L.idx-1]!==s) return;
+    if(fertig || T.steps[L.idx-1]!==s || (L.skip&&L.skip[s.id])) return;
     var start=performance.now(); uhr={raf:0};
     (function tick(){
       if(!uhr) return;
@@ -484,7 +582,7 @@ function folgenSchritt(s){
    das native Wischen durch, Arbeitszeilen nicht (touch-action pan-y).
 ===================================================================== */
 var SCHLOSS='<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-var ALARM_REIHE=['noPharmacist','tooLong','breakAlone','overTen','noBreak'];
+var ALARM_REIHE=['noPharmacist','tooLong','breakAlone','overTen','noBreak','tooLongOther','overTenOther'];
 function minuten(t){ var m=String(t).split(':'); return (+m[0])*60+(+m[1]); }
 function uhrText(m){ return Math.floor(m/60)+':'+('0'+(m%60)).slice(-2); }
 
@@ -531,6 +629,16 @@ function tafelAlarme(M){
   }
   if(summe>maxTag){ A.namen[k]=1; A.typen.overTen=1; }
   if(summe>maxAm && M.pause<0){ A.namen[k]=1; A.typen.noBreak=1; }
+  /* 20.12.2026: Arbeitszeitgrenzen gelten fuer alle, nicht nur fuer den Kollegen mit der Pausenkarte */
+  s.people.forEach(function(p){
+    if(p.id===k || p.blocked || !M.arbeit[p.id]) return;
+    var lf=0, sm=0;
+    for(var j2=0;j2<M.n;j2++){
+      if(arbeitet(M,p.id,j2)){ lf+=M.d; sm+=M.d; if(lf>maxAm){ A.zellen[p.id+'_'+j2]='tooLong'; A.typen.tooLongOther=1; } }
+      else lf=0;
+    }
+    if(sm>maxTag){ A.namen[p.id]=1; A.typen.overTenOther=1; }
+  });
   return A;
 }
 
@@ -727,6 +835,8 @@ function tafelSchritt(s){
     host.classList.add('fest'); ok.parentNode.remove(); ablage.remove(); modusZeile.remove();
     text.querySelector('.tb-hilfe').remove();
     var A=tafelAlarme(M), anzahl=Object.keys(A.typen).length;
+    /* 20.12.2026: jede angefangene Stunde ohne Apotheker kostet einzeln, nicht nur einmal als Alarmtyp */
+    if(A.typen.noPharmacist){ var luecke=Object.keys(A.spalten).length; anzahl+=Math.ceil(luecke*M.d/60)-1; }
     var pkt=Math.max(0,(s.points||0)-(s.penaltyPerAlarm||0)*anzahl);
     L.punkte[s.id]=pkt; L.wahl[s.id]={arbeit:M.arbeit, pause:M.pause, alarme:Object.keys(A.typen)};
     host.insertAdjacentElement('beforebegin', el('h4','tb-h4',null,w('meinPlan')));
@@ -955,7 +1065,14 @@ function aufgabenTafel(s){
   offen.addEventListener('click',function(){ ziel(null); });
   malen();
   function auswerten(){
-    if(fertig) return; fertig=true; wahl=null; malen();
+    if(fertig) return;
+    /* 20.12.2026: Verteilen heisst nicht Verstecken – jede Aufgabe muss vergeben sein,
+       und wer nicht eigens bewertet wird, darf auch nicht ueberladen werden. */
+    if(s.tasks.some(function(t){ return !wo[t.id]; })){ sag(w('nochOffen')); try{ SND.bad(); }catch(e){} return; }
+    var geprueft=['emre','ich','michael'];
+    var zuViel=s.people.filter(function(p){ return geprueft.indexOf(p.id)<0 && last(p.id)>(p.capacity||0); })[0];
+    if(zuViel){ sag(w('ueberlastet').replace('{n}',tr(zuViel.name))); try{ SND.bad(); }catch(e){} return; }
+    fertig=true; wahl=null; malen();
     fert.remove(); gitter.classList.add('fest'); offen.classList.add('fest');
     var E={}, p=0;
     var ein=wo.einarbeitung;
@@ -1096,6 +1213,8 @@ function urlaubsKalender(s){
         z._p=p; z._d=d;
         z.addEventListener('click',function(){
           if(fertig) return;
+          /* 20.12.2026: Ich plane die anderen, mein eigener Urlaub steht hier nicht zur Wahl */
+          if(p.id==='ich'){ sag(w('ukIch')); return; }
           url[p.id][d.id]=!url[p.id][d.id]; malen();
           if(zuWenig(d)) sag(tr(s.alarm)+' ('+d.id+')'); else sag('');
         });
@@ -1115,13 +1234,17 @@ function urlaubsKalender(s){
   var erg=el('div',null,text);
   var fert=knopf(w('fertig'),auswerten,text,'tm-btn tm-haupt');
   function auswerten(){
-    if(fertig) return; fertig=true; fert.remove(); sag(''); huelle.classList.add('fest');
+    if(fertig) return;
+    /* 20.12.2026: Urlaub, den niemand beantragt hat, vergebe ich nicht */
+    var ueber=s.people.filter(function(p){ return !p.restTage && s.days.some(function(d){ return url[p.id][d.id] && !wunsch(p,d.id); }); })[0];
+    if(ueber){ sag(w('ukNichtBeantragt').replace('{n}',tr(ueber.name))); return; }
+    fertig=true; fert.remove(); sag(''); huelle.classList.add('fest');
     function hat(pid,ids){ return ids.every(function(id){ return !!url[pid][id]; }); }
     var emre=person2('emre'), karim=person2('karim'), mich=person2('michael');
     var E={
       abdeckung: s.days.every(function(d){ return !zuWenig(d); }),
       emre_sozial: hat('emre', emre? emre.request : []),
-      michael_rest: tageJahr('michael') >= ((mich&&mich.restTage)||9),
+      michael_rest: tageJahr('michael') === ((mich&&mich.restTage)||9),
       karim_nicht_grundlos: hat('karim', karim? karim.request : [])
     };
     var ul=el('ul','at-checks',erg), p=0;

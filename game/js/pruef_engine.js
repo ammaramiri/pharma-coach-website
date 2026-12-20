@@ -487,11 +487,11 @@ Mech.bilanz=function(host, d, done){
 ===================================================================== */
 var UI2={
   de:{beleg:'Beleg öffnen', zu:'Schließen', faktor:'Faktor', gedruckt:'gedruckt', ich:'meine Zahl', richtig:'richtig',
-      bleibt:'bleibt', aendern:'ändern auf', abzug:'−5', zeile:'Zeile', fehlt:'—', korr:'Korrektur'},
+      bleibt:'bleibt', aendern:'ändern auf', abzug:'<bdi dir="ltr">−5</bdi>', zeile:'Zeile', fehlt:'—', korr:'Korrektur'},
   en:{beleg:'Open record', zu:'Close', faktor:'Factor', gedruckt:'printed', ich:'my number', richtig:'correct',
-      bleibt:'stays', aendern:'change to', abzug:'−5', zeile:'Line', fehlt:'—', korr:'Correction'},
+      bleibt:'stays', aendern:'change to', abzug:'<bdi dir="ltr">−5</bdi>', zeile:'Line', fehlt:'—', korr:'Correction'},
   ar:{beleg:'افتح المستند', zu:'إغلاق', faktor:'العامل', gedruckt:'المطبوع', ich:'رقمي', richtig:'الصحيح',
-      bleibt:'يبقى', aendern:'أغيّره إلى', abzug:'−5', zeile:'السطر', fehlt:'—', korr:'التصحيح'}
+      bleibt:'يبقى', aendern:'أغيّره إلى', abzug:'<bdi dir="ltr">−5</bdi>', zeile:'السطر', fehlt:'—', korr:'التصحيح'}
 };
 function U2(k){ var L=UI2[state.lang]||UI2.de; return L[k]!=null?L[k]:UI2.de[k]; }
 var CSS2=[

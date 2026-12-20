@@ -15,9 +15,9 @@ window.PCRevisionChapters.ch06=[
       "ar": "البراد المناسب"
     },
     "frage": {
-      "de": "Ist der Kühlschrank ein Arzneimittelkühlschrank nach DIN 58345 oder kalibriert, mit einem Min-Max-Thermometer?",
-      "en": "Is the refrigerator a medicines fridge to DIN 58345 or calibrated, with a min–max thermometer?",
-      "ar": "هل البراد براد أدوية وفق المعيار DIN 58345، أو براد مُعايَر، ومعه ميزان حرارة يسجّل الحدّين الأدنى والأعلى؟"
+      "de": "Ist der Kühlschrank ein Arzneimittelkühlschrank (heute nach DIN 13277) – oder wird ein anderer Kühlschrank mit einem kalibrierten Min-Max-Thermometer überwacht?",
+      "en": "Is the refrigerator a medicines fridge (now to DIN 13277) – or is another fridge monitored with a calibrated min–max thermometer?",
+      "ar": "هل البراد براد أدوية (وفق المعيار DIN 13277 اليوم)، أو براد آخر تُراقب حرارته بميزان حرارة مُعايَر يسجّل الحدّين الأدنى والأعلى؟"
     },
     "stateText": {
       "voll": {
@@ -26,9 +26,9 @@ window.PCRevisionChapters.ch06=[
         "ar": "براد أدوية بباب زجاجي، عليه ملصق (Prüfplakette)، وشاشة رقمية خضراء."
       },
       "teil": {
-        "de": "Normaler Kühlschrank mit Kalibrieraufkleber – aber nirgends ein Min-Max-Thermometer.",
-        "en": "Ordinary fridge with a calibration sticker – but no min–max thermometer anywhere.",
-        "ar": "براد عادي عليه ملصق معايرة، لكن لا ميزان حرارة للحدّين."
+        "de": "Normaler Kühlschrank mit Prüfaufkleber – aber nirgends ein Min-Max-Thermometer.",
+        "en": "Ordinary fridge with an inspection sticker – but no min–max thermometer anywhere.",
+        "ar": "براد عادي عليه ملصق فحص، لكن لا ميزان حرارة للحدّين."
       },
       "nicht": {
         "de": "Ein kleiner Haushaltskühlschrank mit bunten Magneten, ohne Plakette und Anzeige.",
@@ -351,9 +351,9 @@ window.PCRevisionChapters.ch06=[
       "ar": "البطاقات (Karteikarten) أو النظام"
     },
     "frage": {
-      "de": "Gibt es für jedes Präparat eine Karteikarte oder EDV-Seite, auf der Zu- und Abgänge zeitnah, spätestens am Folgetag, eingetragen werden – und ist bei EDV jederzeit ein Ausdruck möglich?",
-      "en": "Is there a record card or electronic page for every product, with receipts and dispensings entered promptly, at the latest the next day – and with electronic records, can they be printed at any time?",
-      "ar": "هل لكل مستحضر بطاقة أو صفحة في النظام، يُسجَّل فيها الدخول والخروج في أقرب وقت، وعلى الأكثر في اليوم التالي؟ وإن كان التسجيل إلكترونياً، فهل الطباعة ممكنة في أي لحظة؟"
+      "de": "Gibt es für jedes Präparat eine Karteikarte oder EDV-Seite, auf der Zu- und Abgänge unverzüglich nach jeder Bestandsänderung eingetragen werden – und ist bei EDV jederzeit ein Ausdruck möglich?",
+      "en": "Is there a record card or electronic page for every product, with receipts and dispensings entered without delay after every change in stock – and with electronic records, can they be printed at any time?",
+      "ar": "هل لكل مستحضر بطاقة أو صفحة في النظام، يُسجَّل فيها الدخول والخروج فوراً (unverzüglich) بعد كل تغيّر في المخزون؟ وإن كان التسجيل إلكترونياً، فهل الطباعة ممكنة في أي لحظة؟"
     },
     "stateText": {
       "voll": {
@@ -463,9 +463,9 @@ window.PCRevisionChapters.ch06=[
       "ar": "الفحص الشهري"
     },
     "frage": {
-      "de": "Tragen die Karten oder Ausdrucke am Ende jedes Monats Namenszeichen und Prüfdatum der Leitung?",
-      "en": "Do the cards or printouts carry the manager's initials and check date at the end of every month?",
-      "ar": "هل البطاقات أو مطبوعاتها عليها في نهاية كل شهر الحروف الأولى من اسم المدير وتاريخ الفحص؟"
+      "de": "Wird der Bestand am Ende jedes Monats geprüft, und tragen die Karten oder Ausdrucke bei jeder Bestandsänderung im Monat Namenszeichen und Prüfdatum des verantwortlichen Apothekers?",
+      "en": "Is the stock checked at the end of every month, and do the cards or printouts carry the responsible pharmacist's initials and check date whenever the stock changed that month?",
+      "ar": "هل يُفحص المخزون في نهاية كل شهر؟ وإن تغيّر المخزون في ذلك الشهر، فهل على البطاقات أو مطبوعاتها الحروف الأولى من اسم الصيدلي المسؤول وتاريخ الفحص؟"
     },
     "stateText": {
       "voll": {

@@ -988,10 +988,9 @@ body.rtl .rx-hint{right:auto;left:14px}
 /* ===== Schritt überspringen ·  PLAN.md 17, Abschnitt 24 =====
    Bewusst als kleine Zeile unter dem Schritt, nicht als Knopf. Wer sie
    sucht, findet sie; wer arbeitet, sieht sie kaum. */
-.skip-zeile{margin:14px 0 2px;text-align:center;animation:fade .3s ease-out}
-.skip-zeile button{background:none;border:none;cursor:pointer;font-family:inherit;
-  font-size:12.5px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;
-  padding:6px 10px}
+.skip-zeile{margin:0 0 10px;text-align:end;animation:fade .3s ease-out;position:static}
+.skip-zeile button{background:#fff;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-family:inherit;
+  font-size:12.5px;color:var(--ink);text-decoration:none;padding:6px 14px}
 .skip-zeile button:hover{color:var(--ink)}
 .skip-frage{position:fixed;inset:0;z-index:240;display:none;align-items:center;
   justify-content:center;padding:22px;background:rgba(16,14,18,.55)}
@@ -1222,6 +1221,18 @@ body.rtl .rv-nav{flex-direction:row-reverse}
    Nur Ton, kein Klingelzeichen (Ammar 19.12.2026). Kein Buerotelefon:
    von Ammar gestrichen, weil es ohne eigene Stufe nur verwirrt. */
 #pcDoor{position:absolute;z-index:10;pointer-events:none;overflow:hidden}
+/* ===== Lagertuer und Grosshandelsfahrer (Ammar 20.12.2026) =====
+   Die graue Tuer oben links oeffnet nach innen (zum Lager): das Blatt
+   dreht sich vom Betrachter weg, dahinter der dunkle Gang. */
+#pcLager{position:absolute;z-index:8;pointer-events:none;overflow:hidden;perspective:260px;
+  background:linear-gradient(180deg,#0d0907,#2a1e16 70%,#3a2a1e)}
+#pcLager .blatt{position:absolute;inset:0;transform-origin:0 50%;transition:transform .65s ease-in-out,filter .65s ease-in-out;
+  box-shadow:inset -2px 0 3px rgba(0,0,0,.25);background-repeat:no-repeat}
+#pcLager.offen .blatt{transform:rotateY(74deg);filter:brightness(.62)}
+#wFahrerLayer{z-index:9}
+.w-fahrer{position:absolute;left:0;top:0;transform-origin:50% 100%;will-change:transform,opacity}
+.w-fahrer canvas{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion: reduce){ #pcLager .blatt{transition:none} }
 #pcDoor .fluegel{position:absolute;top:0;bottom:0;width:50.5%;
   background:linear-gradient(105deg,rgba(210,228,224,.34) 0%,rgba(240,248,246,.13) 38%,rgba(190,214,208,.30) 62%,rgba(235,245,242,.16) 100%);
   border:3px solid rgba(105,112,104,.92);box-sizing:border-box;
@@ -1350,6 +1361,7 @@ body.rtl .rv-nav{flex-direction:row-reverse}
     <div class="w-shadow" id="wShadow"></div>
     <canvas class="w-char" id="wChar" width="1" height="1" aria-label="Pharmacist"></canvas>
     <div class="w-custlayer" id="wCustLayer"></div>
+    <div id="pcLager" aria-hidden="true" style="display:none"><div class="blatt"></div></div><div class="w-custlayer" id="wFahrerLayer"></div>
     <div id="pcHallFx" style="display:none"><div class="win"></div><div class="rain"></div></div><div id="pcShelfCard"></div><div id="pcDoor" aria-hidden="true" style="display:none"><div class="fluegel links"></div><div class="fluegel rechts"></div><div class="schwelle"></div></div>
     <div class="ph-say" id="wSay" style="display:none"></div>
     <div class="w-tap" id="wTap"></div>
@@ -2009,7 +2021,7 @@ var UNLOCK_ALL = (function(){
   }catch(e){ return false; }
 })();
 
-var PC_BUILD = "2026-12-19 \u00b7 RETAX05 Hilfsmittel (B9) + REZ05 Atropin + CUS028 Reklamation + PRUEF05 Drei Stifte + PLAN03 Rueckkehr" +
+var PC_BUILD = "2026-12-20 · Ueberspringen sofort + Pruefberichte HV/Buero/Rezeptur/QMS/Revision/Kueche + Kunde 10 Bilder" +
                (UNLOCK_ALL ? " \u00b7 ALLE F\u00c4LLE OFFEN" : "");
 try{ console.log('Pharma-Coach Build: '+PC_BUILD); }catch(e){}
 
@@ -2239,12 +2251,12 @@ var PERSONAS = {
   },
   panisch: {
     de:"Der Panische", en:"The Panicked One", ar:"المذعور",
-    img:{ entrance:"assets/PCG_SCN_CUS010_A_ENTRANCE_v003.webp",
-          neutral:"assets/PCG_CU_CUS010_P04_CU-NEUTRAL_v003.webp",
-          talking:"assets/PCG_CU_CUS010_P05_CU-TALK_v003.webp",
-          happy:"assets/PCG_CU_CUS010_P06_CU-HAPPY_v003.webp",
-          upset:"assets/PCG_CU_CUS010_P07_CU-UPSET_v003.webp",
-          worried:"assets/PCG_CU_CUS010_P04_CU-NEUTRAL_v003.webp" },
+    img:{ entrance:"assets/PCG_SCN_CUS010_A_ENTRANCE_v004.webp",
+          neutral:"assets/PCG_CU_CUS010_P04_CU-NEUTRAL_v004.webp",
+          talking:"assets/PCG_CU_CUS010_P05_CU-TALK_v004.webp",
+          happy:"assets/PCG_CU_CUS010_P06_CU-HAPPY_v004.webp",
+          upset:"assets/PCG_CU_CUS010_P07_CU-UPSET_v004.webp",
+          worried:"assets/PCG_CU_CUS010_P04_CU-NEUTRAL_v004.webp" },
     trustStart:60, minLevelRank:0
   },
   chronik: {
@@ -3730,114 +3742,24 @@ function fbBlock(zone, good, head, text, next){
 var TOPICS = {};
 /* Falldaten liegen in game/data/ (12.11.2026). Hier nur, was die
    Fallkarte vor dem Start braucht; levelDaten() laedt den Rest. */
-TOPICS.kopfschmerzen_kind = { de:"Kopfschmerzen beim Kind", en:"Headache in a child", ar:"صداع عند طفل", persona:"vater", banner:"assets/PCG_CARD_CUS001_v003.webp", badges:[
-      {icon:"🕵️",de:"Fallen-Detektor",en:"Trap Detector",ar:"كاشف الفخاخ",cond:function(s){return s.step1>=25;}},
-      {icon:"🎯",de:"Fragen-Profi",en:"Question Pro",ar:"خبير الأسئلة",cond:function(s){return s.step2>=60;}},
-      {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(s){return s.step3>=25;}},
-      {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
-    ], src:"data/hv_01_kopfschmerzen_kind.js" };
-TOPICS.halsschmerzen_selbst = { de:"Halsschmerzen", en:"Sore throat", ar:"ألم الحلق", persona:"selbst", banner:"assets/PCG_CARD_CUS002_v003.webp", badges:[
-      {icon:"🗣️",de:"Diplomat",en:"Diplomat",ar:"الدبلوماسي",cond:function(s){return s.step1>=25;}},
-      {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(s){return s.step3>=25;}},
-      {icon:"👂",de:"Zuhörer",en:"Good Listener",ar:"المستمع الجيد",cond:function(s){return s.total>=140;}},
-      {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
-    ], src:"data/hv_02_halsschmerzen_selbst.js" };
-TOPICS.sodbrennen_eilig = { de:"Sodbrennen", en:"Heartburn", ar:"حرقة المعدة", persona:"eilig", banner:"assets/PCG_CARD_CUS003_v003.webp", badges:[
-   {icon:"⚡",de:"Tempo-Berater",en:"Speed Advisor",ar:"مستشار السرعة",cond:function(s){return s.step1>=25;}},
-   {icon:"🎯",de:"Eine-Frage-Meister",en:"One-Question Master",ar:"سيد السؤال الواحد",cond:function(s){return s.step2>=25;}},
-   {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(s){return s.step2>=25;}},
-   {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
-  ], src:"data/hv_03_sodbrennen_eilig.js" };
-TOPICS.reisediarrhoe_misstrau = { de:"Reisediarrhö", en:"Traveller's diarrhoea", ar:"إسهال المسافر", persona:"misstrau", banner:"assets/PCG_CARD_CUS004_v003.webp", badges:[
-   {icon:"🤝",de:"Skeptiker-Flüsterer",en:"Sceptic Whisperer",ar:"مروّض المتشككين",cond:function(s){return s.step1>=25;}},
-   {icon:"🔬",de:"Fakten-Checker",en:"Fact Checker",ar:"مدقق الحقائق",cond:function(s){return s.total>=140;}},
-   {icon:"💶",de:"Transparenz-Profi",en:"Transparency Pro",ar:"محترف الشفافية",cond:function(s){return s.step4>=25;}},
-   {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(s){return s.step6>=25;}}
-  ], src:"data/hv_04_reisediarrhoe_misstrau.js" };
-TOPICS.schlafstoerung_vielred = { de:"Schlafstörungen", en:"Sleep problems", ar:"اضطرابات النوم", persona:"vielred", banner:"assets/PCG_CARD_CUS005_v003.webp", badges:[
-   {icon:"🎙️",de:"Gesprächsleiter",en:"Conversation Lead",ar:"قائد الحوار",cond:function(s){return s.step1>=25;}},
-   {icon:"👂",de:"Aktiver Zuhörer",en:"Active Listener",ar:"المستمع الفاعل",cond:function(s){return s.total>=135;}},
-   {icon:"⚠️",de:"Interaktions-Wächter",en:"Interaction Guard",ar:"حارس التفاعلات",cond:function(s){return s.step4>=20;}},
-   {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
-  ], src:"data/hv_05_schlafstoerung_vielred.js" };
-TOPICS.erkaeltung_chronik = { de:"Erkältung bei Bluthochdruck", en:"Cold with hypertension", ar:"زكام مع ارتفاع الضغط", persona:"chronik", banner:"assets/PCG_CARD_CUS007_v003.webp", badges:[
-   {icon:"⚠️",de:"Interaktions-Wächter",en:"Interaction Guard",ar:"حارس التفاعلات",cond:function(s){return s.step1>=25;}},
-   {icon:"🫀",de:"Herz-Bewusst",en:"Heart Aware",ar:"واعٍ لصحة القلب",cond:function(s){return s.step5>=20;}},
-   {icon:"🗣️",de:"Erklärer",en:"Explainer",ar:"المُفسِّر",cond:function(s){return s.step4>=25;}},
-   {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=90;}}
-  ], src:"data/hv_07_erkaeltung_chronik.js" };
-TOPICS.fusspilz_sportler = { de:"Fußpilz", en:"Athlete's foot", ar:"سعفة القدم", persona:"sportler", banner:"assets/PCG_CARD_CUS008_v003.webp", badges:[
-   {icon:"🔍",de:"Diagnose-Prüfer",en:"Diagnosis Checker",ar:"مدقق التشخيص",cond:function(s){return s.step1>=25;}},
-   {icon:"⏱️",de:"Adhärenz-Coach",en:"Adherence Coach",ar:"مدرّب الالتزام",cond:function(s){return s.step5>=20;}},
-   {icon:"🛡️",de:"Rezidiv-Verhinderer",en:"Recurrence Preventer",ar:"مانع الانتكاس",cond:function(s){return s.step7>=25;}},
-   {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
-  ], src:"data/hv_08_fusspilz_sportler.js" };
-TOPICS.rueckenschmerzen_handwerk = { de:"Rückenschmerzen", en:"Back pain", ar:"آلام الظهر", persona:"handwerk", banner:"assets/PCG_CARD_CUS009_v003.webp", badges:[
-   {icon:"🚩",de:"Red-Flag-Scanner",en:"Red-Flag Scanner",ar:"ماسح العلامات",cond:function(s){return s.step1>=25;}},
-   {icon:"🛡️",de:"Magen-Schützer",en:"Stomach Guard",ar:"حامي المعدة",cond:function(s){return s.step4>=20;}},
-   {icon:"🏃",de:"Bewegungs-Coach",en:"Movement Coach",ar:"مدرّب الحركة",cond:function(s){return s.step5>=25;}},
-   {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
-  ], src:"data/hv_09_rueckenschmerzen_handwerk.js" };
-TOPICS.insektenstich_panisch = { de:"Insektenstich beim Kind", en:"Insect sting in a child", ar:"لدغة حشرة عند طفل", persona:"panisch", banner:"assets/PCG_CARD_CUS010_v003.webp", badges:[
-   {icon:"🚨",de:"Notfall-Triage",en:"Emergency Triage",ar:"فرز الطوارئ",cond:function(s){return s.step1>=25;}},
-   {icon:"🧊",de:"Erste-Hilfe-Profi",en:"First-Aid Pro",ar:"محترف الإسعاف",cond:function(s){return s.step4>=25;}},
-   {icon:"🫁",de:"Anaphylaxie-Wächter",en:"Anaphylaxis Guard",ar:"حارس التأق",cond:function(s){return s.step5>=25;}},
-   {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
-  ], src:"data/hv_10_insektenstich_panisch.js" };
-TOPICS.verstopfung_senior = { de:"Verstopfung", en:"Constipation", ar:"الإمساك", persona:"senior", banner:"assets/PCG_CARD_CUS011_v003.webp", badges:[
-   {icon:"💊",de:"Medikations-Detektiv",en:"Medication Detective",ar:"محقق الأدوية",cond:function(s){return s.step1>=25;}},
-   {icon:"🚩",de:"Alarmzeichen-Profi",en:"Warning-Sign Pro",ar:"خبير علامات الإنذار",cond:function(s){return s.step5>=25;}},
-   {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}},
-   {icon:"🧭",de:"Arzt-Brücke",en:"Doctor Liaison",ar:"جسر الطبيب",cond:function(s){return s.step7>=25;}}
-  ], src:"data/hv_11_verstopfung_senior.js" };
-TOPICS.augenroetung_screen = { de:"Augenrötung", en:"Red eye", ar:"احمرار العين", persona:"screen", banner:"assets/PCG_CARD_CUS012_v003.webp", badges:[
-   {icon:"👁️",de:"Augen-Wächter",en:"Eye Guard",ar:"حارس العين",cond:function(s){return s.step1>=25;}},
-   {icon:"🔍",de:"Linsen-Detektiv",en:"Lens Detective",ar:"محقق العدسات",cond:function(s){return s.step2>=60;}},
-   {icon:"🧭",de:"Klare Überweisung",en:"Clear Referral",ar:"إحالة واضحة",cond:function(s){return s.step4>=25;}},
-   {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
-  ], src:"data/hv_12_augenroetung_screen.js" };
-TOPICS.heuschnupfen_fahrer = { de:"Heuschnupfen", en:"Hay fever", ar:"حمى القش", persona:"fahrer", banner:"assets/PCG_CARD_CUS013_v004.webp", badges:[
-   {icon:"🚛",de:"Fahrtüchtigkeits-Wächter",en:"Fitness-to-Drive Guard",ar:"حارس أهلية القيادة",cond:function(s){return s.step1>=25;}},
-   {icon:"🫁",de:"Etagenwechsel-Detektor",en:"Asthma-Progression Detector",ar:"كاشف تحوّل الحساسية",cond:function(s){return s.step5>=25;}},
-   {icon:"📅",de:"Dauertherapie-Coach",en:"Continuous-Therapy Coach",ar:"مدرّب العلاج المستمر",cond:function(s){return s.step6>=25;}},
-   {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
-  ], src:"data/hv_13_heuschnupfen_fahrer.js" };
-TOPICS.rauchstopp_entschl = { de:"Rauchstopp", en:"Smoking cessation", ar:"الإقلاع عن التدخين", persona:"entschl", banner:"assets/PCG_CARD_CUS014_v003.webp", badges:[
-   {icon:"🔢",de:"Dosis-Rechner",en:"Dose Calculator",ar:"حاسب الجرعة",cond:function(s){return s.step4>=20;}},
-   {icon:"🤲",de:"Motivations-Coach",en:"Motivation Coach",ar:"مدرّب التحفيز",cond:function(s){return s.step1>=25;}},
-   {icon:"🔁",de:"Rückfall-Realist",en:"Relapse Realist",ar:"واقعي الانتكاس",cond:function(s){return s.step6>=25;}},
-   {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
-  ], src:"data/hv_14_rauchstopp_entschl.js" };
-TOPICS.aphthen_student = { de:"Aphthen im Mund", en:"Mouth ulcers", ar:"القُلاع الفموي", persona:"student", banner:"assets/PCG_CARD_CUS017_v004.webp", badges:[
-   {icon:"🔬",de:"Differenzial-Denker",en:"Differential Thinker",ar:"مفكّر تفريقي",cond:function(s){return s.step1>=25;}},
-   {icon:"🔁",de:"Rezidiv-Aufklärer",en:"Recurrence Investigator",ar:"محقق الانتكاس",cond:function(s){return s.step5>=25;}},
-   {icon:"📅",de:"Zwei-Wochen-Regel",en:"Two-Week Rule",ar:"قاعدة الأسبوعين",cond:function(s){return s.step7>=25;}},
-   {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
-  ], src:"data/hv_17_aphthen_student.js" };
-TOPICS.reiseapotheke_planer = { de:"Reiseapotheke", en:"Travel kit", ar:"حقيبة السفر الدوائية", persona:"planer", banner:"assets/PCG_CARD_CUS018_v003.webp", badges:[
-   {icon:"🧭",de:"Reise-Berater",en:"Travel Adviser",ar:"مستشار السفر",cond:function(s){return s.step1>=25;}},
-   {icon:"✂️",de:"Listen-Kürzer",en:"List Pruner",ar:"مُنقّح القائمة",cond:function(s){return s.step2>=25;}},
-   {icon:"💊",de:"Dauermedikations-Profi",en:"Long-Term Meds Pro",ar:"خبير الأدوية الدائمة",cond:function(s){return s.step5>=25;}},
-   {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
-  ], src:"data/hv_18_reiseapotheke_planer.js" };
-TOPICS.haemorrhoiden_zurueck = { de:"Hämorrhoidalleiden", en:"Haemorrhoids", ar:"البواسير", persona:"zurueck", banner:"assets/PCG_CARD_CUS006_v003.webp", badges:[
-   {icon:"🤫",de:"Diskretions-Profi",en:"Discretion Pro",ar:"محترف الخصوصية",cond:function(s){return s.step1>=25;}},
-   {icon:"🩸",de:"Blutungs-Wächter",en:"Bleeding Guard",ar:"حارس النزف",cond:function(s){return s.step6>=25;}},
-   {icon:"🎯",de:"Ursachen-Denker",en:"Root-Cause Thinker",ar:"مفكّر السبب",cond:function(s){return s.step3>=25;}},
-   {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
-  ], src:"data/hv_06_haemorrhoiden_zurueck.js" };
-TOPICS.husten_raucher = { de:"Husten", en:"Cough", ar:"السعال", persona:"raucher", banner:"assets/PCG_CARD_CUS019_v003.webp", badges:[
-   {icon:"⏳",de:"Dauer-Detektiv",en:"Duration Detective",ar:"محقق المدة",cond:function(s){return s.step1>=25;}},
-   {icon:"🫁",de:"Alarmzeichen-Profi",en:"Warning-Sign Pro",ar:"خبير علامات الإنذار",cond:function(s){return s.step3>=25;}},
-   {icon:"🕊️",de:"Ohne Vorwurf",en:"No Blame",ar:"بلا لوم",cond:function(s){return s.trust>=60;}},
-   {icon:"🚪",de:"Offene Tür",en:"Open Door",ar:"الباب المفتوح",cond:function(s){return s.step6>=25;}}
-  ], src:"data/hv_19_husten_raucher.js" };
-TOPICS.sonnenschutz_urlaub = { de:"Sonnenschutz", en:"Sun protection", ar:"الوقاية من الشمس", persona:"urlaub", banner:"assets/PCG_CARD_CUS020_v003.webp", badges:[
-   {icon:"☀️",de:"UV-Wächter",en:"UV Guard",ar:"حارس الأشعة",cond:function(s){return s.step1>=25;}},
-   {icon:"📏",de:"Mengen-Profi",en:"Quantity Pro",ar:"خبير الكمية",cond:function(s){return s.step4>=20;}},
-   {icon:"👕",de:"Textil-Denker",en:"Textile Thinker",ar:"مفكّر الوقاية بالملابس",cond:function(s){return s.step5>=25;}},
-   {icon:"🤝",de:"Vertrauensperson",en:"Trusted Advisor",ar:"موضع الثقة",cond:function(s){return s.trust>=70;}}
-  ], src:"data/hv_20_sonnenschutz_urlaub.js" };
+TOPICS.kopfschmerzen_kind = { de:"Kopfschmerzen beim Kind", en:"Headache in a child", ar:"صداع عند طفل", persona:"vater", banner:"assets/PCG_CARD_CUS001_v003.webp", src:"data/hv_01_kopfschmerzen_kind.js" };
+TOPICS.halsschmerzen_selbst = { de:"Halsschmerzen", en:"Sore throat", ar:"ألم الحلق", persona:"selbst", banner:"assets/PCG_CARD_CUS002_v003.webp", src:"data/hv_02_halsschmerzen_selbst.js" };
+TOPICS.sodbrennen_eilig = { de:"Sodbrennen", en:"Heartburn", ar:"حرقة المعدة", persona:"eilig", banner:"assets/PCG_CARD_CUS003_v003.webp", src:"data/hv_03_sodbrennen_eilig.js" };
+TOPICS.reisediarrhoe_misstrau = { de:"Reisediarrhö", en:"Traveller's diarrhoea", ar:"إسهال المسافر", persona:"misstrau", banner:"assets/PCG_CARD_CUS004_v003.webp", src:"data/hv_04_reisediarrhoe_misstrau.js" };
+TOPICS.schlafstoerung_vielred = { de:"Schlafstörungen", en:"Sleep problems", ar:"اضطرابات النوم", persona:"vielred", banner:"assets/PCG_CARD_CUS005_v003.webp", src:"data/hv_05_schlafstoerung_vielred.js" };
+TOPICS.erkaeltung_chronik = { de:"Erkältung bei Bluthochdruck", en:"Cold with hypertension", ar:"زكام مع ارتفاع الضغط", persona:"chronik", banner:"assets/PCG_CARD_CUS007_v003.webp", src:"data/hv_07_erkaeltung_chronik.js" };
+TOPICS.fusspilz_sportler = { de:"Fußpilz", en:"Athlete's foot", ar:"سعفة القدم", persona:"sportler", banner:"assets/PCG_CARD_CUS008_v003.webp", src:"data/hv_08_fusspilz_sportler.js" };
+TOPICS.rueckenschmerzen_handwerk = { de:"Rückenschmerzen", en:"Back pain", ar:"آلام الظهر", persona:"handwerk", banner:"assets/PCG_CARD_CUS009_v003.webp", src:"data/hv_09_rueckenschmerzen_handwerk.js" };
+TOPICS.insektenstich_panisch = { de:"Insektenstich beim Kind", en:"Insect sting in a child", ar:"لدغة حشرة عند طفل", persona:"panisch", banner:"assets/PCG_CARD_CUS010_v004.webp", src:"data/hv_10_insektenstich_panisch.js" };
+TOPICS.verstopfung_senior = { de:"Verstopfung", en:"Constipation", ar:"الإمساك", persona:"senior", banner:"assets/PCG_CARD_CUS011_v003.webp", src:"data/hv_11_verstopfung_senior.js" };
+TOPICS.augenroetung_screen = { de:"Augenrötung", en:"Red eye", ar:"احمرار العين", persona:"screen", banner:"assets/PCG_CARD_CUS012_v003.webp", src:"data/hv_12_augenroetung_screen.js" };
+TOPICS.heuschnupfen_fahrer = { de:"Heuschnupfen", en:"Hay fever", ar:"حمى القش", persona:"fahrer", banner:"assets/PCG_CARD_CUS013_v004.webp", src:"data/hv_13_heuschnupfen_fahrer.js" };
+TOPICS.rauchstopp_entschl = { de:"Rauchstopp", en:"Smoking cessation", ar:"الإقلاع عن التدخين", persona:"entschl", banner:"assets/PCG_CARD_CUS014_v003.webp", src:"data/hv_14_rauchstopp_entschl.js" };
+TOPICS.aphthen_student = { de:"Aphthen im Mund", en:"Mouth ulcers", ar:"القُلاع الفموي", persona:"student", banner:"assets/PCG_CARD_CUS017_v004.webp", src:"data/hv_17_aphthen_student.js" };
+TOPICS.reiseapotheke_planer = { de:"Reiseapotheke", en:"Travel kit", ar:"حقيبة السفر الدوائية", persona:"planer", banner:"assets/PCG_CARD_CUS018_v003.webp", src:"data/hv_18_reiseapotheke_planer.js" };
+TOPICS.haemorrhoiden_zurueck = { de:"Hämorrhoidalleiden", en:"Haemorrhoids", ar:"البواسير", persona:"zurueck", banner:"assets/PCG_CARD_CUS006_v003.webp", src:"data/hv_06_haemorrhoiden_zurueck.js" };
+TOPICS.husten_raucher = { de:"Husten", en:"Cough", ar:"السعال", persona:"raucher", banner:"assets/PCG_CARD_CUS019_v003.webp", src:"data/hv_19_husten_raucher.js" };
+TOPICS.sonnenschutz_urlaub = { de:"Sonnenschutz", en:"Sun protection", ar:"الوقاية من الشمس", persona:"urlaub", banner:"assets/PCG_CARD_CUS020_v003.webp", src:"data/hv_20_sonnenschutz_urlaub.js" };
 TOPICS.retax_rabatt_klein = { de:"Vier Positionen, ein Betrag", en:"Four Positions, One Amount", ar:"أربعة بنود ومبلغ واحد", tag:"Retax", banner:"assets/Retax/retax_card_b1.webp", sub:{de:"Büro · Retax", en:"Office · Claw-back", ar:"المكتب · خصومات التأمين (Retax)"}, badges:[], src:"data/buero_b1_retax_rabatt_klein.js" };
 TOPICS.retax_nachweis = { de:"Der Nachweis", en:"The Proof", ar:"الإثبات", tag:"Retax", banner:"assets/Retax/retax2_scene_07_protokoll_in_hand.webp", sub:{de:"Büro · Retax", en:"Office · Claw-back", ar:"المكتب · خصومات التأمين (Retax)"}, badges:[], reqRank:0, src:"data/buero_b3_retax_nachweis.js" };
 TOPICS.retax_rezeptur_tax = { de:"Die Taxe", en:"The Pricing", ar:"التسعير", tag:"Retax", banner:"assets/Retax/retax3_scene_05_berechnung_bildschirm.webp", sub:{de:"Büro · Retax", en:"Office · Claw-back", ar:"المكتب · خصومات التأمين (Retax)"}, badges:[], reqRank:0, src:"data/buero_b5_retax_rezeptur_tax.js" };
@@ -4597,7 +4519,7 @@ function pcHallFxLayout(){
 function pcShelfShow(sh){var c=document.getElementById('pcShelfCard'),lang=(typeof state!=='undefined'&&state.lang)||'de';
  c.innerHTML='<div class="zoom" style="background-position:'+sh.pos+'"></div><b>'+sh.id+'</b><p>'+(sh[lang]||sh.de)+'</p><button onclick="document.getElementById(\'pcShelfCard\').style.display=\'none\'">×</button>';
  c.style.display='block';}
-function pcDoorLayout(){ pcHallFxLayout();
+function pcDoorLayout(){ pcHallFxLayout(); pcLagerLayout();
   var door=document.getElementById('pcDoor');
   if(!door||typeof W==='undefined'||!W.dw) return;
   var istOffizin=(W.room==='offizin');
@@ -4910,6 +4832,109 @@ function custDraw(){
   Array.prototype.slice.call(layer.children).forEach(function(el){
     if(!custById(el.dataset.cid)) el.remove();
   });
+}
+
+/* =====================================================================
+   GROSSHANDELSFAHRER (Ammar 20.12.2026)
+   Ein Fahrer schiebt einen Rollwagen mit blauen Wannen durch die
+   Glastuer herein und bringt die Ware durch die graue Lagertuer oben
+   links. Reine Kulisse: kein Platz in der Schlange, kein Antippen, kein
+   Einfluss auf Punkte. Er kommt nur, wenn gerade kein Kunde durch die
+   Tuer geht, und haelt waehrenddessen neue Kunden kurz an der Tuer.
+   Eigene Spur zwischen Kunden-Ausgang und Kosmetikregalen.
+   ?fahrer=1 schickt ihn sofort los (Pruefen).
+===================================================================== */
+var FAHRER_ATLAS = {"up": {"src": "assets/cust/fahrer_up_v001.webp", "frames": [[0.0, 1.8, 105.0, 212.4, 52.5], [105.0, 1.2, 105.0, 213.0, 157.5], [210.0, 1.8, 105.0, 212.4, 262.5], [0.0, 216.0, 105.0, 212.4, 52.5], [105.0, 214.2, 105.0, 214.2, 157.5], [210.0, 214.2, 105.0, 214.2, 262.5], [0.0, 430.2, 105.0, 212.4, 52.5], [105.0, 430.2, 105.0, 212.4, 157.5], [210.0, 429.6, 105.0, 213.0, 262.5]]}, "diagup": {"src": "assets/cust/fahrer_diagup_v001.webp", "frames": [[0.0, 1.8, 144.0, 232.8, 102.0], [169.8, 1.8, 161.4, 232.8, 271.5], [339.6, 6.6, 157.2, 228.0, 442.8], [0.0, 248.4, 144.0, 220.8, 102.3], [169.8, 237.0, 163.8, 232.2, 271.8], [339.6, 236.4, 145.8, 232.8, 442.5], [0.0, 472.8, 144.0, 231.0, 102.3], [169.8, 477.6, 144.0, 226.2, 272.1], [339.6, 469.2, 169.8, 234.6, 442.8]]}, "side": {"src": "assets/cust/fahrer_side_v001.webp", "frames": [[0.0, 0.6, 160.2, 211.2, 131.4], [207.0, 0.6, 194.4, 211.2, 338.4], [414.0, 0.6, 186.6, 211.2, 546.6], [0.0, 212.4, 162.0, 211.2, 131.4], [207.0, 211.8, 207.0, 211.8, 338.4], [414.0, 212.4, 191.4, 211.2, 546.6], [0.0, 424.2, 165.6, 211.2, 131.7], [207.0, 424.2, 164.4, 211.2, 339.0], [414.0, 424.2, 201.0, 211.2, 546.0]]}};
+var PC_LAGER = { x:236/941, y:80/1672, w:63/941, h:152/1672 };      /* Tuerblatt in der Karte */
+var FAHRER_WEG = [[24.6,49.5],[24.6,27],[17.6,16],[17.6,9.6],[13.7,6.4]];
+var FAHRER = { aktiv:false, t:50+Math.random()*30, pos:null, path:[], phase:0, dir:'up', geht:false, rein:0, el:null };
+function fahrerLaden(){
+  if(FAHRER_ATLAS._geladen) return; FAHRER_ATLAS._geladen=true;
+  ['up','diagup','side'].forEach(function(k){ var a=FAHRER_ATLAS[k], im=new Image(); im.decoding='async';
+    im.onload=function(){ a.image=im; }; im.src=a.src;
+    var mh=0, mr=0; a.frames.forEach(function(f){ mh=Math.max(mh,f[3]); mr=Math.max(mr,f[4]-f[0],f[0]+f[2]-f[4]); });
+    a.mh=mh; a.halb=mr; });
+}
+function fahrerBereit(){ return ['up','diagup','side'].every(function(k){ return FAHRER_ATLAS[k].image; }); }
+function pcLagerLayout(){
+  var d=document.getElementById('pcLager'); if(!d||typeof W==='undefined'||!W.dw) return;
+  var on=(W.room==='offizin'); d.style.display=on?'block':'none'; if(!on) return;
+  d.style.left=(W.ox+PC_LAGER.x*W.dw)+'px'; d.style.top=(W.oy+PC_LAGER.y*W.dh)+'px';
+  d.style.width=(PC_LAGER.w*W.dw)+'px'; d.style.height=(PC_LAGER.h*W.dh)+'px';
+  var b=d.firstChild, map=document.getElementById('wMap');
+  if(map && map.src){ b.style.backgroundImage='url("'+map.getAttribute('src')+'")';
+    b.style.backgroundSize=W.dw+'px '+W.dh+'px';
+    b.style.backgroundPosition=(-PC_LAGER.x*W.dw)+'px '+(-PC_LAGER.y*W.dh)+'px'; }
+}
+function fahrerLos(){
+  fahrerLaden(); if(!fahrerBereit()) { FAHRER.t=3; return; }
+  FAHRER.aktiv=true; FAHRER.rein=0; FAHRER.phase=0; FAHRER.dir='up'; FAHRER.offenSeit=0;
+  FAHRER.pos={x:FAHRER_WEG[0][0],y:FAHRER_WEG[0][1]};
+  FAHRER.path=FAHRER_WEG.slice(1).map(function(p){ return {x:p[0],y:p[1]}; });
+  try{ pcDoorEntry(); }catch(e){}
+}
+function fahrerEnde(){
+  FAHRER.aktiv=false; FAHRER.t=200+Math.random()*120;
+  var l=document.getElementById('wFahrerLayer'); if(l) l.innerHTML=''; FAHRER.el=null;
+}
+function fahrerTick(dt){
+  var l=document.getElementById('wFahrerLayer');
+  if(typeof W==='undefined' || W.room!=='offizin' || !CUS.on){
+    if(FAHRER.aktiv) fahrerEnde(); if(l) l.innerHTML='';
+    var d0=document.getElementById('pcLager'); if(d0) d0.classList.remove('offen');
+    return;
+  }
+  if(!FAHRER.aktiv){
+    fahrerLaden();
+    FAHRER.t-=dt;
+    if(/[?&]fahrer=1/.test(location.search||'') && !FAHRER.erstGesehen){ FAHRER.erstGesehen=true; FAHRER.t=Math.min(FAHRER.t,1.5); }
+    var tuerFrei=!CUS.list.some(function(c){ return c.state==='in'||c.state==='out'; });
+    if(FAHRER.t<=0){ if(tuerFrei) fahrerLos(); else FAHRER.t=4; }
+    return;
+  }
+  /* Waehrend er im Eingangsbereich ist, wartet der naechste Kunde draussen. */
+  if(FAHRER.pos.y>30) CUS.t=Math.max(CUS.t,1.5);
+  var dlg=document.getElementById('pcLager');
+  FAHRER.geht=false;
+  if(FAHRER.path.length){
+    var sp=4.6*dt;
+    while(sp>0 && FAHRER.path.length){
+      var n=FAHRER.path[0], dx=n.x-FAHRER.pos.x, dy=n.y-FAHRER.pos.y, d=Math.sqrt(dx*dx+dy*dy);
+      FAHRER.dir = Math.abs(dx)>1.5*Math.abs(dy) ? 'side' : (Math.abs(dx)>0.35*Math.abs(dy) ? 'diagup' : 'up');
+      var st=Math.min(d,sp); FAHRER.geht=st>0;
+      FAHRER.phase=(FAHRER.phase+st*9/9.6)%9;
+      if(d<=sp){ FAHRER.pos.x=n.x; FAHRER.pos.y=n.y; FAHRER.path.shift(); sp-=d; }
+      else { FAHRER.pos.x+=dx/d*sp; FAHRER.pos.y+=dy/d*sp; sp=0; }
+    }
+    /* Kurz vor der Tuer geht sie auf */
+    if(dlg && !FAHRER.offenSeit && FAHRER.path.length<=1 && Math.hypot(FAHRER.pos.x-13.7,FAHRER.pos.y-6.4)<3.2){
+      pcLagerLayout(); dlg.classList.add('offen'); FAHRER.offenSeit=performance.now(); }
+  } else {
+    /* Hinein in den dunklen Gang: weiter nach oben, ausblenden */
+    FAHRER.dir='up';
+    if(FAHRER.rein<1){ FAHRER.rein=Math.min(1,FAHRER.rein+dt/1.1); FAHRER.pos.y-=1.25*dt; FAHRER.geht=true; FAHRER.phase=(FAHRER.phase+1.25*dt*9/9.6)%9; }
+    if(FAHRER.offenSeit && performance.now()-FAHRER.offenSeit>5000){ if(dlg) dlg.classList.remove('offen'); fahrerEnde(); return; }
+  }
+  fahrerZeichnen(l);
+}
+function fahrerZeichnen(layer){
+  if(!layer) return;
+  var el=FAHRER.el;
+  if(!el){ el=document.createElement('div'); el.className='w-fahrer'; el.innerHTML='<canvas></canvas>'; layer.appendChild(el); FAHRER.el=el; }
+  var a=FAHRER_ATLAS[FAHRER.dir]; if(!a||!a.image) return;
+  var depth=0.85+0.45*(FAHRER.pos.y/WORLD_G);
+  var h=W.cell*9.68*depth, scale=h/a.mh, w=2*a.halb*scale;
+  var fi=FAHRER.geht? Math.floor(FAHRER.phase)%a.frames.length : 0, f=a.frames[fi];
+  var cv=el.firstChild, dpr=Math.min(window.devicePixelRatio||1,2);
+  var pw=Math.ceil(w*dpr), ph=Math.ceil(h*dpr); if(cv.width!==pw||cv.height!==ph){ cv.width=pw; cv.height=ph; }
+  var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h); ctx.imageSmoothingQuality='high';
+  ctx.drawImage(a.image,f[0],f[1],f[2],f[3], w/2-(f[4]-f[0])*scale, h-f[3]*scale, f[2]*scale, f[3]*scale);
+  var px=W.ox+(FAHRER.pos.x+0.5)*W.cell, py=W.oy+(FAHRER.pos.y+0.9)*W.cellY;
+  var bob=FAHRER.geht? Math.abs(Math.sin(FAHRER.phase*Math.PI*2/9))*W.cell*0.08 : 0;
+  pcStyle(el,'width',w.toFixed(2)+'px'); pcStyle(el,'height',h.toFixed(2)+'px');
+  pcStyle(el,'transform','translate3d('+px.toFixed(2)+'px,'+(py-bob).toFixed(2)+'px,0) translate(-50%,-100%)');
+  pcStyle(el,'opacity',String((1-FAHRER.rein).toFixed(3)));
+  pcStyle(el,'filter','brightness('+(1-0.55*FAHRER.rein).toFixed(3)+')');
 }
 
 /* Die drei Rezepte von B2 (REZ_A/B/C, KARTEI_C) liegen seit 01.12.2026 in data/buero_b2_formfehler_01.js. */
@@ -5351,7 +5376,7 @@ function setTrust(v,delta){
    Der Preis ist die ganze Stufe, und die Loesung wird trotzdem gezeigt:
    ueberspringen ohne Erklaerung waere Vorbeigehen ohne Lernen.
 ===================================================================== */
-var SKIP_NACH = 15;        /* Sekunden, bis die Zeile erscheint */
+var SKIP_NACH = 0;         /* seit 20.12.2026 sofort (Ammar); Wert ungenutzt */
 var _skipT=null;
 
 /* Wie viele Punkte traegt dieser Schritt? */
@@ -5470,9 +5495,11 @@ function feldName(k){
 
 function skipAufraeumen(){
   if(_skipT){ clearTimeout(_skipT); _skipT=null; }
-  var z=document.querySelector('.skip-zeile'); if(z) z.remove();
+  if(_skipObs){ try{ _skipObs.disconnect(); }catch(e){} _skipObs=null; }
+  document.querySelectorAll('#stageHost .skip-zeile').forEach(function(z){ z.remove(); });
   document.getElementById('skipFrage').classList.remove('on');
 }
+var _skipObs=null;
 
 /* Zeigt Loesung und Erklaerung, danach geht es weiter - wie bei einer
    falschen Antwort, nur ohne Punkte. */
@@ -5493,29 +5520,40 @@ function skipAusfuehren(step, fertig){
   fbBlock(zone, false, t('skipDoneH'), txt, function(){ fertig(); });
 }
 
+/* Ueberspringen (Ammar 20.12.2026): sofort sichtbar, als eigene Zeile
+   ganz oben im Schritt, im Textfluss - liegt nie ueber einem anderen
+   Bedienelement. Bleibt bis zur Schlussrueckmeldung (#nx) stehen, auch
+   nach Teilfehlern, und kommt zurueck, wenn ein Baustein neu zeichnet. */
 function skipAnbieten(step, fertig){
   skipAufraeumen();
   var max=schrittMax(step);
   if(max<=0) return;                    /* comic und alles ohne Punkte */
-  _skipT=setTimeout(function(){
-    var host=document.getElementById('stageHost');
+  var host=document.getElementById('stageHost');
+  function fragen(){
+    var f=document.getElementById('skipFrage');
+    document.getElementById('skipTitel').textContent=t('skipTitel');
+    document.getElementById('skipText').textContent=t('skipText').replace('{p}', max);
+    var ja=document.getElementById('skipJa'), nein=document.getElementById('skipNein');
+    ja.textContent=t('skipJa'); nein.textContent=t('skipNein');
+    ja.onclick=function(){ f.classList.remove('on'); skipAusfuehren(step, fertig); };
+    nein.onclick=function(){ f.classList.remove('on'); };
+    f.classList.add('on');
+  }
+  function setzen(){
     var body=host.querySelector('.stage-body'); if(!body) return;
-    if(body.querySelector('.fb')) return;        /* schon beantwortet */
+    var da=body.querySelector('.skip-zeile');
+    if(body.querySelector('#nx')){ if(da) da.remove(); return; }   /* Schritt beantwortet */
+    if(da && da.parentNode===body && body.firstChild===da) return;
+    if(da) da.remove();
     var z=document.createElement('div');
     z.className='skip-zeile';
-    z.innerHTML='<button>'+t('skipLink')+'</button>';
-    z.querySelector('button').addEventListener('click', function(){
-      var f=document.getElementById('skipFrage');
-      document.getElementById('skipTitel').textContent=t('skipTitel');
-      document.getElementById('skipText').textContent=t('skipText').replace('{p}', max);
-      var ja=document.getElementById('skipJa'), nein=document.getElementById('skipNein');
-      ja.textContent=t('skipJa'); nein.textContent=t('skipNein');
-      ja.onclick=function(){ f.classList.remove('on'); skipAusfuehren(step, fertig); };
-      nein.onclick=function(){ f.classList.remove('on'); };
-      f.classList.add('on');
-    });
-    body.appendChild(z);
-  }, SKIP_NACH*1000);
+    z.innerHTML='<button type="button">'+t('skipLink')+'</button>';
+    z.querySelector('button').addEventListener('click', fragen);
+    body.insertBefore(z, body.firstChild);
+  }
+  setzen();
+  _skipObs=new MutationObserver(function(){ if(_skipObs) setzen(); });
+  _skipObs.observe(host,{childList:true,subtree:true});
 }
 
 function runStep(){
@@ -6476,6 +6514,7 @@ function tick(t){
   /* Die Kunden haben ihre eigene Zeit. Frueher hing ihr Schritt am
      Schritt des Spielers, dann standen sie still, sobald er stand. */
   custTick(dt);
+  fahrerTick(dt);
   if(W.aktion && W.aktion.atmen) placeChar();
   var nr=nearestSpot();
   if((nr&&nr.id)!==(W.near&&W.near.id)){
@@ -7316,7 +7355,7 @@ var PLAN_STUFEN=[
     de:"Schwarzer Montag", en:"Black Monday", ar:"الاثنين الأسود" },
   /* PLAN02 · Daten data/plan_02_weihnachtsurlaub.js · Brief PLAN02_Technik_v001 (07.12.2026) */
   { id:"plan_02", src:"data/plan_02_weihnachtsurlaub.js", karte:"assets/Team/PCG_CARD_PLAN02_v001.webp", max:100,
-    de:"Urlaub zwischen den Jahren", en:"The Christmas holiday rota", ar:"إجازات الميلاد" },
+    de:"Urlaub zwischen den Jahren", en:"Leave between the years", ar:"إجازات آخر السنة" },
   /* PLAN03 · Daten data/plan_03_rueckkehr.js · Brief PLAN03_Technik_v001 (14.12.2026) */
   { id:"plan_03", src:"data/plan_03_rueckkehr.js", karte:"assets/Team/PCG_CARD_PLAN03_v001.webp", max:120,
     de:"Die Rückkehr", en:"The return", ar:"العودة" }
@@ -7517,9 +7556,9 @@ var introCards=[
       "أنظر، ثم أحكم"
     ],
     "text": [
-      "A · Bewertung: voll, teilweise oder nicht erfüllt? · B · Nachweis: In welchem Ordner, vor Ort oder gar nicht? · C · Maßnahme: Was ist zu tun, wer macht es, bis wann?",
-      "A · Verdict: fully, partly or not met? · B · Evidence: which folder, on site, or none at all? · C · Correction: what needs doing, who does it, by when?",
-      "أ · الحكم: هل البند مستوفى كلياً، أم جزئياً، أم غير مستوفى؟ · ب · الدليل: أين أجد الإثبات؟ في أي ملف، أم في المكان نفسه، أم لا يوجد؟ · ج · التصحيح: إن وجدتُ نقصاً، فما الإجراء، ومن ينفّذه، ومتى؟"
+      "A · Bewertung: voll, teilweise oder nicht erfüllt? · B · Nachweis: Wohin gehört der gültige Nachweis – in welchen Ordner oder vor Ort? Gibt es keinen gültigen, zählt auch „Nicht vorhanden“. · C · Maßnahme: Was ist zu tun, wer macht es, bis wann?",
+      "A · Verdict: fully, partly or not met? · B · Evidence: where does the valid proof belong – which folder, or on site? If there is no valid proof, “None exists” also counts. · C · Correction: what needs doing, who does it, by when?",
+      "أ · الحكم: هل البند مستوفى كلياً، أم جزئياً، أم غير مستوفى؟ · ب · الدليل: أين مكان الإثبات الصحيح؟ في أي ملف، أم في المكان نفسه؟ وإن لم يكن هناك إثبات صالح، فجواب «لا توجد» صحيح أيضاً. · ج · التصحيح: إن وجدتُ نقصاً، فما الإجراء، ومن ينفّذه، ومتى؟"
     ],
     "note": [
       "Das Bild ist der Befund. Schau genau hin, bevor du urteilst.",
@@ -7582,7 +7621,7 @@ function number(i){return i.id.split('_').map(function(s){return parseInt(s.repl
 function shuffle(a){a=a.slice();for(var j=a.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1)),v=a[j];a[j]=a[k];a[k]=v;}return a;}
 function randomState(){var x=Math.random();return x<meta.weights[0]?'voll':x<meta.weights[0]+meta.weights[1]?'teil':'nicht';}
 function complete(a){return !!(a&&a.a&&a.b&&(a.a==='voll'||a.c&&a.c.m&&a.c.w&&a.c.f));}
-function grade(i,a){var v=a.a===a.s,b=a.b===(a.s==='nicht'?'keine':i.beleg),deadlines=['sofort','1w','2w','4w'],c=!!(a.c&&a.c.m==='korrektur'&&a.c.w===i.korrektur.wer&&deadlines.indexOf(a.c.f)>=0&&deadlines.indexOf(a.c.f)<=deadlines.indexOf(i.korrektur.frist)),dbl=a.s!=='voll'&&a.a==='voll',weight=i.gewicht;if(dbl)weight=weight==='G'?'W':'S';return {ok:{v:v,b:b,c:c},error:!v||!b||(a.s!=='voll'&&!c),deviation:a.s!=='voll'&&(!v||!c),double:dbl,weight:weight,points:(v?5:0)+(b?3:0)+(a.s!=='voll'&&c?2:0)};}
+function grade(i,a){var v=a.a===a.s,b=a.b===i.beleg||(a.s==='nicht'&&a.b==='keine'),deadlines=['sofort','1w','2w','4w'],c=!!(a.c&&a.c.m==='korrektur'&&a.c.w===i.korrektur.wer&&deadlines.indexOf(a.c.f)>=0&&deadlines.indexOf(a.c.f)<=deadlines.indexOf(i.korrektur.frist)),dbl=a.s!=='voll'&&a.a==='voll',weight=i.gewicht;if(dbl)weight=weight==='G'?'W':'S';return {ok:{v:v,b:b,c:c},error:!v||!b||(a.s!=='voll'&&!c),deviation:a.s!=='voll'&&(!v||!c),double:dbl,weight:weight,points:(v?5:0)+(b?3:0)+(a.s!=='voll'&&c?2:0)};}
 function stats(ch){var aa=all(ch),correct=0,points=0,found=0,defects=0,done=0;aa.forEach(function(i){var a=r().items[i.id];if(!a)return;if(a.s!=='voll'){defects++;if(a.checked&&a.a!=='voll')found++;}if(a.checked){done++;if(a.ok.v)correct++;points+=a.points||0;}});var pct=aa.length?Math.round(correct/aa.length*100):0;return {count:aa.length,done:done,correct:correct,points:points,found:found,defects:defects,percent:pct,stars:correct/aa.length>=.85?3:correct/aa.length>=.6?2:1};}
 function updateChapters(){var p=r();p.chDone=[];Object.keys(meta.chapters).forEach(function(ch){var s=stats(ch);if(s.count&&s.done===s.count){p.chDone.push(ch);p.chStars[ch]=s.stars;}else delete p.chStars[ch];});}
 function newProject(){state.revision={v:2,at:0,phase:1,profil:{typ:'filiale',akt:activities.slice()},items:{},chDone:[],chStars:{},bericht:null,done:false,cursor:null,lastChapter:null,order:{},points:0,introSeen:false,pendingRankup:null,stage:'arrive'};fillItems();persist();}
@@ -7600,7 +7639,7 @@ function migrate(){var p=r();if(!p||p.phase===0){newProject();return;}var old=p.
  if(p.phase>2||(p.phase===2&&p.bericht)||p.done){if(!allChaptersDone()&&!REVTEST){p.bericht=null;p.letterAt=null;p.done=false;p.stage='arrive';p.phase=1;}}
  if(old&&p.pointsAwarded){var recovered=rankForPts(state.totalPts||0);if(recovered>(state.rankIdx||0)){state.rankIdx=recovered;p.pendingRankup=recovered;}}persist();}
 function checked(i){var a=r().items[i.id];if(a.checked||!complete(a))return false;var g=grade(i,a);a.checked=true;a.awaitingMigrationCheck=false;a.submitted=true;a.points=g.points;a.ok=g.ok;
- if(!a.legacyCredited){r().points+=a.points;state.totalPts=(state.totalPts||0)+a.points;var prev=state.rankIdx||0;state.rankIdx=Math.max(prev,rankForPts(state.totalPts));if(state.rankIdx>prev)r().pendingRankup=state.rankIdx;}
+ if(!a.legacyCredited){r().points+=a.points;/* 20.12.2026: ein neues Projekt zaehlt fuer den Gesamtstand nur, was ueber den bisherigen Bestwert des Punktes hinausgeht */if(!state.revBest)state.revBest={};var alt=state.revBest[i.id]||0,neu=Math.max(0,a.points-alt);if(a.points>alt)state.revBest[i.id]=a.points;state.totalPts=(state.totalPts||0)+neu;var prev=state.rankIdx||0;state.rankIdx=Math.max(prev,rankForPts(state.totalPts));if(state.rankIdx>prev)r().pendingRankup=state.rankIdx;}
  updateChapters();persist();return true;}
 function script(src){return new Promise(function(resolve,reject){var s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=function(){s.remove();reject(new Error(src));};document.head.appendChild(s);});}
 function load(){if(loading)return loading;loading=script('data/revision_meta.js').then(function(){meta=window.PCRevisionMeta;return Promise.all(meta.available.map(function(ch){return script('data/revision_'+ch+'.js');}));}).then(function(){items=[];meta.available.forEach(function(ch){items=items.concat(window.PCRevisionChapters[ch]||[]);});}).catch(function(e){loading=null;throw e;});return loading;}
@@ -7610,7 +7649,7 @@ function evidenceIcon(k,parent,color){var holder=node('span',null,parent,'rvs-ic
 function shake(el){el.classList.remove('rvs-shake');void el.offsetWidth;el.classList.add('rvs-shake');}
 function fallback(box,label){box.replaceChildren();var f=node('div',label,box,'rvs-fallback');return f;}
 function imageInto(box,src,label,pack){var img=new Image();img.alt=label;img.onload=function(){box.replaceChildren(img);};img.onerror=function(){if(pack){box.replaceChildren();var f=node('div',label,box);f.style.cssText='min-height:96px;display:grid;place-items:center;background:#23272E;color:white;border:2px solid #2DDDC4;padding:16px';}else fallback(box,label);};img.src=src;return img;}
-function open(){closePanel();openPanel(w('title'),w('loading'),[]);return load().then(function(){openPanel(w('title'),'',[{t:t('closeBtn'),fn:closePanel}]);var host=document.getElementById('wpText'),grid=node('div',null,host,'wk-grid');AKTEN_PACKS.forEach(function(pack){var card=button('',null,grid,'wk-card');card.dataset.pack=pack.id;card.style.position='relative';card.setAttribute('aria-label',w(pack.name)+(pack.locked?' · '+w('soon'):''));var box=node('div',null,card);if(pack.img)imageInto(box,pack.img,w(pack.name),true);else{box.className='rvs-pack-solid';node('strong',w(pack.name),box);node('span',w('soon'),box);}var content=node('div',null,card,'wk-body');node('div',w(pack.name),content,'wk-name');var info=node('div',null,content,'wk-meta'),p=r(),done=items.filter(function(i){var a=p&&p.items&&p.items[i.id];return a&&(a.checked||a.submitted);}).length;node('span',pack.locked?w('soon'):(pack.id==='qms'?'':done+' '+w('doneWord')),info);if(pack.id==='qms'){var bar=node('span',null,info,'wk-bar');var fill=node('span',null,bar,'wk-fill');fill.style.width='0%';card.onclick=function(){closePanel();qmsStarten();};}else if(!pack.locked){var bar=node('span',null,info,'wk-bar');var fill=node('span',null,bar,'wk-fill');fill.style.width=(items.length?done/items.length*100:0)+'%';card.onclick=enter;}else{card.setAttribute('aria-disabled','true');var shade=node('div',null,card);shade.style.cssText='position:absolute;inset:0;background:rgba(100,110,120,.30);display:flex;align-items:center;justify-content:center;gap:8px;color:#23272E;pointer-events:none';var lock=icon('lock',shade);lock.style.cssText='width:30px;height:30px;background:white;border-radius:8px';node('strong',w('soon'),shade).style.cssText='background:white;padding:6px 12px;border-radius:20px';card.onclick=function(){card.style.animation='none';void card.offsetWidth;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)card.style.animation='rvsShake .3s';};}});}).catch(function(){openPanel(w('title'),w('error'),[{t:t('closeBtn')}]);});}
+function open(){closePanel();openPanel(w('title'),w('loading'),[]);return load().then(function(){openPanel(w('title'),'',[{t:t('closeBtn'),fn:closePanel}]);var host=document.getElementById('wpText'),grid=node('div',null,host,'wk-grid');AKTEN_PACKS.forEach(function(pack){var card=button('',null,grid,'wk-card');card.dataset.pack=pack.id;card.style.position='relative';card.setAttribute('aria-label',w(pack.name)+(pack.locked?' · '+w('soon'):''));var box=node('div',null,card);if(pack.img)imageInto(box,pack.img,w(pack.name),true);else{box.className='rvs-pack-solid';node('strong',w(pack.name),box);node('span',w('soon'),box);}var content=node('div',null,card,'wk-body');node('div',w(pack.name),content,'wk-name');var info=node('div',null,content,'wk-meta'),p=r(),done=items.filter(function(i){var a=p&&p.items&&p.items[i.id];return a&&(a.checked||a.submitted);}).length;var qmsDone=(state.qms&&state.qms.v===1&&state.qms.ev)?Object.keys(state.qms.ev).length:0;node('span',pack.locked?w('soon'):(pack.id==='qms'?qmsDone+' / 40 '+w('doneWord'):done+' '+w('doneWord')),info);if(pack.id==='qms'){var bar=node('span',null,info,'wk-bar');var fill=node('span',null,bar,'wk-fill');fill.style.width=Math.min(100,qmsDone/40*100)+'%';card.onclick=function(){closePanel();qmsStarten();};}else if(!pack.locked){var bar=node('span',null,info,'wk-bar');var fill=node('span',null,bar,'wk-fill');fill.style.width=(items.length?done/items.length*100:0)+'%';card.onclick=enter;}else{card.setAttribute('aria-disabled','true');var shade=node('div',null,card);shade.style.cssText='position:absolute;inset:0;background:rgba(100,110,120,.30);display:flex;align-items:center;justify-content:center;gap:8px;color:#23272E;pointer-events:none';var lock=icon('lock',shade);lock.style.cssText='width:30px;height:30px;background:white;border-radius:8px';node('strong',w('soon'),shade).style.cssText='background:white;padding:6px 12px;border-radius:20px';card.onclick=function(){card.style.animation='none';void card.offsetWidth;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)card.style.animation='rvsShake .3s';};}});}).catch(function(){openPanel(w('title'),w('error'),[{t:t('closeBtn')}]);});}
 function enter(){closePanel();migrate();detail=null;if(!r().introSeen){introIndex=0;introReturn='resume';view='intro';}else resume();render();}
 function resume(){var p=r();view=p.phase===2?'report':p.phase===3?'visit':p.phase===4?'checklist':p.cursor?'item':'chapters';if(view==='item'){var i=item(p.cursor);if(i&&p.items[i.id].awaitingMigrationCheck&&complete(p.items[i.id])&&!p.items[i.id].checked){checked(i);freshResult=i.id;}}}
 function currentChapter(){if(view==='item'&&r().cursor)return item(r().cursor)?.ch;if(view==='result'&&detail)return item(detail)?.ch;if(view==='summary')return r().lastChapter;return null;}

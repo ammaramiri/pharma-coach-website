@@ -56,6 +56,7 @@ var W={
   kapFertig:['Kapitel abgeschlossen','Chapter finished','أنهيت هذا الفصل'],
   wasGeaendert:['Was sich im Handbuch geändert hat','What changed in the handbook','ما الذي تغيّر في دليل الجودة'],
   reviewStart:['Jahresbewertung starten','Start the annual review','ابدأ المراجعة السنوية'],
+  werKennt:['Wer muss diese SOP kennen und unterschreiben?','Who must know and sign this SOP?','من يجب أن يعرف هذه التعليمات ويوقّع عليها؟'],
   reviewOffen:['Noch offene Kapitel zählen als unbearbeitet.','Unfinished chapters count as untouched.','الفصول التي لم تلعبها تُحسب أقساماً لم تُعدَّل في دليل الجودة.'],
   vorfallA:['Das ist passiert','This happened','هذا ما حدث'],
   vorfallB:['Das Handbuch hat es verhindert','The handbook prevented it','دليل الجودة منع حدوثه'],
@@ -442,6 +443,8 @@ function auswertenBaukasten(e, gewaehlt, freigabe){
     var z=node('div',null,out,'qms-erkl teil');
     node('b', '\u25D0 '+w('reihenfolgeFalsch'), z);
   }
+  /* 20.12.2026: Wer die SOP kennen muss, steht in jeder Bau-Aufgabe – jetzt auch sichtbar */
+  if(e.wer){ var zw=node('div',null,out,'qms-erkl richtig'); node('b', w('werKennt'), zw); node('p', tr(e.wer), zw); }
   ton(fehlend.length===0 && fallen.length===0);
   speichern(e, punkte, { karten:ids, fehlend:fehlend.map(function(k){ return k.id; }),
                          freigabe:freigabe.stufe });
@@ -576,6 +579,11 @@ function reviewStart(){
   mischen(verhindert).forEach(function(v){
     if(liste.length<3 && !liste.some(function(x){ return x.v.id===v.id; })) liste.push({ v:v, ok:true });
   });
+  /* 20.12.2026: Unbearbeitete Ereignisse zaehlen als nicht aktualisiert (reviewOffen) –
+     die Bewertung zeigt immer drei Lagen, auch wenn wenig gespielt wurde. */
+  mischen(alle.filter(function(v){ return !evStand(v.ausloeser.ereignis); })).forEach(function(v){
+    if(liste.length<3 && !liste.some(function(x){ return x.v.id===v.id; })) liste.push({ v:v, ok:false });
+  });
   reviewListe=liste; reviewIdx=-1;
   q().review={ passiert:passiert.length, gezeigt:liste.map(function(x){ return x.v.id; }) };
   sichern();
@@ -623,7 +631,7 @@ function ergebnis(){
     node('b', w('lernpunkt'), box);
     fehlt.slice(0,8).forEach(function(l){ node('p','· '+l, box); });
   }
-  q().fertig=true; sichern();
+  if(alleFertig()) q().fertig=true; sichern();
   button(w('nochmal'), jahr, body, 'qms-btn qms-primary');
 }
 

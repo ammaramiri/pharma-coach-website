@@ -125,7 +125,10 @@ window.PC_TEAM["team_01"] = {
         img: "assets/Team/PCG_SCN_TEAM01_E_LOESUNG_v001.webp",
         text: { de: "Er nimmt das Gel und hebt zum Gruß kurz seinen Stock: „Danke, junger Mann.“",
                 en: "He takes the gel and lifts his walking stick slightly in greeting: \"Thank you, young man.\"",
-                ar: "يأخذ الجل، ويرفع عصاه قليلاً ليحييني: «شكراً يا بني.»" }
+                ar: "يأخذ الجل، ويرفع عصاه قليلاً ليحييني: «شكراً.»" },
+        textSonst: { de: "Bevor er geht, rufe ich ihn noch einmal zurück und biete ihm das Gel an. Er nimmt es und hebt kurz seinen Stock: „Danke, junger Mann.“",
+                     en: "Before he leaves I call him back once more and offer him the gel. He takes it and lifts his walking stick briefly: \"Thank you, young man.\"",
+                     ar: "قبل أن يخرج أناديه مرة أخرى وأعرض عليه الجل. فيأخذه ويرفع عصاه قليلاً ليحييني: «شكراً.»" }
       }
     },
 
@@ -158,7 +161,7 @@ window.PC_TEAM["team_01"] = {
         ]},
         { options: [
           { id: "a", grade: "green", points: 10, face: "offen",
-            line:  { de: "„Das Unterbrechen vor dem Kunden war falsch, darüber rede ich mit Michael. Aber die Kombination selbst, ACE-Hemmer mit Diuretikum mit NSAR, was weißt du darüber?“", en: "\"Interrupting you in front of the customer was wrong, and I'll talk to Michael about it. But the combination itself, ACE inhibitor with diuretic with NSAID, what do you know about it?\"", ar: "«مقاطعته لك أمام الزبون كانت خطأ، وسأتكلم مع Michael عن ذلك. لكن الخليط نفسه: دواء ضغط من نوع ACE مع مدر بول مع مسكّن من نوع NSAR، ماذا تعرف عنه؟»" },
+            line:  { de: "„Das Unterbrechen vor dem Kunden war falsch, darüber rede ich mit Michael. Aber die Kombination selbst, ACE-Hemmer mit Diuretikum mit NSAR, was weißt du darüber?“", en: "\"Interrupting you in front of the customer was wrong, and I'll talk to Michael about it. But the combination itself, ACE inhibitor with diuretic with NSAID, what do you know about it?\"", ar: "«مقاطعته لك أمام الزبون كانت خطأ، وسأتكلم مع Michael عن ذلك. لكن الخليط نفسه: دواء ضغط من نوع مثبطات ACE (ACE-Hemmer) مع مدر بول مع مسكّن من نوع NSAR، ماذا تعرف عنه؟»" },
             reply: { de: "„… Triple Whammy. Kenne ich. Im Trubel habe ich nicht auf seinen Plan geschaut.“", en: "\"... Triple whammy. I know it. In the rush I didn't look at his plan.\"", ar: "«...الـTriple Whammy. أعرفه. لكن في الزحمة لم أنظر إلى خطة أدويته.»" } },
           { id: "b", grade: "red", points: 0, face: "wuetend",
             line:  { de: "„Seit acht Jahren Apotheker, wie kannst du das nicht wissen?“", en: "\"A pharmacist for eight years, how can you not know this?\"", ar: "«أنت صيدلي منذ ثماني سنوات، فكيف لا تعرف هذا؟»" },
@@ -238,9 +241,9 @@ window.PC_TEAM["team_01"] = {
       id: "regeln", type: "cards", pick: 2,
       img: "assets/Team/PCG_SCN_TEAM01_F_TEAMTISCH_v001.webp",
       text: {
-        de: "Abends sitzt das ganze Team am Küchentisch. Karim faltet ruhig die Hände.\nKarim: „In fünfundzwanzig Jahren kamen die Fehler, die Patienten geschadet haben, nicht von den Neuen, die fragen, sondern von denen, die sich nicht getraut haben zu fragen.“\nIch bin der Filialleiter. Nur zwei Regeln werden Regeln dieser Filiale.",
-        en: "In the evening the whole team sits around the kitchen table. Karim folds his hands calmly.\nKarim: \"In twenty-five years, the mistakes that harmed patients didn't come from the new ones who ask, but from those who were afraid to ask.\"\nI am the branch manager. Only two rules become rules of this branch.",
-        ar: "في المساء يجلس الفريق كله حول طاولة المطبخ. Karim يشبك يديه بهدوء ويقول:\nKarim: «في خمس وعشرين سنة، الأخطاء التي آذت المرضى لم تأتِ من الموظفين الجدد الذين يسألون، بل من الذين خافوا أن يسألوا.»\nأنا مدير الفرع، وسأختار قاعدتين فقط تصبحان من قواعد فرعنا."
+        de: "Abends sitzt das ganze Team am Küchentisch. Karim faltet ruhig die Hände.\nKarim: „In sechsundzwanzig Jahren kamen die Fehler, die Patienten geschadet haben, nicht von den Neuen, die fragen, sondern von denen, die sich nicht getraut haben zu fragen.“\nIch bin der Filialleiter. Nur zwei Regeln werden Regeln dieser Filiale.",
+        en: "In the evening the whole team sits around the kitchen table. Karim folds his hands calmly.\nKarim: \"In twenty-six years, the mistakes that harmed patients didn't come from the new ones who ask, but from those who were afraid to ask.\"\nI am the branch manager. Only two rules become rules of this branch.",
+        ar: "في المساء يجلس الفريق كله حول طاولة المطبخ. Karim يشبك يديه بهدوء ويقول:\nKarim: «في ست وعشرين سنة، الأخطاء التي آذت المرضى لم تأتِ من الموظفين الجدد الذين يسألون، بل من الذين خافوا أن يسألوا.»\nأنا مدير الفرع، وسأختار قاعدتين فقط تصبحان من قواعد فرعنا."
       },
       cards: [
         { id: 1, good: true, points: 10,

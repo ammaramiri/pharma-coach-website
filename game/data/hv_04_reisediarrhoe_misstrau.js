@@ -34,7 +34,7 @@ TOPICS.reisediarrhoe_misstrau = {
     boxes:[
      {n:"Elektrolyte",s:"Pulver, WHO-Formel",col:"#1565C0",ok:true,p:20,tr:12,h:"Das Fundament",x:"Erste Wahl bei jedem Durchfall: Flüssigkeit und Salze ersetzen. 1 Beutel in 1 Liter sicherem Wasser lösen (Packungsangabe gilt), in kleinen Schlucken trinken, bei Erwachsenen nach jedem dünnen Stuhl etwa 200–400 ml. Günstig, belegt, unverzichtbar – besonders auf Reisen."},
      {n:"Loperamid",s:"akut, max. 2 Tage",col:"#2E7D32",p:12,tr:4,h:"Sinnvolle Ergänzung",x:"Für den Notfall im Bus oder Flieger legitim, aber nur symptomatisch: anfangs 4 mg, dann 2 mg nach jedem ungeformten Stuhl, höchstens 12 mg pro Tag und maximal 2 Tage. Niemals bei Fieber oder Blut im Stuhl, und die Elektrolytlösung bleibt die Basis."},
-     {n:"Antibiotikum",s:"Tabletten",col:"#E65100",p:3,tr:-10,h:"Nicht ohne Rezept",x:"Verschreibungspflichtig – und zur Selbst-Prophylaxe ohnehin nicht empfohlen."},
+     {n:"Antibiotikum",s:"Tabletten",col:"#E65100",p:0,tr:-10,h:"Nicht ohne Rezept",x:"Verschreibungspflichtig – und zur Selbst-Prophylaxe ohnehin nicht empfohlen."},
      {n:"Kohle",s:"Tabletten",col:"#6A1B9A",p:5,tr:-2,h:"Dünne Datenlage",x:"Traditionsprodukt mit schwacher Evidenz. Ausgerechnet beim Skeptiker riskierst du damit deine gerade gewonnene Glaubwürdigkeit."},
      {n:"Probiotikum",s:"Kapseln",col:"#00838F",p:5,tr:0,h:"Ehrlich einordnen",x:"Datenlage gemischt, Effekte allenfalls moderat und präparatabhängig. Nur mit ehrlicher Einordnung als Option, nicht als Heilsversprechen – sonst bestätigst du seine Geldmacherei-These."},
      {n:"Heilerde",s:"Pulver",col:"#F9A825",p:0,tr:-4,h:"Folklore",x:"Keine belastbare Evidenz bei Reisediarrhö. Er hätte es gegoogelt – und dich erwischt."}]}},
@@ -79,7 +79,7 @@ TOPICS.reisediarrhoe_misstrau.steps_en=[
   boxes:[
    {n:"Electrolytes",s:"powder, WHO formula",col:"#1565C0",ok:true,p:20,tr:12,h:"The foundation",x:"First choice in any diarrhoea: replace fluid and salts. Dissolve 1 sachet in 1 litre of safe water (follow the pack), drink in small sips, about 200–400 ml after each loose stool for adults. Cheap, proven, essential – especially when travelling."},
    {n:"Loperamide",s:"acute, max 2 days",col:"#2E7D32",p:12,tr:4,h:"Sensible add-on",x:"Legitimate for emergencies on a bus or plane, but only symptomatic: 4 mg initially, then 2 mg after each unformed stool, at most 12 mg per day and for a maximum of 2 days. Never with fever or blood in the stool, and the electrolyte solution remains the basis."},
-   {n:"Antibiotic",s:"tablets",col:"#E65100",p:3,tr:-10,h:"Not without prescription",x:"Prescription-only – and not recommended for self-prophylaxis anyway."},
+   {n:"Antibiotic",s:"tablets",col:"#E65100",p:0,tr:-10,h:"Not without prescription",x:"Prescription-only – and not recommended for self-prophylaxis anyway."},
    {n:"Charcoal",s:"tablets",col:"#6A1B9A",p:5,tr:-2,h:"Thin evidence",x:"Traditional product, weak evidence. With a sceptic, of all people, you'd gamble away your newly won credibility."},
    {n:"Probiotic",s:"capsules",col:"#00838F",p:5,tr:0,h:"Frame it honestly",x:"Evidence mixed, effects at most moderate and product-dependent. Only as an option with honest framing, not as a promise of cure – otherwise you confirm his money-making thesis."},
    {n:"Healing clay",s:"powder",col:"#F9A825",p:0,tr:-4,h:"Folklore",x:"No solid evidence for traveller's diarrhoea. He would have googled it – and caught you."}]}},
@@ -117,7 +117,7 @@ TOPICS.reisediarrhoe_misstrau.steps_ar=[
   boxes:[
    {n:"أملاح الإرواء",s:"مسحوق، حسب تركيبة منظمة الصحة العالمية",col:"#1565C0",ok:true,p:20,tr:12,h:"الأساس",x:"الخيار الأول في كل إسهال: تعويض السوائل والأملاح. يُذاب كيس واحد في لتر واحد من ماء آمن (وتعليمات العلبة هي الأساس)، ويُشرب على رشفات صغيرة، نحو 200–400 ml بعد كل براز سائل عند الكبار. رخيص ومثبت ولا غنى عنه، وخاصة في السفر."},
    {n:"لوبيراميد",s:"للحالة الحادة، يومان على الأكثر",col:"#2E7D32",p:12,tr:4,h:"إضافة معقولة",x:"يجوز لحالة طارئة في الحافلة أو الطائرة، لكنه يعالج العرض فقط: 4 mg في البداية، ثم 2 mg بعد كل براز غير متماسك، وبحد أقصى 12 mg في اليوم ولمدة يومين كحد أقصى. ولا يؤخذ أبداً مع حرارة أو دم في البراز، ويبقى محلول الأملاح هو الأساس."},
-   {n:"مضاد حيوي",s:"أقراص",col:"#E65100",p:3,tr:-10,h:"يحتاج إلى وصفة",x:"لا يُصرف إلا بوصفة، ولا يُنصح أصلاً بأخذه وقاية دون طبيب."},
+   {n:"مضاد حيوي",s:"أقراص",col:"#E65100",p:0,tr:-10,h:"يحتاج إلى وصفة",x:"لا يُصرف إلا بوصفة، ولا يُنصح أصلاً بأخذه وقاية دون طبيب."},
    {n:"فحم طبي",s:"أقراص",col:"#6A1B9A",p:5,tr:-2,h:"فائدته ضعيفة الإثبات",x:"منتج تقليدي، لكن الدليل على فائدته ضعيف. ومع هذا الزبون الشكاك بالذات، أخاطر بالثقة التي كسبتها للتو."},
    {n:"بروبيوتيك",s:"كبسولات",col:"#00838F",p:5,tr:0,h:"اعرضه بصدق",x:"الدليل مختلط، والمفعول محدود في أحسن حال ويختلف بحسب المستحضر. لا يُعرض إلا كخيار مع شرح صادق، لا كوعد بالشفاء، وإلا أكدتَ فكرته أن الأمر كله تجارة."},
    {n:"طين علاجي",s:"مسحوق",col:"#F9A825",p:0,tr:-4,h:"عادات شعبية",x:"لا يوجد دليل قوي على فائدته في إسهال المسافر. كان الزبون سيبحث عنه، ويكتشف ذلك."}]}},

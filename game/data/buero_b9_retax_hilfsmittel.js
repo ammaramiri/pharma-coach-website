@@ -96,15 +96,20 @@ var R5_REZ = {
   rx3:"Versorgungszeitraum 02–04/2026",
   rx4:"Diagnose: E11.9 Diabetes mellitus Typ 2",
   st1:"Dr. med. K. Wiechers", st2:"Fachärztin für Innere Medizin",
-  st3:"Clarholzer Str. 40", st4:"33428 Harsewinkel", st5:"Tel. 05247 000000"
+  st3:"Clarholzer Str. 40", st4:"33428 Harsewinkel", st5:"Tel. 05247 000000",
+  sig:"K. Wiechers"   /* Arztunterschrift sichtbar (Ammar 20.12.2026): der Hinweis zum Stempel sagt, sie steht */
 };
 var R5_M16 = {type:"m16r", set:R5_REZ, checks:["gebuehr_pflicht"]};
 
 /* Klickleiste unter dem Archivbild: nur der Inhalt, das Papier zeigt die Rückseiten */
-var R5_DOC_ARCHIV = {head:"Vier Rezepte", sub:"Das antippen, das abgesetzt wird",
+/* Archiv-Karten je Sprache (Ammar 20.12.2026: Kopfzeile war im EN/AR deutsch) */
+function r5DocArchiv(head, sub, rz){ return {head:head, sub:sub,
   rows:[
-   [{k:"r1", l:"Rezept 1", v:"Pen-Nadeln"},           {k:"r2", l:"Rezept 2", v:"Lanzetten"}],
-   [{k:"r3", l:"Rezept 3", v:"Inkontinenz\u00ADvorlagen"},  {k:"r4", l:"Rezept 4", v:"Kompressions\u00ADstrümpfe"}]]};
+   [{k:"r1", l:rz+" 1", v:"Pen-Nadeln"},           {k:"r2", l:rz+" 2", v:"Lanzetten"}],
+   [{k:"r3", l:rz+" 3", v:"Inkontinenz\u00ADvorlagen"},  {k:"r4", l:rz+" 4", v:"Kompressions\u00ADstrümpfe"}]]}; }
+var R5_DOC_ARCHIV    = r5DocArchiv("Vier Rückseiten", "Das Rezept antippen, das abgesetzt wird", "Rezept");
+var R5_DOC_ARCHIV_EN = r5DocArchiv("Four backs", "Tap the prescription that will be written off", "Prescription");
+var R5_DOC_ARCHIV_AR = r5DocArchiv("أربعة ظهور (Rückseiten)", "أضغط الوصفة التي ستسقط (Retax)", "الوصفة");
 
 var R5_LEDGER = [
   {l:"Eine Position · Pen-Nadeln",     v:"22,00 €",  cls:"minus"},
@@ -185,7 +190,7 @@ TOPICS.retax_hilfsmittel = Object.assign(TOPICS.retax_hilfsmittel || {}, {
   expl:"Die Trennlinie ist einfach, wenn man sie einmal gesehen hat: <b>Was an der Verordnung des Arztes hängt, gehört zum Arzt. Was an meiner Abgabe hängt, gehört mir.</b> Die Ziffer 7 ist eine Formalie des Formulars, ich darf sie ergänzen und abzeichnen. Die Empfangsbestätigung auf der Rückseite leistet der Patient mit Datum und Unterschrift, und sie zu holen ist meine Aufgabe, nicht die des Arztes. Die aufgedruckte Nummer stammt aus meiner Software, der Druck ist meine Handlung, und ein falscher Druck ist mein Fehler und meine Korrektur. Dagegen sind Diagnose und die Auswahl des Hilfsmittels selbst Bestandteile der ärztlichen Verordnung; beides ändert sich nur mit seiner Unterschrift und seinem Datum. Die Empfangsbestätigung verdient einen eigenen Satz, weil sie die einzige ist, die ich nach der Abgabe nicht mehr nachholen kann, wenn der Patient weg ist. Sie wird geleistet, während er noch am Tisch steht."}},
 
  {mech:"hunt",data:{kicker:"Archiv · vier Rückseiten",
-  title:"Vier Hilfsmittelrezepte aus dem Archiv. Tippe das an, das abgesetzt wird.",
+  title:"Das Bild zeigt die Rückseiten von vier Hilfsmittelrezepten aus dem Archiv. Tippe das Rezept an, das abgesetzt wird.",
   visual:r5Archiv(),
   penalty:true, p:25,
   doc:R5_DOC_ARCHIV,
@@ -288,10 +293,10 @@ TOPICS.retax_hilfsmittel = Object.assign(TOPICS.retax_hilfsmittel || {}, {
   expl:"The dividing line is simple once seen: <b>what hangs on the doctor's prescription belongs to the doctor; what hangs on my dispensing belongs to me.</b> The digit 7 is a formality of the form; I may add it and countersign. The receipt confirmation on the back is given by the patient with date and signature, and obtaining it is my job, not the doctor's. The printed number comes out of my software, the printing is my act, and a wrong print is my error and my correction. By contrast the diagnosis and the choice of the aid itself are parts of the medical prescription; both change only with his signature and his date. The receipt confirmation deserves its own sentence, because it is the only one I can no longer obtain after the dispensing once the patient has gone. It is given while he is still standing at the counter."}},
 
  {mech:"hunt",data:{kicker:"Archive · four backs", /* TECHNIK */
-  title:"Four aid prescriptions from the archive. Tap the one that will be written off.",
+  title:"The picture shows the backs of four aid prescriptions from the archive. Tap the one that will be written off.",
   visual:r5Archiv(),
   penalty:true, p:25,
-  doc:R5_DOC_ARCHIV,
+  doc:R5_DOC_ARCHIV_EN,
   answer:"r3",
   wrong:{ /* TECHNIK: EN aus dem deutschen Wortlaut des Briefs */
    r1:"Complete: front and back.",
@@ -391,10 +396,10 @@ TOPICS.retax_hilfsmittel = Object.assign(TOPICS.retax_hilfsmittel || {}, {
   expl:"الخطّ الفاصل بسيط متى رأيته مرة: <b>ما يتعلق بوصفة الطبيب يعود إليه، وما يتعلق بصرفي يعود إليّ.</b><br>الرقم 7 شكليّة في النموذج، أضيفه وأوقّع عليه.<br>وتأكيد الاستلام (Empfangsbestätigung) على ظهر الوصفة يكتبه المريض بتاريخه وتوقيعه، وأخذُه مهمتي أنا لا مهمة الطبيب.<br>والرقم المطبوع يخرج من برنامجي، والطباعة فعلي، والطبع الخاطئ خطئي وتصحيحي.<br>أما التشخيص (Diagnose) واختيار الوسيلة نفسها فجزء من وصفة الطبيب، ولا يتغيران إلا بتوقيعه وتاريخه.<br>وتأكيد الاستلام يستحق جملة خاصة، لأنه الوحيد الذي لا أستطيع تداركه بعد الصرف (Abgabe) إن كان المريض قد مضى. يُؤخذ وهو ما زال واقفاً أمامي."}},
 
  {mech:"hunt",data:{kicker:"الأرشيف · أربعة ظهور", /* TECHNIK */
-  title:"أربع وصفات وسائل مساعدة (Hilfsmittelrezepte) من الأرشيف. أضغط التي ستسقط (Retax).",
+  title:"الصورة تُظهر ظهر (Rückseite) أربع وصفات وسائل مساعدة (Hilfsmittelrezepte) من الأرشيف. أضغط الوصفة التي ستسقط (Retax).",
   visual:r5Archiv(),
   penalty:true, p:25,
-  doc:R5_DOC_ARCHIV,
+  doc:R5_DOC_ARCHIV_AR,
   answer:"r3",
   wrong:{
    r1:"كاملة: الوجهان معاً.",

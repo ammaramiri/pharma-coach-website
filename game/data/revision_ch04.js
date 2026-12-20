@@ -15,9 +15,9 @@ window.PCRevisionChapters.ch04=[
       "ar": "فصل مكان التحضير (Rezeptur)"
     },
     "frage": {
-      "de": "Ist die Rezeptur an drei Seiten raumhoch abgetrennt und auf der vierten Seite durch eine Tür geschlossen – oder liegt sie in einem ausreichenden Labor?",
-      "en": "Is the compounding area enclosed floor-to-ceiling on three sides with a door on the fourth – or located within an adequate laboratory?",
-      "ar": "هل مكان التحضير (Rezeptur) محاط بثلاثة جدران حتى السقف وباب في الجهة الرابعة، أو هو داخل مختبر كافٍ؟"
+      "de": "Ist der Rezepturarbeitsplatz an mindestens drei Seiten raumhoch von den übrigen Bereichen abgetrennt – oder liegt er in einem Raum, der ausschließlich als Labor dient?",
+      "en": "Is the compounding workplace separated floor-to-ceiling from the other areas on at least three sides – or located in a room used exclusively as a laboratory?",
+      "ar": "هل مكان التحضير (Rezeptur) مفصول عن بقية الصيدلية بجدران حتى السقف من ثلاث جهات على الأقل، أو هو في غرفة لا تُستعمل إلا مختبراً؟"
     },
     "stateText": {
       "voll": {
@@ -26,9 +26,9 @@ window.PCRevisionChapters.ch04=[
         "ar": "جدران كاملة حتى السقف، وباب زجاجي مصنفر."
       },
       "teil": {
-        "de": "Drei Wände – die vierte Seite ist zum Lager hin offen, ohne Tür.",
-        "en": "Three walls – the fourth side is open to the stockroom, no door.",
-        "ar": "ثلاثة جدران، والجهة الرابعة مفتوحة على المخزن بلا باب."
+        "de": "Nur zwei raumhohe Wände – zu beiden Seiten stehen offene Lagerregale.",
+        "en": "Only two floor-to-ceiling walls – open stockroom shelving on both sides.",
+        "ar": "جداران فقط حتى السقف، وعلى الجانبين رفوف المخزن المفتوحة."
       },
       "nicht": {
         "de": "Der Rezepturtisch steht in einer Ecke des Lagers, ohne jede Abtrennung.",
@@ -38,9 +38,9 @@ window.PCRevisionChapters.ch04=[
     },
     "korrektur": {
       "text": {
-        "de": "Fehlende Tür oder Wand einbauen und die bauliche Änderung der Behörde anzeigen.",
-        "en": "Fit the missing door or wall and notify the authority of the structural change.",
-        "ar": "أركّب الباب أو الجدار الناقص، وأبلغ السلطة (Aufsichtsbehörde) بالتغيير البنائي."
+        "de": "Fehlende raumhohe Wand einbauen und die bauliche Änderung der Behörde anzeigen.",
+        "en": "Fit the missing floor-to-ceiling wall and notify the authority of the structural change.",
+        "ar": "أبني الجدار الناقص حتى السقف، وأبلغ السلطة (Aufsichtsbehörde) بالتغيير البنائي."
       },
       "wer": "inhaber",
       "frist": "4w"
@@ -407,15 +407,15 @@ window.PCRevisionChapters.ch04=[
       "ar": "ملصق التركيبة النهائي"
     },
     "frage": {
-      "de": "Trägt jede abgabefertige Rezeptur Inhalt, Herstellungsdatum, Verwendbarkeitsfrist, Anwendungshinweis, Patientennamen und Apothekenname?",
-      "en": "Does every finished preparation carry contents, date of preparation, use-by date, directions, patient name and pharmacy name?",
-      "ar": "هل على كل تركيبة جاهزة للصرف: المحتوى، وتاريخ التحضير (Rezeptur)، ومدة الاستعمال، وطريقة الاستعمال، واسم المريض، واسم الصيدلية؟"
+      "de": "Trägt jede abgabefertige Rezeptur alle Angaben nach § 14 ApBetrO – Name und Anschrift der Apotheke, Inhalt, Art der Anwendung, Gebrauchsanweisung, Wirkstoffe nach Art und Menge und die übrigen Bestandteile, Herstellungsdatum, „verwendbar bis“ mit Datum, Lagerungs- und Vorsichtshinweise, Patientenname?",
+      "en": "Does every finished preparation carry all § 14 ApBetrO details – pharmacy name and address, contents, route of use, directions, active ingredients by type and amount plus the other ingredients, date of preparation, “use by” with a date, storage and precaution notes, patient name?",
+      "ar": "هل على كل تركيبة جاهزة للصرف كل ما يفرضه § 14 ApBetrO: اسم الصيدلية وعنوانها، والمحتوى، وطريقة الاستعمال (Art der Anwendung)، وتعليمات الاستعمال، والمواد الفعالة بنوعها وكميتها وبقية المكونات، وتاريخ التحضير، وعبارة «صالح حتى» (verwendbar bis) مع التاريخ، وتعليمات الحفظ والاحتياط، واسم المريض؟"
     },
     "stateText": {
       "voll": {
-        "de": "Gedrucktes Etikett, alle sechs Felder ausgefüllt.",
-        "en": "Printed label, all six fields filled.",
-        "ar": "ملصق مطبوع بست خانات مملوءة."
+        "de": "Gedrucktes Etikett, alle Pflichtfelder ausgefüllt.",
+        "en": "Printed label, all required fields filled.",
+        "ar": "ملصق مطبوع، كل خاناته الإلزامية مملوءة."
       },
       "teil": {
         "de": "Gedrucktes Etikett – ein Feld leer.",

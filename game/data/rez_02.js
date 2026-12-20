@@ -176,7 +176,7 @@ window.REZ_FAELLE["02"] = {
       { id:"zus",    text:"Clotrimazol 0,50 g · Triamcinolonacetonid 0,05 g · Emulgierende Salbe ad 50 g",
         textFalsch:"Clotrimazol 0,50 g · Triamcinolonacetonid 0,05 g · Citronensäure-Lösung 0,5 % · Emulgierende Salbe ad 50 g" },
       { id:"inhalt", text:"Inhalt: 50 g" },
-      { id:"dos",    text:"2 x täglich dünn auftragen" },
+      { id:"dos",    text:"Zur Anwendung auf der Haut · 2 x täglich dünn auftragen" },
       { id:"herg",   text:"Hergestellt am: @heute" },
       { id:"verw6",  text:"Verwendbar bis: @plus6m" },
       { id:"verw2",  text:"Verwendbar bis: @plus2m", falle:true,

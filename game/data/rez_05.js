@@ -154,6 +154,7 @@ window.REZ_FAELLE["05"] = {
 
   /* ---------- 4 · Rechnen (Brief §3) ---------- */
   rechnen: {
+    hilfe:"NRF 15.34: Atropinsulfat 0,01 % · Natriumchlorid 0,85 % · Benzalkoniumchlorid-Stammlösung 5 g pro 100 g · Wasser ad",
     aufgabe:{
       de:"Berechne die Einwaagen für 12,00 g Lösung. Das ist mehr als 10 ml, weil in Spritze und Filter etwas zurückbleibt. Atropin kommt aus der Stammlösung 0,2 %.",
       en:"Calculate the quantities for 12.00 g of solution. That is more than 10 ml, because some stays in the syringe and filter. Atropine comes from the 0.2% stock solution.",
@@ -280,7 +281,7 @@ window.REZ_FAELLE["05"] = {
       { id:"zus",     text:"Atropinsulfat 0,01 % · Natriumchlorid · Benzalkoniumchlorid (Konservierungsmittel) · Wasser für Injektionszwecke",
                       text_b:"Atropinsulfat 0,01 % · Natriumchlorid · Wasser für Injektionszwecke" },
       { id:"inhalt",  text:"Inhalt: 10 ml, steril" },
-      { id:"dos",     text:"1 x täglich abends 1 Tropfen in beide Augen" },
+      { id:"dos",     text:"Zur Anwendung am Auge · 1 x täglich abends 1 Tropfen in beide Augen" },
       { id:"herg",    text:"Hergestellt am: @heute" },
       { id:"verw1j",  text:"Verwendbar bis: @plus1j" },
       { id:"verw4w",  text:"Verwendbar bis: @plus4w", falle:true, fehler:"laufzeit",

@@ -295,9 +295,9 @@ window.PCQmsChapters.ch07={
               "id": "a",
               "stufe": "richtig",
               "text": {
-                "de": "Packung sichern und an die AMK melden; SOP ergänzen: Wer meldet Qualitätsmängel, mit welchem Formular, wo wird abgelegt.",
-                "en": "Secure the pack and report it to the AMK; amend the SOP: who reports quality defects, with which form, where it is filed.",
-                "ar": "نحتفظ بالعلبة ونبلغ عنها هيئة مراقبة الأدوية للصيادلة (AMK). ونضيف إلى التعليمات: من يبلغ عن عيوب الجودة، وبأي استمارة، وأين نحفظ نسخة البلاغ."
+                "de": "Packung sichern, Leitung informieren, den Mangel der zuständigen Behörde und der AMK melden; SOP ergänzen: Wer meldet Qualitätsmängel, mit welchem Formular, wo wird abgelegt.",
+                "en": "Secure the pack, inform the manager, report the defect to the competent authority and the AMK; amend the SOP: who reports quality defects, with which form, where it is filed.",
+                "ar": "نحتفظ بالعلبة، ونخبر الإدارة، ونبلغ عن العيب السلطة المختصة (zuständige Behörde) وهيئة مراقبة الأدوية للصيادلة (AMK). ونضيف إلى التعليمات: من يبلغ عن عيوب الجودة، وبأي استمارة، وأين نحفظ نسخة البلاغ."
               },
               "erkl": {
                 "de": "Der Fund war richtig, die Meldung fehlte. Ohne Meldung erfährt niemand außerhalb der Apotheke vom Mangel.",

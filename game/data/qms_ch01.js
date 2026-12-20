@@ -467,9 +467,9 @@ window.PCQmsChapters.ch01={
         }
       ],
       "lernpunkt": {
-        "de": "Eine SOP gilt für jeden erst ab seiner eigenen Unterschrift.",
-        "en": "An SOP applies to each person only from their own signature.",
-        "ar": "تعليمات العمل لا تُلزم أي موظف إلا من لحظة توقيعه هو عليها."
+        "de": "Ohne Unterweisung arbeitet niemand nach einer SOP; die Unterschrift belegt die Unterweisung.",
+        "en": "Nobody works to an SOP without being instructed in it; the signature proves the instruction.",
+        "ar": "لا يعمل أحد بتعليمات العمل (SOP) قبل أن يُدرَّب عليها، وتوقيعه هو الدليل على هذا التدريب."
       },
       "vorfall": null
     },

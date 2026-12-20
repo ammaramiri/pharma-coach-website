@@ -12,6 +12,7 @@
 ===================================================================== */
 
 var PC24_IMG = {
+  tuete:"assets/PCG_DET_CUS024_01_TUETE_v001.webp",
   a:"assets/PCG_SCN_CUS024_A_ENTRANCE_v001.webp",
   b:"assets/PCG_SCN_CUS024_B_COUNTER_v001.webp",
   c:"assets/PCG_SCN_CUS024_C_BERATUNGSRAUM_v001.webp",
@@ -79,7 +80,7 @@ TOPICS.ma_polymedikation = {
 
  {mech:"triage",data:{kicker:"Szene 4 · Die Analyse",
   title:"Sieben Befunde. Ordne jeden ein.",
-  scene:PC24_IMG.zwei, progress:"{a} von {b}", per:5,
+  scene:PC24_IMG.tuete, progress:"{a} von {b}", per:5,
   okH:"Alles richtig eingeordnet", badH:"Einordnung mit Lücken",
   trays:[{n:"Kein Handlungsbedarf"},{n:"Mit ihm lösen",s:"Apotheke und Patient"},{n:"Mit dem Arzt klären",s:"Rückmeldung an die Praxis"}],
   items:[
@@ -235,7 +236,7 @@ TOPICS.ma_polymedikation = {
 
  {mech:"triage",data:{kicker:"Scene 4 · The analysis",
   title:"Seven findings. Sort each one.",
-  scene:PC24_IMG.zwei, progress:"{a} of {b}", per:5,
+  scene:PC24_IMG.tuete, progress:"{a} of {b}", per:5,
   okH:"All sorted correctly", badH:"Gaps in the sorting",
   trays:[{n:"No action needed"},{n:"Solve with him",s:"Pharmacy and patient"},{n:"Clarify with the doctor",s:"Report to the practice"}],
   items:[
@@ -391,7 +392,7 @@ TOPICS.ma_polymedikation = {
 
  {mech:"triage",data:{kicker:"المشهد 4 · التحليل",
   title:"سبع ملاحظات. أضع كل واحدة في مكانها.",
-  scene:PC24_IMG.zwei, progress:"{a} من {b}", per:5,
+  scene:PC24_IMG.tuete, progress:"{a} من {b}", per:5,
   okH:"كل شيء في مكانه", badH:"ثغرات في التصنيف",
   trays:[{n:"لا حاجة لإجراء"},{n:"أحلّها معه",s:"الصيدلية والمريض"},{n:"أوضّحها مع الطبيب",s:"تقرير إلى العيادة"}],
   items:[

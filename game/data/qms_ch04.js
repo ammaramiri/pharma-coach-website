@@ -294,9 +294,9 @@ window.PCQmsChapters.ch04={
               "id": "a",
               "stufe": "richtig",
               "text": {
-                "de": "SOP Abgabe ergänzen: Ohne Rezept nur im dringenden Fall nach direkter Mitteilung des Arztes, dokumentiert, Rezept wird nachgereicht.",
-                "en": "Amend the dispensing SOP: without a prescription only in an urgent case after direct notice from the doctor, documented, prescription follows.",
-                "ar": "أضيف إلى تعليمات الصرف (Abgabe): دون وصفة يجوز الصرف فقط في الحالة المستعجلة، وبعد أن يبلغنا الطبيب بنفسه، مع التوثيق، على أن تصل الوصفة لاحقاً."
+                "de": "Heute mit der Praxis klären und das Rezept anfordern; SOP Abgabe ergänzen: Ohne Rezept nur im dringenden Fall nach direkter Mitteilung des Arztes, dokumentiert, Rezept wird nachgereicht.",
+                "en": "Clear it with the practice today and request the prescription; amend the dispensing SOP: without a prescription only in an urgent case after direct notice from the doctor, documented, prescription follows.",
+                "ar": "أتواصل اليوم مع العيادة وأطلب الوصفة، وأضيف إلى تعليمات الصرف (Abgabe): دون وصفة يجوز الصرف فقط في الحالة المستعجلة، وبعد أن يبلغنا الطبيب بنفسه، مع التوثيق، على أن تصل الوصفة لاحقاً."
               },
               "erkl": {
                 "de": "Die Ausnahme gibt es – aber sie beginnt beim Arzt, nicht beim Kunden.",

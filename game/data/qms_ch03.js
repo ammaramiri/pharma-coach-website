@@ -554,9 +554,9 @@ window.PCQmsChapters.ch03={
               "id": "a",
               "stufe": "richtig",
               "text": {
-                "de": "Das ist Defektur: eine eigene SOP mit Herstellungs- und Prüfanweisung, Prüfung jeder Charge, Chargenbezeichnung und Kennzeichnung.",
-                "en": "This is batch production: a separate SOP with manufacturing and testing instructions, testing of each batch, batch number and labelling.",
-                "ar": "هذا تحضير مسبق للمخزون (Defektur)، وله تعليمات خاصة به: تعليمات للتحضير وللفحص، وفحص كل تشغيلة، ورقم تشغيلة (Charge)، وملصق خاص."
+                "de": "Die zwanzig Tuben sperren, bis über Prüfung oder Verwurf entschieden ist. Das ist Defektur: eine eigene SOP mit Herstellungs- und Prüfanweisung, Prüfung jeder Charge, Chargenbezeichnung und Kennzeichnung.",
+                "en": "Quarantine the twenty tubes until testing or disposal is decided. This is batch production: a separate SOP with manufacturing and testing instructions, testing of each batch, batch number and labelling.",
+                "ar": "أعزل الأنابيب العشرين حتى يُقرَّر فحصها أو إتلافها. وهذا تحضير مسبق للمخزون (Defektur)، وله تعليمات خاصة به: تعليمات للتحضير وللفحص، وفحص كل تشغيلة، ورقم تشغيلة (Charge)، وملصق خاص."
               },
               "erkl": {
                 "de": "Vorratsherstellung folgt anderen Regeln als die Einzelrezeptur.",

@@ -39,9 +39,9 @@ window.PC_PLAN["plan_01"] = {
           text: { de: "„Ich brauche die Krankschreibung heute.“",
                   en: "\"I need the sick note today.\"",
                   ar: "«أحتاج الإجازة المرضية من الطبيب اليوم.»" },
-          result: { de: "Das darf der Arbeitgeber verlangen. Aber ich schicke einen Mann mit fast 39 Fieber am Morgen in die Praxis, für ein Papier, das ich heute nicht brauche.",
-                    en: "The employer is allowed to ask for that. But I'm sending a man with a fever of almost 39 to the doctor's surgery first thing in the morning, for a piece of paper I don't need today.",
-                    ar: "يحق لصاحب العمل أن يطلبها من اليوم الأول. لكنني بهذا أرسل رجلاً حرارته قرابة 39 إلى العيادة في الصباح الباكر، من أجل ورقة لا أحتاجها اليوم." } },
+          result: { de: "Das darf der Arbeitgeber verlangen. Aber ich schicke einen Mann mit fast 39 Fieber am Morgen in die Praxis, für eine Feststellung, die ich heute nicht brauche. Die Arbeitsunfähigkeit rufe ich ohnehin elektronisch ab (eAU).",
+                    en: "The employer is allowed to ask for that. But I'm sending a man with a fever of almost 39 to the doctor's surgery first thing in the morning, for a certificate I don't need today. I retrieve the sick note electronically anyway (eAU).",
+                    ar: "يحق لصاحب العمل أن يطلبها من اليوم الأول. لكنني بهذا أرسل رجلاً حرارته قرابة 39 إلى العيادة في الصباح الباكر، من أجل شهادة لا أحتاجها اليوم. والإجازة المرضية أستلمها إلكترونياً على أي حال (eAU)." } },
         { id: "c", grade: "red", points: 0,
           text: { de: "„Kannst du nicht wenigstens zwei Stunden kommen? Wir stecken in der Klemme.“",
                   en: "\"Can't you come in for at least two hours? We're in a bind.\"",
@@ -135,18 +135,20 @@ window.PC_PLAN["plan_01"] = {
         tooLong:        { de: "Karim arbeitet mehr als 6 Stunden am Stück ohne Pause.", en: "Karim works more than 6 hours in a row without a break.", ar: "Karim يعمل أكثر من 6 ساعات متواصلة دون استراحة." },
         breakAlone:     { de: "Karims Pause liegt in einer Zeit ohne zweiten Apotheker.", en: "Karim's break falls at a time with no other pharmacist.", ar: "استراحة Karim في وقت لا يوجد فيه صيدلي غيره." },
         overTen:        { de: "Karim arbeitet mehr als 10 Stunden.", en: "Karim works more than 10 hours.", ar: "Karim يعمل أكثر من 10 ساعات." },
-        noBreak:        { de: "Karim hat noch keine Pause.", en: "Karim has no break yet.", ar: "Karim لم يأخذ استراحته بعد." }
+        noBreak:        { de: "Karim hat noch keine Pause.", en: "Karim has no break yet.", ar: "Karim لم يأخذ استراحته بعد." },
+        tooLongOther:   { de: "Jemand arbeitet mehr als 6 Stunden am Stück. Auch hier braucht es eine Lücke für die Pause.", en: "Someone works more than 6 hours in a row. They need a gap for a break too.", ar: "أحد الموظفين يعمل أكثر من 6 ساعات متواصلة. وهو أيضاً يحتاج فراغاً في جدوله للاستراحة." },
+        overTenOther:   { de: "Jemand arbeitet mehr als 10 Stunden an diesem Tag.", en: "Someone works more than 10 hours on this day.", ar: "أحد الموظفين يعمل أكثر من 10 ساعات في هذا اليوم." }
       },
       solution: {
         ich:   [["08:00","13:30"],["16:30","18:30"]],
         karim: [["10:00","18:30"]],
         karimBreakStartAllowed: ["12:00","12:30","13:00"],
-        lena:  [["08:00","18:30"]]
+        lena:  [["08:30","12:00"],["13:00","18:30"]]
       },
       solutionText: {
-        de: "Ich arbeite von 8:00 bis 13:30 und von 16:30 bis 18:30 Uhr. Karim von 10:00 bis 18:30 Uhr, seine Pause nur zwischen 12:00 und 13:30 Uhr: früher, und er arbeitet danach mehr als 6 Stunden am Stück; nach 13:30 Uhr bliebe die Apotheke ohne Apotheker.",
-        en: "I work from 8:00 to 1:30 p.m. and from 4:30 to 6:30 p.m. Karim from 10:00 to 6:30 p.m., his break only between 12:00 and 1:30 p.m.: any earlier and he works more than 6 hours in a row afterwards; after 1:30 p.m. the pharmacy would be without a pharmacist.",
-        ar: "أنا أعمل من 8:00 إلى 13:30، ثم من 16:30 إلى 18:30. وKarim من 10:00 إلى 18:30، واستراحته لا تصح إلا بين 12:00 و13:30: إن كانت قبل ذلك فسيعمل بعدها أكثر من 6 ساعات متواصلة، وإن كانت بعد 13:30 فستبقى الصيدلية دون صيدلي."
+        de: "Ich arbeite von 8:00 bis 13:30 und von 16:30 bis 18:30 Uhr. Karim von 10:00 bis 18:30 Uhr, seine Pause mit Beginn zwischen 12:00 und 13:00 Uhr: früher, und er arbeitet danach mehr als 6 Stunden am Stück; nach 13:30 Uhr bliebe die Apotheke ohne Apotheker. Lina arbeitet von 8:30 bis 12:00 und von 13:00 bis 18:30 Uhr: Auch für sie gelten höchstens 6 Stunden am Stück und höchstens 10 am Tag.",
+        en: "I work from 8:00 to 1:30 p.m. and from 4:30 to 6:30 p.m. Karim from 10:00 to 6:30 p.m., his break starting between 12:00 and 1:00 p.m.: any earlier and he works more than 6 hours in a row afterwards; after 1:30 p.m. the pharmacy would be without a pharmacist. Lina works from 8:30 to 12:00 and from 1:00 to 6:30 p.m.: for her too, no more than 6 hours in a row and 10 a day.",
+        ar: "أنا أعمل من 8:00 إلى 13:30، ثم من 16:30 إلى 18:30. وKarim من 10:00 إلى 18:30، واستراحته يجب أن تبدأ بين 12:00 و13:00: إن كانت قبل ذلك فسيعمل بعدها أكثر من 6 ساعات متواصلة، وإن كانت بعد 13:30 فستبقى الصيدلية دون صيدلي. وLina تعمل من 8:30 إلى 12:00 ثم من 13:00 إلى 18:30، فهي أيضاً لا تعمل أكثر من 6 ساعات متواصلة ولا أكثر من 10 ساعات في اليوم."
       }
     },
 
@@ -218,9 +220,9 @@ window.PC_PLAN["plan_01"] = {
           text: { de: "„Gute Idee, nur eine halbe Stunde.“",
                   en: "\"Good idea, just half an hour.\"",
                   ar: "«فكرة جيدة، نصف ساعة فقط.»" },
-          result: { de: "Zwei Wochen später: unangekündigte Kontrolle durch die Aufsichtsbehörde, Apotheke geöffnet ohne Apotheker, Bußgeld bis zu 5.000 Euro.",
-                    en: "Two weeks later: an unannounced inspection by the supervisory authority, pharmacy open without a pharmacist, a fine of up to 5,000 euros.",
-                    ar: "بعد أسبوعين: تفتيش مفاجئ من الجهة الرقابية (Aufsichtsbehörde)، يجد أن الصيدلية فُتحت دون صيدلي. والغرامة قد تصل إلى 5000 يورو." } },
+          result: { de: "Um 14:10 Uhr steht ein Kunde mit einem Rezept am HV-Tisch, kein Apotheker im Haus. Er beschwert sich bei der Aufsichtsbehörde: Apotheke geöffnet ohne Apotheker, ein Bußgeldverfahren droht.",
+                    en: "At 2:10 p.m. a customer stands at the counter with a prescription and no pharmacist on the premises. He complains to the supervisory authority: pharmacy open without a pharmacist, fine proceedings loom.",
+                    ar: "في الساعة 14:10 يقف زبون بوصفة عند الطاولة، ولا صيدلي في الصيدلية. فيشتكي إلى الجهة الرقابية (Aufsichtsbehörde): صيدلية مفتوحة دون صيدلي، وإجراءات غرامة تلوح في الأفق." } },
         { id: "c", grade: "yellow", points: 5,
           text: { de: "„Entscheide du, Karim.“",
                   en: "\"You decide, Karim.\"",
@@ -249,8 +251,8 @@ window.PC_PLAN["plan_01"] = {
       { de: "Meine Abwesenheit deckt ein Apotheker als Vertreter ab, höchstens drei Monate im Jahr.", en: "My absence is covered by a pharmacist as my deputy, for no more than three months a year.", ar: "إذا غبت، ينوب عني صيدلي آخر، وذلك ثلاثة أشهر في السنة على الأكثر." },
       { de: "Nach dem Notdienst mindestens 12 Stunden Ruhe, auch wenn der Mitarbeiter sagt, es geht ihm gut.", en: "At least 12 hours of rest after emergency duty, even if the employee says he is fine.", ar: "بعد المناوبة (Notdienst) 12 ساعة راحة على الأقل، حتى لو قال الموظف إنه بخير." },
       { de: "Nicht mehr als 6 Stunden am Stück ohne Pause. Die Pause liegt dort, wo ein anderer Apotheker anwesend ist.", en: "No more than 6 hours in a row without a break. Breaks are scheduled when another pharmacist is present.", ar: "لا أكثر من 6 ساعات عمل متواصلة دون استراحة. وتوضع الاستراحة في وقت يكون فيه صيدلي آخر موجوداً." },
-      { de: "Wer krank ist, bleibt zu Hause. Ab mehr als drei Kalendertagen ist die ärztliche Bescheinigung Pflicht.", en: "Anyone who is sick stays at home. For absences of more than three calendar days, a doctor's certificate is required.", ar: "من كان مريضاً يبقى في البيت. وإذا استمر المرض أكثر من ثلاثة أيام متتالية، فالإجازة المرضية من الطبيب إلزامية." }
+      { de: "Wer krank ist, bleibt zu Hause. Dauert es mehr als drei Kalendertage, muss die Arbeitsunfähigkeit spätestens am folgenden Arbeitstag ärztlich festgestellt sein; ich rufe sie elektronisch ab (eAU).", en: "Anyone who is sick stays at home. If it lasts more than three calendar days, the incapacity must be confirmed by a doctor by the next working day at the latest; I retrieve it electronically (eAU).", ar: "من كان مريضاً يبقى في البيت. وإذا استمر المرض أكثر من ثلاثة أيام متتالية، فيجب أن يثبت الطبيب عدم القدرة على العمل في يوم العمل التالي على الأكثر، وأستلم الإجازة المرضية إلكترونياً (eAU)." }
     ],
-    source: "ApBetrO § 2 · ArbZG §§ 3–5 · BRTV § 5 Nr. 5 · EntgFG § 5"
+    source: "ApBetrO §§ 2, 3 Abs. 3 und 5 · ArbZG §§ 3–5 · BRTV § 5 Nr. 5 · EntgFG § 5"
   }
 };

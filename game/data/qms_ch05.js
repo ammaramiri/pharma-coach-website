@@ -66,9 +66,9 @@ window.PCQmsChapters.ch05={
           "rolle": "pflicht",
           "pos": 3,
           "text": {
-            "de": "Mehrere Messungen im Abstand; Auswertung nach festem Schema.",
-            "en": "Several measurements at intervals; evaluation by a fixed scheme.",
-            "ar": "نقيس عدة مرات مع فاصل بين كل قياس، ونقيّم النتيجة حسب جدول ثابت."
+            "de": "Drei Messungen im Abstand von ein bis zwei Minuten; gewertet wird der Mittelwert der zweiten und dritten.",
+            "en": "Three measurements one to two minutes apart; the mean of the second and third counts.",
+            "ar": "نقيس ثلاث مرات بفاصل دقيقة إلى دقيقتين، ونعتمد متوسط القياسين الثاني والثالث."
           },
           "erkl": {
             "de": "Ein Einzelwert ist eine Momentaufnahme, kein Befund.",
@@ -96,9 +96,9 @@ window.PCQmsChapters.ch05={
           "rolle": "pflicht",
           "pos": 5,
           "text": {
-            "de": "Nur Personal mit nachgewiesener Schulung führt die Dienstleistung durch.",
-            "en": "Only staff with documented training perform the service.",
-            "ar": "لا يقدم هذه الخدمة إلا موظف عنده شهادة تدريب عليها."
+            "de": "Nur pharmazeutisches Personal, nachweislich nach dieser SOP eingewiesen, führt die Dienstleistung durch.",
+            "en": "Only pharmaceutical staff with documented instruction in this SOP perform the service.",
+            "ar": "لا يقدم هذه الخدمة إلا الطاقم الصيدلاني الذي تدرّب على هذه التعليمات، وتدريبه موثّق."
           },
           "erkl": {
             "de": "Die Qualifikation ist Teil der Dienstleistung, nicht eine Formalität.",
@@ -294,9 +294,9 @@ window.PCQmsChapters.ch05={
               "id": "a",
               "stufe": "richtig",
               "text": {
-                "de": "SOP zu den Blutuntersuchungen ergänzen: Abwurfbehälter und Desinfektion fest am Messplatz, Entsorgung, Vorgehen nach Nadelstich.",
-                "en": "Amend the blood-test SOP: sharps container and disinfection permanently at the station, disposal, procedure after a needlestick.",
-                "ar": "أضيف إلى تعليمات فحوص الدم: صندوق الأدوات الحادة والمطهر موجودان دائماً في مكان القياس، وطريقة التخلص من الإبر، وماذا نفعل إذا وخزت الإبرة أحداً."
+                "de": "Die Lanzette sofort in einen Abwurfbehälter; SOP zu den Blutuntersuchungen ergänzen: Abwurfbehälter und Desinfektion fest am Messplatz, Entsorgung, Vorgehen nach Nadelstich.",
+                "en": "Put the lancet into a sharps container now; amend the blood-test SOP: sharps container and disinfection permanently at the station, disposal, procedure after a needlestick.",
+                "ar": "أضع الإبرة فوراً في صندوق الأدوات الحادة، وأضيف إلى تعليمات فحوص الدم: صندوق الأدوات الحادة والمطهر موجودان دائماً في مكان القياس، وطريقة التخلص من الإبر، وماذا نفعل إذا وخزت الإبرة أحداً."
               },
               "erkl": {
                 "de": "Der Messplatz selbst war unsicher – nicht nur der eine Moment.",

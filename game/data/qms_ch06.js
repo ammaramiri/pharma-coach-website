@@ -803,9 +803,9 @@ window.PCQmsChapters.ch06={
               "id": "a",
               "stufe": "richtig",
               "text": {
-                "de": "Als Fehler dokumentieren, Ursache klären, und die SOP ergänzen: Ohne aktuellen Plan wird nicht gestellt, sondern beim Heim nachgefordert.",
-                "en": "Document it as an error, find the cause, and amend the SOP: without a current plan nothing is filled; the plan is requested from the home.",
-                "ar": "أوثق ما حدث على أنه خطأ، وأبحث عن السبب، وأضيف إلى التعليمات: إذا لم تكن هناك خطة حديثة فلا نجهز العلب، بل نطلب الخطة من الدار."
+                "de": "Die Dosetten sperren und nach aktuellem Plan neu stellen, als Fehler dokumentieren, Ursache klären, und die SOP ergänzen: Ohne aktuellen Plan wird nicht gestellt, sondern beim Heim nachgefordert.",
+                "en": "Hold the dose boxes and refill them from the current plan, document it as an error, find the cause, and amend the SOP: without a current plan nothing is filled; the plan is requested from the home.",
+                "ar": "أوقف العلب (Dosetten) وأجهزها من جديد حسب الخطة الحديثة، وأوثق ما حدث على أنه خطأ، وأبحث عن السبب، وأضيف إلى التعليمات: إذا لم تكن هناك خطة حديثة فلا نجهز العلب، بل نطلب الخطة من الدار."
               },
               "erkl": {
                 "de": "Ein Fehler ohne Ursachenanalyse wiederholt sich. Die SOP muss sagen, was passiert, wenn der Plan fehlt.",
