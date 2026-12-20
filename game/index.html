@@ -1258,9 +1258,9 @@ body.rtl .rv-nav{flex-direction:row-reverse}
 #pcHallFx .ausgabe .licht{position:absolute;left:18%;right:18%;top:0;height:5px;border-radius:4px;background:#2dddc4;opacity:.25}
 #pcHallFx .ausgabe.run .licht{animation:pcBlink .45s ease-in-out 4}
 @keyframes pcBlink{50%{opacity:1;box-shadow:0 0 12px #2dddc4}}
-#pcHallFx .ausgabe .box{position:absolute;left:40.25%;top:50%;width:9.5%;aspect-ratio:0.47;opacity:0;background-image:url(assets/maps/med_boxes_v005.webp);background-size:600% 100%;background-repeat:no-repeat;background-color:transparent;border:none;border-radius:0;box-shadow:none}
+#pcHallFx .ausgabe .box{position:absolute;left:40.25%;top:50%;width:9.5%;transform-origin:50% 50%;aspect-ratio:0.47;opacity:0;background-image:url(assets/maps/med_boxes_v005.webp);background-size:600% 100%;background-repeat:no-repeat;background-color:transparent;border:none;border-radius:0;box-shadow:none}
 #pcHallFx .ausgabe.run .box{animation:pcBox 2.4s ease forwards}
-@keyframes pcBox{0%{opacity:0;transform:translateX(-70%)}20%{opacity:1;transform:translateX(0)}70%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(0)}}
+@keyframes pcBox{0%{opacity:0;transform:translateY(-65%) scale(.55)}25%{opacity:1;transform:translateY(-25%) scale(.82)}70%{opacity:1;transform:translateY(35%) scale(1.05)}100%{opacity:0;transform:translateY(95%) scale(1.18)}}
 @media(prefers-reduced-motion:reduce){#pcHallFx .ausgabe.run .licht,#pcHallFx .ausgabe.run .box{animation:none}}
 </style>
 <style>
@@ -4590,8 +4590,8 @@ function pcHallFxLayout(){
  if(rain)rain.style.opacity=(new Date().getDate()%3===0)?.55:0;
 }
 
-var pcAusgabeLast=0; setInterval(function(){if(typeof W!=='undefined'&&W.room==='offizin')pcAusgabeRun();},3000);
-function pcAusgabeRun(){var now=Date.now();if(now-pcAusgabeLast<2600)return;pcAusgabeLast=now;
+var pcAusgabeLast=0; setInterval(function(){if(typeof W!=='undefined'&&W.room==='offizin')pcAusgabeRun();},7500);
+function pcAusgabeRun(){var now=Date.now();if(now-pcAusgabeLast<7000)return;pcAusgabeLast=now;
  var a=document.getElementById('pcAusgabe');if(!a)return;
  var cols=['#16b8a6','#e8192b','#f59e0b','#3b82f6','#8b5cf6','#ec4899'];
  var box=a.querySelector('.box');
