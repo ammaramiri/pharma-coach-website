@@ -1258,7 +1258,7 @@ body.rtl .rv-nav{flex-direction:row-reverse}
 #pcHallFx .ausgabe .licht{position:absolute;left:18%;right:18%;top:0;height:5px;border-radius:4px;background:#2dddc4;opacity:.25}
 #pcHallFx .ausgabe.run .licht{animation:pcBlink .45s ease-in-out 4}
 @keyframes pcBlink{50%{opacity:1;box-shadow:0 0 12px #2dddc4}}
-#pcHallFx .ausgabe .box{position:absolute;left:35.5%;top:44%;width:19%;aspect-ratio:0.47;opacity:0;background-image:url(assets/maps/med_boxes_v005.webp);background-size:600% 100%;background-repeat:no-repeat;background-color:transparent;border:none;border-radius:0;box-shadow:none}
+#pcHallFx .ausgabe .box{position:absolute;left:40.25%;top:50%;width:9.5%;aspect-ratio:0.47;opacity:0;background-image:url(assets/maps/med_boxes_v005.webp);background-size:600% 100%;background-repeat:no-repeat;background-color:transparent;border:none;border-radius:0;box-shadow:none}
 #pcHallFx .ausgabe.run .box{animation:pcBox 2.4s ease forwards}
 @keyframes pcBox{0%{opacity:0;transform:translateX(-70%)}20%{opacity:1;transform:translateX(0)}70%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){#pcHallFx .ausgabe.run .licht,#pcHallFx .ausgabe.run .box{animation:none}}
@@ -1796,10 +1796,10 @@ var I18N = {
     fileLabel:"Akte", officeDone:"Der Vorgang ist bearbeitet und entschieden.",
     review:"Beratung durchsehen", reviewNote:"Nur Ansicht · Antworten lassen sich hier nicht ändern.",
     step:"Schritt", closeBtn:"Schließen", lockedPrev:"Erst den vorherigen Fall abschließen",
-    roomSwitch:"Alle Räume", roomSwitchHint:"Direkt hinübergehen, ohne zu laufen.",
+    roomSwitch:"Andere Räume", roomSwitchHint:"Direkt hinübergehen, ohne zu laufen.",
     roomsTitle:"Die Räume deiner Apotheke",
     roomsHint:"Die Offizin ist nur der Anfang. In jedem Raum warten eigene Fälle – die Reihenfolge ist ein Vorschlag, du darfst frei wählen.",
-    roomsBtn:"Alle Räume ansehen", roomHere:"Du bist hier", roomGo:"Hingehen",
+    roomsBtn:"Andere Räume ansehen", roomHere:"Du bist hier", roomGo:"Hingehen",
     roomOrder:"Empfohlene Reihenfolge {n}", stagesDone:"{a} von {b} Stufen gespielt",
     serveNow:"Beraten", backShop:"Zurück an den HV-Tisch", backTo:"Zurück · {r}",
     custHere:"Jemand steht am Tisch", custHint:"Der Fall zeigt sich im Gespräch.",
@@ -1868,10 +1868,10 @@ var I18N = {
     fileLabel:"File", officeDone:"The case has been processed and decided.",
     review:"Review consultation", reviewNote:"View only · answers cannot be changed here.",
     step:"Step", closeBtn:"Close", lockedPrev:"Finish the previous case first",
-    roomSwitch:"All rooms", roomSwitchHint:"Go straight over, without walking.",
+    roomSwitch:"Other rooms", roomSwitchHint:"Go straight over, without walking.",
     roomsTitle:"The rooms of your pharmacy",
     roomsHint:"The sales floor is only the beginning. Every room holds its own cases – the order is a suggestion, you may choose freely.",
-    roomsBtn:"See all rooms", roomHere:"You are here", roomGo:"Go there",
+    roomsBtn:"See other rooms", roomHere:"You are here", roomGo:"Go there",
     roomOrder:"Suggested order {n}", stagesDone:"{a} of {b} stages played",
     serveNow:"Advise", backShop:"Back to the counter", backTo:"Back · {r}",
     custHere:"Someone is at the counter", custHint:"The case unfolds in conversation.",
@@ -1940,10 +1940,10 @@ var I18N = {
     fileLabel:"الملف", officeDone:"انتهيتَ من هذه المعاملة. وأُغلق ملفها على المكتب.",
     review:"مراجعة الاستشارة", reviewNote:"للقراءة فقط · لا يمكن تغيير الإجابات هنا.",
     step:"الخطوة", closeBtn:"إغلاق", lockedPrev:"أنهِ الحالة السابقة أولاً",
-    roomSwitch:"كل الغرف", roomSwitchHint:"انتقل مباشرة دون أن تمشي.",
+    roomSwitch:"بقية الغرف", roomSwitchHint:"انتقل مباشرة دون أن تمشي.",
     roomsTitle:"غرف صيدليتك",
     roomsHint:"الصالة ليست إلا البداية. في كل غرفة حالاتها الخاصة، والترتيب المقترح مجرد اقتراح، ولك أن تختار بحرية.",
-    roomsBtn:"شاهد كل الغرف", roomHere:"أنت هنا", roomGo:"اذهب إلى هناك",
+    roomsBtn:"شاهد بقية الغرف", roomHere:"أنت هنا", roomGo:"اذهب إلى هناك",
     roomOrder:"الترتيب المقترح {n}", stagesDone:"لعبت {a} من {b} مرحلة",
     serveNow:"ابدأ الاستشارة", backShop:"العودة إلى الكاونتر", backTo:"العودة · {r}",
     custHere:"زبون ينتظر عند الكاونتر", custHint:"ستعرف حالته أثناء الحديث معه.",
@@ -4596,7 +4596,7 @@ function pcAusgabeRun(){var now=Date.now();if(now-pcAusgabeLast<2600)return;pcAu
  var cols=['#16b8a6','#e8192b','#f59e0b','#3b82f6','#8b5cf6','#ec4899'];
  var box=a.querySelector('.box');
  box.style.setProperty('--boxc',cols[Math.floor(Math.random()*cols.length)]);
- var sc=(0.85+Math.random()*0.3).toFixed(2);box.style.width=(19*sc)+'%';box.style.left=((100-19*sc)/2)+'%';box.style.backgroundPosition=(Math.floor(Math.random()*6)*20)+'% 0';
+ var sc=(0.85+Math.random()*0.3).toFixed(2);box.style.width=(9.5*sc)+'%';box.style.left=((100-9.5*sc)/2)+'%';box.style.backgroundPosition=(Math.floor(Math.random()*6)*20)+'% 0';
  a.classList.remove('run');void a.offsetWidth;a.classList.add('run');
  setTimeout(function(){a.classList.remove('run')},2600);}
 function pcShelfShow(sh){var c=document.getElementById('pcShelfCard'),lang=(typeof state!=='undefined'&&state.lang)||'de';
@@ -5731,7 +5731,7 @@ var ROOMS = {
     de:"Offizin", en:"Sales floor", ar:"الصالة",
     start:[40, 24],
     spots:[
-      {id:"door_buero", c:[26, 5], approach:[26, 6], ico:"door", key:true, de:"Alle Räume", en:"All rooms", ar:"كل الغرف"}
+      {id:"door_buero", c:[26, 5], approach:[26, 6], ico:"door", key:true, de:"Andere Räume", en:"Other rooms", ar:"بقية الغرف"}
     ]},
   buero:{ img:"assets/maps/map_buero_v007.webp", mask:"buero",
     de:"Büro", en:"Office", ar:"المكتب",
@@ -5739,14 +5739,14 @@ var ROOMS = {
     spots:[
       {id:"desk", c:[18, 27], approach:[18, 22], ico:"monitor", de:"Schreibtisch", en:"Desk", ar:"المكتب"},
       {id:"akten", c:[44, 23], approach:[35, 23], ico:"files", de:"Aktenschrank", en:"File cabinet", ar:"خزانة الملفات"},
-      {id:"door_offizin", c:[25, 5], approach:[25, 7], ico:"door", key:true, de:"Alle Räume", en:"All rooms", ar:"كل الغرف"}
+      {id:"door_offizin", c:[25, 5], approach:[25, 7], ico:"door", key:true, de:"Andere Räume", en:"Other rooms", ar:"بقية الغرف"}
     ]},
   rezeptur:{ img:"assets/maps/map_rezeptur_v008.webp", mask:"rezeptur",
     de:"Rezeptur", en:"Compounding room", ar:"مكان التحضير (Rezeptur)",
     start:[25, 18],
     spots:[
       {id:"waage", c:[43, 25], approach:[34, 25], ico:"balance", key:true, de:"Rezeptur herstellen", en:"Compounding", ar:"تحضير الأدوية"},
-      {id:"door_buero", c:[25, 5], approach:[25, 7], ico:"door", key:true, de:"Alle Räume", en:"All rooms", ar:"كل الغرف"}
+      {id:"door_buero", c:[25, 5], approach:[25, 7], ico:"door", key:true, de:"Andere Räume", en:"Other rooms", ar:"بقية الغرف"}
     ]},
   kueche:{ img:"assets/maps/map_kueche_v007.webp", mask:"kueche",
     de:"Teamküche", en:"Team kitchen", ar:"مطبخ الفريق",
@@ -5756,13 +5756,13 @@ var ROOMS = {
       {id:"tisch", c:[16, 27], approach:[28, 29], ico:"table", key:true, de:"Teamgespräch", en:"Team talk", ar:"حديث الفريق"},
       {id:"sofa", c:[13, 12], approach:[17, 12], ico:"sofa", de:"Sofa", en:"Sofa", ar:"الكنبة"},
       {id:"kalender", c:[8, 15], approach:[9, 17], ico:"calendar", key:true, de:"Teamplan", en:"Team plan", ar:"خطة الفريق"},
-      {id:"door_buero", c:[25, 5], approach:[25, 7], ico:"door", key:true, de:"Alle Räume", en:"All rooms", ar:"كل الغرف"}
+      {id:"door_buero", c:[25, 5], approach:[25, 7], ico:"door", key:true, de:"Andere Räume", en:"Other rooms", ar:"بقية الغرف"}
     ]},
   beratung:{ img:"assets/maps/map_beratung_v007.webp", mask:"beratung",
     de:"Beratungsraum", en:"Consultation room", ar:"غرفة الاستشارة",
     start:[25, 16],
     spots:[
-      {id:"door_offizin", c:[26, 8], approach:[26, 9], ico:"door", key:true, de:"Alle Räume", en:"All rooms", ar:"كل الغرف"}
+      {id:"door_offizin", c:[26, 8], approach:[26, 9], ico:"door", key:true, de:"Andere Räume", en:"Other rooms", ar:"بقية الغرف"}
     ]}
 };
 
