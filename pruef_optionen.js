@@ -139,7 +139,8 @@ for (const f of dateien(/^rez_\d+\.js$/)) {
   const pa = ((F.pruefen || {}).antworten) || [];
   /* REZ_04 (12.12.2026): auch die Fragen der Stationen ohne Herstellung (arzt, eltern) */
   /* REZ_05 (18.12.2026): auch hygieneFrage, vierAugen, gespraech */
-  for (const st of ['plausi', 'arzt', 'eltern', 'hygieneFrage', 'vierAugen', 'gespraech']) {
+  /* REZ_06 (20.12.2026): sinne, entscheidung */
+  for (const st of ['plausi', 'arzt', 'eltern', 'hygieneFrage', 'vierAugen', 'gespraech', 'sinne', 'entscheidung']) {
     const po = ((F[st] || {}).optionen) || [];
     if (po.length > 1) for (const l of ['de', 'en', 'ar'])
       messen('REZ ' + id, st, l, po.map(x => txt(x.text, l)), po.findIndex(x => x.richtig === true));

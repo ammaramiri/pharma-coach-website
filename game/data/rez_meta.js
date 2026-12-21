@@ -31,7 +31,12 @@ window.REZ_META = {
     /* REZ_05 (18.12.2026): sterile Augentropfen. Karte = Einstiegsszene wie REZ_04 */
     { id:"05", level:"R5", src:"data/rez_05.js",
       karte:"assets/rezeptur/PCG_REZ05_SCENE_INTRO_v001.webp",
-      titel:{ de:"Atropin-Augentropfen 0,01 %", en:"Atropine eye drops 0.01%", ar:"قطرات Atropin للعين 0,01 %" } }
+      titel:{ de:"Atropin-Augentropfen 0,01 %", en:"Atropine eye drops 0.01%", ar:"قطرات Atropin للعين 0,01 %" } },
+    /* REZ_06 (20.12.2026): Freigabe einer Harnstoff-Creme, Fall ohne Herstellung (modus "freigabe").
+       Karte = Freigabetisch, beschnitten wie bei REZ_04 */
+    { id:"06", level:"R6", src:"data/rez_06.js",
+      karte:"assets/rezeptur/PCG_REZ06_SCENE_FREIGABETISCH_v001.webp",
+      titel:{ de:"Freigabe: Harnstoff-Creme 10 %", en:"Release: urea cream 10%", ar:"الإفراج: كريم اليوريا 10 %" } }
   ],
 
   /* Sterne wie bei allen Faellen (finishLevel in index.html). */

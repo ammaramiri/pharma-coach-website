@@ -195,6 +195,7 @@ function introSchritt(s){
   /* PLAN03: planRows als Tabelle unter dem Bild. Als Ebene im Bild waere
      die Schrift bei 390 px rund 4 px hoch (Spalte ~80 px breit). */
   if(s.planRows) planZeilen(text,s.planRows);
+  if(s.rangliste) ranglisteZeigen(text,s.rangliste);
   absatz(text,tr(s.text));
   knopf(w('weiter'),weiterSchritt,text,'tm-btn tm-haupt');
 }
@@ -1112,12 +1113,22 @@ function aufgabenTafel(s){
 ===================================================================== */
 function zeitsprungSchritt(s){
   textLeeren(); bild.classList.remove('flach');
-  bildSetzen(s.img,0);
+  if(s.img) bildSetzen(s.img,0);
   var t1=el('p','ts-gross',text,tr(s.text));
   var bis=0, idx=T.steps.indexOf(s);
   T.steps.slice(0,idx).forEach(function(x){ bis+=(L.punkte[x.id]||0); });
   var E=(L.tafel&&L.tafel.ergebnis)||{};
-  var ende = (!E.emre_frei || bis<75) ? 'B' : ((bis>=110 && E.vertretung_rezeptur && E.vertretung_qms) ? 'A' : 'C');
+  var ende;
+  if(s.endingFrom){
+    /* TEAM05: Ende aus der Wahl in einem frueheren Schritt (Feld ending der
+       Option). Uebersprungen = mit dem Inhaber nicht gesprochen: Ende B. */
+    var q=T.steps.filter(function(x){ return x.id===s.endingFrom; })[0];
+    var gew=q && L.wahl && L.wahl[q.id] && !(L.skip&&L.skip[q.id]);
+    var o=gew ? (q.options||[]).filter(function(x){ return x.id===L.wahl[q.id]; })[0] : null;
+    ende=(o && o.ending && s.endings[o.ending]) ? o.ending : (s.endings.B ? 'B' : Object.keys(s.endings)[0]);
+  } else {
+    ende = (!E.emre_frei || bis<75) ? 'B' : ((bis>=110 && E.vertretung_rezeptur && E.vertretung_qms) ? 'A' : 'C');
+  }
   L.ende=ende;
   var D=s.endings[ende];
   vorladen(D.imgs);
@@ -1275,6 +1286,21 @@ function urlaubsKalender(s){
    Zusatzzeile gap: zwei Zellen (Woche gap.week, Tage gap.days), Auswahl
    je Tag aus gap.options. Fertig immer aktiv; Auswertung nach checks.
 ===================================================================== */
+/* TEAM05 · Rangliste (20.12.2026). Als eigene Tafel unter dem Bild, nicht
+   auf die Umrisse im Bild geklebt: Text steht nie ueber einem Szenenbild
+   (Regel Ammar 30.11.2026), und die Umrisse passen nicht zu den Werten. */
+function ranglisteZeigen(eltern,liste){
+  var mx=Math.max.apply(null,liste.map(function(r){ return r.wert; }))||1;
+  var t=el('div','rl-tafel',eltern);
+  liste.forEach(function(r){
+    var sp=el('div','rl-spalte',t);
+    el('div','rl-wert',sp,'\u2066'+r.wert+' %\u2069');
+    var bahn=el('div','rl-bahn',sp), bar=el('div','rl-balken'+(r.wert===mx?' top':''),bahn);
+    bar.style.height='0%';
+    setTimeout(function(){ bar.style.height=Math.max(3,r.wert/mx*100)+'%'; },60);
+    el('div','rl-name',sp,tr(r.name));
+  });
+}
 function planZeilen(eltern,rows){
   var t=el('div','sp-plan',eltern);
   rows.forEach(function(r){
@@ -1599,6 +1625,13 @@ var STIL=[
 '.ue-erg{display:flex;justify-content:space-between;gap:8px;font:500 13.5px/1.4 Inter,sans-serif;padding:4px 0;border-top:1px solid rgba(0,0,0,.06)}',
 '.ue-erg.drauf{font-weight:700}.ue-eneben{display:flex;gap:6px;align-items:baseline;white-space:nowrap}.ue-tag{font:700 11.5px Inter,sans-serif;color:#0E6F64}.ue-epkt{font:800 12.5px Inter,sans-serif}',
 /* PLAN03 · Stundenplan und Plan der Aerztin */
+'.rl-tafel{display:flex;gap:14px;justify-content:center;align-items:flex-end;background:#fff;border:1.5px solid #D9D3C8;border-radius:12px;padding:12px 14px 10px;margin:0 0 12px}',
+'.rl-spalte{flex:0 1 72px;display:flex;flex-direction:column;align-items:center;gap:4px}',
+'.rl-wert{font:800 15px Montserrat,Inter,sans-serif;color:#23272E}',
+'.rl-bahn{height:96px;width:100%;display:flex;align-items:flex-end;border-bottom:2px solid #23272E}',
+'.rl-balken{width:100%;background:#16B8A6;border-radius:6px 6px 0 0;transition:height .9s cubic-bezier(.2,.8,.2,1)}',
+'.rl-balken.top{background:#E8192B}',
+'.rl-name{font:700 12.5px Inter,sans-serif;color:#23272E}',
 '.sp-plan{background:#fff;border:1.5px solid #D9D3C8;border-radius:10px;padding:4px 12px;margin:0 0 10px}',
 '.sp-pz{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #EEE9E0;font:600 14px Inter,sans-serif}.sp-pz:first-child{border-top:0}',
 '.sp-pz b{font-weight:800;white-space:nowrap}.sp-pz span{text-align:end}',
