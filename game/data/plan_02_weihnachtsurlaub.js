@@ -87,7 +87,7 @@ window.PC_PLAN["plan_02"] = {
       },
       dayTypes: {
         voll: { minPharm: 2, de: "8:00–18:30", en: "8 a.m.–6:30 p.m.", ar: "8:00–18:30" },
-        halb: { minPharm: 1, de: "8:00–13:00/14:00", en: "8 a.m.–1/2 p.m.", ar: "8:00–13:00/14:00" }
+        halb: { minPharm: 1, de: "8:00–13:00/14:00", en: "8 a.m.–1 p.m. or 2 p.m.", ar: "8:00–13:00/14:00" }
       },
       weekdays: {
         mo: { de: "Mo", en: "Mon", ar: "إثنين" }, di: { de: "Di", en: "Tue", ar: "ثلاثاء" },

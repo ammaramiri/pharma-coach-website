@@ -11,18 +11,18 @@
 
 var ANGEH_REZ = { logo:'retax_logo_nordwaldt_kasse.webp', kasse:'Nordwaldt Kasse',
   ktk:'103411401', name:'Krämer, Walter', geb:'03.04.44',
-  adresse:'Lindenweg 12, 59609 Anröchte', vers:'K204518833', status:'5',
+  adresse:'Lindenweg 12, 53111 Bonn', vers:'K204518833', status:'5',
   bsnr:'123456700', lanr:'987654321', datum:'13.10.26',
   rezeptnr:'MUSTER 0000 0001', teil:'I',
   verordnung:'Fentanyl Matrixpflaster 25 µg/h', menge:'10 St. (zehn)',
   gebrauch:'alle 3 Tage 1 Pflaster wechseln', kennz:'',
-  stempel:'Dr. med. Jürgen Haller\nAllgemeinmedizin\nMarktstraße 4\n59609 Anröchte\nTel. 02947-481120',
+  stempel:'Dr. med. Jürgen Haller\nAllgemeinmedizin\nMarktstraße 4\n53111 Bonn\nTel. 0228-481120',
   unterschrift:'Haller',
   apo:'', abgabedatum:'', zeichen:'', vermerk:'' };
 
 /* Teil I nach der Abgabe am Freitagabend: Zeichen und Vermerk fehlen (Schritt 7) */
 var ANGEH_REZ_ABGABE = objWith(ANGEH_REZ, {
-  apo:'Apotheke am Markt\nMarktstraße 9, 59609 Anröchte',
+  apo:'Apotheke am Markt\nMarktstraße 9, 53111 Bonn',
   abgabedatum:'16.10.26', zeichen:'', vermerk:'' });
 
 var ANGEH_PKG = {
@@ -55,7 +55,7 @@ var ANGEH_MERK = {
    ["Menge","10 St. (zehn)"],
    ["Gebrauch","alle 3 Tage 1 Pflaster wechseln"],
    ["Ausgestellt · vorgelegt","Di 13.10.26 · Fr 16.10.26"],
-   ["Arzt","Dr. med. Jürgen Haller, Anröchte"]]},
+   ["Arzt","Dr. med. Jürgen Haller, Bonn"]]},
  en:{k:"The prescription", z:[
    ["Prescribed","Fentanyl Matrixpflaster 25 µg/h"],
    ["25 µg/h","release rate, not an amount of active ingredient"],
@@ -64,7 +64,7 @@ var ANGEH_MERK = {
    ["Quantity","10 patches (ten)"],
    ["Directions","change 1 patch every 3 days"],
    ["Issued · presented","Tue 13.10.26 · Fri 16.10.26"],
-   ["Physician","Dr. med. Jürgen Haller, Anröchte"]]},
+   ["Physician","Dr. med. Jürgen Haller, Bonn"]]},
  ar:{k:"الوصفة", z:[
    ["الدواء الموصوف","Fentanyl Matrixpflaster 25 µg/h"],
    ["25 µg/h","هذا معدل إطلاق المادة، وليس كمية المادة الفعالة"],
@@ -73,7 +73,7 @@ var ANGEH_MERK = {
    ["الكمية","10 لصقات (عشر)"],
    ["الاستعمال","لصقة جديدة كل 3 أيام"],
    ["تاريخ الوصفة · تاريخ تقديمها","الثلاثاء 13.10.26 · الجمعة 16.10.26"],
-   ["الطبيب","Dr. med. Jürgen Haller، Anröchte"]]}
+   ["الطبيب","Dr. med. Jürgen Haller، Bonn"]]}
 };
 
 TOPICS.fentanyl_freitag = {
@@ -143,7 +143,7 @@ TOPICS.fentanyl_freitag = {
   scene:"assets/PCG_DET_CUS021_04_TELEFON_v001.webp",
   hint:"Anrufbeantworter: Praxis bis Montag geschlossen, keine Vertretung genannt. Das Pflaster des Vaters ist heute Mittag abgefallen, seither hat er Schmerzen, und zu Hause ist kein Ersatz.",
   options:[
-   {t:"Jetzt abgeben, weil es dringend ist, den Arzt benachrichtigen und später korrigieren",p:25,tr:10,ok:true,h:"§ 12 Abs. 2 Satz 3",
+   {t:"Jetzt abgeben, weil es dringend ist, den Arzt unverzüglich benachrichtigen und unverzüglich korrigieren",p:25,tr:10,ok:true,h:"§ 12 Abs. 2 Satz 3",
     x:"Dringender Fall, Arzt nicht erreichbar: Abgabe ganz oder in Teilmengen ist erlaubt."},
    {t:"Die Beladung selbst aus der Abgabehistorie ergänzen und normal abgeben",p:0,tr:0,h:"Eine Änderung ohne Rücksprache",
     x:"Angaben zum Arzneimittel ändere ich nur nach Rücksprache."},
@@ -259,7 +259,7 @@ TOPICS.fentanyl_freitag = {
   scene:"assets/PCG_DET_CUS021_04_TELEFON_v001.webp",
   hint:"Answering machine: practice closed until Monday, no deputy named. The father’s patch came off at midday, he has been in pain since, and there is no spare at home.",
   options:[
-   {t:"Dispense now because it is urgent, notify the doctor, correct later",p:25,tr:10,ok:true,h:"§ 12 (2) sentence 3",
+   {t:"Dispense now (urgent), notify the doctor and correct without delay",p:25,tr:10,ok:true,h:"§ 12 (2) sentence 3",
     x:"Urgent case, doctor unreachable: dispensing in full or in part is allowed."},
    {t:"Add the drug load from the dispensing history and dispense as usual",p:0,tr:0,h:"A change without consultation",
     x:"I change details about the medicine only after consulting the doctor."},
@@ -375,7 +375,7 @@ TOPICS.fentanyl_freitag = {
   scene:"assets/PCG_DET_CUS021_04_TELEFON_v001.webp",
   hint:"جهاز الرسائل: العيادة مغلقة حتى الاثنين، ولا ذكر لطبيب ينوب. لصقة الأب سقطت ظهر اليوم، وهو يتألم منذ ذلك الحين، ولا بديل عندهم في البيت.",
   options:[
-   {t:"أصرف الآن لأن الحالة عاجلة، وأبلغ الطبيب، وتُستكمل الوصفة لاحقاً",p:25,tr:10,ok:true,h:"§ 12 Abs. 2 Satz 3",
+   {t:"أصرف الآن لأن الحالة عاجلة، وأبلغ الطبيب دون تأخير، وتُستكمل الوصفة دون تأخير",p:25,tr:10,ok:true,h:"§ 12 Abs. 2 Satz 3",
     x:"حالة عاجلة والطبيب لا يمكن الوصول إليه: الصرف كاملاً أو جزئياً مسموح."},
    {t:"أكمل كمية المادة في اللصقة بنفسي من سجل الصرف، ثم أصرف كالمعتاد",p:0,tr:0,h:"تغيير دون تواصل مع الطبيب",
     x:"لا أغيّر بيانات الدواء إلا بعد التواصل مع الطبيب."},

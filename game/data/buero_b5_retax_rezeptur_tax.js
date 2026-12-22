@@ -255,7 +255,7 @@ TOPICS.retax_rezeptur_tax = Object.assign(TOPICS.retax_rezeptur_tax || {}, {
   visual:{seq:R3_SEQ1},
   bubbles:[
    {who:"Office",txt:"A notice from the Girsberg Prüfdienst on behalf of Betriebskasse Nordstern. Net amount thirty-six euros forty-one. The dispensings are from December, the notice from July."},
-   {who:"Office",txt:"On the enclosed sheet a compounding position, and beneath it two lines: the AMPreisV provision on starting from the pharmacy purchase price of the quantities required for the preparation, and <b>Taxfehler, z. B. falsche Menge o. Aufschlag/Abschlag</b>."},
+   {who:"Office",txt:"On the enclosed sheet a compounding position, and beneath it two lines: <b>§ 5 Abs. 2 AMPreisV</b>, the provision on starting from the pharmacy purchase price of the quantities required for the preparation, and <b>Taxfehler, z. B. falsche Menge o. Aufschlag/Abschlag</b>."},
    {who:"Office",txt:"The compound itself I handed over as prescribed."}]}},
 
  {mech:"mcq",data:{kicker:"Decision · Which quantities",
@@ -284,7 +284,7 @@ TOPICS.retax_rezeptur_tax = Object.assign(TOPICS.retax_rezeptur_tax || {}, {
    z2:"The base is calculated correctly.",
    z4:"1.77 € is right. This is a preparation."},
   okH:"The doubled fee", badH:"Not this line", /* TECHNIK */
-  expl:"Lines 1 and 2 apply § 5 (2) cleanly. Line 4 is correct: a preparation under § 5 (3) AMPreisV carries a discount of 1.77 €, not 5 %. The error sits in the compounding fee. The prescription is one preparation; splitting it across two final containers is a technical decision and does not double the fee. That is exactly what <b>Taxfehler, z. B. falsche Menge o. Aufschlag/Abschlag</b> means. Line 4 is a deliberate trap: anyone who read in an earlier level that cannabis extract carries 5 % may think the 1.77 is wrong. The difference is that this is a preparation and that was a dispensing in unchanged state."}},
+  expl:"Lines 1 and 2 apply § 5 Abs. 2 AMPreisV cleanly. Line 4 is correct: a preparation under § 5 (3) AMPreisV carries a discount of 1.77 €, not 5 %. The error sits in the compounding fee. The prescription is one preparation; splitting it across two final containers is a technical decision and does not double the fee. That is exactly what <b>Taxfehler, z. B. falsche Menge o. Aufschlag/Abschlag</b> means. Line 4 is a deliberate trap: anyone who read in an earlier level that cannabis extract carries 5 % may think the 1.77 is wrong. The difference is that this is a preparation and that was a dispensing in unchanged state."}},
 
  {mech:"truefalse",data:{kicker:"Statement · The cheapest pack", title:"True or false?",
   visual:r3Dose(),
@@ -391,7 +391,7 @@ TOPICS.retax_rezeptur_tax = Object.assign(TOPICS.retax_rezeptur_tax || {}, {
    z2:"الحامل محسوب صحيحاً.",
    z4:"الـ1,77 € صحيحة. هذه تحضيرة، لا صرف دواء كما هو."},
   okH:"الرسم المضاعف", badH:"ليس هذا السطر", /* TECHNIK */
-  expl:"السطران 1 و2 صحيحان. حسبتُ فيهما سعر الكمية المستعملة لا سعر العبوة.<br>والسطر 4 صحيح أيضاً. التحضيرة حسمها 1,77 € لا 5 %، حسب <span dir=\"ltr\">§ 5 Abs. 3 AMPreisV</span>.<br>الخطأ في رسم التحضير. الوصفة تحضيرة واحدة. وزّعتُها على عبوتين، وهذا قرار تقني لا يضاعف الرسم.<br>وهذا ما تعنيه عبارة <b dir=\"ltr\">Taxfehler, z. B. falsche Menge o. Aufschlag/Abschlag</b>.<br>والسطر 4 فخّ وضعتُه عمداً. من لعب مرحلة القنب يتذكر أن حسمها 5 %، فيظنّ الـ1,77 خطأً. الفرق أن تلك مادة تُصرف كما هي، وهذه تحضيرة."}},
+  expl:"السطران 1 و2 صحيحان. حسبتُ فيهما سعر الكمية المستعملة لا سعر العبوة (<span dir=\"ltr\">§ 5 Abs. 2 AMPreisV</span>).<br>والسطر 4 صحيح أيضاً. التحضيرة حسمها 1,77 € لا 5 %، حسب <span dir=\"ltr\">§ 5 Abs. 3 AMPreisV</span>.<br>الخطأ في رسم التحضير. الوصفة تحضيرة واحدة. وزّعتُها على عبوتين، وهذا قرار تقني لا يضاعف الرسم.<br>وهذا ما تعنيه عبارة <b dir=\"ltr\">Taxfehler, z. B. falsche Menge o. Aufschlag/Abschlag</b>.<br>والسطر 4 فخّ وضعتُه عمداً. من لعب مرحلة القنب يتذكر أن حسمها 5 %، فيظنّ الـ1,77 خطأً. الفرق أن تلك مادة تُصرف كما هي، وهذه تحضيرة."}},
 
  {mech:"truefalse",data:{kicker:"عبارة · أرخص عبوة", title:"صحيح أم خطأ؟",
   visual:r3Dose(),

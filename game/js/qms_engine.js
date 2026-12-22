@@ -238,7 +238,11 @@ function jahr(){
   var grid=node('div',null,body,'qms-grid');
   (meta.reihenfolge||[]).forEach(function(id){
     var k=meta.chapters[id], st=kapStand(id);
-    var karte=button('', function(){ aktKap=id; kapitelSchirm(); }, grid, 'qms-card');
+    var karte=button('', function(){ aktKap=id;
+      /* Messpunkte (22.12.2026): Start beim Oeffnen, Ende nur beim Abschluss in dieser Sitzung */
+      var sv=kapStand(id); QMS_VORHER[id]=(sv.anzahl>0 && sv.fertig>=sv.anzahl);
+      if(window.pcTrack) pcTrack('case-start-qms_'+id);
+      kapitelSchirm(); }, grid, 'qms-card');
     var f=bild(k.card, tr(k.titel), karte);
     f.classList.add('qms-card-bild');
     node('h3', tr(k.titel), karte, 'qms-card-titel');
@@ -276,7 +280,9 @@ function kapitelSchirm(){
   var st=kapStand(aktKap);
   if(st.fertig>=st.anzahl && st.anzahl>0) kapitelEnde(liste);
 }
+var QMS_VORHER={};
 function kapitelEnde(parent){
+  if(window.pcTrack && QMS_VORHER[aktKap]===false){ QMS_VORHER[aktKap]=true; pcTrack('case-done-qms_'+aktKap); }
   var kasten=node('div',null,parent.parentNode,'qms-ende');
   node('h3', w('kapFertig'), kasten);
   node('p', w('wasGeaendert'), kasten, 'qms-ende-kopf');

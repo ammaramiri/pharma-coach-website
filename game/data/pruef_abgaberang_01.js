@@ -22,12 +22,12 @@ var A="assets/Rezeptpruefung/";
 var REZ={
   kasse:"NORDWALDT KASSE", kassen_nr:"103411401", vnr:"N602814937", status:"5",
   bsnr:"556677100", lanr:"556677123", datum:"04.12.26",
-  vname:"Köhler", vvorname:"Wilhelm", vstrasse:"Ahornweg 5", vort:"33428 Harsewinkel", geb:"14.03.49",
+  vname:"Köhler", vvorname:"Wilhelm", vstrasse:"Ahornweg 5", vort:"50667 Köln", geb:"14.03.49",
   rx1:"Ramipril 5 mg 100 St. N3 >>1-0-0<<",
   rx2:"Metoprololsuccinat 47,5 mg 100 St. N3 >>1-0-0<<",
   rx3:"Formoterol 12 µg Inhalation 60 ED N2 >>1-0-1<<",
   st1:"BSNR 556677100", st2:"Dr. med. K. Brandt", st3:"Fachärztin für Allgemeinmedizin",
-  st4:"Kirchplatz 3", st5:"33428 Harsewinkel",
+  st4:"Kirchplatz 3", st5:"50667 Köln",
   barcode:"556677100"
 };
 var TAXE={ zeilen:[
@@ -250,7 +250,13 @@ ar:{
 }
 };
 /* Fakten der Schritte 3 bis 5: deutsch in allen Sprachen (Papier und Software) */
-TX.en.f3=TX.ar.f3=TX.de.f3; TX.en.f4=TX.ar.f4=TX.de.f4; TX.en.f5=TX.ar.f5=TX.de.f5;
+/* R02 C2-007 (22.12.2026): Infokarten uebersetzt; Namen und Zahlen wie im Original */
+TX.en.f3=["Line 1 · Ramipril 5 mg · printed: 1","Dispensed: RamiLich 5 mg · discount flag (Rabattkennzeichen)"];
+TX.en.f4=["Line 2 · Metoprolol succinate 47,5 mg · printed: 1","Dispensed: Metoprolol AbZ succ 47,5 mg · no discount flag","Folder: two enquiries about MetoHEXAL succ · 04.12.26 · 09:12 and 09:41"];
+TX.en.f5=["Line 3 · Formoterol 12 µg · printed: 1","Dispensed: Foradil Aerolizer · 58,00 € · no discount flag","List on 04.12.26: Formatris · 42,30 € · discount flag · available","Patient record: Foradil Aerolizer since 11/2022, without interruption"];
+TX.ar.f3=["السطر (Zeile) 1 · Ramipril 5 mg · المطبوع: 1","المصروف: RamiLich 5 mg · علامة عقد الخصم (Rabattkennzeichen)"];
+TX.ar.f4=["السطر (Zeile) 2 · Metoprololsuccinat 47,5 mg · المطبوع: 1","المصروف: Metoprolol AbZ succ 47,5 mg · بلا علامة عقد الخصم (Rabattkennzeichen)","ملف عدم التوفر (Ordner): استعلامان عن MetoHEXAL succ · 04.12.26 · 09:12 و09:41"];
+TX.ar.f5=["السطر (Zeile) 3 · Formoterol 12 µg · المطبوع: 1","المصروف: Foradil Aerolizer · 58,00 € · بلا علامة عقد الخصم (Rabattkennzeichen)","القائمة يوم 04.12.26: Formatris · 42,30 € · علامة عقد الخصم (Rabattkennzeichen) · متوفر (lieferbar)","ملف المريض (Patientenakte): Foradil Aerolizer منذ 11/2022 دون انقطاع"];
 
 function ziffern(liste, w){
   return liste.map(function(z){ return {z:z[0], ok:!!z[1], fb:w[z[0]]||""}; });

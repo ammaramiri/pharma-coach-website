@@ -39,7 +39,7 @@ window.REZ_FAELLE["02"] = {
   /* ---------- 1 · Rezept (M16) ---------- */
   rezept: {
     r: { kasse:"Spektrion", name:"Hoffmann, Markus", geb:"09.06.1971",
-         adresse:"Kirchstraße 15, 33428 Harsewinkel", datum:"@gestern",
+         adresse:"Kirchstraße 15, 50667 Köln", datum:"@gestern",
          verordnung:"Clotrimazol 1 %, Triamcinolonacetonid 0,1 % in Unguentum emulsificans ad 50,0 g",
          dosis:"2 x tägl. dünn auf die betroffenen Hautstellen auftragen",
          stempel:"Dr. med. Thomas Albers, Facharzt für Dermatologie" },
@@ -169,7 +169,7 @@ window.REZ_FAELLE["02"] = {
 
   /* ---------- 7 · Protokoll, Etikett, Freigabe ---------- */
   protokoll: { charge:"R-@datum-01", titel:"Clotrimazol 1 % + Triamcinolonacetonid 0,1 % in Emulgierender Salbe · 50 g" },
-  apotheke:"Apotheke am Lindenplatz · Marktstraße 4 · 33428 Harsewinkel",
+  apotheke:"Apotheke am Lindenplatz · Marktstraße 4 · 50667 Köln",
   etikett: {
     bausteine: [
       { id:"name",   text:"Für Markus Hoffmann" },

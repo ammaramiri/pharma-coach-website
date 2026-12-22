@@ -1447,6 +1447,7 @@ function zusammenfassung(){
 }
 function sichern(s,sterne){
   var id=T.id, best=state.levelBest[id], vorher=state.rankIdx||0, rang=null;
+  if(window.pcTrack && !L.gemessen){ L.gemessen=true; pcTrack('case-done-'+pcEvId(id)); }
   if(!best){
     state.totalPts=(state.totalPts||0)+s;
     if(typeof KRAFT_PRO_FALL!=='undefined') state.kraft=Math.max(0,(state.kraft||0)-KRAFT_PRO_FALL);
@@ -1670,6 +1671,7 @@ function start(id){
   stopUhr();
   T=(window.PC_TEAM||{})[id] || (window.PC_PLAN||{})[id];
   L={ idx:0, punkte:{}, wahl:{}, fertig:false };
+  if(window.pcTrack) pcTrack('case-start-'+pcEvId(id));
   geruest(); fortschritt();
   vorladen([T.intro && T.intro.img].concat(T.steps.map(function(s){ return s.img; })));
   /* Einstieg: intro steht in der Datei oben, nicht als Schritt */

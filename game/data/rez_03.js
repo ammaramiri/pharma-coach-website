@@ -40,7 +40,7 @@ window.REZ_FAELLE["03"] = {
   /* ---------- 1 · Rezept (M16) ---------- */
   rezept: {
     r: { kasse:"Bruncker Classic", name:"Weber, Jonas", geb:"14.03.2024",
-         adresse:"Lindenweg 7, 33428 Harsewinkel", datum:"@gestern",
+         adresse:"Lindenweg 7, 50667 Köln", datum:"@gestern",
          verordnung:"Hydrocortison 2 mg, Hartkapseln, Nr. LX (60 St.)",
          dosis:"3 x täglich 1 Kapsel (morgens, mittags, abends)",
          stempel:"Dr. med. Stefan Krüger, Facharzt für Kinder- und Jugendmedizin" },
@@ -65,7 +65,7 @@ window.REZ_FAELLE["03"] = {
     cave:{
       de:"Jonas ist 2 Jahre alt, Diagnose: Adrenogenitales Syndrom (AGS), Körperoberfläche laut Kinderarzt 0,5 m². Tagesdosis Hydrocortison für Kinder mit AGS laut Fachinformation: 10–15 mg pro m² Körperoberfläche. Füllmittel: Mannitol mit 0,5 % hochdispersem Siliciumdioxid. Es gibt ein Fertigarzneimittel mit Hydrocortison-Granulat für Kinder (Alkindi).",
       en:"Jonas is 2 years old; diagnosis: congenital adrenal hyperplasia (CAH, German AGS); body surface area 0.5 m² according to the paediatrician. Daily hydrocortisone dose for children with CAH according to the SmPC: 10–15 mg per m² of body surface area. Filler: mannitol with 0.5% colloidal silicon dioxide. A licensed hydrocortisone granule product for children exists (Alkindi).",
-      ar:"عمر Jonas سنتان، وتشخيصه فرط تنسّج الكظر الخلقي (Adrenogenitales Syndrom, AGS)، ومساحة سطح جسمه 0,5 m² بحسب طبيب الأطفال. الجرعة اليومية للأطفال المصابين بهذه المتلازمة في النشرة: 10 إلى 15 mg لكل m² من سطح الجسم. المادة المالئة مانيتول مع 0,5 % من ثاني أكسيد السيليكون عالي التشتّت. ويوجد للأطفال مستحضر جاهز (Fertigarzneimittel) على شكل حبيبات (Alkindi)."
+      ar:"عمر Jonas سنتان، وتشخيصه فرط تنسّج الكظر الخلقي (Adrenogenitales Syndrom, AGS)، ومساحة سطح جسمه 0,5 m² بحسب طبيب الأطفال. الجرعة اليومية من Hydrocortison للأطفال المصابين بهذه المتلازمة في النشرة (Fachinformation): 10 إلى 15 mg لكل m² من سطح الجسم. المادة المالئة مانيتول مع 0,5 % من ثاني أكسيد السيليكون عالي التشتّت. ويوجد للأطفال مستحضر جاهز (Fertigarzneimittel) على شكل حبيبات (Alkindi)."
     },
     frage:{ de:"Wie gehe ich mit diesem Rezept um?", en:"How do I handle this prescription?", ar:"كيف أتعامل مع هذه الوصفة؟" },
     optionen: [
@@ -209,7 +209,7 @@ window.REZ_FAELLE["03"] = {
 
   /* ---------- 9 · Protokoll, Etikett, Freigabe ---------- */
   protokoll: { charge:"R-@datum-03", titel:"Hydrocortison-Kapseln 2 mg · 60 Hartkapseln Gr. 1" },
-  apotheke:"Apotheke am Lindenplatz · Marktstraße 4 · 33428 Harsewinkel",
+  apotheke:"Apotheke am Lindenplatz · Marktstraße 4 · 50667 Köln",
   etikett: {
     bausteine: [
       { id:"name",    text:"Für Jonas Weber" },

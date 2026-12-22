@@ -57,7 +57,7 @@ window.REZ_FAELLE["04"] = {
   /* ---------- 1 · Rezept (M16) ---------- */
   rezept: {
     r: { kasse:"Spektrion", name:"Schulte, Lena", geb:"22.05.2020",
-         adresse:"Brockhäger Straße 31, 33428 Harsewinkel", datum:"@heute",
+         adresse:"Brockhäger Straße 31, 50667 Köln", datum:"@heute",
          verordnung:"Bufexamac 5 % in Basiscreme DAC ad 50,0 g",
          dosis:"2 x täglich dünn auf die Ekzemstellen auftragen",
          stempel:"Dr. med. Heinrich Vollmer, Facharzt für Allgemeinmedizin" },
@@ -134,7 +134,7 @@ window.REZ_FAELLE["04"] = {
       { id:"k1", richtig:true, text:{ de:"Bedenklicher Stoff (AMK-Liste): Herstellung abgelehnt", en:"Questionable substance (AMK list): compounding refused", ar:"مادة مشكوك فيها (قائمة AMK): رُفض التحضير" } },
       { id:"k2", richtig:true, text:{ de:"Arzt telefonisch informiert, mit Datum und Uhrzeit", en:"Doctor informed by phone, with date and time", ar:"أُبلغ الطبيب هاتفياً، مع التاريخ والساعة" } },
       { id:"k3", richtig:true, text:{ de:"Ergebnis: Arzt verordnet ein Fertigarzneimittel", en:"Outcome: doctor prescribes a licensed product", ar:"النتيجة: الطبيب يصف مستحضراً مرخّصاً (Fertigarzneimittel)" } },
-      { id:"f1", text:{ de:"Herstellung mit 2 % Bufexamac vereinbart", en:"Agreed to compound with 2% bufexamac", ar:"اتُّفق على التحضير بتركيز 2 %" } },
+      { id:"f1", text:{ de:"Herstellung mit 2 % Bufexamac vereinbart", en:"Agreed to compound with 2% bufexamac", ar:"اتُّفق على التحضير بـBufexamac بتركيز 2 %" } },
       { id:"f2", text:{ de:"Vater wünscht die Creme trotzdem", en:"Father wants the cream anyway", ar:"الأب يريد الكريم رغم ذلك" } }
     ],
     erkl:{
@@ -228,7 +228,7 @@ window.REZ_FAELLE["04"] = {
     ladungen:3
   },
   protokoll: { charge:"R-@datum-01", titel:"Bufexamac-Creme 5 % · 50 g", titelC:"Bufexamac-Creme 2 % · 50 g" },
-  apotheke:"Apotheke am Lindenplatz · Marktstraße 4 · 33428 Harsewinkel",
+  apotheke:"Apotheke am Lindenplatz · Marktstraße 4 · 50667 Köln",
   etikett: {
     /* Brief §4: kein Fehler im Etikett, Haltbarkeit 6 Monate. Bausteine: TECHNIK */
     bausteine: [

@@ -19,25 +19,25 @@
 ===================================================================== */
 var REZ_A = { set:{ kasse:"NORDWALDT KASSE", kassen_nr:"103411401", vnr:"A123456789", status:"5",
     bsnr:"123456700", lanr:"123456789", datum:"12.08.26",
-    vname:"Mustermann", vvorname:"Johanna", vstrasse:"Musterweg 6", vort:"59609 Anröchte", geb:"20.10.45",
+    vname:"Mustermann", vvorname:"Johanna", vstrasse:"Musterweg 6", vort:"53111 Bonn", geb:"20.10.45",
     rx1:"1 × Madopar LT 100 St. N3", rx2:">>Dj<<",
-    st1:"BSNR 123456700", st2:"Dr. Gregory House", st3:"Facharzt für Neurologie", st4:"Versorgungsstr. 25", st5:"59609 Anröchte",
+    st1:"BSNR 123456700", st2:"Dr. Gregory House", st3:"Facharzt für Neurologie", st4:"Versorgungsstr. 25", st5:"53111 Bonn",
     barcode:"123456700" },
   checks:["gebuehr_pflicht"], sig:"" };
 
 var REZ_B = { set:{ kasse:"BRUNCKER CLASSIC", kassen_nr:"103480007", vnr:"H012345678", status:"5",
     bsnr:"593214500", lanr:"593214511", datum:"",
-    vname:"Kleinschmidt", vvorname:"Heinz", vstrasse:"Am Mühlenbach 14", vort:"59609 Anröchte", geb:"29.12.38",
+    vname:"Kleinschmidt", vvorname:"Heinz", vstrasse:"Am Mühlenbach 14", vort:"53111 Bonn", geb:"29.12.38",
     rx1:"1 × Ramipril 5 mg 100 St. N3", rx2:"",
-    st1:"BSNR 593214500", st2:"Dr. med. Anke Reuter", st3:"Hausärztin", st4:"Lindenplatz 3", st5:"59609 Anröchte",
+    st1:"BSNR 593214500", st2:"Dr. med. Anke Reuter", st3:"Hausärztin", st4:"Lindenplatz 3", st5:"53111 Bonn",
     barcode:"593214500" },
   checks:["gebuehr_pflicht"], sig:"i. V. Reuter" };
 
 var REZ_C = { set:{ kasse:"SPEKTRION", kassen_nr:"104212505", vnr:"K334455667", status:"1",
     bsnr:"593214500", lanr:"593214511", datum:"17.08.26",
-    vname:"Kellermann", vvorname:"Peter", vstrasse:"Kirchstraße 8", vort:"59609 Anröchte", geb:"24.12.91",
+    vname:"Kellermann", vvorname:"Peter", vstrasse:"Kirchstraße 8", vort:"53111 Bonn", geb:"24.12.91",
     rx1:"1 × Ibuprofen 600 mg 50 St. N2", rx2:">>1-1-1<<",
-    st1:"BSNR 593214500", st2:"Dr. med. Anke Reuter", st3:"Hausärztin", st4:"Lindenplatz 3", st5:"59609 Anröchte",
+    st1:"BSNR 593214500", st2:"Dr. med. Anke Reuter", st3:"Hausärztin", st4:"Lindenplatz 3", st5:"53111 Bonn",
     barcode:"593214500" },
   checks:["gebuehr_pflicht"], sig:"i. V. Reuter" };
 

@@ -80,7 +80,7 @@ window.REZ_FAELLE["05"] = {
   /* ---------- 1 · Rezept (M16) ---------- */
   rezept: {
     r: { kasse:"Betriebskasse Nordstern", name:"Hartmann, Mila", geb:"09.08.2018",
-         adresse:"Prozessionsweg 12, 33428 Harsewinkel", datum:"@heute",
+         adresse:"Prozessionsweg 12, 50667 Köln", datum:"@heute",
          verordnung:"Atropinsulfat-Augentropfen 0,01 %, ohne Konservierung, 10 ml",
          dosis:"1 x täglich abends 1 Tropfen in beide Augen",
          stempel:"Dr. med. Tobias Lindqvist, Facharzt für Augenheilkunde" },
@@ -272,7 +272,7 @@ window.REZ_FAELLE["05"] = {
     ok:85, mitte:70, defekt:15
   },
   protokoll: { charge:"R-@datum-05", titel:"Atropinsulfat-Augentropfen 0,01 % · 10 ml", titelB:"Atropinsulfat-Augentropfen 0,01 % ohne Konservierung · 10 ml" },
-  apotheke:"Apotheke am Lindenplatz · Marktstraße 4 · 33428 Harsewinkel",
+  apotheke:"Apotheke am Lindenplatz · Marktstraße 4 · 50667 Köln",
 
   /* ---------- 8 · Etikett ---------- */
   etikett: {

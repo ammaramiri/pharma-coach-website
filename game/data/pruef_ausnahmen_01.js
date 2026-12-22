@@ -21,10 +21,10 @@ var A="assets/Rezeptpruefung/";
 var REZ={
   kasse:"NORDWALDT KASSE", kassen_nr:"103411401", vnr:"N418205736", status:"1",
   bsnr:"556677100", lanr:"556677123", datum:"04.09.26",
-  vname:"Brenner", vvorname:"Gerhard", vstrasse:"Lindenweg 12", vort:"33428 Harsewinkel", geb:"21.06.51",
+  vname:"Brenner", vvorname:"Gerhard", vstrasse:"Lindenweg 12", vort:"50667 Köln", geb:"21.06.51",
   rx1:"Targin 10 mg/5 mg 100 Retardtbl. N3",
   st1:"BSNR 556677100", st2:"Dr. med. H. Albers", st3:"Facharzt für Allgemeinmedizin",
-  st4:"Mühlenstraße 8", st5:"33428 Harsewinkel",
+  st4:"Mühlenstraße 8", st5:"50667 Köln",
   barcode:"556677100"
 };
 

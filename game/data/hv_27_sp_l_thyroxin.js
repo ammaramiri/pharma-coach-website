@@ -17,12 +17,12 @@
 var SP27_REZ = {
   kasse:"Betriebskasse Nordstern", kassen_nr:"103118452", vnr:"K730514286",
   status:"1000000", bsnr:"379226100", lanr:"771305201", datum:"07.12.26",
-  vname:"Kowalczyk", vvorname:"Tomasz", vstrasse:"Am Mühlenbach 12", vort:"33428 Harsewinkel",
+  vname:"Kowalczyk", vvorname:"Tomasz", vstrasse:"Am Mühlenbach 12", vort:"50667 Köln",
   geb:"07.05.81",
   rx1:"Levothyroxin Musterpharma 50 µg Tabletten   50 St.   N2",
   rx2:"Dj: 1-0-0, morgens nüchtern",
   st1:"Dr. med. J. Albers", st2:"Facharzt für Allgemeinmedizin",
-  st3:"Lindenstraße 21", st4:"33428 Harsewinkel", st5:"Tel. 05247 000000"
+  st3:"Lindenstraße 21", st4:"50667 Köln", st5:"Tel. 0221 000000"
 };
 var SP27_DOC = { type:"m16r", set:SP27_REZ, checks:["gebuehr_pflicht"] };
 
@@ -120,7 +120,7 @@ TOPICS.sp_l_thyroxin = {
    {q:"Wann frühstücken Sie?",a:"Neun Uhr. Baustelle. Brot.",val:5},
    {q:"Nehmen Sie noch andere Tabletten oder Pulver?",a:"Er holt ein Röhrchen aus der Tasche: „Jeden Morgen. Für Krämpfe.“ Auf dem Etikett: Calcium 500 mg und Magnesium 250 mg als Brausetablette, natriumhaltig.",val:5},
    {q:"Seit wann sind Sie in Deutschland?",a:"„Zwölf Jahre.“ Er wirkt irritiert.",val:0},
-   {q:"Auf welcher Baustelle arbeiten Sie?",a:"Neubau, Gütersloh.",val:0},
+   {q:"Auf welcher Baustelle arbeiten Sie?",a:"Neubau, Köln.",val:0},
    {q:"Sind Sie verheiratet?",a:"Ja … warum?",val:0},
    {q:"Zahlen Sie die Zuzahlung bar?",a:"Ja, bar.",val:0},
    {q:"Brauchen Sie eine Tüte?",a:"Nein, Jacke.",val:0}],
@@ -265,7 +265,7 @@ TOPICS.sp_l_thyroxin = {
    {q:"When do you have breakfast?",a:"Nine o'clock. Building site. Bread.",val:5},
    {q:"Do you take any other tablets or powders?",a:"He takes a tube out of his pocket: “Every morning. For cramps.” The label says: calcium 500 mg and magnesium 250 mg as an effervescent tablet, containing sodium.",val:5},
    {q:"How long have you been in Germany?",a:"“Twelve years.” He looks irritated.",val:0},
-   {q:"Which building site do you work on?",a:"New build, Gütersloh.",val:0},
+   {q:"Which building site do you work on?",a:"New build, Köln.",val:0},
    {q:"Are you married?",a:"Yes … why?",val:0},
    {q:"Will you pay the co-payment in cash?",a:"Yes, cash.",val:0},
    {q:"Do you need a bag?",a:"No, jacket.",val:0}],
@@ -410,7 +410,7 @@ TOPICS.sp_l_thyroxin = {
    {q:"متى تفطر؟",a:"التاسعة. الورشة. خبز.",val:5},
    {q:"هل تأخذ حبوباً أو مساحيق أخرى؟",a:"يخرج أنبوباً من جيبه: «كل صباح. للتشنجات.» وعلى الملصق: Calcium 500 mg وMagnesium 250 mg قرصاً فوّاراً، فيه صوديوم.",val:5},
    {q:"منذ متى أنت في ألمانيا؟",a:"«اثنتا عشرة سنة.» ويبدو منزعجاً.",val:0},
-   {q:"في أي ورشة تعمل؟",a:"بناء جديد، غوترسلوه.",val:0},
+   {q:"في أي ورشة تعمل؟",a:"بناء جديد، Köln.",val:0},
    {q:"هل أنت متزوج؟",a:"نعم… لماذا؟",val:0},
    {q:"هل تدفع المساهمة (Zuzahlung) نقداً؟",a:"نعم، نقداً.",val:0},
    {q:"هل تحتاج كيساً؟",a:"لا، الجاكيت.",val:0}],

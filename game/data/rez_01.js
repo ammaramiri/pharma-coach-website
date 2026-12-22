@@ -37,7 +37,7 @@ window.REZ_FAELLE["01"] = {
   /* ---------- 1 · Rezept (M16) ---------- */
   rezept: {
     r: { kasse:"Nordwaldt Kasse", name:"Becker, Jonas", geb:"14.03.2010",
-         adresse:"Lindenweg 8, 33428 Harsewinkel", datum:"@gestern",
+         adresse:"Lindenweg 8, 50667 Köln", datum:"@gestern",
          verordnung:"Erythromycin 1 % in Basiscreme DAC ad 30,0 g",
          dosis:"2 x tägl. dünn auf die betroffenen Hautstellen auftragen",
          stempel:"Dr. med. Stefan Krüger, Facharzt für Dermatologie" },
@@ -148,7 +148,7 @@ window.REZ_FAELLE["01"] = {
 
   /* ---------- 7 · Protokoll, Etikett, Freigabe ---------- */
   protokoll: { charge:"R-@datum-01" },
-  apotheke:"Apotheke am Lindenplatz · Marktstraße 4 · 33428 Harsewinkel",
+  apotheke:"Apotheke am Lindenplatz · Marktstraße 4 · 50667 Köln",
   etikett: {
     /* Reihenfolge der Bausteine auf dem Etikett. falle: Fehler, wenn gesetzt. */
     bausteine: [

@@ -1832,6 +1832,7 @@ function auswertung(){
 }
 function sichern(summe,sterne){
   var id=R.fall.level, best=state.levelBest[id], vorher=state.rankIdx, rang=null;
+  if(window.pcTrack && !R.gemessen){ R.gemessen=true; pcTrack('case-done-rez_'+R.fall.id); }
   if(!best){
     state.totalPts=(state.totalPts||0)+summe;
     if(typeof KRAFT_PRO_FALL!=='undefined') state.kraft=Math.max(0,(state.kraft||0)-KRAFT_PRO_FALL);
@@ -3079,7 +3080,8 @@ function s7ProtokollK(){
   var S=(KV&&KV.S)||{};
   zeile('Kapselfüllgerät: '+(S.druck?'mit Druck eingestrichen':'ohne Druck eingestrichen')+' · '+(S.geklopft?'aufgeklopft':'nicht aufgeklopft')+' · '+(S.sauber?'Platte sauber':'Pulverrest auf der Platte'),
     hatFehler('druck')||hatFehler('klopfen')||hatFehler('rest'));
-  var d=R.pruefDaten, pr=d? ('20 Kapseln · '+(d.leerBekannt? 'außerhalb ±10 %: '+d.aus : 'Leerkapselgewicht fehlt')+' · Masseverlust '+z3(d.verlust*100,1)+' %') : '—';
+  var d=R.pruefDaten, pr=d? ('20 Kapseln · '+(d.leerBekannt? 'außerhalb ±10 %: '+d.aus : 'Leerkapselgewicht fehlt')+' · Masseverlust '+z3(d.verlust*100,1)+' %') :
+    (R.pruefung==='uebersprungen'? '20 Kapseln · außerhalb ±10 %: 0'+uebVermerk() : '—');
   var gz=zeile('Prüfung: '+pr, fehlerBei(8,null)||hatFehler('leerkapseln'));
   el('span',null,gz,datum(new Date()));
   var leiste=el('div','rz-reihe',k);
@@ -3513,6 +3515,9 @@ function sPruefen5(){
     if(R.druck){ R.verworfen=true; R.fehler.forEach(function(f){ if(f.id==='druck') f.erledigt=true; }); }
     stFertig('P'); s7Protokoll(); };
 }
+/* R02 T2 (22.12.2026): Uebersprungene Station = im Protokoll der erzeugte Wert
+   plus Vermerk, nie «—». */
+function uebVermerk(){ return ' · '+({de:'übersprungen',en:'skipped',ar:'تم التخطّي'}[state.lang]||'übersprungen'); }
 /* ---------- Protokoll REZ_05 ---------- */
 function s7Protokoll5(){
   stopSchleifeTicks(); kopfZeichnen(7); leeren(); hintergrund(META.bilder.bank);
@@ -3526,13 +3531,14 @@ function s7Protokoll5(){
   var tb=el('tbody',null,tab);
   zutaten().forEach(function(b){
     var ist=W5&&W5.ist[b.id], tr_=el('tr',null,tb);
-    var zellen=[b.name, R.werte[b.id]!=null? zahl(R.werte[b.id],b.nk) : '—', ist? zahl(ist.masse,b.nk) : '—', ist? 'Analysen\u00adwaage' : '—'];
+    var ue4=!!R.uebersprungen[4];
+    var zellen=[b.name, R.werte[b.id]!=null? zahl(R.werte[b.id],b.nk) : '—', ist? zahl(ist.masse,b.nk)+(ue4?uebVermerk():'') : '—', ist? 'Analysen\u00adwaage' : '—'];
     zellen.forEach(function(z,i){ var td=el('td',null,tr_,z); if((i===1 && fehlerBei(4,b.id)) || ((i===2||i===3) && fehlerBei(6,b.id))) td.className='rz-abw'; });
   });
   zeile('Hygiene: Haube, Mundschutz, Handschuhe, Wischdesinfektion', fehlerBei(5,null));
-  zeile('Lösen: '+(R.geloest? 'klare Lösung' : 'Kristalle sichtbar'), hatFehler('ungeloest'));
-  zeile('Sterilfiltration 0,22 µm in sterile Tropfflasche'+(R.verworfen? ' · verworfen und neu hergestellt' : ''), hatFehler('druck') && !R.verworfen);
-  var pt= R.pruefung==='uebersprungen'? '—' : (R.druck? 'Blasen vor 2 ml' : 'bis 2 ml ohne Blasen');
+  zeile('Lösen: '+(R.geloest? 'klare Lösung' : 'Kristalle sichtbar')+(R.uebersprungen[4]?uebVermerk():''), hatFehler('ungeloest'));
+  zeile('Sterilfiltration 0,22 µm in sterile Tropfflasche'+(R.verworfen? ' · verworfen und neu hergestellt' : '')+(R.uebersprungen.F?uebVermerk():''), hatFehler('druck') && !R.verworfen);
+  var pt= R.pruefung==='uebersprungen'? 'bis 2 ml ohne Blasen'+uebVermerk() : (R.druck? 'Blasen vor 2 ml' : 'bis 2 ml ohne Blasen');
   var gz=zeile('Filtertest (Blasendrucktest): '+pt+(R.verworfen? ' · neuer Ansatz: dicht' : ''), fehlerBei(8,null));
   el('span',null,gz,datum(new Date()));
   var leiste=el('div','rz-reihe',k);
@@ -4155,6 +4161,7 @@ function start(id){
   return Promise.all([skript(fall.src), skript('js/m16.js')]).then(function(){
     F=window.REZ_FAELLE[fall.id];
     R={ fall:fall, falsch:false, fehler:[], uebersprungen:{}, fertig:{}, p1:0, p2:0, p8:0, werte:{}, ticks:[] };
+    if(window.pcTrack) pcTrack('case-start-rez_'+fall.id);
     B=null;
     geruest(); startSchleife(); s0();
     bilderVorladen([F.szenen.freigabe,F.szenen.kuehl,META.bilder.bank].filter(Boolean));

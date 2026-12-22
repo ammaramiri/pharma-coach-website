@@ -93,6 +93,7 @@ body.rtl{direction:rtl}
 .game-title .accent{color:var(--red);-webkit-text-stroke:0}
 .game-sub{font-size:clamp(15px,2.3vw,19px);opacity:.94;font-weight:500;
   text-shadow:0 2px 12px rgba(0,0,0,.6);margin-bottom:34px;line-height:1.5}
+.game-aud{font-size:clamp(13px,2vw,15px);font-weight:700;letter-spacing:.02em;opacity:.95;text-shadow:0 2px 12px rgba(0,0,0,.6);margin:-4px 0 12px;white-space:nowrap}
 .game-lines{font-size:clamp(13px,2vw,15.5px);opacity:.92;font-weight:500;line-height:1.55;
   text-shadow:0 2px 12px rgba(0,0,0,.6);margin:-18px auto 30px;max-width:34em}
 .play-btn{padding:18px 52px;background:var(--red);color:#fff;border:none;border-radius:16px;
@@ -135,7 +136,9 @@ body.rtl .returning-chip{left:auto;right:20px}
 .map-nav-btn:active{transform:none}
 .map-nav-cta{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
 .map-nav-cta:hover{background:var(--red);filter:brightness(1.08)}
-@media(max-width:620px){ .map-top{padding:12px 14px} .rank-block{flex:1 1 calc(100% - 104px)} .rank-medal{width:44px;height:44px} .pts-badge{flex:0 0 84px;padding:7px 8px} .map-nav{width:100%;flex-basis:100%;justify-content:flex-start} .map-nav-btn{flex:1 1 30%;min-width:0;height:auto;min-height:38px;padding:6px 8px;justify-content:center} .map-nav-btn span{display:inline;font-size:11.5px;line-height:1.15;text-align:center;overflow-wrap:anywhere} }
+@media(max-width:620px){ .map-top{padding:12px 14px} .rank-block{flex:1 1 calc(100% - 104px)} .rank-medal{width:44px;height:44px} .pts-badge{flex:0 0 84px;padding:7px 8px} .map-nav{width:100%;flex-basis:100%;justify-content:flex-start} .map-nav-btn{flex:1 1 30%;min-width:0;height:auto;min-height:38px;padding:6px 8px;justify-content:center} .map-nav-btn span{display:inline;font-size:11.5px;line-height:1.15;text-align:center;overflow-wrap:break-word;word-break:normal;hyphens:manual} }
+/* Review C1-015: auf schmalen Telefonen Symbol ueber dem Wort, damit «Zurücksetzen» nicht im Wort bricht */
+@media(max-width:400px){ .map-nav-btn{flex-direction:column;gap:3px;padding:6px 4px} .map-nav-btn span{font-size:11px} }
 .rank-medal{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--gold),#B8863F);
   display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:var(--shadow)}
 .rank-medal svg{width:27px;height:27px;display:block}
@@ -276,7 +279,7 @@ body.rtl .lc-stars{right:auto;left:10px}
 .w-p-acts button.main{background:var(--red)}
 .w-p-acts button.ghost{background:var(--bg);color:var(--soft)}
 .w-hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#554c3e;
-  font-size:11.5px;pointer-events:none;transition:opacity .4s}
+  font-size:11.5px;pointer-events:none;transition:opacity .4s;z-index:30}  /* Review C1-026: Tipp ueber den Kunden (Kundenlage z 9, Sprechblase/Panel 40) */
 .w-hint.hide{opacity:0}
 .w-hint.tap{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:92%;
   background:rgba(28,24,20,.88);color:#fff;font-size:14px;font-weight:700;
@@ -324,6 +327,15 @@ body.rtl .lc-stars{right:auto;left:10px}
 .score-pill .l{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--soft)}
 .score-pill .v{font-family:'Fraunces',serif;font-weight:800;font-size:18px;color:var(--red)}
 .hud-right{display:flex;gap:10px;align-items:center}
+/* Review C1-003: auf 320 px lief der Kopf ueber (hud-right 366 px). Vertrauensbalken schrumpft mit. */
+@media(max-width:380px){ #gameScreen .wrap{padding-left:12px;padding-right:12px}
+  #gameScreen .hud-right{flex:1 1 100%;min-width:0;gap:6px}
+  #gameScreen .trust{flex:1 1 auto;min-width:0;gap:6px;padding:4px 8px 4px 4px}
+  #gameScreen .trust img{width:36px;height:36px}
+  #gameScreen .trust-info{flex:1 1 auto;min-width:0}
+  #gameScreen .trust-bar{width:100%;min-width:40px}
+  #gameScreen .trust-delta{min-width:26px}
+  #gameScreen .score-pill{padding:5px 9px} }
 
 .stage{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-strong);overflow:hidden;margin-bottom:20px;animation:pop .35s ease-out}
 .stage-head{padding:16px 24px 0}
@@ -543,6 +555,16 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--red);height:34px
 .confirm-btn{margin-top:16px;padding:13px 30px;background:var(--ink);color:#fff;border:none;border-radius:12px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .confirm-btn:hover{background:var(--red)}
 .fb{margin-top:16px;padding:16px 20px;border-radius:14px;animation:pop .3s ease-out}
+/* R01 B3 / C */
+.kicker.pc-pos-k{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pc-pos{font-size:10px;letter-spacing:.08em;color:var(--soft);font-weight:700;white-space:nowrap;margin-inline-start:auto}
+.pc-echo{margin-top:14px}
+.pc-gefahr{margin-top:12px;padding:14px 16px;border-radius:14px;background:#FFF6E5;border:1.5px solid #E8A33D}
+.pc-gefahr p{font-weight:700;margin-bottom:10px}
+.pc-gefahr-acts{display:flex;gap:8px;flex-wrap:wrap}
+.pc-gefahr-acts .confirm-btn{margin:0}
+.opt.pc-gewaehlt{border-color:#E8A33D;background:#FFF6E5}
+.pc-schaden h2{color:var(--red)}
 .fb.good{background:rgba(78,205,196,.1);border-left:4px solid var(--teal-dark)}
 .fb.bad{background:rgba(230,57,70,.08);border-left:4px solid var(--red)}
 body.rtl .fb{border-left:none;border-right:4px solid}
@@ -937,6 +959,14 @@ body.rtl .rx-hint{right:auto;left:14px}
 .w-cust .cu-body{width:100%;height:100%;line-height:0}
 .w-cust{pointer-events:none}
 .w-cust.tapp .cu-tag{pointer-events:auto;cursor:pointer;touch-action:manipulation}
+.cu-intro{position:absolute;left:50%;top:-44px;transform:translate(-50%,-100%);width:max-content;max-width:min(240px,70vw);
+  background:#fff;color:var(--ink);border:1.5px solid var(--teal-dark);border-radius:12px;padding:7px 10px;
+  font:600 12px/1.35 Inter,system-ui,sans-serif;text-align:center;white-space:normal;line-height:1.35;pointer-events:none;
+  box-shadow:0 6px 16px rgba(0,0,0,.22);z-index:3}
+/* R01 B1: der wartende Kunde selbst ist das Antippziel, mindestens 44 × 44 px */
+.w-cust.tapp{pointer-events:auto;cursor:pointer;touch-action:manipulation}
+.w-cust.tapp::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.w-cust.tapp .cu-tag::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
 .cu-tag{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);
   background:rgba(255,255,255,.96);border:2px solid var(--teal-dark);border-radius:999px;
   padding:4px 8px;line-height:0;box-shadow:0 3px 10px rgba(0,0,0,.3);
@@ -1028,6 +1058,8 @@ body.rtl .rx-hint{right:auto;left:14px}
   background:var(--teal-dark);color:#fff;font-family:inherit;font-weight:700;font-size:14px}
 .acc-row button:disabled{opacity:.45;cursor:not-allowed}
 .acc-note{margin-top:8px;font-size:11.5px;line-height:1.5;color:var(--soft)}
+.acc-optin{display:flex;gap:9px;align-items:flex-start;text-align:left;margin:4px 0 2px;font-size:12.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+.acc-optin input{width:18px;height:18px;margin:1px 0 0;flex:0 0 18px;accent-color:var(--teal-dark);cursor:pointer}
 .acc-note a{color:var(--teal-dark)}
 .acc-status{margin-top:8px;font-size:12.5px;font-weight:700;min-height:16px}
 .acc-status.ok{color:var(--teal-dark)}
@@ -1162,6 +1194,7 @@ body.rtl .rv-nav{flex-direction:row-reverse}
   .brand-row img{height:24px!important}
   .brand-name{font-size:16px}
   .game-title{font-size:clamp(24px,7.6vw,34px);margin:0 0 3px;line-height:1.02}
+  .game-aud{margin:0 auto 4px;font-size:12.5px}
   .game-sub{max-width:26em;margin:0 auto 4px;font-size:13.5px;line-height:1.35}
   .game-lines{max-width:30em;margin:0 auto 9px;font-size:12px;line-height:1.35}
   .play-btn{margin-bottom:0;padding:11px 34px;font-size:16.5px;border-radius:14px}
@@ -1327,6 +1360,7 @@ body.rtl .rv-nav{flex-direction:row-reverse}
       <div class="brand-name">Pharma-Coach</div>
     </div>
     <h1 class="game-title" id="gtTitle">The <span class="accent">Game</span></h1>
+    <p class="game-aud" id="gtAud">Für Apotheker:innen und PTA</p>
     <p class="game-sub" id="gtSub">Die ganze Apotheke: vom Praktikanten zum Profi.</p>
     <p class="game-lines" id="gtLines">HV-Tisch · Rezepte &amp; Retax im Büro · Rezeptur &amp; Team. Kostenlos, ohne Konto.</p>
     <button class="play-btn" id="playBtn">Beratung starten</button>
@@ -1519,6 +1553,10 @@ const cfg = {
 };
 
 let auth=null, db=null, bereit=false;
+/* E-Mail-Einwilligung (Auftrag 22.12.2026): eigenes Feld optin im Spielerdokument,
+   getrennt vom Fortschritt. {an, datum, text:'v1'}. Nie voreingestellt. */
+let optinStand=null;
+const OPTIN_TEXT_VERSION='v1';
 try{
   const app=initializeApp(cfg);
   auth=getAuth(app); db=getFirestore(app); bereit=true;
@@ -1621,6 +1659,16 @@ window.PCKonto = {
 
   async abmelden(){ if(bereit){ try{ await signOut(auth); }catch(e){} } },
 
+  /* Einwilligung: an = true/false. Speichert Zustand, Datum, Textversion. */
+  optin(){ return !!(optinStand && optinStand.an); },
+  async einwilligung(an){
+    if(!bereit || !auth.currentUser) throw new Error('offline');
+    const neu={ an:!!an, datum:new Date().toISOString(), text:OPTIN_TEXT_VERSION };
+    await setDoc(doc(db,'spieler',auth.currentUser.uid), { optin:neu }, {merge:true});
+    optinStand=neu;
+    return true;
+  },
+
   /* Loeschen heisst loeschen: erst der Fortschritt, dann das Konto. */
   async loeschen(){
     if(!bereit || !auth.currentUser) return false;
@@ -1675,12 +1723,15 @@ window.PCKonto = {
     if(user){
       try{
         const snap=await getDoc(doc(db,'spieler',user.uid));
+        optinStand = snap.exists() ? (snap.data().optin||null) : null;
+        /* Erstes Spielerdokument = neues Konto (Messpunkt ohne Kennung) */
+        if(!snap.exists()){ try{ window.pcTrack && window.pcTrack('signup-done'); }catch(_){} }
         window.state = vereinen(window.state, snap.exists()? snap.data() : null);
         window.save();
         try{ window.applyLang(); window.renderRankBar&&window.renderRankBar(); }catch(e){}
       }catch(e){ pcFehler('Cloud: '+fehlerCode(e), 'cloud'); }
       hochladen();
-    }
+    } else optinStand=null;
     try{ window.kontoZeichnen && window.kontoZeichnen(); }catch(e){}
   });
 })();
@@ -1714,6 +1765,34 @@ window.onerror=function(msg,src,line){
    Architektur: Engine (fix) + Daten (Personas, Topics, i18n)
    Fortschritt in localStorage. Matrix Topic × Persona.
 ===================================================================== */
+
+/* ---------------- Messpunkte (Auftrag Technik 22.12.2026) ----------------
+   pcTrack schickt ein Ereignis an GoatCounter, NUR wenn dessen Skript geladen ist.
+   Das Skript ist absichtlich noch NICHT eingebunden: erst muss der Datenschutz-
+   Satz im Spiel («Kein Passwort, keine Auswertung») im selben Upload
+   geaendert werden (Text kommt aus der Website-Unterhaltung). Bis dahin tut
+   pcTrack nichts und sendet nichts.
+   Ereignisse: case-start-<id> · case-done-<id> · signup-done · optin-on.
+   Kein Cookie, keine Spieler-ID, keine personenbezogenen Daten im Namen. */
+function pcTrack(name){
+  try{
+    if(!name || !/^[a-z0-9_-]+$/.test(name)) return;
+    var gc=window.goatcounter;
+    if(gc && typeof gc.count==='function') gc.count({ path:name, title:name, event:true });
+  }catch(e){}
+}
+/* Einheitliche Kennung je Einheit: hv_01, buero_b1, pruef_heilung_01, rez_06,
+   team_05, plan_02, qms_ch01, revision_ch01 */
+function pcEvId(x){
+  var b=String(x||'').split('/').pop().replace(/\.js$/,'');
+  var m=b.match(/^(hv|buero|team|plan)_([a-z]?\d+)/);
+  return m ? m[1]+'_'+m[2] : b;
+}
+/* Die Falldatei ersetzt TOPICS[x] beim Laden (ohne src); deshalb merkt levelDaten den Pfad vorher. */
+var PC_TOPIC_SRC={};
+function pcEvLevel(lv){ var t=lv&&TOPICS[lv.topic], src=(lv&&PC_TOPIC_SRC[lv.topic])||(t&&t.src);
+  return src ? pcEvId(src) : String(lv&&lv.topic||'').toLowerCase().replace(/[^a-z0-9_]/g,''); }
+window.pcTrack=pcTrack; window.pcEvId=pcEvId;
 
 /* ---------------- CONFIG / LINKS (später echte URLs) ---------------- */
 var LINKS = {
@@ -1828,7 +1907,7 @@ var I18N = {
     accOder:"oder", accGoogle:"Mit Google anmelden", accGFail:"Anmeldung mit Google fehlgeschlagen.",
     accFail:"Das hat nicht geklappt. Später noch einmal versuchen.",
     accAskMail:"Mit welcher E-Mail hast du den Link angefordert?",
-    accOnH:"Angemeldet", accOnP:"Dein Stand wird auf {m} gesichert.",
+    accOnH:"Angemeldet", accOnP:"Dein Stand wird auf {m} gesichert.", accOptOk:"Gespeichert.",
     accOut:"Abmelden", accDel:"Konto löschen",
     accDelAsk:"Konto und Spielstand endgültig löschen? Das lässt sich nicht rückgängig machen.",
     accDelDone:"Gelöscht. Auf diesem Gerät kannst du weiterspielen.",
@@ -1900,7 +1979,7 @@ var I18N = {
     accOder:"or", accGoogle:"Sign in with Google", accGFail:"Google sign-in failed.",
     accFail:"That did not work. Please try again later.",
     accAskMail:"Which e-mail did you request the link with?",
-    accOnH:"Signed in", accOnP:"Your progress is saved to {m}.",
+    accOnH:"Signed in", accOnP:"Your progress is saved to {m}.", accOptOk:"Saved.",
     accOut:"Sign out", accDel:"Delete account",
     accDelAsk:"Permanently delete your account and progress? This cannot be undone.",
     accDelDone:"Deleted. You can keep playing on this device.",
@@ -1972,7 +2051,7 @@ var I18N = {
     accOder:"أو", accGoogle:"الدخول بحساب Google", accGFail:"لم ينجح الدخول بحساب Google.",
     accFail:"لم يتم الإرسال. حاول مرة أخرى لاحقاً.",
     accAskMail:"ما البريد الذي طلبت إليه الرابط؟",
-    accOnH:"أنت مسجل", accOnP:"تقدمك محفوظ على {m}.",
+    accOnH:"أنت مسجل", accOnP:"تقدمك محفوظ على {m}.", accOptOk:"تم الحفظ.",
     accOut:"تسجيل الخروج", accDel:"حذف الحساب",
     accDelAsk:"هل تريد حذف الحساب وكل تقدمك نهائياً؟ لا يمكن التراجع عن ذلك.",
     accDelDone:"حُذف الحساب. يمكنك متابعة اللعب على هذا الجهاز.",
@@ -2021,15 +2100,15 @@ var UNLOCK_ALL = (function(){
   }catch(e){ return false; }
 })();
 
-var PC_BUILD = "2026-12-20 · Ueberspringen sofort + Pruefberichte HV/Buero/Rezeptur/QMS/Revision/Kueche + Kunde 10 Bilder" +
+var PC_BUILD = "2026-12-22 · R01 v2 (A1-A7, B1-B8, C echo/gefahr/schaden) + E-Mail-Einwilligung v1 + Messpunkte (inaktiv)" +
                (UNLOCK_ALL ? " \u00b7 ALLE F\u00c4LLE OFFEN" : "");
 try{ console.log('Pharma-Coach Build: '+PC_BUILD); }catch(e){}
 
 var GUIDE = {
-  de:'<h4>Ziel</h4><p>Du stehst hinter dem HV-Tisch. Jede Beratung ist ein Fall aus acht Schritten. Aus dem Praktikanten wird die Apotheken-Legende.</p>'+
-     '<h4>Die Apotheke</h4><p>Das Haus hat f\u00fcnf R\u00e4ume. In der <b>Offizin</b> stehen HV-Tisch, Sichtwahl, Freiwahl, Kommissionierer und die Wartezone: hier laufen die Gespr\u00e4che am Kunden. Das <b>B\u00fcro</b> ist der Ort f\u00fcr Rezeptpr\u00fcfung, Retax, Dokumentation, BtM-Schrank und K\u00fchlschrank. In der <b>Rezeptur</b> stehen Waage, Salbenmischer, Kapselmaschine und der Rechner f\u00fcr die Plausibilit\u00e4t. Die <b>Teamk\u00fcche</b> ist die Pause. Der <b>Beratungsraum</b> ist das geschlossene Gespr\u00e4ch: Blutdruck, Pille danach, Medikationsanalyse.</p>'+
+  de:'<h4>Ziel</h4><p>Du stehst hinter dem HV-Tisch. Jede Beratung ist ein Fall aus sieben bis zw\u00f6lf Schritten. Aus dem Praktikanten wird die Apotheken-Legende.</p>'+
+     '<h4>Die Apotheke</h4><p>Das Haus hat vier R\u00e4ume. In der <b>Offizin</b> stehen HV-Tisch, Sichtwahl, Freiwahl, Kommissionierer und die Wartezone: hier laufen die Gespr\u00e4che am Kunden. Das <b>B\u00fcro</b> ist der Ort f\u00fcr Rezeptpr\u00fcfung, Retax, Selbstinspektion (Revision) und QMS. In der <b>Rezeptur</b> stehen Waage, Salbenmischer, Kapselmaschine und der Rechner f\u00fcr die Plausibilit\u00e4t. In der <b>Teamk\u00fcche</b> warten Teamgespr\u00e4ch und Teamplan, und sie ist der Ort f\u00fcr die Pause.</p>'+
      '<h4>Die F\u00e4lle</h4><p>Am HV-Tisch warten Beratungen aus dem Selbstmedikationsalltag: Schmerz, Erk\u00e4ltung, Magen, Haut, Auge, Allergie und mehr. Im B\u00fcro beginnt die Retax-Reihe: ein Bescheid der Kasse, vier Positionen, je Position eine eigene Entscheidung. Weitere Reihen kommen Raum f\u00fcr Raum dazu. Jede Kategorie hat ihren eigenen Abschnitt unter \u201eF\u00e4lle & Fortschritt\u201c.</p>'+
-     '<h4>Wo die F\u00e4lle liegen</h4><p>Nicht alles wartet am HV-Tisch. Am <b>Schreibtisch</b> im B\u00fcro liegen die Retax-Bescheide, am <b>Aktenschrank</b> die Dokumentation, am <b>BtM-Schrank</b> die Bet\u00e4ubungsmittel und am <b>K\u00fchlschrank</b> die K\u00fchlkette. In der Rezeptur f\u00fchrt der <b>Rezepturtisch</b> zu eigenen F\u00e4llen. Ein Punkt, der F\u00e4lle \u00f6ffnet, tr\u00e4gt immer ein weisses Schild mit Namen. Die stillen Punkte erz\u00e4hlen nur etwas \u00fcber den Ort.</p>'+
+     '<h4>Wo die F\u00e4lle liegen</h4><p>Nicht alles wartet am HV-Tisch. Im B\u00fcro gibt es zwei Punkte: Am <b>Schreibtisch</b> liegen Retax-Bescheide und Rezeptpr\u00fcfung, am <b>Aktenschrank</b> Selbstinspektion (Revision) und QMS. In der Rezeptur f\u00fchrt der <b>Rezepturtisch</b> zu eigenen F\u00e4llen. Ein Punkt, der F\u00e4lle \u00f6ffnet, tr\u00e4gt immer ein weisses Schild mit Namen. Die stillen Punkte erz\u00e4hlen nur etwas \u00fcber den Ort.</p>'+
      '<h4>Bewegung</h4><p>Auf den Boden tippen, um zu gehen. An einen Marker treten, um ihn zu \u00f6ffnen. \u00dcber \u201eF\u00e4lle & Fortschritt\u201c oben siehst du deine abgeschlossenen F\u00e4lle und deinen Fortschritt.</p>'+
      '<h4>Punkte</h4><p>Jeder Schritt bringt Punkte. Fehler k\u00f6nnen Punkte kosten, der Stand darf negativ werden. Ein einmal erreichter Rang geht nie wieder verloren.</p>'+
      '<h4>R\u00e4nge</h4><p>Punkte f\u00fchren durch acht R\u00e4nge, vom Praktikanten \u00fcber PhiP, Jungapotheker, HV-Routinier, Beratungsprofi, Red-Flag-J\u00e4ger und Filialleiter bis zur Apotheken-Legende. Der Rang ist ein Titel, kein Schl\u00fcssel: alle F\u00e4lle sind von Anfang an offen.</p>'+
@@ -2039,10 +2118,10 @@ var GUIDE = {
      '<h4>Fortschritt</h4><p>Dein Fortschritt liegt in diesem Browser. Mit einer Anmeldung (E-Mail-Link oder Google) folgt er dir auf jedes Ger\u00e4t. Ohne Anmeldung bleibt alles auf diesem Ger\u00e4t.</p>'+
      '<h4>Krankenkassen im Spiel</h4><p>Alle Kassennamen und Logos im Spiel sind erfunden. Echte Kassen werden nur in den Erkl\u00e4rungen nach einer Antwort genannt, als Marktinformation.</p>'+
      '<h4>Hinweis</h4><p>Alle Inhalte dienen ausschlie\u00dflich der pharmazeutischen Fortbildung.</p>',
-  en:'<h4>Goal</h4><p>You stand behind the counter. Every consultation is one case of eight steps. You start as a trainee and work your way up to pharmacy legend.</p>'+
-     '<h4>The pharmacy</h4><p>The house has five rooms. The <b>sales floor</b> holds the counter, the display shelves behind it, the self-service shelves, the dispensing robot and the waiting area: this is where conversations with customers take place. The <b>office</b> is the place for prescription checks, claw-backs, documentation, the narcotics cabinet and the fridge. The <b>compounding room</b> holds the balance, the ointment mixer, the capsule machine and the computer for plausibility checks. The <b>team kitchen</b> is for breaks. The <b>consultation room</b> is for private conversations: blood pressure, emergency contraception, medication review.</p>'+
+  en:'<h4>Goal</h4><p>You stand behind the counter. Every consultation is one case of seven to twelve steps. You start as a trainee and work your way up to pharmacy legend.</p>'+
+     '<h4>The pharmacy</h4><p>The house has four rooms. The <b>sales floor</b> holds the counter, the display shelves behind it, the self-service shelves, the dispensing robot and the waiting area: this is where conversations with customers take place. The <b>office</b> is the place for prescription checks, claw-backs, self-inspection (Revision) and QMS. The <b>compounding room</b> holds the balance, the ointment mixer, the capsule machine and the computer for plausibility checks. The <b>team kitchen</b> holds the team talk and the team plan, and it is where you take your break.</p>'+
      '<h4>The cases</h4><p>Consultations from everyday self-medication wait at the counter: pain, colds, stomach, skin, eyes, allergies and more. In the office the claw-back series begins: one notice from the insurer, four positions, one decision per position. More series follow room by room. Every category has its own section under \u201cCases & Progress\u201d.</p>'+
-     '<h4>Where the cases are</h4><p>Not everything waits at the counter. The <b>desk</b> in the office holds the claw-back notices, the <b>file cabinet</b> the documentation, the <b>narcotics cabinet</b> the controlled drugs and the <b>fridge</b> the cold chain. In the compounding room the <b>workbench</b> leads to cases of its own. A point that opens cases always has a white sign with its name. The other points only tell you something about the place.</p>'+
+     '<h4>Where the cases are</h4><p>Not everything waits at the counter. The office has two points: the <b>desk</b> holds claw-back notices and prescription review, the <b>file cabinet</b> self-inspection (Revision) and QMS. In the compounding room the <b>workbench</b> leads to cases of its own. A point that opens cases always has a white sign with its name. The other points only tell you something about the place.</p>'+
      '<h4>Moving around</h4><p>Tap the floor to walk. Step onto a marker to open it. Use \u201cCases & Progress\u201d at the top to see your completed cases and your progress.</p>'+
      '<h4>Points</h4><p>Every step earns points. Mistakes can cost points, and the total can go negative. A rank you have reached is never lost.</p>'+
      '<h4>Ranks</h4><p>Points lead through eight ranks, from trainee through pre-reg pharmacist, junior pharmacist, counter pro, consultation pro, red-flag hunter and branch manager up to pharmacy legend. A rank is a title, not a key: every case is open from the start.</p>'+
@@ -2052,10 +2131,10 @@ var GUIDE = {
      '<h4>Progress</h4><p>Your progress is stored in this browser. Sign in (e-mail link or Google) and it follows you to every device. Without signing in, everything stays on this device.</p>'+
      '<h4>Insurers in the game</h4><p>All insurer names and logos in the game are invented. Real insurers appear only in the explanations after an answer, as market information.</p>'+
      '<h4>Note</h4><p>All content is intended solely for pharmaceutical training.</p>',
-  ar:'<h4>\u0627\u0644\u0647\u062f\u0641</h4><p>\u0623\u0646\u062a \u062e\u0644\u0641 \u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u0628\u064a\u0639. \u0643\u0644 \u0627\u0633\u062a\u0634\u0627\u0631\u0629 \u062d\u0627\u0644\u0629 \u0645\u0646 \u062b\u0645\u0627\u0646\u064a \u062e\u0637\u0648\u0627\u062a. \u0645\u0646 \u0645\u062a\u062f\u0631\u0651\u0628 \u0625\u0644\u0649 \u0623\u0633\u0637\u0648\u0631\u0629 \u0635\u064a\u062f\u0644\u064a\u0629.</p>'+
-     '<h4>\u0627\u0644\u0635\u064a\u062f\u0644\u064a\u0629</h4><p>\u0644\u0644\u0645\u0643\u0627\u0646 \u062e\u0645\u0633 \u063a\u0631\u0641. \u0641\u064a <b>\u0627\u0644\u0635\u0627\u0644\u0629</b> \u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u0628\u064a\u0639 \u0648\u0631\u0641 \u0627\u0644\u0639\u0631\u0636 \u0648\u0627\u0644\u0631\u0641\u0648\u0641 \u0627\u0644\u062d\u0631\u0629 \u0648\u0622\u0644\u0629 \u0627\u0644\u062a\u062c\u0647\u064a\u0632 \u0648\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0627\u0646\u062a\u0638\u0627\u0631\u060c \u0648\u0641\u064a\u0647\u0627 \u062a\u062c\u0631\u064a \u0627\u0644\u0627\u0633\u062a\u0634\u0627\u0631\u0627\u062a. <b>\u0627\u0644\u0645\u0643\u062a\u0628</b> \u0645\u0643\u0627\u0646 \u062a\u062f\u0642\u064a\u0642 \u0627\u0644\u0648\u0635\u0641\u0627\u062a \u0648\u0627\u0644\u0631\u064a\u062a\u0627\u0643\u0633 \u0648\u0627\u0644\u062a\u0648\u062b\u064a\u0642 \u0648\u062e\u0632\u0627\u0646\u0629 \u0627\u0644\u0645\u062e\u062f\u0631\u0627\u062a \u0648\u0627\u0644\u0628\u0631\u0627\u062f. \u0648\u0641\u064a <b>\u063a\u0631\u0641\u0629 \u0627\u0644\u062a\u062d\u0636\u064a\u0631</b> \u0627\u0644\u0645\u064a\u0632\u0627\u0646 \u0648\u062e\u0644\u0627\u0637 \u0627\u0644\u0645\u0631\u0627\u0647\u0645 \u0648\u0622\u0644\u0629 \u0627\u0644\u0643\u0628\u0633\u0648\u0644\u0627\u062a \u0648\u062d\u0627\u0633\u0648\u0628 \u0627\u0644\u0645\u0639\u0642\u0648\u0644\u064a\u0629. <b>\u0627\u0644\u0645\u0637\u0628\u062e</b> \u0644\u0644\u0627\u0633\u062a\u0631\u0627\u062d\u0629. <b>\u063a\u0631\u0641\u0629 \u0627\u0644\u0627\u0633\u062a\u0634\u0627\u0631\u0629</b> \u0644\u0644\u062d\u062f\u064a\u062b \u0627\u0644\u0645\u063a\u0644\u0642: \u0627\u0644\u0636\u063a\u0637 \u0648\u062d\u0628\u0629 \u0627\u0644\u0637\u0648\u0627\u0631\u0626 \u0648\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u062e\u0637\u0629 \u0627\u0644\u0639\u0644\u0627\u062c\u064a\u0629.</p>'+
+  ar:'<h4>\u0627\u0644\u0647\u062f\u0641</h4><p>\u0623\u0646\u062a \u062e\u0644\u0641 \u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u0628\u064a\u0639. \u0643\u0644 \u0627\u0633\u062a\u0634\u0627\u0631\u0629 \u062d\u0627\u0644\u0629 \u0645\u0646 \u0633\u0628\u0639 \u0625\u0644\u0649 \u0627\u062b\u0646\u062a\u064a \u0639\u0634\u0631\u0629 \u062e\u0637\u0648\u0629. \u0645\u0646 \u0645\u062a\u062f\u0631\u0651\u0628 \u0625\u0644\u0649 \u0623\u0633\u0637\u0648\u0631\u0629 \u0635\u064a\u062f\u0644\u064a\u0629.</p>'+
+     '<h4>\u0627\u0644\u0635\u064a\u062f\u0644\u064a\u0629</h4><p>\u0644\u0644\u0645\u0643\u0627\u0646 \u0623\u0631\u0628\u0639 \u063a\u0631\u0641. \u0641\u064a <b>\u0627\u0644\u0635\u0627\u0644\u0629</b> \u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u0628\u064a\u0639 \u0648\u0631\u0641 \u0627\u0644\u0639\u0631\u0636 \u0648\u0627\u0644\u0631\u0641\u0648\u0641 \u0627\u0644\u062d\u0631\u0629 \u0648\u0622\u0644\u0629 \u0627\u0644\u062a\u062c\u0647\u064a\u0632 \u0648\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0627\u0646\u062a\u0638\u0627\u0631\u060c \u0648\u0641\u064a\u0647\u0627 \u062a\u062c\u0631\u064a \u0627\u0644\u0627\u0633\u062a\u0634\u0627\u0631\u0627\u062a. <b>\u0627\u0644\u0645\u0643\u062a\u0628</b> \u0645\u0643\u0627\u0646 \u062a\u062f\u0642\u064a\u0642 \u0627\u0644\u0648\u0635\u0641\u0627\u062a \u0648\u0627\u0644\u0631\u064a\u062a\u0627\u0643\u0633 \u0648\u0627\u0644\u062a\u0641\u062a\u064a\u0634 \u0627\u0644\u0630\u0627\u062a\u064a (Revision) \u0648QMS. \u0648\u0641\u064a <b>\u063a\u0631\u0641\u0629 \u0627\u0644\u062a\u062d\u0636\u064a\u0631</b> \u0627\u0644\u0645\u064a\u0632\u0627\u0646 \u0648\u062e\u0644\u0627\u0637 \u0627\u0644\u0645\u0631\u0627\u0647\u0645 \u0648\u0622\u0644\u0629 \u0627\u0644\u0643\u0628\u0633\u0648\u0644\u0627\u062a \u0648\u062d\u0627\u0633\u0648\u0628 \u0627\u0644\u0645\u0639\u0642\u0648\u0644\u064a\u0629. <b>\u0627\u0644\u0645\u0637\u0628\u062e</b> \u0641\u064a\u0647 \u062d\u062f\u064a\u062b \u0627\u0644\u0641\u0631\u064a\u0642 (Teamgespr\u00e4ch) \u0648\u062e\u0637\u0629 \u0627\u0644\u0641\u0631\u064a\u0642 (Teamplan)\u060c \u0648\u0647\u0648 \u0645\u0643\u0627\u0646 \u0627\u0644\u0627\u0633\u062a\u0631\u0627\u062d\u0629 \u0623\u064a\u0636\u0627\u064b.</p>'+
      '<h4>\u0627\u0644\u062d\u0627\u0644\u0627\u062a</h4><p>\u0639\u0644\u0649 \u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u0628\u064a\u0639 \u0627\u0633\u062a\u0634\u0627\u0631\u0627\u062a \u0645\u0646 \u064a\u0648\u0645\u064a\u0627\u062a \u0627\u0644\u062f\u0648\u0627\u0621 \u0628\u0644\u0627 \u0648\u0635\u0641\u0629: \u0627\u0644\u0623\u0644\u0645 \u0648\u0627\u0644\u0632\u0643\u0627\u0645 \u0648\u0627\u0644\u0645\u0639\u062f\u0629 \u0648\u0627\u0644\u062c\u0644\u062f \u0648\u0627\u0644\u0639\u064a\u0646 \u0648\u0627\u0644\u062d\u0633\u0627\u0633\u064a\u0629 \u0648\u063a\u064a\u0631\u0647\u0627. \u0648\u0641\u064a \u0627\u0644\u0645\u0643\u062a\u0628 \u062a\u0628\u062f\u0623 \u0633\u0644\u0633\u0644\u0629 \u0627\u0644\u0631\u064a\u062a\u0627\u0643\u0633: \u0625\u0634\u0639\u0627\u0631 \u0645\u0646 \u0627\u0644\u0643\u0627\u0633\u0629\u060c \u0648\u0623\u0631\u0628\u0639\u0629 \u0645\u0648\u0627\u0636\u0639\u060c \u0648\u0644\u0643\u0644 \u0645\u0648\u0636\u0639 \u0642\u0631\u0627\u0631\u0647. \u0648\u0633\u062a\u0644\u062d\u0642 \u0633\u0644\u0627\u0633\u0644 \u0623\u062e\u0631\u0649 \u063a\u0631\u0641\u0629 \u0628\u0639\u062f \u063a\u0631\u0641\u0629\u060c \u0648\u0644\u0643\u0644 \u0641\u0626\u0629 \u0642\u0633\u0645\u0647\u0627 \u0641\u064a \u00ab\u0627\u0644\u062d\u0627\u0644\u0627\u062a \u0648\u0627\u0644\u062a\u0642\u062f\u0645\u00bb.</p>'+
-     '<h4>\u0623\u064a\u0646 \u062a\u0642\u0639 \u0627\u0644\u062d\u0627\u0644\u0627\u062a</h4><p>\u0644\u064a\u0633 \u0643\u0644 \u0634\u064a\u0621 \u064a\u0646\u062a\u0638\u0631 \u0639\u0646\u062f \u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u0628\u064a\u0639. \u0641\u0641\u064a \u0627\u0644\u0645\u0643\u062a\u0628 \u062a\u062c\u062f \u062d\u0627\u0644\u0627\u062a \u0627\u0644\u0631\u064a\u062a\u0627\u0643\u0633 \u0639\u0644\u0649 <b>\u0627\u0644\u0645\u0643\u062a\u0628</b>\u060c \u0648\u0627\u0644\u062a\u0648\u062b\u064a\u0642 \u0639\u0646\u062f <b>\u062e\u0632\u0627\u0646\u0629 \u0627\u0644\u0645\u0644\u0641\u0627\u062a</b>\u060c \u0648\u0627\u0644\u0645\u062e\u062f\u0631\u0627\u062a \u0639\u0646\u062f <b>\u062e\u0632\u0627\u0646\u0629 \u0627\u0644\u0645\u062e\u062f\u0631\u0627\u062a</b>\u060c \u0648\u0633\u0644\u0633\u0644\u0629 \u0627\u0644\u062a\u0628\u0631\u064a\u062f \u0639\u0646\u062f <b>\u0627\u0644\u0628\u0631\u0627\u062f</b>. \u0648\u0641\u064a \u063a\u0631\u0641\u0629 \u0627\u0644\u062a\u062d\u0636\u064a\u0631 \u062a\u0642\u0648\u062f <b>\u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u062a\u062d\u0636\u064a\u0631</b> \u0625\u0644\u0649 \u062d\u0627\u0644\u0627\u062a \u062e\u0627\u0635\u0629 \u0628\u0647\u0627. \u0648\u0643\u0644 \u0646\u0642\u0637\u0629 \u062a\u0641\u062a\u062d \u062d\u0627\u0644\u0627\u062a \u062a\u062d\u0645\u0644 \u0644\u0627\u0641\u062a\u0629 \u0628\u064a\u0636\u0627\u0621 \u0628\u0627\u0633\u0645\u0647\u0627. \u0623\u0645\u0627 \u0627\u0644\u0646\u0642\u0627\u0637 \u0627\u0644\u0635\u0627\u0645\u062a\u0629 \u0641\u062a\u062d\u0643\u064a \u0639\u0646 \u0627\u0644\u0645\u0643\u0627\u0646 \u0641\u0642\u0637.</p>'+
+     '<h4>\u0623\u064a\u0646 \u062a\u0642\u0639 \u0627\u0644\u062d\u0627\u0644\u0627\u062a</h4><p>\u0644\u064a\u0633 \u0643\u0644 \u0634\u064a\u0621 \u064a\u0646\u062a\u0638\u0631 \u0639\u0646\u062f \u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u0628\u064a\u0639. \u0648\u0641\u064a \u0627\u0644\u0645\u0643\u062a\u0628 \u0646\u0642\u0637\u062a\u0627\u0646: \u0639\u0644\u0649 <b>\u0627\u0644\u0645\u0643\u062a\u0628</b> \u062d\u0627\u0644\u0627\u062a \u0627\u0644\u0631\u064a\u062a\u0627\u0643\u0633 \u0648\u062a\u062f\u0642\u064a\u0642 \u0627\u0644\u0648\u0635\u0641\u0627\u062a\u060c \u0648\u0639\u0646\u062f <b>\u062e\u0632\u0627\u0646\u0629 \u0627\u0644\u0645\u0644\u0641\u0627\u062a</b> \u0627\u0644\u062a\u0641\u062a\u064a\u0634 \u0627\u0644\u0630\u0627\u062a\u064a (Revision) \u0648QMS. \u0648\u0641\u064a \u063a\u0631\u0641\u0629 \u0627\u0644\u062a\u062d\u0636\u064a\u0631 \u062a\u0642\u0648\u062f <b>\u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u062a\u062d\u0636\u064a\u0631</b> \u0625\u0644\u0649 \u062d\u0627\u0644\u0627\u062a \u062e\u0627\u0635\u0629 \u0628\u0647\u0627. \u0648\u0643\u0644 \u0646\u0642\u0637\u0629 \u062a\u0641\u062a\u062d \u062d\u0627\u0644\u0627\u062a \u062a\u062d\u0645\u0644 \u0644\u0627\u0641\u062a\u0629 \u0628\u064a\u0636\u0627\u0621 \u0628\u0627\u0633\u0645\u0647\u0627. \u0623\u0645\u0627 \u0627\u0644\u0646\u0642\u0627\u0637 \u0627\u0644\u0635\u0627\u0645\u062a\u0629 \u0641\u062a\u062d\u0643\u064a \u0639\u0646 \u0627\u0644\u0645\u0643\u0627\u0646 \u0641\u0642\u0637.</p>'+
      '<h4>\u0627\u0644\u062a\u0646\u0642\u0644</h4><p>\u0627\u0646\u0642\u0631 \u0639\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 \u0644\u062a\u0645\u0634\u064a. \u0642\u0641 \u0639\u0644\u0649 \u0639\u0644\u0627\u0645\u0629 \u0644\u062a\u0641\u062a\u062d\u0647\u0627. \u0645\u0646 \u00ab\u0627\u0644\u062d\u0627\u0644\u0627\u062a \u0648\u0627\u0644\u062a\u0642\u062f\u0645\u00bb \u0641\u064a \u0627\u0644\u0623\u0639\u0644\u0649 \u062a\u0631\u0649 \u062d\u0627\u0644\u0627\u062a\u0643 \u0627\u0644\u0645\u0646\u062c\u0632\u0629 \u0648\u062a\u0642\u062f\u0645\u0643.</p>'+
      '<h4>\u0627\u0644\u0646\u0642\u0627\u0637</h4><p>\u0643\u0644 \u062e\u0637\u0648\u0629 \u062a\u0645\u0646\u062d \u0646\u0642\u0627\u0637\u0627\u064b. \u0627\u0644\u062e\u0637\u0623 \u0642\u062f \u064a\u0643\u0644\u0641 \u0646\u0642\u0627\u0637\u0627\u064b\u060c \u0648\u0627\u0644\u0631\u0635\u064a\u062f \u0642\u062f \u064a\u0635\u0628\u062d \u0633\u0627\u0644\u0628\u0627\u064b. \u0644\u0643\u0646 \u0627\u0644\u0631\u062a\u0628\u0629 \u0627\u0644\u062a\u064a \u0628\u0644\u063a\u062a\u0647\u0627 \u0644\u0627 \u062a\u062a\u0631\u0627\u062c\u0639 \u0623\u0628\u062f\u0627\u064b.</p>'+
      '<h4>\u0627\u0644\u0631\u062a\u0628</h4><p>\u0627\u0644\u0646\u0642\u0627\u0637 \u062a\u0642\u0648\u062f \u0639\u0628\u0631 \u062b\u0645\u0627\u0646\u064a \u0631\u062a\u0628\u060c \u0645\u0646 \u0645\u062a\u062f\u0631\u0651\u0628 \u0625\u0644\u0649 \u0635\u064a\u062f\u0644\u064a \u062a\u062d\u062a \u0627\u0644\u062a\u062f\u0631\u064a\u0628 \u0641\u0635\u064a\u062f\u0644\u064a \u0645\u0628\u062a\u062f\u0626 \u0641\u0645\u062d\u062a\u0631\u0641 \u0627\u0644\u0637\u0627\u0648\u0644\u0629 \u0641\u062e\u0628\u064a\u0631 \u0627\u0644\u0627\u0633\u062a\u0634\u0627\u0631\u0629 \u0641\u0635\u0627\u0626\u062f \u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062a \u0641\u0645\u062f\u064a\u0631 \u0627\u0644\u0641\u0631\u0639\u060c \u062d\u062a\u0649 \u0623\u0633\u0637\u0648\u0631\u0629 \u0627\u0644\u0635\u064a\u062f\u0644\u064a\u0629. \u0648\u0627\u0644\u0631\u062a\u0628\u0629 \u0644\u0642\u0628 \u0644\u0627 \u0645\u0641\u062a\u0627\u062d: \u0643\u0644 \u0627\u0644\u062d\u0627\u0644\u0627\u062a \u0645\u0641\u062a\u0648\u062d\u0629 \u0645\u0646\u0630 \u0627\u0644\u0628\u062f\u0627\u064a\u0629.</p>'+
@@ -2509,18 +2588,84 @@ Mech.triage = function(host, d, done){
 };
 
 /* MCQ: unrestricted answer time. */
+/* =====================================================================
+   R01 C · Wirkung der Entscheidung (Auftrag Technik R01 v2, 22.12.2026)
+   Optionale Felder je Option in mcq · shelf · gespraech:
+     echo    Antwort des Kunden, erscheint VOR der Erklaerung (gespraech: a)
+     gefahr  true = schadet dem Patienten: eine Chance zum Zuruecknehmen
+     schaden Text der Schadensende-Seite (was dem Patienten passiert)
+   Ohne diese Felder laeuft jede Stufe genau wie vorher.
+===================================================================== */
+var PC_GEFAHR_T={ q:['Möchte ich das wirklich so machen?','Do I really want to do this?','هل أريد فعلاً أن أفعل هذا؟'],
+  zur:['Zurücknehmen','Take it back','أتراجع'], blei:['Dabei bleiben','Stick with it','أبقى عليه'] };
+function pcGT(k){ var i=(state.lang==='en')?1:(state.lang==='ar'?2:0); return PC_GEFAHR_T[k][i]; }
+function pcPick(o){ if(typeof run!=='undefined' && run){ run.picks=run.picks||{}; run.picks['step'+run.stepIdx]=o; } }
+function pcEchoHTML(d, o){
+  if(!o || !o.echo) return '';
+  return '<div class="a3-log pc-echo"><div class="a3-answer"><div class="a3-a-a">'+
+    ((o.echoWer||d.wer)?'<b>'+(o.echoWer||d.wer)+':</b> ':'')+o.echo+'</div></div></div>';
+}
+/* Echo und Frage «Möchte ich das wirklich so machen?» in zone */
+function pcGefahrFrage(zone, d, o, zurueck, bleiben, mitEcho){
+  zone.innerHTML=(mitEcho===false?'':pcEchoHTML(d,o))+
+    '<div class="pc-gefahr"><p>'+pcGT('q')+'</p><div class="pc-gefahr-acts">'+
+    '<button class="confirm-btn" id="pcGzur">'+pcGT('zur')+'</button>'+
+    '<button class="hud-back" id="pcGblei">'+pcGT('blei')+'</button></div></div>';
+  var z=zone.querySelector('#pcGzur'), b=zone.querySelector('#pcGblei'), fertig=false;
+  z.addEventListener('click',function(){ if(fertig) return; fertig=true; zone.innerHTML=''; zurueck(); });
+  b.addEventListener('click',function(){ if(fertig) return; fertig=true; bleiben(); });
+  try{ zone.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
+}
+/* Feedback mit Echo davor; nach Zuruecknehmen beide Erklaerungen, Punkte 0 */
+function pcAuswerten(zone, d, o, gefahrO, good, head, text, fertig){
+  zone.innerHTML=pcEchoHTML(d,o)+'<div class="pc-fbz"></div>';
+  var z=zone.querySelector('.pc-fbz');
+  if(gefahrO){
+    var tr=(gefahrO.tr||0)+(o.tr||0);
+    fbBlock(z, good, (o.h||'')+' · +0', (gefahrO.x||'')+'<br><br>'+text, function(){ fertig(0, tr); });
+  } else fbBlock(z, good, head, text, function(){ fertig(o.p||0, o.tr||0); });
+}
+/* Schadensende (C3): zaehlt nicht. Kein levelBest, keine Punkte, keine Sterne,
+   kein Rang, kein Lernrueckblick, kein Kurs, keine Anmeldung. */
+function pcSchadenEnde(o){
+  if(typeof run==='undefined' || !run) return;
+  try{ stopMechTimer(); stopRx(); skipAufraeumen(); }catch(e){}
+  var lv=run.lv; run.schaden=true; run.committed=true;
+  try{ if(state.checkpoints) delete state.checkpoints[lv.id]; }catch(e){}
+  var sp=document.querySelector('#gameScreen .score-pill'); if(sp) sp.style.visibility='hidden';
+  var host=document.getElementById('stageHost');
+  host.innerHTML='<div class="stage"><div class="result pc-schaden">'+
+    '<h2>'+(o.schaden||o.h||'')+'</h2>'+
+    '<div class="fb bad"><p>'+(o.x||'')+'</p></div>'+
+    '<div class="result-actions" style="margin-top:16px">'+
+      '<button class="confirm-btn" id="pcSchadenNeu">'+t('playAgain')+'</button>'+
+      '<button class="hud-back" id="pcSchadenZur">'+zurueckLabel()+'</button>'+
+    '</div></div></div>';
+  document.getElementById('pcSchadenNeu').addEventListener('click',function(){ startLevel(lv); });
+  document.getElementById('pcSchadenZur').addEventListener('click',function(){ run=null; zurueckInDenRaum(); });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
 Mech.mcq = function(host, d, done){
   host.innerHTML='<div class="stage"><div class="stage-head"><div class="kicker">'+d.kicker+'</div>'+
     '<div class="stage-title">'+d.title+'</div></div><div class="stage-body">'+sceneStrip(d)+
     '<div class="opts" id="opts"></div><div id="fbz"></div></div></div>';
   var box=document.getElementById('opts'), L=['A','B','C','D','E'], fin=false, timer=null;
   var OPTS=shuffled(d.options);
-  var started=true;
+  var started=true, chance=false, gefahrO=null;
   OPTS.forEach(function(o,i){
     var b=document.createElement('button'); b.className='opt';
     b.innerHTML='<div class="ltr">'+L[i]+'</div><div>'+o.t+'</div>';
-    b.addEventListener('click',function(){ if(fin || !started)return; fin=true; stopMechTimer(); if(timer)clearTimeout(timer);
+    b.addEventListener('click',function(){ if(fin || !started || b.disabled)return; fin=true; stopMechTimer(); if(timer)clearTimeout(timer);
       if(window._mechGrace){clearTimeout(window._mechGrace);window._mechGrace=null;}
+      /* R01 C2: gefaehrliche Wahl, eine Chance */
+      if(o.gefahr){
+        if(chance) return pcSchadenEnde(o);
+        chance=true; b.classList.add('pc-gewaehlt');
+        return pcGefahrFrage(document.getElementById('fbz'), d, o,
+          function(){ gefahrO=o; b.classList.remove('pc-gewaehlt'); b.classList.add('wrong'); b.disabled=true; fin=false; },
+          function(){ pcSchadenEnde(o); });
+      }
       reveal({o:o,btn:b}); });
     box.appendChild(b);
   });
@@ -2530,10 +2675,10 @@ Mech.mcq = function(host, d, done){
     var o, good;
     if(pick){ o=pick.o; good=o.ok; if(!good) pick.btn.classList.add('wrong'); }
     else { o={p:0,tr:-10,h:d.timeoutH||"Zeit abgelaufen",x:d.timeoutX||"Zu langsam."}; good=false; }
+    pcPick(gefahrO||o);
     var richtigeOption = (d.options||[]).filter(function(q){ return q.ok; })[0];
-    fbBlock(document.getElementById('fbz'), good, o.h+' · +'+(o.p||0),
-      o.x + (good||!richtigeOption ? '' : richtig(richtigeOption.t)),
-      function(){ done(o.p||0, o.tr||0); });
+    pcAuswerten(document.getElementById('fbz'), d, o, gefahrO, good, o.h+' · +'+(o.p||0),
+      o.x + (good||!richtigeOption ? '' : richtig(richtigeOption.t)), done);
   }
 };
 
@@ -2588,21 +2733,33 @@ Mech.shelf = function(host, d, done){
     '<div class="stage-title">'+d.title+'</div></div><div class="stage-body">'+sceneStrip(d)+'<div class="shelf-wrap" id="sh"></div><div id="fbz"></div></div></div>';
   var sh=document.getElementById('sh'), r1=document.createElement('div'), r2=document.createElement('div');
   r1.className='shelf-row'; r2.className='shelf-row';
-  var BX=shuffled(d.boxes);
+  var BX=shuffled(d.boxes), chance=false, gefahrO=null, fertigS=false;
   BX.forEach(function(b,i){
     var el=document.createElement('button'); el.className='box';
     var visual = b.img ? '<div class="pkgimg"><img src="'+b.img+'" alt=""></div>'
                        : '<div class="stripe" style="background:'+b.col+'"></div>';
     el.innerHTML=visual+'<div class="bname">'+b.n+'</div><div class="bsub">'+b.s+'</div>';
     el.addEventListener('click',function(){
+      if(fertigS || el.disabled) return;
+      /* R01 C2: gefaehrliche Wahl, eine Chance */
+      if(b.gefahr){
+        if(chance){ fertigS=true; return pcSchadenEnde(b); }
+        chance=true; fertigS=true;
+        sh.querySelectorAll('.box').forEach(function(x){ x.disabled=true; });
+        return pcGefahrFrage(document.getElementById('fbz'), d, b,
+          function(){ gefahrO=b; fertigS=false; sh.querySelectorAll('.box').forEach(function(x){ x.disabled=false; });
+                      el.disabled=true; el.classList.add('wrong'); },
+          function(){ pcSchadenEnde(b); });
+      }
+      fertigS=true;
       sh.querySelectorAll('.box').forEach(function(x){ x.disabled=true; });
       BX.forEach(function(bb,j){ if(bb.ok) sh.querySelectorAll('.box')[j].classList.add('correct'); });
       if(!b.ok) el.classList.add('wrong');
+      pcPick(gefahrO||b);
       var rb=(d.boxes||[]).filter(function(q){ return q.ok; })[0];
       var rn=rb ? (rb.n + (rb.s?' · '+rb.s:'')) : '';
-      fbBlock(document.getElementById('fbz'), b.ok, b.h+' · +'+(b.p||0),
-        b.x + (b.ok ? '' : richtig(rn)),
-        function(){ done(b.p||0, b.tr||0); });
+      pcAuswerten(document.getElementById('fbz'), d, b, gefahrO, b.ok, b.h+' · +'+(b.p||0),
+        b.x + (b.ok ? '' : richtig(rn)), done);
     });
     (i<3?r1:r2).appendChild(el);
   });
@@ -2839,7 +2996,8 @@ Mech.truefalse = function(host, d, done){
     if(ok){ score+=(it.p||5); SND.good(); } else { wrong++; SND.bad(); }
     var row=document.createElement('div'); row.className='tf-row '+(ok?'ok':'bad');
     row.innerHTML='<b>'+(ok?'✓':'✗')+'</b> '+it.t+
-      '<i class="tf-soll">'+t('correctIs')+' '+(it.ok?d.trueLabel:d.falseLabel)+'</i>'+
+      /* Review C1-025: «Richtig wäre» nur bei falscher Antwort */
+      (ok ? '' : '<i class="tf-soll">'+t('correctIs')+' '+(it.ok?d.trueLabel:d.falseLabel)+'</i>')+
       '<span>'+it.why+'</span>';
     document.getElementById('tfl').appendChild(row);
     i++;
@@ -3275,11 +3433,21 @@ Mech.gespraech = function(host, d, done){
   host.innerHTML='<div class="stage"><div class="stage-head"><div class="kicker">'+d.kicker+'</div>'+
     '<div class="stage-title">'+d.title+'</div></div><div class="stage-body">'+sceneStrip(d)+
     '<div class="opts" id="opts"></div><div id="gsp"></div><div id="fbz"></div></div></div>';
-  var box=host.querySelector('#opts'), L=['A','B','C','D','E'], fin=false, OPTS=shuffled(d.options);
+  var box=host.querySelector('#opts'), L=['A','B','C','D','E'], fin=false, OPTS=shuffled(d.options), chance=false, gefahrO=null;
   OPTS.forEach(function(o,i){
     var b=document.createElement('button'); b.className='opt';
     b.innerHTML='<div class="ltr">'+L[i]+'</div><div>'+o.t+'</div>';
-    b.addEventListener('click',function(){ if(fin) return; fin=true; waehle(o,b); });
+    b.addEventListener('click',function(){ if(fin || b.disabled) return; fin=true;
+      /* R01 C2: gefaehrliche Wahl, eine Chance; die Antwort a ist das Echo */
+      if(o.gefahr){
+        if(chance) return pcSchadenEnde(o);
+        chance=true; b.classList.add('pc-gewaehlt');
+        var gsp0=host.querySelector('#gsp'); gsp0.innerHTML=antwort(o.img, o.t, o.a||o.echo||'');
+        return pcGefahrFrage(host.querySelector('#fbz'), d, o,
+          function(){ gefahrO=o; gsp0.innerHTML=''; b.classList.remove('pc-gewaehlt'); b.classList.add('wrong'); b.disabled=true; fin=false; },
+          function(){ pcSchadenEnde(o); }, false);
+      }
+      waehle(o,b); });
     box.appendChild(b);
   });
   function antwort(img, frage, txt, kick){
@@ -3292,11 +3460,13 @@ Mech.gespraech = function(host, d, done){
     box.querySelectorAll('.opt').forEach(function(x,i){ x.disabled=true; if(OPTS[i].ok) x.classList.add('correct'); });
     if(!o.ok) b.classList.add('wrong');
     if(typeof run!=='undefined' && run && d.flag){ run.flags=run.flags||{}; run.flags[d.flag]=o.flag; }
+    pcPick(gefahrO||o);
     var gsp=host.querySelector('#gsp');
-    gsp.innerHTML=antwort(o.img, o.t, o.a);
+    gsp.innerHTML=antwort(o.img, o.t, o.a||o.echo||'');
     var r=(d.options||[]).filter(function(q){ return q.ok; })[0];
-    var text=(o.x?o.x+'<br><br>':'')+(d.expl||'')+(o.ok||!r?'':richtig(r.t));
-    var ende=function(){ done(o.p||0, o.tr||0); };
+    var text=(gefahrO&&gefahrO.x?gefahrO.x+'<br><br>':'')+(o.x?o.x+'<br><br>':'')+(d.expl||'')+(o.ok||!r?'':richtig(r.t));
+    var pG=gefahrO?0:(o.p||0), trG=gefahrO?((gefahrO.tr||0)+(o.tr||0)):(o.tr||0);
+    var ende=function(){ done(pG, trG); };
     var weiter=ende;
     if(d.folge && o.flag===d.folge.wenn){
       weiter=function(){
@@ -3307,7 +3477,7 @@ Mech.gespraech = function(host, d, done){
         try{ gsp.lastElementChild.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
       };
     }
-    fbBlock(host.querySelector('#fbz'), !!o.ok, o.h+' · +'+(o.p||0), text, weiter);
+    fbBlock(host.querySelector('#fbz'), !!o.ok, o.h+' · +'+pG, text, weiter);
   }
 };
 
@@ -3449,7 +3619,7 @@ Mech.euro = function(host, d, done){
   OPTS.forEach(function(o){
     var b=document.createElement('button'); b.className='euro-opt'; b.textContent=o.t;
     b.addEventListener('click',function(){
-      if(fin) return; fin=true;
+      if(fin) return; fin=true; pcPick(o);
       box.querySelectorAll('.euro-opt').forEach(function(x,i){ x.disabled=true; if(OPTS[i].ok) x.classList.add('correct'); });
       if(!o.ok) b.classList.add('wrong');
       if(d.ledger){
@@ -4068,6 +4238,7 @@ function applyLang(){
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('on', b.dataset.lang===state.lang); });
   // start screen
   document.getElementById('gtSub').textContent=t('sub');
+  try{ document.getElementById('gtAud').textContent={de:'Für Apotheker:innen und PTA',en:'For pharmacists and PTAs',ar:'للصيادلة والمساعدين الصيدلانيين (PTA)'}[state.lang]||'Für Apotheker:innen und PTA'; }catch(e){}
   document.getElementById('gtLines').textContent=t('startLines');
   document.getElementById('linkGuide').textContent=t('guide');
   var _wh=document.getElementById('wHint');
@@ -4301,9 +4472,13 @@ function pcCustomerNotice(waiting, failed){
     state.lang==='en'?(failed?'Waiting for the customer image; retrying automatically.':'Loading the customer image…'):
     (failed?'Kundenbild wird erneut geladen.':'Kundenbild wird geladen…');
 }
+/* Review C1-007: Einzelbild cus_<id>.webp gibt es nur fuer diese 19 alten Figuren.
+   Alle neueren haben nur den Lauf-Atlas; fuer sie kein Einzelbild anfragen
+   (sonst bis zu fuenf 404 je Figur und ein falscher Ladehinweis). */
+var PC_CUST_EINZEL={eilig:1,vater:1,misstrau:1,vielred:1,chronik:1,sportler:1,handwerk:1,panisch:1,senior:1,screen:1,fahrer:1,entschl:1,student:1,planer:1,zurueck:1,raucher:1,urlaub:1,selbst:1,angeh:1};
 function custPreload(id){
   pcLoadCustAtlas(id);
-  if(!id || CUS_IMG[id])return;
+  if(!id || CUS_IMG[id] || !PC_CUST_EINZEL[id])return;
   var old=pcCustomerLoads[id];
   if(old && (old.loading || Date.now()<old.retryAt))return;
   pcCustomersLoaded=true; CUS_LOAD.total++;
@@ -4670,7 +4845,23 @@ function custFirst(){
   CUS.list.forEach(function(c){ if(c.state==='wait' && (!b||c.seit<b.seit)) b=c; });
   return b;
 }
+/* R01 B8 (Ammar 22.12.2026): ein Satz ueber dem ersten wartenden Kunden, nur in der
+   ersten Sitzung. Gespeichert in pc_sim_v1 (state.introZeile), sobald er erscheint:
+   nach Neuladen kommt er nicht wieder, nach dem ersten Fall verschwindet er. */
+var PC_INTRO_T={de:'Jede Antwort zählt: Sie verändert das Vertrauen des Kunden und deine Punkte.',
+  en:"Every answer counts: it changes the customer's trust and your points.",
+  ar:'كل إجابة لها أثر: تغيّر ثقة الزبون (Vertrauen) ونقاطك (Punkte).'};
+function pcIntroText(){ return pcEscape(PC_INTRO_T[state.lang]||PC_INTRO_T.de); }
+function pcIntroZeile(c){
+  if(W.introVorbei) return false;
+  if(W.introCid==null){
+    if(state.introZeile) return false;
+    W.introCid=c.id; state.introZeile=Date.now(); try{ save(); }catch(e){}
+  }
+  return W.introCid===c.id;
+}
 function custServe(c){
+  W.introVorbei=true;
   /* Wer vor ihm da war, wurde uebergangen. Einmal genuegt: er geht,
      und er sagt warum. Ausgefuehrt wird das erst, wenn der Spieler
      zurueck in der Offizin steht, damit er es sieht. */
@@ -4867,13 +5058,14 @@ function custDraw(){
     var mad = (c.state==='mad');
     /* Nur neu zeichnen, wenn sich wirklich etwas geaendert hat. Sonst
        verschwindet das Antippziel zwischen Druck und Loslassen. */
-    var sig = animated+'|'+(c.visual||'-')+'|'+c.state+'|'+(src||'-')+'|'+state.lang+'|'+(c.uebergangen>0?'u':'z');
+    var intro = (c.state==='wait') && pcIntroZeile(c);
+    var sig = animated+'|'+(c.visual||'-')+'|'+c.state+'|'+(src||'-')+'|'+state.lang+'|'+(c.uebergangen>0?'u':'z')+'|'+(intro?'i':'-');
     if(el.dataset.sig !== sig){
       el.dataset.sig = sig;
     var inner = animated ? '<canvas class="cu-sprite"></canvas>' : src ? '<img src="'+src+'" style="width:100%;height:100%">'
                     : (mad?CUS_BLANK_MAD:CUS_BLANK);
     var mark = (c.state==='wait')
-      ? '<span class="cu-tag">'+ICONS.draw('speak')+'</span>'
+      ? (intro ? '<span class="cu-intro">'+pcIntroText()+'</span>' : '')+'<span class="cu-tag">'+ICONS.draw('speak')+'</span>'
       : (mad ? '<span class="cu-tag mad">'+
           (c.uebergangen>0 ? t('custMad') : t('custMadTime'))+'</span>' : '');
       el.innerHTML='<div class="cu-body">'+inner+'</div>'+mark;
@@ -5021,7 +5213,7 @@ TOPICS.fentanyl_freitag = {
 };
 /* Rezeptbelieferung 01 · CUS022 · Inhalt und Code getrennt (16.11.2026) */
 TOPICS.rb_erstverordnung = {
-  de:"Ramipril kommt dazu", en:"Ramipril is added", ar:"دواء جديد يُضاف للضغط",
+  de:"Ramipril kommt dazu", en:"Ramipril is added", ar:"Ramipril دواء جديد يُضاف للضغط",
   persona:"lagerist",
   tag:"HV",
   banner:"assets/PCG_CARD_CUS022_v001.webp",
@@ -5295,20 +5487,91 @@ function pcContinueOrWorld(){
  var lv=cps.length && LEVELS.concat(OFFICE_LEVELS).filter(function(l){return l.id===cps[0].id;})[0];
  if(lv)pcResumeChoice(lv,cps[0]);else openWorld();
 }
+/* Lernrueckblick (Review C1-001, C1-002, R1-029 · 22.12.2026):
+   «Das gelang mir» und «Das übe ich noch» nennen eine Fähigkeit, keine Frage.
+   «Das merke ich mir» gilt dem schwächsten Schritt und nennt die richtige
+   Lösung, ohne das Lob («Genau so») aus der Rückmeldung für Richtige.
+   Ohne schwachen Schritt entfaellt die Zeile «übe ich noch» (R01 A1).
+   PC_SKILL ist nur noch Rueckfall, wenn die Stufe weder okH/badH noch Optionen hat. */
+var PC_SKILL={
+ ask3:['Die richtigen Fragen stellen','Asking the right questions','طرح الأسئلة الصحيحة'],
+ mcq:['Die fachlich richtige Entscheidung treffen','Making the right professional decision','اتخاذ القرار المهني الصحيح'],
+ entscheidung:['Die fachlich richtige Entscheidung treffen','Making the right professional decision','اتخاذ القرار المهني الصحيح'],
+ gespraech:['Im Gespräch die richtigen Worte finden','Finding the right words in the conversation','اختيار الكلمات المناسبة في الحديث'],
+ sentence:['Im Gespräch die richtigen Worte finden','Finding the right words in the conversation','اختيار الكلمات المناسبة في الحديث'],
+ rueckfrage:['Richtig nachfragen','Asking the right follow-up question','طرح سؤال المتابعة الصحيح'],
+ truefalse:['Richtig und falsch sicher unterscheiden','Telling right from wrong reliably','التمييز بثقة بين الصحيح والخطأ'],
+ sequence:['Die Schritte in die richtige Reihenfolge bringen','Putting the steps in the right order','ترتيب الخطوات بالتسلسل الصحيح'],
+ sort:['Richtig einordnen','Sorting things correctly','التصنيف الصحيح'],
+ sortierung:['Richtig einordnen','Sorting things correctly','التصنيف الصحيح'],
+ dose:['Richtig rechnen und dosieren','Calculating and dosing correctly','الحساب وتحديد الجرعة بشكل صحيح'],
+ rezept:['Das Rezept genau prüfen','Checking the prescription carefully','فحص الوصفة (Rezept) بدقة'],
+ pruefkette:['Das Rezept genau prüfen','Checking the prescription carefully','فحص الوصفة (Rezept) بدقة'],
+ nachpruefung:['Genau nachprüfen','Double-checking carefully','إعادة التدقيق بعناية'],
+ korrektur:['Den Fehler richtig korrigieren','Correcting the error properly','تصحيح الخطأ بالطريقة الصحيحة'],
+ shelf:['Das passende Präparat wählen','Choosing the right product','اختيار المستحضر المناسب'],
+ triage:['Die Dringlichkeit richtig einschätzen','Judging urgency correctly','تقدير درجة الإلحاح بشكل صحيح'],
+ connect:['Richtig zuordnen','Matching correctly','الربط الصحيح بين العناصر'],
+ hunt:['Fehler im Dokument finden','Spotting errors in the document','اكتشاف الأخطاء في المستند'],
+ euro:['Richtig abrechnen','Getting the billing right','الحساب والفوترة بشكل صحيح'],
+ bilanz:['Richtig abrechnen','Getting the billing right','الحساب والفوترة بشكل صحيح'],
+ feedbackbogen:['Die eigene Beratung ehrlich bewerten','Assessing my own counselling honestly','تقييم استشارتي بصدق'],
+ persona:['Den Kunden richtig einschätzen','Reading the customer correctly','فهم الزبون بشكل صحيح']
+};
+var PC_LOB=/^\s*(?:„|"|«)?\s*(?:Genau so|Genau|Richtig|Perfekt|Sehr gut|Exactly so|Exactly|Right|Correct|Perfect|Well done|بالضبط|صحيح|أحسنت|ممتاز)\s*[.!:،,]?\s*(?:“|"|»)?\s*(?=\S)/i;
+/* Alleinstehendes Lob am Ende («… Anamnese. Genau so.») gehoert zur Rueckmeldung fuer Richtige */
+var PC_LOB_ENDE=/\s*(?:Genau so|Genau richtig|Exactly right|Exactly so|Exactly|هذا هو الصحيح تماماً|بالضبط|هكذا تماماً|هكذا بالضبط)\s*[.!]?\s*$/i;
+function pcSkill(item){
+  var L=PC_SKILL[item.step.mech], li=(state.lang==='en')?1:(state.lang==='ar'?2:0);
+  if(L) return pcEscape(L[li]);
+  return pcEscape(pcPlain(item.step.data.kicker||pcText('step')+' '+(item.i+1)));
+}
 function pcResultSummary(){
- var record=state.levelBest[run.lv.id]||{}, strong=null, weak=null;
+ /* R01 A1 (22.12.2026): Inhalt aus dem, was der Spieler gewaehlt hat (run.picks).
+    gelang: okH der Stufe oder h der richtigen Option · uebe: badH oder h der eigenen
+    falschen Wahl, Titel in Klammern; ohne schwachen Schritt entfaellt die Zeile ·
+    merke: h und x der eigenen Wahl, dann «Richtig wäre: …»; sonst expl. */
+ var record=state.levelBest[run.lv.id]||{}, strong=null, weak=null, picks=run.picks||{};
  run.steps.forEach(function(step,i){
    var max=schrittMax(step);if(max<=0)return;
    var score=run.stepScores['step'+i]||0,ratio=score/max;
-   var item={step:step,i:i,ratio:ratio};
+   var item={step:step,i:i,ratio:ratio,pick:picks['step'+i]||null};
    if(ratio>=1 && !strong)strong=item;
    if(ratio<1 && (!weak || ratio<weak.ratio))weak=item;
  });
- function title(item){return pcEscape(pcPlain(item.step.data.title||item.step.data.kicker||pcText('step')+' '+(item.i+1)));}
- var rule=weak||strong;
- var explanation=rule?schrittErklaerung(rule.step):'';
- if(!explanation && rule)explanation=schrittLoesung(rule.step).join(' · ');
- return '<section class="pc-summary"><h3>'+pcText('summary')+'</h3><p class="pc-metrics">'+pcText('first')+': '+record.firstScore+' P · '+pcText('best')+': '+record.score+' P · '+pcText('last')+': '+record.lastScore+' P<br>'+pcText('earned')+': '+(run.earned||0)+' P</p><p><b>'+pcText('strong')+':</b> '+(strong?title(strong):pcText('none'))+'</p><p><b>'+pcText('weak')+':</b> '+(weak?title(weak):pcText('perfect'))+'</p>'+(explanation?'<p><b>'+pcText('rule')+':</b> '+pcEscape(pcPlain(explanation))+'</p>':'')+'</section>';
+ function P(x){ return pcEscape(pcPlain(x||'').trim()); }
+ function optionen(step){ var d=step.data||{}; return d.options||d.boxes||[]; }
+ function richtigeOpt(step){ return optionen(step).filter(function(o){ return o.ok; })[0]||null; }
+ function gelang(it){
+   var d=it.step.data||{}, r=richtigeOpt(it.step);
+   if(d.okH) return P(d.okH);
+   if(r && r.h) return P(r.h);
+   return pcSkill(it);
+ }
+ function uebe(it){
+   var d=it.step.data||{}, h=(it.pick && !it.pick.ok && it.pick.h) ? it.pick.h : (d.badH||'');
+   var titel=P(d.title||'');
+   return (h?P(h):pcSkill(it))+(titel?' ('+titel+')':'');
+ }
+ var rule='';
+ if(weak){
+   var d=weak.step.data||{}, pk=weak.pick, r=richtigeOpt(weak.step);
+   if(pk && !pk.ok){
+     rule=(pk.h?'<i>'+P(pk.h)+':</i> ':'')+P(pk.x)+
+       (r?'<br><i>'+t('correctIs')+'</i> '+(r.h?P(r.h)+' – ':'')+({en:'"',ar:'«'}[state.lang]||'„')+P(r.t||r.n||'')+({en:'"',ar:'»'}[state.lang]||'“'):'');
+   } else if(d.expl){
+     rule=P(d.expl);
+   } else {
+     var erkl=pcPlain(schrittErklaerung(weak.step)||'').trim().replace(PC_LOB,'').replace(PC_LOB_ENDE,'');
+     rule=pcEscape(erkl || schrittLoesung(weak.step).map(pcPlain).join(' · '));
+   }
+ } else if(strong){
+   var pk2=strong.pick, d2=strong.step.data||{};
+   rule = (pk2 && pk2.x) ? P(pk2.x) : (d2.expl ? P(d2.expl) : pcEscape(pcPlain(schrittErklaerung(strong.step)||'').trim()));
+ }
+ var zeilen='<p><b>'+pcText('strong')+':</b> '+(strong?gelang(strong):pcText('none'))+'</p>'+
+   (weak ? '<p><b>'+pcText('weak')+':</b> '+uebe(weak)+'</p>' : '');
+ return '<section class="pc-summary"><h3>'+pcText('summary')+'</h3><p class="pc-metrics">'+pcText('first')+': '+record.firstScore+' P · '+pcText('best')+': '+record.score+' P · '+pcText('last')+': '+record.lastScore+' P<br>'+pcText('earned')+': '+(run.earned||0)+' P</p>'+zeilen+(rule?'<p><b>'+pcText('rule')+':</b> '+rule+'</p>':'')+'</section>';
 }
 
 var run = null;
@@ -5322,6 +5585,7 @@ var run = null;
 var LEVEL_DATEN={};
 function levelDaten(topicId, weiter){
   var t=TOPICS[topicId];
+  if(t && t.src) PC_TOPIC_SRC[topicId]=t.src;
   /* Eigener Motor einer Stufe (t.engine) wird vor ihren Daten geladen. */
   if(t && t.engine && !t._engineOk){
     var se=document.createElement('script'); se.src=t.engine; se.async=true;
@@ -5380,6 +5644,10 @@ function startLevel(lv, resume){
   levelDaten(lv.topic, function(){ startLevelJetzt(lv, resume); });
 }
 function startLevelJetzt(lv, resume){
+  pcTrack('case-start-'+pcEvLevel(lv));
+  try{ var _sp=document.querySelector('#gameScreen .score-pill'); if(_sp) _sp.style.visibility=''; }catch(e){}
+  /* Review C1-006: Ruecksprung-Beschriftung nach dem aktuellen Raum (Büro, Offizin …) */
+  try{ document.getElementById('backTxt').textContent=zurueckLabel(); }catch(e){}
   /* Jeder Fall beginnt beim ersten Schritt (Entscheidung Ammar 09.11.2026). */
   var checkpoint=null; resume=false;
   if(state.checkpoints && state.checkpoints[lv.id]){ delete state.checkpoints[lv.id]; save(); }
@@ -5662,6 +5930,7 @@ function runStep(){
     window.scrollTo({top:0,behavior:'smooth'});
   };
   Mech[step.mech](host, step.data, _fertig);
+  pcSchrittPos(host, idx, run.steps.length);
   mountDocs(host, step.data);
   mountVisual(host);
   mountMerk(host, step.data);
@@ -5673,6 +5942,16 @@ function runStep(){
   });
 }
 
+/* R01 B3: Position des Schritts in der Stufe («1 / 7»), aus der Oberflaeche, nicht aus den Daten */
+function pcSchrittPos(host, idx, n){
+  try{
+    var k=host.querySelector('.stage-head .kicker') || host.querySelector('.kicker');
+    var head=host.querySelector('.stage-head');
+    var el=document.createElement('span'); el.className='pc-pos'; el.textContent=(idx+1)+' / '+n; el.dir='ltr';
+    if(k){ k.classList.add('pc-pos-k'); k.appendChild(el); }
+    else if(head) head.insertBefore(el, head.firstChild);
+  }catch(e){}
+}
 /* Bereits aufgedeckte Dokumente laufen in jedem folgenden Schritt mit. */
 /* Merkzettel oben auf der Frage (Ammar 26.11.2026): was ein frueherer
    Schritt gezeigt hat und spaetere Fragen brauchen, steht hier.
@@ -5748,6 +6027,13 @@ function finishLevel(){
     pcResultSummary()+
     '<div class="badges">'+badgesHtml+'</div>'+
     '<p><b>'+trustLine+'</b></p>'+
+    /* R01 B4: zuerst Spielen (Noch einmal · Durchsehen · Zurück), danach der Kurs */
+    '<div class="result-actions" style="margin-top:14px">'+
+      '<button class="confirm-btn" id="replay">'+t('playAgain')+'</button>'+
+      (run.review.length?'<button class="hud-back" id="reviewBtn">'+ICONS.draw('lens')+' '+t('review')+'</button>':'')+
+      '<button class="hud-back" id="toMap">'+zurueckLabel()+'</button>'+
+      '<button class="hud-back" id="toRooms">'+t('roomsBtn')+'</button>'+
+    '</div>'+
     '<div class="result-actions">'+
       '<a class="course-cta" href="'+LINKS.course+'" target="_blank" rel="noopener noreferrer">'+t('courseHint')+'</a>'+
     '</div>'+
@@ -5759,12 +6045,7 @@ function finishLevel(){
           .replace('{g}', run.steps.length-1)+'</div>'
       : '')+
     '<div data-konto></div>'+
-    '<div class="result-actions" style="margin-top:14px">'+
-      '<button class="confirm-btn" id="replay">'+t('playAgain')+'</button>'+
-      (run.review.length?'<button class="hud-back" id="reviewBtn">'+ICONS.draw('lens')+' '+t('review')+'</button>':'')+
-      '<button class="hud-back" id="toMap">'+zurueckLabel()+'</button>'+
-      '<button class="hud-back" id="toRooms">'+t('roomsBtn')+'</button>'+
-    '</div></div></div>';
+    '</div></div>';
 
   var _rvb=document.getElementById('reviewBtn');
   if(_rvb) _rvb.addEventListener('click', openReview);
@@ -5806,6 +6087,7 @@ function commitScore(s, stars){
   state.levelBest[id]=record;
   state.rankIdx=Math.max(state.rankIdx,rankForPts(state.totalPts));
   run.committed=true;run.earned=earned;
+  pcTrack('case-done-'+pcEvLevel(run.lv));
   pcClearCheckpoint();
   pcSync();
 }
@@ -6314,6 +6596,9 @@ function kontoHTML(){
   if(K.aktiv()){
     return '<div class="acc-box"><div class="acc-h">'+t('accOnH')+'</div>'+
       '<div class="acc-p">'+t('accOnP').replace('{m}', K.mail())+'</div>'+
+      /* E-Mail-Einwilligung · Text v1 wörtlich (Auftrag 22.12.2026), nicht voreingestellt */
+      (K.einwilligung ? '<label class="acc-optin" lang="de" dir="ltr"><input type="checkbox" id="accOptin"'+(K.optin()?' checked':'')+'>'+
+        '<span>'+PC_OPTIN_TEXT+'</span></label><div class="acc-status" id="accOptSt"></div>' : '')+
       '<div class="acc-zeile"><span></span>'+
         '<span><button id="accOut">'+t('accOut')+'</button>'+
         '<button id="accDel">'+t('accDel')+'</button></span></div></div>';
@@ -6334,8 +6619,24 @@ function kontoHTML(){
     '<div class="acc-status" id="accStatus"></div></div>';
 }
 
+/* Wortlaut v1, nicht übersetzen ohne neue Version */
+var PC_OPTIN_TEXT='Ich möchte per E-Mail erfahren, wenn neue Fälle erscheinen oder der OTC-Kurs von Pharma-Coach startet. Abmeldung jederzeit möglich.';
 function kontoBinden(host){
   var K=window.PCKonto; if(!K||!K.bereit()||!host) return;
+  var oc=host.querySelector('#accOptin');
+  if(oc) oc.addEventListener('change', async function(){
+    var an=oc.checked, os=host.querySelector('#accOptSt');
+    oc.disabled=true; if(os){ os.className='acc-status'; os.textContent=t('accSending'); }
+    try{
+      await K.einwilligung(an);
+      if(an) pcTrack('optin-on');
+      if(os){ os.className='acc-status ok'; os.textContent=t('accOptOk'); }
+    }catch(e){
+      oc.checked=!an;
+      if(os){ os.className='acc-status bad'; os.textContent=t('accFail')+'  ['+((e&&(e.code||e.message))||'?')+']'; }
+    }
+    oc.disabled=false;
+  });
   var mail=host.querySelector('#accMail'), send=host.querySelector('#accSend'),
       st=host.querySelector('#accStatus');
   if(mail && send){
@@ -6637,7 +6938,7 @@ function pcPreloadMaps(){
   if(PC_MAP_CACHE) return; PC_MAP_CACHE=[];
   var los=function(){
     Object.keys(ROOMS).forEach(function(k){
-      var src=ROOMS[k].img; if(!src) return;
+      var src=ROOMS[k].img; if(!src || PC_RAUM_AUS[k]) return;
       var im=new Image(); im.decoding='async';
       im.onload=function(){ if(im.decode) im.decode().catch(function(){}); };
       im.src=src; PC_MAP_CACHE.push(im);
@@ -6645,7 +6946,10 @@ function pcPreloadMaps(){
   };
   if(window.requestIdleCallback) requestIdleCallback(los,{timeout:2500}); else setTimeout(los,1200);
 }
+/* R01 B6 (Ammar 22.12.2026): Beratungsraum vorerst verborgen. Code und Karte bleiben. */
+var PC_RAUM_AUS={beratung:true};
 function enterRoom(id, at){
+  if(PC_RAUM_AUS[id] || !ROOMS[id]){ id='offizin'; at=null; }
   pcLoadPhar();
   pcPreloadMaps();
   W.room=id; W.mask=WORLD_MASKS[ROOMS[id].mask]; W.tasseLeer=false; W.nachAnkunft=null;
@@ -7083,8 +7387,9 @@ document.getElementById('wRoomName').addEventListener('click', function(){
 
 /* Der Fall haengt am Kunden, nicht an einem Punkt auf dem Tresen. */
 document.getElementById('wCustLayer').addEventListener('click', function(e){
-  if(!e.target.closest || !e.target.closest('.cu-tag')) return;
-  var el=e.target.closest('.w-cust');
+  /* R01 B1: Koerper oder Marke des wartenden Kunden */
+  if(!e.target.closest) return;
+  var el=e.target.closest('.w-cust.tapp');
   if(!el) return;
   var c=custById(el.dataset.cid);
   if(!c || c.state!=='wait') return;
@@ -7095,11 +7400,9 @@ document.getElementById('wCustLayer').addEventListener('click', function(e){
   if(e.preventDefault) e.preventDefault();
   var _h=document.getElementById('wHint');
   if(_h){ _h.classList.add('hide'); _h.classList.remove('tap'); }
-  openPanel(t('custHere'), t('custHint'), [
-    {t:t('serveNow'), cls:'main', fn:function(){
-      var k=custServe(c); startLevel(k.lv); if(run) run.fromCustomer=true; }},
-    {t:t('closeBtn'), fn:closePanel}
-  ]);
+  /* R01 B2: kein Zwischenfenster mehr, die Beratung beginnt sofort */
+  try{ closePanel(); }catch(_){}
+  var k=custServe(c); startLevel(k.lv); if(run) run.fromCustomer=true;
 });
 
 (function(){
@@ -7721,7 +8024,7 @@ function migrate(){var p=r();if(!p||p.phase===0){newProject();return;}var old=p.
     nur das ausgestellte Schreiben faellt weg. */
  if(p.phase>2||(p.phase===2&&p.bericht)||p.done){if(!allChaptersDone()&&!REVTEST){p.bericht=null;p.letterAt=null;p.done=false;p.stage='arrive';p.phase=1;}}
  if(old&&p.pointsAwarded){var recovered=rankForPts(state.totalPts||0);if(recovered>(state.rankIdx||0)){state.rankIdx=recovered;p.pendingRankup=recovered;}}persist();}
-function checked(i){var a=r().items[i.id];if(a.checked||!complete(a))return false;var g=grade(i,a);a.checked=true;a.awaitingMigrationCheck=false;a.submitted=true;a.points=g.points;a.ok=g.ok;
+function checked(i){var a=r().items[i.id];if(a.checked||!complete(a))return false;var g=grade(i,a);a.checked=true;a.awaitingMigrationCheck=false;a.submitted=true;a.points=g.points;a.ok=g.ok;if(chapterDone(i.ch)&&window.pcTrack)pcTrack('case-done-revision_'+i.ch);
  if(!a.legacyCredited){r().points+=a.points;/* 20.12.2026: ein neues Projekt zaehlt fuer den Gesamtstand nur, was ueber den bisherigen Bestwert des Punktes hinausgeht */if(!state.revBest)state.revBest={};var alt=state.revBest[i.id]||0,neu=Math.max(0,a.points-alt);if(a.points>alt)state.revBest[i.id]=a.points;state.totalPts=(state.totalPts||0)+neu;var prev=state.rankIdx||0;state.rankIdx=Math.max(prev,rankForPts(state.totalPts));if(state.rankIdx>prev)r().pendingRankup=state.rankIdx;}
  updateChapters();persist();return true;}
 function script(src){return new Promise(function(resolve,reject){var s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=function(){s.remove();reject(new Error(src));};document.head.appendChild(s);});}
@@ -7764,10 +8067,11 @@ if(reportReady())button(w('writeReport'),function(){if(r().bericht){r().phase=3;
    Projekts, nicht das Ende eines Kapitels: erst wenn ch01 bis ch10
    fertig sind. ?revtest=1 oeffnet den Knopf schon vorher zum Testen. */
 var REVTEST=/[?&]revtest=1/.test(location.search);
+var REV_START={};/* Messpunkt je Kapitel einmal pro Sitzung (Auftrag 22.12.2026) */
 function chapterDone(ch){var aa=all(ch);return aa.length>0&&aa.every(function(i){return r().items[i.id].checked;});}
 function allChaptersDone(){return Object.keys(meta.chapters).every(chapterDone);}
 function reportReady(){return REVTEST?(items.length&&items.every(function(i){return r().items[i.id].checked;})):allChaptersDone();}
-function openItem(id){var i=item(id);r().cursor=id;r().lastChapter=i.ch;if(r().items[id].awaitingMigrationCheck&&complete(r().items[id])&&!r().items[id].checked){checked(i);freshResult=id;}persist();navigate('item');preload(i.ch);}
+function openItem(id){var i=item(id);r().cursor=id;r().lastChapter=i.ch;if(!REV_START[i.ch]&&!all(i.ch).some(function(x){return r().items[x.id]&&r().items[x.id].checked;})){REV_START[i.ch]=1;window.pcTrack&&pcTrack('case-start-revision_'+i.ch);}if(r().items[id].awaitingMigrationCheck&&complete(r().items[id])&&!r().items[id].checked){checked(i);freshResult=id;}persist();navigate('item');preload(i.ch);}
 function preload(ch){all(ch).forEach(function(i){var img=new Image(),a=r().items[i.id];img.src=i.img&&i.img[a.s]||'assets/Revision/rev_'+i.id+'_'+a.s+'.webp';});}
 function group(label,key){var section=node('section',null,body,'rvs-step');section.dataset.step=key;node('h3',w(label),section);return section;}
 function choice(parent,label,value,selected,fn,color,cls,ico){var b=button('',fn,parent,cls||'rvs-choice');b.dataset.value=value;b.setAttribute('aria-pressed',String(selected));if(color)b.style.setProperty('--rvs-choice-color',color);if(ico)icon(ico,b);node('span',label,b);return b;}

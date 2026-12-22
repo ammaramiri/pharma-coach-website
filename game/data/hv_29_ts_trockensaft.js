@@ -18,12 +18,12 @@
 var TS29_REZ = {
   kasse:"Nordwaldt Kasse", kassen_nr:"104427116", vnr:"N512093874",
   status:"3000000", bsnr:"379518300", lanr:"884210511", datum:"18.12.26",
-  vname:"Hartwig", vvorname:"Lene", vstrasse:"Brockhäger Straße 7", vort:"33428 Harsewinkel",
+  vname:"Hartwig", vvorname:"Lene", vstrasse:"Brockhäger Straße 7", vort:"50667 Köln",
   geb:"14.03.21",
   rx1:"Amoxicillin 250 mg/5 ml Trockensaft   100 ml   N1",
   rx2:"Dj: 3 x tgl. 7,5 ml für 7 Tage",
   st1:"Dr. med. J. Brenner", st2:"Fachärztin für Kinder- und Jugendmedizin",
-  st3:"Münsterstraße 40", st4:"33428 Harsewinkel", st5:"Tel. 05247 000000"
+  st3:"Münsterstraße 40", st4:"50667 Köln", st5:"Tel. 0221 000000"
 };
 var TS29_DOC = { type:"m16r", set:TS29_REZ, checks:["gebuehr_frei"] };
 
@@ -145,20 +145,20 @@ TOPICS.ts_trockensaft = {
     h:"Grenze überschritten",x:"Den Wirkstoff wählt die Ärztin nach Diagnose. Mein Auftrag ist die Menge, nicht die Therapie."}],
   expl:"Dosis, Dauer und Wirkstoff sind ärztliche Entscheidungen. Ich zeige die Lücke auf, die Lösung kommt aus der Praxis."}},
 
- {mech:"gespraech",data:{kicker:"Szene 8 · Am Telefon · Der Vater wartet am Tresen",
+ {mech:"gespraech",data:{kicker:"Szene 8 · Am Telefon · Der Vater wartet am Tresen, Lenes Gesundheitskarte in der Hand",
   merk:{k:"Rezept · Lene, 19 kg",z:[["Flasche","100 ml"],["Dosierung","3 x 7,5 ml täglich"],["Dauer","7 Tage"]]},
   title:"„Frau Dr. Brenner stellt ein eRezept über eine zweite Flasche aus.“",
   scene:TS29_IMG.c, wer:"Praxis",
   options:[
-   {t:"„Danke, ich lese es gleich von der Karte des Vaters ein.“",p:15,tr:6,ok:true,img:TS29_IMG.happy,
+   {t:"„Danke, ich lese gleich Lenes Gesundheitskarte ein.“",p:15,tr:6,ok:true,img:TS29_IMG.happy,
     a:"„Ist schon signiert. Schönes Wochenende!“",
-    h:"Beide Flaschen heute",x:"Das eRezept liegt auf der Gesundheitskarte (eGK). Ich stecke die Karte des Vaters, und beide Flaschen gehen heute mit."},
+    h:"Beide Flaschen heute",x:"Das E-Rezept ist im Fachdienst gespeichert; Lenes Gesundheitskarte ist der Schlüssel dazu. Ich stecke ihre Karte, und beide Flaschen gehen heute mit."},
    {t:"„Dann gebe ich die zweite Flasche erst nächste Woche ab.“",p:0,tr:-4,img:TS29_IMG.worried,
     a:"„Wie Sie meinen.“ Der Vater hinter mir runzelt die Stirn.",
     h:"Lücke wieder offen",x:"Das Rezept ist da, die Flasche im Lager. Warum sollte der Vater mit einem kranken Kind noch einmal kommen?"},
    {t:"„Bitte faxen Sie ein Papierrezept, sonst geht das nicht.“",p:0,tr:-4,img:TS29_IMG.worried,
     a:"„Ein Fax? Wir stellen nur noch eRezepte aus.“",
-    h:"Unnötige Hürde",x:"Ein eRezept lässt sich sofort über die Gesundheitskarte einlösen. Ein Fax ist kein gültiges Rezept."}],
+    h:"Unnötige Hürde",x:"Ein eRezept lässt sich sofort mit der Gesundheitskarte einlösen. Ein Fax ist kein gültiges Rezept."}],
   expl:"Zwei Minuten Telefon, und Lene bekommt ihre sieben Tage ohne Unterbrechung."}},
 
  {mech:"sequence",data:{kicker:"Szene 9 · Die erste Flasche mische ich jetzt an · Die zweite mischt der Vater am vierten Tag selbst",
@@ -204,7 +204,7 @@ TOPICS.ts_trockensaft = {
   visual:{seq:[{img:TS29_IMG.tag4, ms:1800},{img:TS29_IMG.d, ms:1800}]},
   bubbles:[{who:"Ich",txt:"Angemischte Flasche mit Datum, Spritze mit roter Marke bei 7,5 ml, die zweite Flasche noch trocken."},
            {who:"Kunde",txt:"Tag vier, abends, genauso wie Sie. Danke, ehrlich."},
-           {who:"Ich",txt:"Eine Rechnung von zehn Sekunden hat Lene vier Tage ohne Antibiotikum erspart."}]}}
+           {who:"Ich",txt:"Eine Rechnung von zehn Sekunden hat Lene fast drei Tage ohne Antibiotikum erspart."}]}}
   ],
 
 /* ============================== ENGLISH ============================== */
@@ -301,20 +301,20 @@ TOPICS.ts_trockensaft = {
     h:"Line crossed",x:"The doctor chooses the drug from the diagnosis. My job is the quantity, not the therapy."}],
   expl:"Dose, duration and drug are medical decisions. I point out the gap, the solution comes from the practice."}},
 
- {mech:"gespraech",data:{kicker:"Scene 8 · On the phone · The father waits at the counter",
+ {mech:"gespraech",data:{kicker:"Scene 8 · On the phone · The father waits at the counter with Lene's health card",
   merk:{k:"Prescription · Lene, 19 kg",z:[["Bottle","100 ml"],["Dosage","3 × 7.5 ml daily"],["Duration","7 days"]]},
   title:"“Dr. Brenner is issuing an e-prescription for a second bottle.”",
   scene:TS29_IMG.c, wer:"Practice",
   options:[
-   {t:"“Thank you, I'll read it from the father's card now.”",p:15,tr:6,ok:true,img:TS29_IMG.happy,
+   {t:"“Thank you, I'll read it from Lene's health card now.”",p:15,tr:6,ok:true,img:TS29_IMG.happy,
     a:"“It's signed already. Have a nice weekend!”",
-    h:"Both bottles tonight",x:"The e-prescription (E-Rezept) is retrieved via the health card (eGK). I insert the father's card, and both bottles go home tonight."},
+    h:"Both bottles tonight",x:"The e-prescription (E-Rezept) is stored in the central service (Fachdienst); Lene's health card is the key to it. I insert her card, and both bottles go home tonight."},
    {t:"“Then I'll only hand over the second bottle next week.”",p:0,tr:-4,img:TS29_IMG.worried,
     a:"“As you like.” The father behind me frowns.",
     h:"Gap open again",x:"The prescription is there, the bottle is in stock. Why should the father come back with a sick child?"},
    {t:"“Please fax a paper prescription, otherwise it won't work.”",p:0,tr:-4,img:TS29_IMG.worried,
     a:"“A fax? We only issue e-prescriptions now.”",
-    h:"Needless hurdle",x:"An e-prescription can be filled at once via the health card. A fax is not a valid prescription."}],
+    h:"Needless hurdle",x:"An e-prescription can be filled at once with the health card. A fax is not a valid prescription."}],
   expl:"Two minutes on the phone, and Lene gets her seven days without interruption."}},
 
  {mech:"sequence",data:{kicker:"Scene 9 · I make up the first bottle now · The father makes up the second himself on day four",
@@ -360,7 +360,7 @@ TOPICS.ts_trockensaft = {
   visual:{seq:[{img:TS29_IMG.tag4, ms:1800},{img:TS29_IMG.d, ms:1800}]},
   bubbles:[{who:"Me",txt:"Made-up bottle with the date, syringe with a red mark at 7.5 ml, the second bottle still dry."},
            {who:"Customer",txt:"Day four, evening, just like you did it. Thank you, really."},
-           {who:"Me",txt:"A ten-second calculation saved Lene four days without antibiotic."}]}}
+           {who:"Me",txt:"A ten-second calculation saved Lene almost three days without antibiotic."}]}}
   ],
 
 /* ============================== العربية ============================== */
@@ -457,20 +457,20 @@ TOPICS.ts_trockensaft = {
     h:"تجاوزت حدودي",x:"الطبيبة تختار المادة الفعالة حسب التشخيص. مهمتي الكمية، لا العلاج."}],
   expl:"الجرعة والمدة والمادة الفعالة قرارات طبية. أنا أبيّن النقص، والحل يأتي من العيادة."}},
 
- {mech:"gespraech",data:{kicker:"المشهد 8 · على الهاتف · الأب ينتظر عند طاولة الصرف",
+ {mech:"gespraech",data:{kicker:"المشهد 8 · على الهاتف · الأب ينتظر عند طاولة الصرف وبيده بطاقة Lene الصحية",
   merk:{k:"الوصفة · Lene، ‏19 كغ",z:[["العبوة","100 ml"],["الجرعة","3 × 7,5 ml يومياً"],["المدة","7 أيام"]]},
   title:"«ستصدر الدكتورة Brenner وصفة إلكترونية (E-Rezept) لعبوة ثانية.»",
   scene:TS29_IMG.c, wer:"العيادة",
   options:[
-   {t:"«شكراً، سأقرؤها الآن من بطاقة الأب الصحية (eGK).»",p:15,tr:6,ok:true,img:TS29_IMG.happy,
+   {t:"«شكراً، سأقرؤها الآن من بطاقة Lene الصحية (eGK).»",p:15,tr:6,ok:true,img:TS29_IMG.happy,
     a:"«وقّعتها الطبيبة. عطلة سعيدة!»",
-    h:"العبوتان الليلة",x:"تُقرأ الوصفة الإلكترونية (E-Rezept) عبر بطاقة التأمين الصحي (eGK). أُدخل بطاقة الأب، فيأخذ العبوتين الليلة."},
+    h:"العبوتان الليلة",x:"الوصفة الإلكترونية (E-Rezept) محفوظة في الخادم المركزي (Fachdienst)، وبطاقة Lene الصحية (eGK) هي المفتاح إليها. أُدخل بطاقتها، فيأخذ العبوتين الليلة."},
    {t:"«إذن أصرف العبوة الثانية في الأسبوع القادم.»",p:0,tr:-4,img:TS29_IMG.worried,
     a:"«كما تريد.» والأب خلفي يقطّب جبينه.",
     h:"النقص عاد",x:"الوصفة موجودة والعبوة في المخزن. فلماذا يعود الأب ومعه طفلة مريضة؟"},
    {t:"«أرسلوا وصفة ورقية بالفاكس، وإلا فلن ينجح الأمر.»",p:0,tr:-4,img:TS29_IMG.worried,
     a:"«فاكس؟ لم نعد نصدر إلا وصفات إلكترونية.»",
-    h:"عقبة بلا داعٍ",x:"الوصفة الإلكترونية (E-Rezept) تُصرف فوراً عبر البطاقة الصحية (eGK)، والفاكس ليس وصفة صالحة."}],
+    h:"عقبة بلا داعٍ",x:"الوصفة الإلكترونية (E-Rezept) تُصرف فوراً بالبطاقة الصحية (eGK)، والفاكس ليس وصفة صالحة."}],
   expl:"دقيقتان على الهاتف، وتأخذ Lene أيامها السبعة كاملة دون انقطاع."}},
 
  {mech:"sequence",data:{kicker:"المشهد 9 · أحضّر العبوة الأولى الآن · والأب يحضّر الثانية بنفسه في اليوم الرابع",
@@ -516,6 +516,6 @@ TOPICS.ts_trockensaft = {
   visual:{seq:[{img:TS29_IMG.tag4, ms:1800},{img:TS29_IMG.d, ms:1800}]},
   bubbles:[{who:"أنا",txt:"العبوة المحضّرة وعليها التاريخ، والمحقنة بعلامة حمراء عند 7,5 ml، والعبوة الثانية ما زالت جافة."},
            {who:"الزبون",txt:"اليوم الرابع مساءً، تماماً كما فعلت. شكراً، حقاً."},
-           {who:"أنا",txt:"حساب لم يستغرق عشر ثوانٍ جنّب Lene أربعة أيام بلا مضاد حيوي."}]}}
+           {who:"أنا",txt:"حساب لم يستغرق عشر ثوانٍ جنّب Lene قرابة ثلاثة أيام بلا مضاد حيوي."}]}}
   ]
 };

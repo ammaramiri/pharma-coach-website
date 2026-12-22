@@ -24,15 +24,15 @@ var A="assets/Rezeptpruefung/";
 var REZ={
   kasse:"NORDWALDT KASSE", kassen_nr:"103411401", vnr:"N520318847", status:"5",
   bsnr:"559012300", lanr:"559012311", datum:"18.12.26",
-  vname:"Lohmann", vvorname:"Ilse", vstrasse:"Am Mühlbach 3", vort:"33428 Harsewinkel", geb:"14.03.49",
+  vname:"Lohmann", vvorname:"Ilse", vstrasse:"Am Mühlbach 3", vort:"50667 Köln", geb:"14.03.49",
   rx1:"Amlodipin 5 mg 100 Tbl. N3", rx2:"1-0-0",
   st1:"BSNR 559012300", st2:"Dr. med. _______ Hellwig", st3:"Facharzt für Allgemeinmedizin",
-  st4:"Kirchstraße 14 · 33428 Harsewinkel", st5:"Tel. _________",
+  st4:"Kirchstraße 14 · 50667 Köln", st5:"Tel. _________",
   sig:"Hellwig",   /* 20.12.2026: Luecken sichtbar (Ammar fand die zweite Stelle nicht), Unterschrift sichtbar */
   barcode:"559012300"
 };
 /* Was der Spieler in Schritt 7 ergaenzt (eigene Handschrift) */
-var ERG={vorname:"Thomas", tel:"05247 98310", hz:"J. B."};
+var ERG={vorname:"Thomas", tel:"0221 98310", hz:"J. B."};
 
 var AKT={ /* 9.5, maßgeblich, nicht veraendern */
   de:["Ich erledige es selbst","Ich rufe die Praxis an","Es bleibt bis morgen"],

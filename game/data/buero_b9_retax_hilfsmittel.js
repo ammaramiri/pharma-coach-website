@@ -89,14 +89,14 @@ function r5Stapel(){ return {img:"assets/Retax/retax5_scene_12_zehn_blaetter_ein
 var R5_REZ = {
   kasse:"Bruncker Classic", kassen_nr:"104212505", vnr:"B418206733",
   status:"1000000", bsnr:"371845200", lanr:"684120301", datum:"05.02.26",
-  vname:"Hoffmann", vvorname:"Dieter", vstrasse:"Brockhäger Str. 7", vort:"33428 Harsewinkel",
+  vname:"Hoffmann", vvorname:"Dieter", vstrasse:"Brockhäger Str. 7", vort:"50667 Köln",
   geb:"19.03.54",
   rx1:"Pen-Nadeln 6 mm   100 St.",
   rx2:"Hilfsmittel-Nr. 03.29.01.2047",
   rx3:"Versorgungszeitraum 02–04/2026",
   rx4:"Diagnose: E11.9 Diabetes mellitus Typ 2",
   st1:"Dr. med. K. Wiechers", st2:"Fachärztin für Innere Medizin",
-  st3:"Clarholzer Str. 40", st4:"33428 Harsewinkel", st5:"Tel. 05247 000000",
+  st3:"Clarholzer Str. 40", st4:"50667 Köln", st5:"Tel. 0221 000000",
   sig:"K. Wiechers"   /* Arztunterschrift sichtbar (Ammar 20.12.2026): der Hinweis zum Stempel sagt, sie steht */
 };
 var R5_M16 = {type:"m16r", set:R5_REZ, checks:["gebuehr_pflicht"]};

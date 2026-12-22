@@ -10,7 +10,7 @@ window.REZ_FAELLE = window.REZ_FAELLE || {};
 window.REZ_FAELLE["06"] = {
   id:"06",
   modus:"freigabe",
-  apotheke:"Apotheke am Lindenplatz · Marktstraße 4 · 33428 Harsewinkel",
+  apotheke:"Apotheke am Lindenplatz · Marktstraße 4 · 50667 Köln",
   bestandteile:[],
 
   szenen:{
@@ -61,7 +61,7 @@ window.REZ_FAELLE["06"] = {
   /* ---------- 1 · Rezept ---------- */
   rezept:{
     r:{ kasse:"Spektrion", name:"Brinkmann, Werner", geb:"14.03.1951",
-        adresse:"Münsterstraße 61, 33428 Harsewinkel", datum:"@heute",
+        adresse:"Münsterstraße 61, 50667 Köln", datum:"@heute",
         verordnung:"Hydrophile Harnstoff-Creme 10 % (NRF 11.71.), 100 g",
         dosis:"2 x täglich auf die Unterschenkel auftragen",
         stempel:"Dr. med. Henrik Sauer, Facharzt für Dermatologie" },

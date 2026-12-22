@@ -16,19 +16,19 @@ var A="assets/Rezeptpruefung/";
 var REZ1={
   kasse:"SPEKTRION", kassen_nr:"104212505", vnr:"S445120933", status:"1",
   bsnr:"987654300", lanr:"987654321", datum:"20.11.26",
-  vname:"Vogt", vvorname:"Rainer", vstrasse:"Lindenweg 12", vort:"33442 Herzebrock", geb:"03.07.88",
+  vname:"Vogt", vvorname:"Rainer", vstrasse:"Lindenweg 12", vort:"51373 Leverkusen", geb:"03.07.88",
   rx1:"Tilidin retard 200/16 mg", rx2:"100 St.   N3",
   st1:"BSNR 987654300", st2:"Dr. med. T. Reuter", st3:"Praxis für Allgemeinmedizin",
-  st4:"Bahnhofstr. 4", st5:"32051 Herford",
+  st4:"Bahnhofstr. 4", st5:"40213 Düsseldorf",
   barcode:"123456700"
 };
 var REZ2={
   kasse:"NORDWALDT KASSE", kassen_nr:"103411401", vnr:"N771204558", status:"5",
   bsnr:"456789100", lanr:"456789123", datum:"20.11.26",
-  vname:"Krüger", vvorname:"Werner", vstrasse:"Amselweg 9", vort:"33428 Harsewinkel", geb:"14.02.51",
+  vname:"Krüger", vvorname:"Werner", vstrasse:"Amselweg 9", vort:"50667 Köln", geb:"14.02.51",
   rx1:"Pregabalin 300 mg", rx2:"100 St.   N3", rx3:">>1-0-1<<",
   st1:"BSNR 456789100", st2:"Dr. med. S. Hoffmann", st3:"Fachärztin für Neurologie",
-  st4:"Marktstr. 18", st5:"33428 Harsewinkel",
+  st4:"Marktstr. 18", st5:"50667 Köln",
   barcode:"456789100"
 };
 /* Tippbereich des Blatts -> Befund. stempel_oben: Zeilen st1/st2 (BSNR),
@@ -51,7 +51,7 @@ de:{
   leiste:"Objektive Hinweise: {n} von {m}",
   f1:{stempel:["Arztstempel","Die BSNR im Stempel stimmt nicht mit der aufgedruckten Codierzeile unten rechts überein."],
       vo:["Verordnungszeile","Das Arzneimittel ist handschriftlich eingetragen, alles andere ist gedruckt."],
-      adresse:["Praxisadresse","Herford liegt 60 km entfernt, ohne erkennbaren Bezug zur Wohnadresse des Patienten."],
+      adresse:["Praxisadresse","Düsseldorf liegt rund 30 km entfernt, ohne erkennbaren Bezug zur Wohnadresse des Patienten."],
       datum:["Datum","Gestern. Innerhalb der Frist."],
       sig:["Unterschrift","Vorhanden und handschriftlich."],
       ktk:["Kostenträgerkennung","Neunstellig, Aufbau korrekt."],
@@ -118,7 +118,7 @@ en:{
   leiste:"Objective findings: {n} of {m}",
   f1:{stempel:["Arztstempel","The practice number in the stamp does not match the printed coding line at the bottom right."],
       vo:["Verordnungszeile","The medicine is handwritten; everything else is printed."],
-      adresse:["Praxisadresse","Herford is 60 km away, with no recognisable link to the patient's address."],
+      adresse:["Praxisadresse","Düsseldorf is about 30 km away, with no recognisable link to the patient's address."],
       datum:["Datum","Yesterday. Within the deadline."],
       sig:["Unterschrift","Present and handwritten."],
       ktk:["Kostenträgerkennung","Nine digits, correct format."],
@@ -185,7 +185,7 @@ ar:{
   leiste:"الأدلة الثابتة: {n} من {m}",
   f1:{stempel:["Arztstempel","رقم العيادة (BSNR) في الختم يختلف عن الرقم المطبوع في سطر الترميز (Codierzeile) أسفل الوصفة."],
       vo:["Verordnungszeile","اسم الدواء مكتوب بخط اليد، وباقي الوصفة كلها مطبوعة."],
-      adresse:["Praxisadresse","العيادة في مدينة هيرفورد، على بعد 60 كيلومتراً، ولا صلة واضحة بينها وبين مكان سكن المريض."],
+      adresse:["Praxisadresse","العيادة في مدينة Düsseldorf، على بعد نحو 30 كيلومتراً، ولا صلة واضحة بينها وبين مكان سكن المريض."],
       datum:["Datum","تاريخ الأمس. الوصفة ما زالت صالحة."],
       sig:["Unterschrift","التوقيع موجود، وهو بخط اليد."],
       ktk:["Kostenträgerkennung","رقم من تسع خانات، وتركيبه صحيح."],

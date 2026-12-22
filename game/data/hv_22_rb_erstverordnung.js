@@ -13,12 +13,12 @@
 var RB22_REZ = {
   kasse:"Nordwaldt Kasse", kassen_nr:"101574223", vnr:"N482117309",
   status:"1000000", bsnr:"379114800", lanr:"884102301", datum:"12.11.26",
-  vname:"Asante", vvorname:"Joseph", vstrasse:"Lindenkamp 9", vort:"33428 Harsewinkel",
+  vname:"Asante", vvorname:"Joseph", vstrasse:"Lindenkamp 9", vort:"50667 Köln",
   geb:"14.03.68",
   rx1:"Ramipril 2,5 mg Tabletten   50 St.   N2",
   rx2:"1-0-0",
   st1:"Dr. med. H. Brenner", st2:"Fachärztin für Allgemeinmedizin",
-  st3:"Mühlenstraße 4", st4:"33428 Harsewinkel", st5:"Tel. 05247 000000"
+  st3:"Mühlenstraße 4", st4:"50667 Köln", st5:"Tel. 0221 000000"
 };
 var RB22_DOC = { type:"m16r", set:RB22_REZ, checks:["gebuehr_pflicht"] };
 
@@ -38,7 +38,7 @@ var RB22_IMG = {
 
 TOPICS.rb_erstverordnung = {
   persona:"lagerist", cus:"CUS022",
-  de:"Ramipril kommt dazu", en:"Ramipril is added", ar:"دواء جديد يُضاف للضغط",
+  de:"Ramipril kommt dazu", en:"Ramipril is added", ar:"Ramipril دواء جديد يُضاف للضغط",
   tag:"HV",
   banner:"assets/PCG_CARD_CUS022_v001.webp",
   sub:{de:"HV-Tisch · Rezeptbelieferung", en:"Counter · Dispensing a prescription", ar:"الكاونتر · صرف وصفة"},
@@ -328,7 +328,7 @@ TOPICS.rb_erstverordnung = {
   timeoutH:"انتهى الوقت", timeoutX:"مدرّ للبول ومثبّط ACE وNSAR معاً: هذا هو Triple Whammy. يجب أن ألتقطه.",
   options:[
    {t:"Triple Whammy: الثلاثة معاً يهدّدون الكلية.",p:25,tr:6,ok:true,h:"التقطته",
-    x:"<b>Triple Whammy</b> هو المزيج الثلاثي من مدرّ للبول ومثبّط ACE أو سارتان وNSAR. الـNSAR يضيّق الشريان الداخل إلى الكبيبة، ومثبّط ACE يوسّع الخارج منها، والمدرّ يُنقص الحجم. فتهبط قدرة الترشيح. في دراسة كبيرة (BMJ 2013) لم يرتبط المزيج الثنائي بزيادة القصور الكلوي الحاد، وارتبط به المزيج الثلاثي (Rate Ratio 1.31)، وأعلى ما كان في الأيام الثلاثين الأولى (1.82). ووصفة اليوم تبدأ هذه الأيام الثلاثين بالضبط. ويُضعف الـNSAR فوق ذلك خفض الضغط."},
+    x:"<b>Triple Whammy</b> هو المزيج الثلاثي من مدرّ للبول ومثبّط ACE أو سارتان وNSAR. الـNSAR يضيّق الشريان الداخل إلى الكبيبة، ومثبّط ACE يوسّع الخارج منها، والمدرّ يُنقص الحجم. فتهبط قدرة الترشيح. في دراسة كبيرة (BMJ 2013) لم يرتبط المزيج الثنائي بزيادة القصور الكلوي الحاد، وارتبط به المزيج الثلاثي (Rate Ratio 1,31)، وأعلى ما كان في الأيام الثلاثين الأولى (1,82). ووصفة اليوم تبدأ هذه الأيام الثلاثين بالضبط. ويُضعف الـNSAR فوق ذلك خفض الضغط."},
    {t:"الإيبوبروفين يقوّي راميبريل فيهبط الضغط كثيراً.",p:0,tr:-4,h:"الاتجاه معكوس",
     x:"العكس: NSAR تُضعف خفض الضغط. والخطر الحقيقي على الكلية."},
    {t:"المشكلة هنا في المعدة وحدها، لا في الضغط.",p:5,tr:-2,h:"رأيت النصف",
