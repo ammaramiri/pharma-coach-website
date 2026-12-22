@@ -38,9 +38,9 @@ window.PCRevisionChapters.ch01=[
     },
     "korrektur": {
       "text": {
-        "de": "Beglaubigte Kopie bzw. geänderte Erlaubnis bei der Behörde anfordern und als erstes Blatt ablegen.",
-        "en": "Request a certified copy or amended licence from the authority and file it as the first page.",
-        "ar": "أطلب من السلطة (Aufsichtsbehörde) نسخة مطابقة أو رخصة معدّلة، وأضعها أول ورقة في ملف التفتيش."
+        "de": "Sofort mit der Behörde klären, ob die Erlaubnis den jetzigen Standort umfasst. Fehlt nur das Blatt, beglaubigte Kopie anfordern und ablegen; gilt die Erlaubnis nur für die alte Anschrift, ist das kein Ablagefehler, sondern eine Frage der Erlaubnis selbst (§ 1 ApoG).",
+        "en": "Clarify with the authority at once whether the licence covers the current site. If only the sheet is missing, request and file a certified copy; if the licence covers only the old address, that is not a filing error but a question of the licence itself (§ 1 ApoG).",
+        "ar": "أتحقق فوراً مع السلطة (Aufsichtsbehörde) هل تشمل الرخصة الموقع الحالي. إن كانت الورقة وحدها مفقودة أطلب نسخة مطابقة وأحفظها؛ وإن كانت الرخصة للعنوان القديم فقط فهذا ليس خطأ في الحفظ، بل مسألة في الرخصة نفسها (§ 1 ApoG)."
       },
       "wer": "inhaber",
       "frist": "sofort"

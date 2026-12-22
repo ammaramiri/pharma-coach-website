@@ -92,8 +92,8 @@ window.REZ_FAELLE["06"] = {
       spalten:["Bestandteil","Soll","Toleranz","Waage"],
       zeilen:[
         ["Harnstoff","10,00 g","± 5 %","Präzisionswaage"],
-        ["Milchsäure 90 %","1,00 g","± 5 %","Präzisionswaage"],
-        ["Natriumlactat-Lösung 50 %","4,00 g","± 5 %","Präzisionswaage"],
+        ["Milchsäure 90 %","1,00 g","± 5 %","Analysenwaage"],
+        ["Natriumlactat-Lösung 50 %","4,00 g","± 5 %","Analysenwaage"],
         ["Anionische hydrophile Creme DAB (konserviert)","ad 100,00 g","± 5 %","Präzisionswaage"]
       ],
       weitere:[
@@ -111,8 +111,8 @@ window.REZ_FAELLE["06"] = {
       /* Je Zeile: Zellen; ch/ist = Kennung der antippbaren Zelle (Charge, Ist) */
       zeilen:[
         { z:["Harnstoff","25H-0417","10,00 g","10,03 g","PW","J.K."], ch:"p_ch_harn", ist:"p_ist_harn" },
-        { z:["Milchsäure 90 %","26M-0112","1,00 g","1,01 g","PW","J.K."], ch:"p_ch_milch", ist:"p_ist_milch" },
-        { z:["Natriumlactat-Lösung 50 %","26N-0305","4,00 g","4,00 g","PW","J.K."], ch:"p_ch_lact", ist:"p_ist_lact" },
+        { z:["Milchsäure 90 %","26M-0112","1,00 g","1,01 g","AW","J.K."], ch:"p_ch_milch", ist:"p_ist_milch" },
+        { z:["Natriumlactat-Lösung 50 %","26N-0305","4,00 g","4,00 g","AW","J.K."], ch:"p_ch_lact", ist:"p_ist_lact" },
         { z:["Anionische hydrophile Creme DAB","26A-0921","85,00 g","84,98 g","PW","J.K."], ch:"p_ch_basis", ist:"p_ist_basis" },
         { z:["Gesamt","","100,00 g","100,02 g","","J.K."], ist:"p_gesamt" }
       ],
@@ -135,7 +135,7 @@ window.REZ_FAELLE["06"] = {
       { id:"e_herg", t:"Hergestellt am: @heute" },
       { id:"e_frist", t:"Verwendbar bis: @plus12m" }
     ],
-    streifen:["PRAEZISIONSWAAGE","@heute  11:02","TARA         0,00 g","1           10,03 g","2            1,01 g","3           84,98 g","-------------------","NETTO       96,02 g"],
+    streifen:["ANALYSENWAAGE","@heute  10:56","1          1,0104 g","-------------------","PRAEZISIONSWAAGE","@heute  11:02","1           10,03 g","2           84,98 g","NETTO       95,01 g"],
     standgefaesse:[
       { id:"harnstoff", t:["Harnstoff","Ph. Eur.","Ch.-B. 25H-0471","Prüf-Nr. 2025/118"], lage:{x0:27,x1:72,y0:41,y1:66} },
       { id:"milch", t:["Milchsäure 90 %","Ph. Eur.","Ch.-B. 26M-0112","Prüf-Nr. 2026/014"], lage:{x0:32,x1:68,y0:43.5,y1:66.6} },
@@ -151,9 +151,9 @@ window.REZ_FAELLE["06"] = {
         ar:"على الوعاء رقم التشغيلة (Charge) \u200f25H-0471، وفي المحضر 25H-0417، أي أن رقمين تبادلا مكانيهما. يجب أن يكون الرقم صحيحاً، وإلا فلا يمكن عند سحب تشغيلة (Rückruf) معرفة ما دخل في الكريم."
       },
       p_ist_lact:{
-        de:"Im Protokoll stehen 4,00 g Natriumlactat, aber der Waagestreifen zeigt nur drei Wägungen, netto 96,02 g. Die Flasche ist noch versiegelt. Der Wert wurde aus dem Soll abgeschrieben, nicht gewogen. Der Puffer fehlt.",
-        en:"The record shows 4.00 g of sodium lactate, but the balance strip shows only three weighings, 96.02 g net. The bottle is still sealed. The value was copied from the target, not weighed. The buffer is missing.",
-        ar:"في المحضر 4,00 g من لاكتات الصوديوم، لكن شريط الميزان فيه ثلاث وزنات فقط، والمجموع الصافي 96,02 g. والقارورة ما زال ختمها سليماً. نُقلت الكمية من خانة الوزن المطلوب (Soll)، ولم تُوزن. المنظِّم (Puffer) غير موجود."
+        de:"Für 4,00 g Natriumlactat gibt es keinen Beleg: Die Analysenwaage zeigt nur die Milchsäure, die Präzisionswaage nur Harnstoff und Grundlage. Die Einwaage ist nicht belegt, und die Flasche ist noch versiegelt. Freigabe aussetzen und klären, auch im Speicher der Waagen, bevor jemandem etwas unterstellt wird. Ohne Puffer ist die Creme so nicht abgabefähig.",
+        en:"There is no record for the 4.00 g of sodium lactate: the analytical balance shows only the lactic acid, the precision balance only urea and base. The weighing is not documented, and the bottle is still sealed. Suspend release and clarify, including the balances' memory, before attributing anything to anyone. Without the buffer the cream cannot be dispensed.",
+        ar:"لا يوجد ما يثبت وزن 4,00 g من لاكتات الصوديوم: الميزان التحليلي (Analysenwaage) يُظهر حمض اللبن فقط، والميزان الدقيق (Präzisionswaage) يُظهر اليوريا والقاعدة فقط. الوزن غير موثّق (Einwaage nicht belegt)، والقارورة ما زال ختمها سليماً. أوقف الإفراج (Freigabe) وتحقّق، بما في ذلك ذاكرة الميزانين، قبل أن تنسب الفعل لأحد. ومن دون المنظِّم (Puffer) لا يجوز صرف الكريم بهذه الحال."
       },
       e_frist:{
         de:"12 Monate gelten für die Tube. In der Spenderdose sind es 6 Monate. So steht es auch in der Herstellungsanweisung.",

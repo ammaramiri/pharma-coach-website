@@ -243,9 +243,9 @@ window.PC_PLAN["plan_02"] = {
       id: "heiligabend", type: "story",
       img: "assets/Team/PCG_SCN_PLAN02_G_HEILIGABEND_v002.webp",
       text: {
-        de: "24. Dezember, 14:00 Uhr. Wir schließen. In der Küche heben vier Becher Tee. Emre muss los, die Kinder warten.",
-        en: "24 December, 2 p.m. We close. In the kitchen four mugs of tea are raised. Emre has to go, the kids are waiting.",
-        ar: "24 ديسمبر، الساعة 14:00. نغلق. في المطبخ ترتفع أربعة أكواب شاي. Emre يجب أن يذهب، فالأولاد ينتظرون."
+        de: "24. Dezember, 14:00 Uhr. Wir schließen. Emre hat Urlaub und kommt trotzdem kurz im Mantel vorbei. In der Küche heben vier Becher Tee, dann fährt er zurück zu seinen Kindern.",
+        en: "24 December, 2 p.m. We close. Emre is on leave but drops by in his coat anyway. In the kitchen four mugs of tea are raised, then he heads back to his kids.",
+        ar: "24 ديسمبر، الساعة 14:00. نغلق. Emre في إجازة، لكنه يمرّ علينا قليلاً بمعطفه. في المطبخ ترتفع أربعة أكواب شاي، ثم يعود إلى أولاده."
       }
     },
     {

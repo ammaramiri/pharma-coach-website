@@ -191,12 +191,12 @@ window.REZ_FAELLE["03"] = {
     leerMg:76, stichprobe:20, grenze:0.10, maxAusreisser:2, verlustMax:0.03,
     verlust:{ normal:0.012, rest:0.045 },
     frage:{
-      de:"Ich wiege 20 Kapseln und den gesamten Ansatz. Ist die Masse gleichförmig, ist der Masseverlust unter 3 %?",
-      en:"I weigh 20 capsules and the whole batch. Is the mass uniform, and is the mass loss below 3%?",
-      ar:"أزن 20 كبسولة والدفعة كلها. هل الكتلة متساوية، وهل الفقد أقل من 3 %؟"
+      de:"Ich wiege 20 Kapseln und den gesamten Ansatz. Ist die Masse gleichförmig, ist der Masseverlust höchstens 3 %?",
+      en:"I weigh 20 capsules and the whole batch. Is the mass uniform, and is the mass loss at most 3%?",
+      ar:"أزن 20 كبسولة والدفعة كلها. هل الكتلة متساوية، وهل الفقد لا يتجاوز 3 %؟"
     },
     antworten:[
-      { id:"ok",         de:"Masse gleichförmig: ich gebe frei.", en:"Mass is uniform: I release it.", ar:"الكتلة متساوية: أوافق على الصرف." },
+      { id:"ok",         de:"Masse gleichförmig, Verlust im Rahmen: Masseprüfung bestanden, weiter zur Endkontrolle.", en:"Mass uniform, loss within limits: mass check passed, on to final control.", ar:"الكتلة متساوية والفقد ضمن الحد: نجح فحص الكتلة، وننتقل إلى الفحص النهائي (Endkontrolle)." },
       { id:"abweichung", de:"Zu viele Abweichler: nicht freigeben.", en:"Too many outliers: I do not release.", ar:"كبسولات كثيرة خارج الحد: لا أصرفها." },
       { id:"verlust",    de:"Masseverlust über 3 %: nicht freigeben.", en:"Mass loss above 3%: I do not release.", ar:"الفقد فوق 3 %: لا أصرف الدفعة." }
     ],
@@ -216,7 +216,7 @@ window.REZ_FAELLE["03"] = {
       { id:"zus",     text:"Je Kapsel: Hydrocortison 2 mg · Füllmittel: Mannitol, hochdisperses Siliciumdioxid" },
       { id:"inhalt",  text:"Inhalt: 60 Hartkapseln" },
       { id:"dos",     text:"Zum Einnehmen · 3 x täglich 1 Kapsel" },
-      { id:"hinweis", text:"Kapsel öffnen, Inhalt mit reichlich Flüssigkeit geben (mindestens 20-fache Menge)", fehlt:"hinweisFehlt" },
+      { id:"hinweis", text:"Kapsel öffnen, ganzen Inhalt sofort in mindestens 10 ml Wasser geben, vollständig verabreichen, nicht teilen", fehlt:"hinweisFehlt" },
       { id:"herg",    text:"Hergestellt am: @heute" },
       { id:"verw1j",  text:"Verwendbar bis: @plus1j" },
       { id:"verw2",   text:"Verwendbar bis: @plus2m", falle:true,
@@ -238,9 +238,9 @@ window.REZ_FAELLE["03"] = {
       { id:"apo",     text:"@apotheke" }
     ],
     erkl:{
-      de:"Kapseln sind trocken; die kurzen Fristen der Cremes gelten hier nicht. Ein Zweijähriger schluckt keine Kapsel der Größe 1: Der Inhalt wird mit Flüssigkeit gegeben. Mannitol wirkt osmotisch, deshalb mindestens die 20-fache Menge, und die Eltern erfahren das bei der Abgabe.",
-      en:"Capsules are dry; the short shelf lives of the creams do not apply. A two-year-old does not swallow a size-1 capsule: the content is given with liquid. Mannitol is osmotically active, so at least 20 times the amount, and the parents are told this at dispensing.",
-      ar:"الكبسولات جافة، فلا تنطبق عليها المدد القصيرة للكريمات. طفل في الثانية لا يبلع كبسولة من الحجم 1: يُعطى محتواها مع سائل. والمانيتول نشط تناضحياً، فيُعطى مع عشرين ضعفاً من السائل على الأقل، ويُخبَر الأهل بذلك عند الصرف (Abgabe)."
+      de:"Kapseln sind trocken; die kurzen Fristen der Cremes gelten hier nicht. Ein Zweijähriger schluckt keine Kapsel der Größe 1: Der Inhalt wird mit Flüssigkeit gegeben. Mannitol wirkt osmotisch, deshalb mindestens 10 ml Wasser: das ist mehr als das 20-Fache der Füllmasse von rund 0,26 g je Kapsel. Der ganze Inhalt wird sofort gegeben und nicht nach Augenmaß geteilt, denn die 2 mg Wirkstoff stecken in der ganzen Füllung. Die Eltern erfahren das bei der Abgabe.",
+      en:"Capsules are dry; the short shelf lives of the creams do not apply. A two-year-old does not swallow a size-1 capsule: the content is given with liquid. Mannitol is osmotically active, so at least 10 ml of water: more than 20 times the fill mass of about 0.26 g per capsule. The whole content is given at once and not divided by eye, because the 2 mg of drug is spread through the whole fill. The parents are told this at dispensing.",
+      ar:"الكبسولات جافة، فلا تنطبق عليها المدد القصيرة للكريمات. طفل في الثانية لا يبلع كبسولة من الحجم 1: يُعطى محتواها مع سائل. والمانيتول نشط تناضحياً، فيُعطى مع 10 ml من الماء على الأقل، وهذا أكثر من عشرين ضعف كتلة الحشوة البالغة نحو 0,26 g في الكبسولة. ويُعطى المحتوى كله فوراً ولا يُقسَّم تقديرياً، لأن الـ2 mg من المادة الفعالة موزعة في الحشوة كلها. ويُخبَر الأهل بذلك عند الصرف (Abgabe)."
     }
   },
   falscherWeg:{

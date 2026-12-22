@@ -387,9 +387,9 @@ window.PCRevisionChapters.ch04=[
       "ar": "أن أرى تطابق المطلوب مع الفعلي دليلاً على عمل متقن."
     },
     "inspektor": {
-      "de": "Soll und Ist bis auf die zweite Nachkommastelle gleich? Das ist abgeschrieben, nicht gewogen.",
-      "en": "Target and actual identical to two decimals? That's copied, not weighed.",
-      "ar": "المطلوب والفعلي متطابقان حتى الخانة الثانية بعد الفاصلة؟ هذه أرقام منسوخة لا موزونة."
+      "de": "Soll und Ist bis auf die zweite Nachkommastelle gleich? Zeigen Sie mir den Originalbeleg der Waage, auf Papier oder elektronisch, mit Uhrzeit und Charge. Lässt sich die Wägung nicht belegen, bleibt die Freigabe ausgesetzt.",
+      "en": "Target and actual identical to two decimals? Show me the original balance record, paper or electronic, with time and batch. If the weighing cannot be documented, release stays suspended.",
+      "ar": "المطلوب والفعلي متطابقان حتى الخانة الثانية بعد الفاصلة؟ أرني السجل الأصلي للميزان، ورقياً أو إلكترونياً، مع الوقت والتشغيلة (Charge). وإن لم يمكن إثبات الوزن يبقى الإفراج (Freigabe) معلّقاً."
     }
   },
   {

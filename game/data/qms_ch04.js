@@ -294,14 +294,14 @@ window.PCQmsChapters.ch04={
               "id": "a",
               "stufe": "richtig",
               "text": {
-                "de": "Heute mit der Praxis klären und das Rezept anfordern; SOP Abgabe ergänzen: Ohne Rezept nur im dringenden Fall nach direkter Mitteilung des Arztes, dokumentiert, Rezept wird nachgereicht.",
-                "en": "Clear it with the practice today and request the prescription; amend the dispensing SOP: without a prescription only in an urgent case after direct notice from the doctor, documented, prescription follows.",
-                "ar": "أتواصل اليوم مع العيادة وأطلب الوصفة، وأضيف إلى تعليمات الصرف (Abgabe): دون وصفة يجوز الصرف فقط في الحالة المستعجلة، وبعد أن يبلغنا الطبيب بنفسه، مع التوثيق، على أن تصل الوصفة لاحقاً."
+                "de": "Sofort Kundin und Praxis anrufen: Ist das Antibiotikum richtig, wie wird es dosiert, was hat sie schon genommen? Abweichung dokumentieren. Getrennt davon SOP Abgabe ergänzen: Ohne Rezept nur im dringenden Fall nach direkter Mitteilung des Arztes, dokumentiert.",
+                "en": "Call the customer and the practice at once: is the antibiotic right, how is it dosed, what has she already taken? Document the deviation. Separately, amend the dispensing SOP: without a prescription only in an urgent case after direct notice from the doctor, documented.",
+                "ar": "أتصل فوراً بالزبونة وبالعيادة: هل المضاد الحيوي صحيح، وما جرعته، وماذا أخذت منه حتى الآن؟ وأوثّق الانحراف. ومنفصلاً عن ذلك أضيف إلى تعليمات الصرف (Abgabe): دون وصفة يجوز الصرف فقط في الحالة المستعجلة، وبعد أن يبلغنا الطبيب بنفسه، مع التوثيق."
               },
               "erkl": {
-                "de": "Die Ausnahme gibt es – aber sie beginnt beim Arzt, nicht beim Kunden.",
-                "en": "The exception exists – but it starts with the doctor, not the customer.",
-                "ar": "الاستثناء موجود، لكنه يبدأ عند الطبيب، لا عند الزبون."
+                "de": "Das Rezept von morgen beweist nicht, dass sie heute das Richtige nimmt. Erst die Patientin sichern, dann die Regel: Die Ausnahme beginnt beim Arzt, nicht beim Kunden.",
+                "en": "Tomorrow's prescription does not prove she is taking the right thing today. First secure the patient, then the rule: the exception starts with the doctor, not the customer.",
+                "ar": "وصفة الغد لا تثبت أنها تأخذ الدواء الصحيح اليوم. أولاً أطمئن على المريضة، ثم القاعدة: الاستثناء يبدأ عند الطبيب، لا عند الزبون."
               }
             },
             {

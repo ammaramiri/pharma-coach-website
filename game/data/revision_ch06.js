@@ -486,9 +486,9 @@ window.PCRevisionChapters.ch06=[
     },
     "korrektur": {
       "text": {
-        "de": "Fehlende Monate jetzt prüfen und den Monatstermin in den Kalender eintragen.",
-        "en": "Check the missing months now and put the monthly date in the calendar.",
-        "ar": "أفحص الأشهر الناقصة الآن، وأثبّت موعد الفحص الشهري في التقويم."
+        "de": "Heute eine datierte Bestandsprüfung machen, die Bewegungen der fehlenden Monate gegen die Belege abgleichen und die Lücken als Abweichung vermerken, nicht rückwirkend abzeichnen. Dann den Monatstermin in den Kalender.",
+        "en": "Do a dated stock check today, reconcile the movements of the missing months against the records and note the gaps as deviations, not signed retroactively. Then put the monthly date in the calendar.",
+        "ar": "أجري اليوم جرداً مؤرخاً، وأطابق حركات الأشهر الناقصة مع الوثائق، وأسجّل الفجوات انحرافاً، ولا أوقّع عنها بأثر رجعي. ثم أثبّت موعد الفحص الشهري في التقويم."
       },
       "wer": "leitung",
       "frist": "sofort"

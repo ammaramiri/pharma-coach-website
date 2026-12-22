@@ -207,7 +207,7 @@ TOPICS.retax_hilfsmittel = Object.assign(TOPICS.retax_hilfsmittel || {}, {
   visual:r5Antrag(),
   options:[
    {t:"Die Frist gilt als gewahrt",p:25,tr:0,ok:true,h:"Der Antrag hält die Frist", /* TECHNIK h/x */
-    x:"Rechtzeitig gestellt, nicht beschieden: Die Frist gilt als gewahrt."},
+    x:"Rechtzeitig gestellt, nicht beschieden: Nach dieser Vertragsregel gilt die Frist als gewahrt. Gewahrt ist aber nur die Frist. Eine Genehmigung ist das nicht, und eine Vergütung ist damit nicht zugesagt. Vor der Abgabe notiere ich das Antragsdatum und wann ich bei der Kasse nachfasse."},
    {t:"Ich gebe auf eigenes Risiko ab",p:0,tr:0,h:"Kein Risiko nötig", /* TECHNIK DE h/x */
     x:"Kein Risiko nötig. Der rechtzeitige Antrag genügt."},
    {t:"Der Arzt stellt es neu aus",p:0,tr:0,h:"Kein neues Rezept",
@@ -215,7 +215,7 @@ TOPICS.retax_hilfsmittel = Object.assign(TOPICS.retax_hilfsmittel || {}, {
    {t:"Die Frist verlängert sich nicht",p:0,tr:0,h:"Gewahrt, nicht verlängert",
     x:"Sie verlängert sich nicht, sie gilt als gewahrt. Der Unterschied ist zu meinen Gunsten."}],
   okH:"Die Frist gilt als gewahrt", badH:"Der Antrag hat sie gewahrt", /* TECHNIK */
-  expl:"Hat die Apotheke innerhalb der gültigen Frist einen Leistungsantrag bei der Kasse gestellt und wird dieser nicht innerhalb der Abgabefrist beschieden, gilt die Frist als gewahrt. Das ist eine der wenigen Regeln im Retax-Recht, die ausdrücklich zugunsten der Apotheke wirken, und sie wird selten genutzt, weil sie wenig bekannt ist. Der Satz hat aber eine Bedingung, und sie ist die ganze Arbeit: <b>innerhalb der gültigen Frist gestellt.</b> Ein Antrag, der erst nach Ablauf hinausgeht, rettet nichts. Daraus folgt dieselbe Regel wie bei der Frist gegen den Bescheid, nur umgekehrt in der Zeit: Der Antrag wird am Tag der Vorlage gestellt, nicht am Tag der Abgabe. Und der Tag, an dem er hinausging, wird notiert — denn wenn die Kasse Monate später absetzt, ist dieses Datum der ganze Einspruch. Ohne Nachweis des Antragsdatums ist die Regel wertlos, weil ich nicht zeigen kann, dass sie greift."}},
+  expl:"Hat die Apotheke innerhalb der gültigen Frist einen Leistungsantrag bei der Kasse gestellt und wird dieser nicht innerhalb der Abgabefrist beschieden, gilt die Frist als gewahrt. Diese Regel steht in dem jeweiligen Hilfsmittelvertrag, nicht im Gesetz, also prüfe ich zuerst den Vertragstext. Und sie betrifft nur die Frist: Ob die Kasse genehmigt und bezahlt, ist eine zweite, getrennte Frage. Das ist eine der wenigen Regeln im Retax-Recht, die ausdrücklich zugunsten der Apotheke wirken, und sie wird selten genutzt, weil sie wenig bekannt ist. Der Satz hat aber eine Bedingung, und sie ist die ganze Arbeit: <b>innerhalb der gültigen Frist gestellt.</b> Ein Antrag, der erst nach Ablauf hinausgeht, rettet nichts. Daraus folgt dieselbe Regel wie bei der Frist gegen den Bescheid, nur umgekehrt in der Zeit: Der Antrag wird am Tag der Vorlage gestellt, nicht am Tag der Abgabe. Und der Tag, an dem er hinausging, wird notiert — denn wenn die Kasse Monate später absetzt, ist dieses Datum der ganze Einspruch. Ohne Nachweis des Antragsdatums ist die Regel wertlos, weil ich nicht zeigen kann, dass sie greift."}},
 
  {mech:"euro",data:{kicker:"Bilanz · Ein Monat",  /* TECHNIK */
   title:"Dieselbe Konstellation läuft einen Monat lang: zehn Positionen zu je 22,00 €. Was steht am Ende?",
@@ -310,7 +310,7 @@ TOPICS.retax_hilfsmittel = Object.assign(TOPICS.retax_hilfsmittel || {}, {
   visual:r5Antrag(),
   options:[
    {t:"The deadline counts as met",p:25,tr:0,ok:true,h:"The application holds the deadline", /* TECHNIK h/x */
-    x:"Filed in time, not decided: the deadline counts as met."},
+    x:"Filed in time, not decided: under this contract rule the deadline counts as met. But only the deadline is met. That is not an approval, and payment is not promised. Before dispensing I note the filing date and when I will follow up with the insurer."},
    {t:"I dispense at my own risk",p:0,tr:0,h:"No risk needed",
     x:"No need to take a risk. The timely application is enough."},
    {t:"The doctor issues a new form",p:0,tr:0,h:"No new prescription",
@@ -318,7 +318,7 @@ TOPICS.retax_hilfsmittel = Object.assign(TOPICS.retax_hilfsmittel || {}, {
    {t:"The deadline does not extend",p:0,tr:0,h:"Met, not extended",
     x:"It does not extend; it counts as met. The difference is in my favour."}],
   okH:"The deadline counts as met", badH:"The application met it", /* TECHNIK */
-  expl:"If the pharmacy has filed an application with the insurer within the valid period and it is not decided within the dispensing deadline, the deadline counts as met. This is one of the few rules in claw-back law that expressly works in the pharmacy's favour, and it is rarely used because it is little known. But the sentence has a condition, and the condition is all the work: <b>filed within the valid period.</b> An application that goes out only after expiry saves nothing. From this follows the same rule as for the appeal deadline, only reversed in time: the application is filed on the day the prescription is presented, not on the day of dispensing. And the day it went out is recorded — because if the insurer writes off months later, that date is the whole appeal. Without proof of the filing date the rule is worthless, because I cannot show that it applies."}},
+  expl:"If the pharmacy has filed an application with the insurer within the valid period and it is not decided within the dispensing deadline, the deadline counts as met. This rule is in the specific aids contract, not in the statute, so I check the contract text first. And it concerns only the deadline: whether the insurer approves and pays is a second, separate question. This is one of the few rules in claw-back law that expressly works in the pharmacy's favour, and it is rarely used because it is little known. But the sentence has a condition, and the condition is all the work: <b>filed within the valid period.</b> An application that goes out only after expiry saves nothing. From this follows the same rule as for the appeal deadline, only reversed in time: the application is filed on the day the prescription is presented, not on the day of dispensing. And the day it went out is recorded — because if the insurer writes off months later, that date is the whole appeal. Without proof of the filing date the rule is worthless, because I cannot show that it applies."}},
 
  {mech:"euro",data:{kicker:"Balance · One month", /* TECHNIK */
   title:"The same constellation runs for a month: ten positions of 22.00 € each. What stands at the end?",
@@ -413,7 +413,7 @@ TOPICS.retax_hilfsmittel = Object.assign(TOPICS.retax_hilfsmittel || {}, {
   visual:r5Antrag(),
   options:[
    {t:"تُعتبر المهلة محفوظة",p:25,tr:0,ok:true,h:"الطلب يحفظ المهلة", /* TECHNIK h/x */
-    x:"قُدِّم في وقته ولم يُبتّ فيه: فالمهلة محفوظة."},
+    x:"قُدِّم في وقته ولم يُبتّ فيه: فبحسب هذا البند من العقد تُعتبر المهلة محفوظة. لكن المحفوظ هو المهلة فقط. وهذه ليست موافقة، ولا وعداً بالدفع. وقبل الصرف أسجّل تاريخ تقديم الطلب ومتى أتابع مع الشركة."},
    {t:"أصرف على مسؤوليتي أنا",p:0,tr:0,h:"لا مخاطرة لازمة", /* TECHNIK h */
     x:"لا داعي للمخاطرة. الطلب في وقته يكفي."},
    {t:"يكتب الطبيب وصفة جديدة",p:0,tr:0,h:"لا وصفة جديدة",
@@ -421,7 +421,7 @@ TOPICS.retax_hilfsmittel = Object.assign(TOPICS.retax_hilfsmittel || {}, {
    {t:"المهلة لا تُمدَّد أبداً",p:0,tr:0,h:"محفوظة لا ممدّدة",
     x:"لا تُمدَّد، بل تُعتبر محفوظة. والفرق في مصلحتي."}],
   okH:"المهلة (Frist) محفوظة", badH:"الطلب حفظ المهلة", /* TECHNIK */
-  expl:"إن قدّمتُ الطلب (Leistungsantrag) إلى الشركة داخل المهلة (Frist) السارية ولم يُبتّ فيه قبل انتهاء مهلة الصرف (Abgabefrist)، اعتُبرت المهلة محفوظة.<br>وهذه من القواعد القليلة في الريتاكس (Retax) التي تعمل صراحةً لمصلحتي، وقلّما تُستعمل لأنها قليلة المعرفة.<br>لكن للجملة شرطاً، والشرط هو العمل كله: <b>أن يُقدَّم داخل المهلة السارية.</b> فطلب يخرج بعد انتهائها لا ينقذ شيئاً.<br>ومن هذا تنشأ القاعدة نفسها التي في مرحلة المهلة، لكن معكوسة في الزمن: الطلب يُقدَّم يوم تُعرض الوصفة عليّ، لا يوم الصرف (Abgabe).<br>وأسجّل اليوم الذي خرج فيه — لأن الشركة إن خصمت بعد أشهر، كان هذا التاريخ هو الاعتراض (Einspruch) كله.<br>وبلا إثبات لتاريخ الطلب تصير القاعدة بلا قيمة، لأنني لا أستطيع أن أُظهر أنها تنطبق."}},
+  expl:"إن قدّمتُ الطلب (Leistungsantrag) إلى الشركة داخل المهلة (Frist) السارية ولم يُبتّ فيه قبل انتهاء مهلة الصرف (Abgabefrist)، اعتُبرت المهلة محفوظة.<br>وهذه القاعدة في عقد الوسائل المساعدة (Hilfsmittelvertrag) المعني، لا في القانون، فأراجع نص العقد أولاً. وهي تخص المهلة فقط: أما هل توافق الشركة وتدفع فسؤال ثانٍ منفصل.<br>وهذه من القواعد القليلة في الريتاكس (Retax) التي تعمل صراحةً لمصلحتي، وقلّما تُستعمل لأنها قليلة المعرفة.<br>لكن للجملة شرطاً، والشرط هو العمل كله: <b>أن يُقدَّم داخل المهلة السارية.</b> فطلب يخرج بعد انتهائها لا ينقذ شيئاً.<br>ومن هذا تنشأ القاعدة نفسها التي في مرحلة المهلة، لكن معكوسة في الزمن: الطلب يُقدَّم يوم تُعرض الوصفة عليّ، لا يوم الصرف (Abgabe).<br>وأسجّل اليوم الذي خرج فيه — لأن الشركة إن خصمت بعد أشهر، كان هذا التاريخ هو الاعتراض (Einspruch) كله.<br>وبلا إثبات لتاريخ الطلب تصير القاعدة بلا قيمة، لأنني لا أستطيع أن أُظهر أنها تنطبق."}},
 
  {mech:"euro",data:{kicker:"الحصيلة · شهر واحد", /* TECHNIK */
   title:"التركيبة نفسها تسري شهراً كاملاً: عشرة بنود، كل واحد 22,00 €. ماذا يقف في النهاية؟",

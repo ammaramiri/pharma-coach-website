@@ -581,9 +581,9 @@ window.PCRevisionChapters.ch08=[
     },
     "stateText": {
       "voll": {
-        "de": "Auf der Tüte ein Lieferschein mit großem Telefonsymbol und ausgefülltem Feld.",
-        "en": "On the bag a delivery slip with a large telephone symbol and a filled field.",
-        "ar": "على الكيس ورقة توصيل عليها رمز هاتف كبير وخانة مملوءة."
+        "de": "Ein Ausgangsprotokoll je Lieferung: wann beraten wurde, ob das Rezept vorlag, wer zugestellt hat und wann übergeben wurde.",
+        "en": "A dispatch record for each delivery: when counselling took place, whether the prescription was present, who delivered and when it was handed over.",
+        "ar": "سجل خروج لكل توصيلة: متى قُدّمت الاستشارة، وهل كانت الوصفة موجودة، ومن وصّل الدواء، ومتى سُلّم."
       },
       "teil": {
         "de": "Der Lieferschein hat kein Telefonsymbol.",
@@ -698,9 +698,9 @@ window.PCRevisionChapters.ch08=[
         "ar": "محضرا تفقّد لهذا العام، بينهما ستة أشهر."
       },
       "teil": {
-        "de": "Nur ein Protokoll dieses Jahr, der Platz des zweiten ist leer.",
-        "en": "Only one record this year, the place of the second is empty.",
-        "ar": "محضر واحد فقط هذا العام، ومكان الثاني فارغ."
+        "de": "Ein Protokoll vom Januar, die zweite Kontrolle war laut Vertrag im Juli fällig und fehlt.",
+        "en": "One record from January; under the contract the second check was due in July and is missing.",
+        "ar": "محضر واحد من يناير، والتفقّد الثاني كان مستحقاً في يوليو بحسب العقد وهو غير موجود."
       },
       "nicht": {
         "de": "Das letzte Protokoll ist zwei Jahre alt.",

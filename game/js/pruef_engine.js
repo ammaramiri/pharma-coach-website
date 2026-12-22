@@ -376,6 +376,7 @@ Mech.entscheidung=function(host, d, done){
       var w=b.dataset.w; Z.entscheid=w; Z.hinweiseBeiEntscheid=Z.hinweise;
       var geprueft=Object.keys(Z.papier).length>0;
       var stufe=(d.stufen[w]||[]).filter(function(s){
+        if(s.praxis && !Z.praxis) return false; /* R03 R3-313: Stufe nur nach Praxisanruf */
         if(s.ab!=null) return Z.hinweise>=s.ab;
         if(s.geprueft!=null) return s.geprueft===geprueft;
         return true;
@@ -422,7 +423,7 @@ Mech.persona=function(host, d, done){
   function antwortenZeigen(){
     var box=host.querySelector('#pfAntw'); box.hidden=false;
     var fr=box.querySelector('.pf-fr'), fin=false;
-    d.antworten.filter(function(a){ return !a.brauchtHinweis || mitHinweis; }).forEach(function(a){
+    d.antworten.filter(function(a){ return (!a.brauchtHinweis || mitHinweis) && (!a.brauchtAnruf || Z.praxis) && (!a.ohneAnruf || !Z.praxis); }).forEach(function(a){ /* R03 R3-314: Aussage zur Praxis nur nach dem Anruf */
       var b=document.createElement('button'); b.type='button';
       b.innerHTML='<b>'+a.l+'</b> · '+a.t;
       b.addEventListener('click', function(){

@@ -112,7 +112,7 @@ TOPICS.buero_formfehler_01 = {
     scene:"assets/Rezeptpruefung/pruef_sanduhr_rezept.webp",
     trueLabel:"Richtig", falseLabel:"Falsch",
     okH:"Sauber unterschieden", badH:"Der Zusatz war die Falle",
-    expl:"Der erste Teil stimmt, der Zusatz „auf jedem Rezepttyp\" nicht. Auf T-Rezepten darf das Ausstellungsdatum weder ergänzt noch korrigiert werden, auch nicht nach Rücksprache. T-Rezepte sind arztgebunden und nur 7 Tage inklusive Verschreibungstag gültig. Jede zulässige Ergänzung ist mit Datum und Handzeichen abzuzeichnen, ohne Ausnahme.",
+    expl:"Der erste Teil stimmt, der Zusatz „auf jedem Rezepttyp\" nicht. Auf T-Rezepten darf das Ausstellungsdatum weder ergänzt noch korrigiert werden, auch nicht nach Rücksprache. T-Rezepte sind arztgebunden und nur 7 Tage inklusive Verschreibungstag gültig. Für Papierrezepte nach Rahmenvertrag gilt: Jede zulässige Ergänzung zeichne ich mit eigener Unterschrift ab und setze das Datum der Änderung dazu, wenn es vom Abgabetag abweicht. Für Sonderrezepte wie BtM- und T-Rezepte gelten eigene Regeln.",
     items:[{t:"„Ein fehlendes Ausstellungsdatum darf die Apotheke nach Rücksprache mit der Praxis ergänzen, auf jedem Rezepttyp.\"",ok:false,p:25,
       why:"Auf T-Rezepten gilt das nicht, auch nicht nach Rücksprache."}]}},
 
@@ -128,7 +128,7 @@ TOPICS.buero_formfehler_01 = {
     ledger:[
       {l:"Madopar LT 100 St. N3 · Apothekenverkaufspreis", v:"78 €"},
       {l:"Erstattungsanspruch", v:"0 €", cls:"bad"},
-      {l:"Wareneinsatz bleibt bei der Apotheke", v:"−78 €", cls:"bad"},
+      {l:"Tatsächlicher Wareneinsatz (Einkaufspreis)", v:"nicht angegeben", cls:"bad"},
       {l:"Zum Vergleich · Abweichung von der Abgaberangfolge ohne Dokumentation", v:"Erstattung = Einkaufspreis"}],
     expl:"Zwei verschiedene Schweregrade. Die fehlende Unterschrift lässt den gesamten Erstattungsanspruch verfallen. Weicht die Apotheke dagegen ohne Dokumentation von der Abgaberangfolge ab, wird seit § 129 Abs. 4d nicht mehr auf null retaxiert, sondern nur noch der Einkaufspreis erstattet: Die Marge ist weg, die Ware nicht."}},
 
@@ -213,7 +213,7 @@ TOPICS.buero_formfehler_01.steps_en = [
     scene:"assets/Rezeptpruefung/pruef_sanduhr_rezept.webp",
     trueLabel:"True", falseLabel:"False",
     okH:"Cleanly distinguished", badH:"The qualifier was the trap",
-    expl:"The first part is right, the qualifier \"on every type\" is not. On T-prescriptions the issue date may neither be added nor corrected, not even after consultation. T-prescriptions are tied to the prescriber and valid for only 7 days including the day of issue. Every permitted addition must be dated and initialled, without exception.",
+    expl:"The first part is right, the qualifier \"on every type\" is not. On T-prescriptions the issue date may neither be added nor corrected, not even after consultation. T-prescriptions are tied to the prescriber and valid for only 7 days including the day of issue. For paper prescriptions under the framework contract: I sign every permitted addition separately and add the date of the change if it differs from the dispensing day. Special prescriptions such as narcotic and T-prescriptions have their own rules.",
     items:[{t:"\"A missing issue date may be added by the pharmacy after consulting the practice, on every type of prescription.\"",ok:false,p:25,
       why:"On T-prescriptions it does not apply, not even after consultation."}]}},
 
@@ -229,7 +229,7 @@ TOPICS.buero_formfehler_01.steps_en = [
     ledger:[
       {l:"Madopar LT 100 St. N3 · pharmacy retail price", v:"78 €"},
       {l:"Reimbursement claim", v:"0 €", cls:"bad"},
-      {l:"Cost of goods stays with the pharmacy", v:"−78 €", cls:"bad"},
+      {l:"Actual cost of goods (purchase price)", v:"not stated", cls:"bad"},
       {l:"For comparison · undocumented departure from the dispensing hierarchy", v:"reimbursement = cost price"}],
     expl:"Two different severities. A missing signature forfeits the entire reimbursement claim. Departing from the dispensing hierarchy without documentation, by contrast, no longer permits a zero clawback under § 129 (4d), only reimbursement at cost price: the margin is gone, the goods are not."}},
 
@@ -313,7 +313,7 @@ TOPICS.buero_formfehler_01.steps_ar = [
     scene:"assets/Rezeptpruefung/pruef_sanduhr_rezept.webp",
     trueLabel:"صحيحة", falseLabel:"خاطئة",
     okH:"أصبت، الإضافة الأخيرة هي الفخ", badH:"الفخ كان في آخر الجملة",
-    expl:"أول الجملة صحيح، لكن عبارة «على كل أنواع الوصفات» خاطئة. ففي وصفة T-Rezept لا يجوز أبداً أن أكمل التاريخ أو أصححه، حتى لو اتصلت بالطبيب. هذه الوصفة لا يكتبها إلا طبيب مسجّل لهذا الغرض، وهي صالحة سبعة أيام فقط، يُحسب منها يوم كتابتها. وأي معلومة أكملها على أي وصفة، يجب أن أكتب بجانبها التاريخ والأحرف الأولى من اسمي، دون استثناء.",
+    expl:"أول الجملة صحيح، لكن عبارة «على كل أنواع الوصفات» خاطئة. ففي وصفة T-Rezept لا يجوز أبداً أن أكمل التاريخ أو أصححه، حتى لو اتصلت بالطبيب. هذه الوصفة لا يكتبها إلا طبيب مسجّل لهذا الغرض، وهي صالحة سبعة أيام فقط، يُحسب منها يوم كتابتها. وفي الوصفات الورقية بحسب العقد الإطاري (Rahmenvertrag): أوقّع بجانب كل إضافة مسموحة توقيعاً منفصلاً، وأكتب تاريخ التعديل إن اختلف عن يوم الصرف. وللوصفات الخاصة مثل وصفة المخدرات (BtM) ووصفة T قواعدها الخاصة.",
     items:[{t:"«إذا لم يكن على الوصفة تاريخ، يجوز للصيدلية أن تكتبه بعد الاتصال بالعيادة، وذلك على كل أنواع الوصفات.»",ok:false,p:25,
       why:"هذا لا يجوز في وصفة T-Rezept، حتى بعد الاتصال بالعيادة."}]}},
 
@@ -329,7 +329,7 @@ TOPICS.buero_formfehler_01.steps_ar = [
     ledger:[
       {l:"Madopar LT 100 St. N3 · سعر البيع في الصيدلية", v:"78 €"},
       {l:"ما تدفعه شركة التأمين", v:"0 €", cls:"bad"},
-      {l:"ثمن الدواء تخسره الصيدلية", v:"−78 €", cls:"bad"},
+      {l:"تكلفة الشراء الفعلية (Einkaufspreis)", v:"غير مذكورة", cls:"bad"},
       {l:"للمقارنة · صرف دواء غير الذي يحدده ترتيب الصرف (Abgaberangfolge)، دون توثيق السبب", v:"تدفع سعر الشراء"}],
     expl:"هناك حالتان مختلفتان في شدتهما. غياب التوقيع يعني أن شركة التأمين لا تدفع أي شيء. أما إذا صرفت الصيدلية دواءً غير الذي يفرضه ترتيب الصرف (Abgaberangfolge) ولم توثق السبب، فمنذ القانون §129 Abs. 4d لم يعد المبلغ يُخصم كله، بل تدفع شركة التأمين سعر شراء الدواء. أي أن الصيدلية تخسر ربحها فقط، لا ثمن الدواء."}},
 

@@ -66,14 +66,14 @@ window.PCQmsChapters.ch06={
           "rolle": "pflicht",
           "pos": 3,
           "text": {
-            "de": "Beratung sicherstellen: vorher in der Apotheke oder durch pharmazeutisches Personal, z. B. telefonisch.",
-            "en": "Ensure counselling: beforehand in the pharmacy or by pharmaceutical staff, e.g. by phone.",
-            "ar": "أضمن أن المريض حصل على النصيحة: إما في الصيدلية قبل التوصيل، أو من موظف صيدلاني، بالهاتف مثلاً."
+            "de": "Vor dem Losfahren prüfen: Beratung schon erfolgt, Rezept liegt vor, wo nötig? Sonst stellt pharmazeutisches Personal zu und berät dabei.",
+            "en": "Check before the order leaves: counselling already done, prescription present where needed? Otherwise pharmaceutical staff deliver and counsel on the spot.",
+            "ar": "قبل خروج الطلب أتحقق: هل قُدّمت النصيحة، وهل الوصفة موجودة حيث يلزم؟ وإلا فيوصله موظف صيدلاني وينصح المريض عند التسليم."
           },
           "erkl": {
-            "de": "Die Lieferung ersetzt die Beratung nicht.",
-            "en": "Delivery does not replace counselling.",
-            "ar": "التوصيل لا يعوّض عن النصيحة."
+            "de": "Wer zustellen darf, hängt davon ab, ob vorher beraten wurde und das Rezept vorlag (§ 17 ApBetrO). Ein Bote mit späterem Anruf des Apothekers erfüllt das nicht.",
+            "en": "Who may deliver depends on whether counselling came first and the prescription was present (§ 17 ApBetrO). A courier with a later call from the pharmacist does not meet that.",
+            "ar": "من يحق له التوصيل يتوقف على أن النصيحة قُدّمت مسبقاً وأن الوصفة موجودة (§ 17 ApBetrO). والسائق مع اتصال لاحق من الصيدلي لا يحقق ذلك."
           }
         },
         {
@@ -291,14 +291,14 @@ window.PCQmsChapters.ch06={
               "id": "a",
               "stufe": "richtig",
               "text": {
-                "de": "SOP ergänzen: Kühlware wird auf der Lieferliste markiert und vom Packenden direkt in die Kühlbox übergeben.",
-                "en": "Amend the SOP: cold-chain goods are marked on the delivery list and handed straight into the cool box by the packer.",
-                "ar": "أضيف إلى التعليمات: يُعلَّم الدواء المبرد على قائمة التوصيل، ومن يغلف الطلب يضعه بنفسه في صندوق التبريد ويسلمه للسائق."
+                "de": "Sofort den Patienten anrufen: Präparat, Transportzeit und -temperatur, nächste Dosis klären, Ersatz bringen, bevor er ihn braucht. Danach SOP ergänzen: Kühlware auf der Lieferliste markieren und direkt in die Kühlbox übergeben.",
+                "en": "Call the patient at once: clarify product, transport time and temperature, next dose, bring a replacement before he needs it. Then amend the SOP: mark cold-chain goods on the delivery list and hand them straight into the cool box.",
+                "ar": "أتصل بالمريض فوراً: أتحقق من المنتج، ومدة النقل وحرارته، وموعد الجرعة التالية، وأوصل بديلاً قبل أن يحتاجه. ثم أضيف إلى التعليمات: يُعلَّم الدواء المبرد على قائمة التوصيل ويوضع مباشرة في صندوق التبريد."
               },
               "erkl": {
-                "de": "Die Regel stimmte, die Übergabe zwischen Packen und Bote nicht. Dort setzt die Änderung an.",
-                "en": "The rule was right, the hand-over between packing and courier was not. That is where the change applies.",
-                "ar": "القاعدة كانت صحيحة، لكن المشكلة في انتقال الطلب من الموظف الذي يغلف إلى السائق. وهنا يجب التعديل."
+                "de": "Zuerst der Patient: Das Insulin bei ihm ist von unklarer Qualität. Dann die Ursache: Die Regel stimmte, die Übergabe zwischen Packen und Bote nicht.",
+                "en": "The patient first: the insulin he has is of unclear quality. Then the cause: the rule was right, the hand-over between packing and courier was not.",
+                "ar": "المريض أولاً: الإنسولين الذي عنده جودته غير مؤكدة. ثم السبب: القاعدة كانت صحيحة، لكن المشكلة في انتقال الطلب من الموظف الذي يغلف إلى السائق."
               }
             },
             {

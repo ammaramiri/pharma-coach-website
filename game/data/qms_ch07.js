@@ -425,14 +425,14 @@ window.PCQmsChapters.ch07={
               "id": "a",
               "stufe": "richtig",
               "text": {
-                "de": "Kunden kontaktieren und Packung zurückholen; als Fehler dokumentieren; SOP ergänzen: Bei Alarm nie abgeben, absondern, klären, Verdacht melden.",
-                "en": "Contact the customer and retrieve the pack; document it as an error; amend the SOP: on alert never dispense, separate, clarify, report suspicion.",
-                "ar": "نتصل بالزبون ونسترجع العلبة، ونوثق ما حدث على أنه خطأ، ونضيف إلى التعليمات: عند ظهور التحذير لا نصرف العلبة أبداً، بل نعزلها، ونتحقق من السبب، ونبلغ إذا كان هناك شك في التزوير."
+                "de": "Kunden sofort erreichen: Hat er schon eingenommen, hat er Beschwerden? Packung zurückholen, unbedenklichen Ersatz ohne Therapielücke bereitstellen. Packung absondern, Alarmursache klären, Ergebnis dokumentieren, bei bleibendem Verdacht eskalieren. SOP: bei Alarm nie abgeben.",
+                "en": "Reach the customer at once: has he taken any, any symptoms? Retrieve the pack, provide a safe replacement without a gap in therapy. Separate the pack, clarify the cause of the alert, document the result, escalate if suspicion remains. SOP: never dispense on an alert.",
+                "ar": "نتصل بالزبون فوراً: هل أخذ منه شيئاً، وهل عنده أعراض؟ نسترجع العلبة ونوفر له بديلاً سليماً دون انقطاع في العلاج. نعزل العلبة، ونتحقق من سبب التحذير، ونوثق النتيجة، ونصعّد الأمر إن بقي الشك. وفي التعليمات: عند التحذير لا نصرف أبداً."
               },
               "erkl": {
-                "de": "Der Fall und das Verfahren werden beide behandelt.",
-                "en": "Both the case and the procedure are dealt with.",
-                "ar": "نعالج هذه الحالة، ونعالج طريقة العمل أيضاً."
+                "de": "Die zurückgeholte Packung beweist nicht, dass nichts eingenommen wurde. Erst der Patient, dann die Packung, dann das Verfahren.",
+                "en": "Getting the pack back does not prove nothing was taken. The patient first, then the pack, then the procedure.",
+                "ar": "استرجاع العلبة لا يثبت أنه لم يأخذ منها شيئاً. المريض أولاً، ثم العلبة، ثم طريقة العمل."
               }
             },
             {

@@ -956,7 +956,7 @@ window.PCRevisionChapters.ch10=[
     "id": "ch10_18",
     "ch": "ch10",
     "bereich": 10,
-    "typ": "recht",
+    "typ": "praxis",
     "star": false,
     "gewicht": "W",
     "profil": "immer",
@@ -967,9 +967,9 @@ window.PCRevisionChapters.ch10=[
       "ar": "المراجعة السنوية لنظام الجودة"
     },
     "frage": {
-      "de": "Wird das QM-System jährlich bewertet und dokumentiert – Fehler, Beschwerden, Selbstinspektion, Ziele für das nächste Jahr?",
-      "en": "Is the QM system reviewed and documented yearly – errors, complaints, self-inspection, goals for next year?",
-      "ar": "هل تُجرى مراجعة سنوية لنظام إدارة الجودة (QMS) وتُوثَّق: الأخطاء، والشكاوى، والتفتيش الذاتي (Selbstinspektion)، والأهداف القادمة؟"
+      "de": "Interner Standard laut eigenem QM-Handbuch: Wird das QM-System jährlich bewertet und dokumentiert – Fehler, Beschwerden, Selbstinspektion, Ziele für das nächste Jahr? Gesetzlich gefordert sind regelmäßige Selbstinspektionen mit Korrekturmaßnahmen (§ 2a ApBetrO), nicht dieses Blatt in diesem Rhythmus.",
+      "en": "Internal standard set by your own QM handbook: is the QM system reviewed and documented yearly – errors, complaints, self-inspection, goals for next year? The law requires regular self-inspections with corrective actions (§ 2a ApBetrO), not this sheet at this frequency.",
+      "ar": "معيار داخلي بحسب دليل الجودة (QM-Handbuch) في الصيدلية: هل تُجرى مراجعة سنوية لنظام إدارة الجودة (QMS) وتُوثَّق: الأخطاء، والشكاوى، والتفتيش الذاتي (Selbstinspektion)، والأهداف القادمة؟ والقانون يطلب تفتيشاً ذاتياً منتظماً مع إجراءات تصحيحية (§ 2a ApBetrO)، لا هذه الورقة بهذا التواتر."
     },
     "stateText": {
       "voll": {

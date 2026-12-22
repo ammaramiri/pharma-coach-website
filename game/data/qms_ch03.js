@@ -294,9 +294,9 @@ window.PCQmsChapters.ch03={
               "id": "a",
               "stufe": "richtig",
               "text": {
-                "de": "Stoff in Quarantäne bis zur Freigabe; SOP Ausgangsstoffe ergänzen: ohne Zertifikat entweder Zertifikat nachfordern oder vollständig selbst prüfen – erst dann freigeben.",
-                "en": "Quarantine the substance until release; amend the starting-materials SOP: without a certificate either request it or test fully in-house – only then release.",
-                "ar": "تُعزل المادة إلى أن تتم الموافقة (Freigabe) عليها. وأضيف إلى تعليمات المواد الأولية (Ausgangsstoffe): إذا لم تكن هناك شهادة، فإما أن نطلبها من المورد، أو نفحص المادة فحصاً كاملاً بأنفسنا، وبعدها فقط نوافق على استعمالها."
+                "de": "Stoff in Quarantäne bis zur Freigabe; SOP Ausgangsstoffe ergänzen: Prüfzertifikat nachfordern und prüfen, Identität in der Apotheke feststellen und dokumentieren – oder vollständig selbst prüfen. Erst danach freigeben.",
+                "en": "Quarantine the substance until release; amend the starting-materials SOP: request and check the certificate, establish and document identity in the pharmacy – or test fully in-house. Only then release.",
+                "ar": "تُعزل المادة إلى أن تتم الموافقة (Freigabe) عليها. وأضيف إلى تعليمات المواد الأولية (Ausgangsstoffe): نطلب شهادة الفحص (Prüfzertifikat) ونراجعها، ونتحقق من هوية المادة (Identität) في الصيدلية ونوثّق ذلك، أو نفحص المادة فحصاً كاملاً بأنفسنا. وبعدها فقط نوافق على استعمالها."
               },
               "erkl": {
                 "de": "Der Zeitdruck ist echt – aber er ist genau der Moment, in dem eine klare Regel schützt.",
@@ -566,16 +566,16 @@ window.PCQmsChapters.ch03={
             },
             {
               "id": "b",
-              "stufe": "teil",
+              "stufe": "falsch",
               "text": {
                 "de": "Die Tuben jetzt nachträglich mit einer Charge beschriften.",
                 "en": "Label the tubes with a batch number retrospectively.",
                 "ar": "أكتب الآن رقم تشغيلة (Charge) على الأنابيب."
               },
               "erkl": {
-                "de": "Die Tuben sind rückverfolgbar – geprüft sind sie trotzdem nicht.",
-                "en": "The tubes are traceable – but still not tested.",
-                "ar": "صار يمكن تتبع الأنابيب، لكنها ما زالت غير مفحوصة."
+                "de": "Ein nachträglicher Aufkleber beweist nicht, dass die Tuben aus einem einzigen dokumentierten Ansatz stammen. Erst den Bestand sperren und die Herkunft aus den Aufzeichnungen belegen; das Etikett ersetzt weder Prüfung noch Freigabe der Charge.",
+                "en": "A label added afterwards does not prove the tubes come from one documented batch. First block the stock and prove the origin from the records; the label replaces neither the batch test nor its release.",
+                "ar": "الملصق اللاحق لا يثبت أن الأنابيب كلها من تحضيرة واحدة موثّقة. أولاً يُحجز المخزون وتُثبت أصوله من السجلات؛ والملصق لا يغني عن فحص التشغيلة ولا عن الإفراج عنها (Freigabe)."
               }
             },
             {

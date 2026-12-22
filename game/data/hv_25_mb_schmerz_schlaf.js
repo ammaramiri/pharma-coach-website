@@ -85,7 +85,7 @@ TOPICS.mb_schmerz_schlaf = {
   okH:"Hinweise und Äußerlichkeiten getrennt", badH:"Hinweise und Äußerlichkeiten vermischt",
   trays:[{n:"Begründeter Hinweis"},{n:"Für sich kein Hinweis"}],
   items:[
-   {n:"Dreimal 50 Kopfschmerztabletten (ASS/Paracetamol/Coffein) in sechs Wochen, laut Kundenkarte an den meisten Tagen eingenommen.",tray:0,why:"150 Tabletten in 42 Tagen sind rund 3,6 am Tag und passen zu zwei morgens und zwei nachmittags an den meisten Tagen. Der Kauf allein beweist die Einnahme nicht; Gespräch und Kalenderdaten stützen sie."},
+   {n:"Kundenkarte: dreimal 50 Kopfschmerztabletten (ASS/Paracetamol/Coffein) in sechs Wochen. Auf meine Frage: an über 20 Tagen im Monat, seit dem Frühjahr.",tray:0,why:"Die Käufe allein beweisen keine Einnahme. Entscheidend ist seine Antwort: über 20 Einnahmetage im Monat, seit mehr als drei Monaten. Bei Kombinationsschmerzmitteln liegt die Grenze bei 10 Tagen. Das bleibt ein begründeter Verdacht, keine Diagnose."},
    {n:"Kopfschmerzen fast jeden Tag, morgens beginnend.",tray:0,why:"Täglicher Kopfschmerz bei täglichem Schmerzmittel ist das typische Bild des Übergebrauchs."},
    {n:"Doxylamin jede Nacht seit dem Sommer, zweimal 20 Tabletten in sechs Wochen, dazu ein Rest aus einer früheren Packung zu Hause.",tray:0,why:"Gedacht ist es für höchstens zwei Wochen."},
    {n:"Noch nie deswegen beim Arzt.",tray:1,why:"Für sich kein Hinweis auf Übergebrauch, aber ein Grund zur Abklärung: Niemand hat die Ursache der Kopfschmerzen geklärt."},
@@ -132,12 +132,10 @@ TOPICS.mb_schmerz_schlaf = {
   options:[
    {t:"Heute keine Großpackung, kein Schlafmittel, diese Woche zum Hausarzt.",p:50,tr:8,ok:true,h:"Begründet gehandelt, Weg gezeigt",
     x:"Ich erkläre den Kreis und gebe ihm einen Kopfschmerzkalender; die Schmerzmittelpause und ihre Grenzen für Notfallmedikation begleitet der Arzt, bei dem er diese Woche einen Termin macht. Bis dahin: keine Großpackung, Koffein schrittweise reduzieren statt abrupt, Doxylamin nach vereinbartem Plan schrittweise weglassen, feste Schlafzeiten, nicht sediert Auto fahren und bei der Arbeit auf Sicherheit achten. Baldrian ist kein bewiesener Ersatz und kommt nur auf Wunsch in Frage. Wir vereinbaren eine Kontrolle in der Apotheke in einer Woche. Bei plötzlichem stärkstem Schmerz, neurologischen Ausfällen, Fieber, Erbrechen oder Verschlechterung geht er sofort zum Arzt beziehungsweise ruft 112. Der begründete Verdacht reicht, die nächste Großpackung nicht abzugeben; ich lasse ihn aber nicht ohne Weg stehen."},
-   {t:"Ich gebe die kleine Packung, damit er nicht so viel auf einmal hat.",p:10,tr:0,h:"Kleinere Packung, gleiches Problem",
-    x:"Es geht nicht um die Packungsgröße, sondern um die Zahl der Tage."},
-   {t:"Statt der Kombination Ibuprofen, das macht keinen Übergebrauchskopfschmerz.",p:5,tr:-4,h:"Falsche Sicherheit",
-    x:"Jedes Schmerzmittel kann ihn unterhalten; bei einfachen Schmerzmitteln liegt die Grenze bei 15 Tagen im Monat über mehr als drei Monate. Er liegt darüber."},
+   {t:"Ich gebe die kleine Packung, damit er nicht so viel auf einmal hat.",p:0,tr:-4,h:"Kleinere Packung, gleiches Problem",x:"Eine kleinere Packung umgeht den Verdacht nur. Ich erkläre ihm, warum ich heute nichts abgebe, und notiere Verdacht, Gespräch und den vereinbarten Arzttermin.", gefahr:true, echo:"Auch gut. Die kleine reicht mir bis Freitag.", schaden:"Er holt sich nun jede Woche eine kleine Packung. Der Kopfschmerz durch Übergebrauch bleibt, und er nimmt weiter fast täglich Tabletten."},
+   {t:"Statt der Kombination Ibuprofen, das macht keinen Übergebrauchskopfschmerz.",p:0,tr:-6,h:"Falsche Sicherheit",x:"Jedes Schmerzmittel kann ihn unterhalten; bei einfachen Schmerzmitteln liegt die Grenze bei 15 Tagen im Monat über mehr als drei Monate. Statt die Wirkstoffklasse zu tauschen, spreche ich über die Einnahmetage und den Plan des Arztes.", gefahr:true, echo:"Ibuprofen geht? Dann nehme ich das ab jetzt jeden Tag.", schaden:"Er tauscht nur die Tablette und nimmt nun täglich Ibuprofen. Der Kopfschmerz bleibt, dazu kommen Magenbeschwerden."},
    {t:"Ich gebe beides ab. Er ist erwachsen und weiß genau, was er tut.",p:0,tr:-6,h:"Verdacht übergangen",
-    x:"Rezeptfrei heißt nicht ohne Verantwortung. Die Apothekenbetriebsordnung verlangt, dass ich einem erkennbaren Missbrauch entgegentrete."}]}},
+    x:"Rezeptfrei heißt nicht ohne Verantwortung. Die Apothekenbetriebsordnung verlangt, dass ich einem erkennbaren Missbrauch entgegentrete.", gefahr:true, echo:"Na also. Ich weiß schon, was ich tue.", schaden:"Er bekommt Großpackung und Schlafmittel. Der Kreis aus Tabletten und Kopfschmerz dreht sich weiter, und morgens ist er vom Doxylamin benommen."}]}},
 
  {mech:"gespraech",data:{kicker:"Szene 8 · Er zieht das Handy aus der Tasche",
   title:"„Dann bestell ich's halt online.“ Was sage ich?",
@@ -154,7 +152,7 @@ TOPICS.mb_schmerz_schlaf = {
     h:"Aufgegeben",x:"Das Gespräch endet, und nichts hat sich geändert."},
    {t:"„Na gut, dann nehmen Sie die Packungen eben doch.“",p:0,tr:-10,img:PC25_IMG.happy,
     a:"„Geht doch.“",
-    h:"Eingeknickt",x:"Zeitdruck und Drohung mit dem Versandhandel ändern nichts am Befund."}],
+    h:"Eingeknickt",x:"Zeitdruck und Drohung mit dem Versandhandel ändern nichts am Befund.", gefahr:true, schaden:"Unter Druck gebe ich doch ab. Er nimmt weiter fast täglich Schmerzmittel und Schlafmittel, und der Kopfschmerz durch Übergebrauch bleibt."}],
   expl:"Der Ausweg aus dem Übergebrauch ist eine ärztlich begleitete Schmerzmittelpause; in den ersten Tagen können die Kopfschmerzen stärker werden. Darauf bereite ich ihn vor, damit er nicht nach drei Tagen aufgibt."}},
 
  {mech:"truefalse",data:{kicker:"Szene 9 · Er ist zur Konferenz gegangen",
@@ -231,7 +229,7 @@ TOPICS.mb_schmerz_schlaf = {
   okH:"Signs and appearance separated", badH:"Signs and appearance mixed up",
   trays:[{n:"Justified sign"},{n:"Not a sign on its own"}],
   items:[
-   {n:"Three packs of 50 headache tablets (aspirin/paracetamol/caffeine) in six weeks, taken on most days according to the customer card.",tray:0,why:"150 tablets in 42 days is about 3.6 a day and fits two in the morning and two in the afternoon on most days. Purchase alone does not prove intake; the conversation and diary dates support it."},
+   {n:"Customer card: three packs of 50 headache tablets (aspirin/paracetamol/caffeine) in six weeks. When I ask: on more than 20 days a month, since spring.",tray:0,why:"The purchases alone do not prove intake. What counts is his answer: more than 20 intake days a month, for more than three months. For combination analgesics the threshold is 10 days. It remains a well-founded suspicion, not a diagnosis."},
    {n:"Headaches almost every day, starting in the morning.",tray:0,why:"Daily headache with daily painkillers is the typical picture of overuse."},
    {n:"Doxylamine every night since the summer, two packs of 20 tablets in six weeks, plus a remainder from an earlier pack at home.",tray:0,why:"It's meant for two weeks at most."},
    {n:"Never seen a doctor about it.",tray:1,why:"By itself no sign of overuse, but a reason for assessment: nobody has clarified the cause of the headaches."},
@@ -278,12 +276,10 @@ TOPICS.mb_schmerz_schlaf = {
   options:[
    {t:"No big pack and no sleep aid today; the GP this week.",p:50,tr:8,ok:true,h:"Justified action, way forward shown",
     x:"I explain the cycle and give him a headache diary; the doctor, with whom he makes an appointment this week, supervises the painkiller pause and its limits for rescue medication. Until then: no large pack, reduce caffeine gradually rather than abruptly, stop doxylamine stepwise to an agreed plan, fixed sleep times, no driving while sedated and care with safety at work. Valerian is not a proven substitute and is only an option if he wishes. We agree a follow-up in the pharmacy in one week. With sudden worst-ever pain, neurological symptoms, fever, vomiting or deterioration he sees a doctor at once or calls 112. The justified suspicion is enough not to dispense the next large pack; but I do not leave him without a path."},
-   {t:"I give him the small pack so he doesn't have as much at once.",p:10,tr:0,h:"Smaller pack, same problem",
-    x:"It's not about pack size, it's about the number of days."},
-   {t:"Ibuprofen instead, it doesn't cause overuse headache.",p:5,tr:-4,h:"False reassurance",
-    x:"Any painkiller can maintain it; for simple painkillers the threshold is 15 days a month over more than three months. He is above that."},
+   {t:"I give him the small pack so he doesn't have as much at once.",p:0,tr:-4,h:"Smaller pack, same problem",x:"A smaller pack only sidesteps the suspicion. I explain why I am not dispensing today and note the suspicion, the conversation and the agreed doctor's appointment.", gefahr:true, echo:"Fine too. The small one will last me till Friday.", schaden:"He now fetches a small pack every week. The overuse headache stays, and he keeps taking tablets almost daily."},
+   {t:"Ibuprofen instead, it doesn't cause overuse headache.",p:0,tr:-6,h:"False reassurance",x:"Any painkiller can maintain it; for simple painkillers the threshold is 15 days a month over more than three months. Instead of switching the drug class, I talk about the intake days and the doctor's plan.", gefahr:true, echo:"Ibuprofen is fine? Then I'll take it every day from now on.", schaden:"He only swaps the tablet and now takes ibuprofen every day. The headache stays, and stomach trouble is added."},
    {t:"I dispense both. He's an adult and knows what he's doing.",p:0,tr:-6,h:"Suspicion ignored",
-    x:"Non-prescription doesn't mean without responsibility. The regulations require me to counter recognisable misuse."}]}},
+    x:"Non-prescription doesn't mean without responsibility. The regulations require me to counter recognisable misuse.", gefahr:true, echo:"There you go. I know what I'm doing.", schaden:"He gets the large pack and the sleeping pills. The cycle of tablets and headache keeps turning, and in the morning he is drowsy from the doxylamine."}]}},
 
  {mech:"gespraech",data:{kicker:"Scene 8 · He takes out his phone",
   title:"“Then I'll just order online.” What do I say?",
@@ -300,7 +296,7 @@ TOPICS.mb_schmerz_schlaf = {
     h:"Gave up",x:"The conversation ends and nothing has changed."},
    {t:"“Alright then, take the packs after all.”",p:0,tr:-10,img:PC25_IMG.happy,
     a:"“There we go.”",
-    h:"Caved in",x:"Time pressure and the threat of ordering online don't change the finding."}],
+    h:"Caved in",x:"Time pressure and the threat of ordering online don't change the finding.", gefahr:true, schaden:"Under pressure I dispense after all. He keeps taking painkillers and sleeping pills almost daily, and the overuse headache remains."}],
   expl:"The way out of overuse is a medically supervised painkiller break; headaches can get worse in the first days. I prepare him for that so he doesn't give up after three days."}},
 
  {mech:"truefalse",data:{kicker:"Scene 9 · He's gone to his conference",
@@ -377,7 +373,7 @@ TOPICS.mb_schmerz_schlaf = {
   okH:"فصلت العلامات عن المظهر", badH:"خلطت العلامات بالمظهر",
   trays:[{n:"علامة مبرّرة"},{n:"ليست علامة بذاتها"}],
   items:[
-   {n:"ثلاث عبوات من 50 قرص صداع (ASS/Paracetamol/Coffein) في ستة أسابيع، أُخذت في أغلب الأيام بحسب بطاقة الزبون.",tray:0,why:"150 قرصاً في 42 يوماً نحو 3,6 يومياً وتناسب قرصين صباحاً وقرصين بعد الظهر في أغلب الأيام. والشراء وحده لا يثبت الأخذ؛ والحديث وتواريخ التقويم يدعمانه."},
+   {n:"بطاقة الزبون: ثلاث عبوات من 50 قرص صداع (ASS/Paracetamol/Coffein) في ستة أسابيع. وعندما سألته: أكثر من 20 يوماً في الشهر، منذ الربيع.",tray:0,why:"الشراء وحده لا يثبت الأخذ. المهم جوابه: أكثر من 20 يوم تناول في الشهر، منذ أكثر من ثلاثة أشهر. وحدّ المسكنات المركّبة 10 أيام. ويبقى هذا اشتباهاً مبرراً، لا تشخيصاً."},
    {n:"صداع تقريباً كل يوم، يبدأ صباحاً.",tray:0,why:"صداع يومي مع مسكّن يومي هو الصورة النمطية للإفراط."},
    {n:"Doxylamin كل ليلة منذ الصيف، عبوتان من 20 قرصاً في ستة أسابيع، وبقية من عبوة سابقة في البيت.",tray:0,why:"هو مخصّص لأسبوعين على الأكثر."},
    {n:"لم يراجع طبيباً أبداً بسبب ذلك.",tray:1,why:"وحده ليس دليل إفراط، لكنه سبب للتوضيح: لم يوضّح أحد سبب الصداع."},
@@ -424,12 +420,10 @@ TOPICS.mb_schmerz_schlaf = {
   options:[
    {t:"لا علبة كبيرة ولا حبوب نوم اليوم، والطبيب هذا الأسبوع.",p:50,tr:8,ok:true,h:"تصرّفت عن سبب وأريته الطريق",
     x:"أشرح الدائرة وأعطيه تقويم صداع؛ والطبيب الذي يأخذ عنده موعداً هذا الأسبوع يشرف على وقفة المسكن وحدود دواء الإنقاذ. وحتى ذلك الحين: لا عبوة كبيرة، وتخفيف الكافيين تدريجياً لا فجأة، وإيقاف Doxylamin تدريجياً وفق خطة متفق عليها، وأوقات نوم ثابتة، ولا قيادة مع التهدئة، وانتباه لسلامة العمل. وBaldrian ليس بديلاً مثبتاً ولا يكون إلا عند الرغبة. ونتفق على متابعة في الصيدلية بعد أسبوع. وعند ألم مفاجئ شديد جداً أو أعراض عصبية أو حمى أو قيء أو تدهور يذهب فوراً إلى الطبيب أو يتصل بـ112. والاشتباه المبرر يكفي لعدم صرف العبوة الكبيرة التالية؛ لكني لا أتركه بلا طريق."},
-   {t:"أعطيه العلبة الصغيرة كي لا يكون عنده الكثير دفعة واحدة.",p:10,tr:0,h:"علبة أصغر، المشكلة نفسها",
-    x:"الأمر لا يتعلّق بحجم العلبة، بل بعدد الأيام."},
-   {t:"بدل المركّب أعطيه إيبوبروفين، فهو لا يسبّب صداع الإفراط.",p:5,tr:-4,h:"أمان زائف",
-    x:"كل مسكن قد يبقيه مستمراً؛ وللمسكنات البسيطة الحد 15 يوماً شهرياً أكثر من ثلاثة أشهر. وهو فوق ذلك."},
+   {t:"أعطيه العلبة الصغيرة كي لا يكون عنده الكثير دفعة واحدة.",p:0,tr:-4,h:"علبة أصغر، المشكلة نفسها",x:"العلبة الأصغر تلتف على الاشتباه فقط. أشرح له لماذا لا أصرف اليوم، وأوثّق الاشتباه والحديث وموعد الطبيب المتفق عليه.", gefahr:true, echo:"جيد أيضاً. العلبة الصغيرة تكفيني حتى الجمعة.", schaden:"صار يأخذ علبة صغيرة كل أسبوع. ويبقى صداع الإفراط، ويستمر في أخذ الأقراص يومياً تقريباً."},
+   {t:"بدل المركّب أعطيه إيبوبروفين، فهو لا يسبّب صداع الإفراط.",p:0,tr:-6,h:"أمان زائف",x:"كل مسكن قد يبقيه مستمراً؛ وللمسكنات البسيطة الحد 15 يوماً شهرياً أكثر من ثلاثة أشهر. وبدل تبديل نوع المسكن أتحدث معه عن أيام التناول وعن خطة الطبيب.", gefahr:true, echo:"الإيبوبروفين مسموح؟ إذن آخذه كل يوم من الآن.", schaden:"يبدّل القرص فقط ويأخذ الإيبوبروفين يومياً. ويبقى الصداع، وتضاف إليه مشكلات في المعدة."},
    {t:"أصرف الاثنين، فهو رجل راشد ويعرف تماماً ما يفعل.",p:0,tr:-6,h:"تجاهلت الشك",
-    x:"«بلا وصفة» لا يعني بلا مسؤولية. واللائحة تلزمني بالتصدّي لسوء الاستعمال الظاهر."}]}},
+    x:"«بلا وصفة» لا يعني بلا مسؤولية. واللائحة تلزمني بالتصدّي لسوء الاستعمال الظاهر.", gefahr:true, echo:"هكذا إذن. أعرف ما أفعله.", schaden:"يأخذ العلبة الكبيرة والمنوم. وتستمر دائرة الأقراص والصداع، وفي الصباح يكون مخدّراً من الدوكسيلامين."}]}},
 
  {mech:"gespraech",data:{kicker:"المشهد 8 · يُخرج هاتفه",
   title:"«إذن أطلبها من الإنترنت.» ماذا أقول؟",
@@ -446,7 +440,7 @@ TOPICS.mb_schmerz_schlaf = {
     h:"استسلمت",x:"ينتهي الحديث ولم يتغيّر شيء."},
    {t:"«حسناً إذن، خذ العلب رغم كل ما قلته.»",p:0,tr:-10,img:PC25_IMG.happy,
     a:"«هكذا أفضل.»",
-    h:"رضخت",x:"ضيق الوقت والتهديد بالشراء عبر الإنترنت لا يغيّران الحقيقة."}],
+    h:"رضخت",x:"ضيق الوقت والتهديد بالشراء عبر الإنترنت لا يغيّران الحقيقة.", gefahr:true, schaden:"تحت الضغط أصرف في النهاية. ويستمر في أخذ المسكنات والمنوم يومياً تقريباً، ويبقى صداع الإفراط."}],
   expl:"الخروج من الإفراط يكون بتوقّف عن المسكّنات يرافقه الطبيب، وقد يشتدّ الصداع في الأيام الأولى. أهيّئه لذلك كي لا يستسلم بعد ثلاثة أيام."}},
 
  {mech:"truefalse",data:{kicker:"المشهد 9 · ذهب إلى اجتماعه",

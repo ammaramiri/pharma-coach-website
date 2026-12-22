@@ -41,7 +41,7 @@ TOPICS.reisediarrhoe_misstrau = {
    
  {mech:"mcq",data:{scene:"assets/PCG_SCN_CUS004_D_HANDOVER_v003.webp",kicker:"Szene 6 · Abschluss",title:"„Fair. Und wann muss ich unterwegs zum Arzt?“",
     options:[
-     {t:"Bei Fieber über 38,5°, Blut im Stuhl, starker Austrocknung – oder wenn es nach drei Tagen nicht besser wird, zum Arzt. Falls Loperamid genommen wird: spätestens nach zwei Tagen absetzen, und sofort, falls Fieber oder Blut dazukommt.",p:25,tr:12,ok:true,h:"Klare Kriterien, klare Grenze",x:"Warnzeichen und Grenzen klar getrennt: drei Tage für die ärztliche Kontrolle, zwei Tage als harte Grenze für Loperamid. Der Skeptiker bekommt, was er respektiert: präzise, ehrliche Grenzen der Selbstmedikation."},
+     {t:"Bei Fieber über 38,5°, Blut im Stuhl oder starker Austrocknung sofort zum Arzt, ohne zu warten. Unter Loperamid: Hält der Durchfall nach 48 Stunden an, absetzen und ärztlich abklären. Ohne Loperamid spätestens nach drei Tagen.",p:25,tr:12,ok:true,h:"Klare Kriterien, klare Grenze",x:"Warnzeichen und Grenzen klar getrennt: Blut oder starke Austrocknung bedeuten sofort zum Arzt, 48 Stunden sind unter Loperamid die Grenze für Absetzen und Abklärung, drei Tage ohne Loperamid. Der Skeptiker bekommt, was er respektiert: präzise, ehrliche Grenzen der Selbstmedikation."},
      {t:"Wenn es schlimm wird, gehen Sie halt ins Krankenhaus.",p:5,tr:-4,h:"Zu vage",x:"Was heißt schlimm? Ohne Kriterien nützt der Rat nichts."},
      {t:"Mit meiner Empfehlung brauchen Sie keinen Arzt.",p:0,tr:-10,h:"Überversprechen",x:"Genau die Sorte Satz, wegen der er Apotheken misstraut."},
      {t:"Steht alles im Beipackzettel.",p:5,tr:-6,h:"Abgeschoben",x:"Der letzte Eindruck: Du wolltest ihn loswerden."}]}}
@@ -86,7 +86,7 @@ TOPICS.reisediarrhoe_misstrau.steps_en=[
  
  {mech:"mcq",data:{scene:"assets/PCG_SCN_CUS004_D_HANDOVER_v003.webp",kicker:"Scene 6 · Closing",title:"\u201cFair. And when do I need a doctor while I'm away?\u201d",
   options:[
-   {t:"See a doctor for fever above 38.5°, blood in the stool, severe dehydration – or if it is no better after three days. If loperamide is taken: stop after two days at the latest, and immediately if fever or blood appears.",p:25,tr:12,ok:true,h:"Clear criteria, clear limits",x:"Warning signs and limits clearly separated: three days for medical review, two days as the hard limit for loperamide. The sceptic gets what he respects: precise, honest limits of self-medication."},
+   {t:"Fever above 38.5°, blood in the stool or severe dehydration: see a doctor at once, without waiting. On loperamide: if the diarrhoea persists after 48 hours, stop it and get it checked. Without loperamide, after three days at the latest.",p:25,tr:12,ok:true,h:"Clear criteria, clear limits",x:"Warning signs and limits clearly separated: blood or severe dehydration mean a doctor at once, 48 hours on loperamide is the limit for stopping and getting checked, three days without loperamide. The sceptic gets what he respects: precise, honest limits of self-medication."},
    {t:"If it gets bad, go to a hospital.",p:5,tr:-4,h:"Too vague",x:"What does bad mean? Without criteria the advice is useless."},
    {t:"With my recommendation you won't need a doctor.",p:0,tr:-10,h:"Overpromise",x:"Exactly the kind of sentence that makes him distrust pharmacies."},
    {t:"It's all in the leaflet.",p:5,tr:-6,h:"Brushed off",x:"The last impression: you wanted him gone."}]}}
@@ -124,7 +124,7 @@ TOPICS.reisediarrhoe_misstrau.steps_ar=[
  
  {mech:"mcq",data:{scene:"assets/PCG_SCN_CUS004_D_HANDOVER_v003.webp",kicker:"المشهد 6 · الختام",title:"«كلام منصف. ومتى أذهب إلى الطبيب وأنا مسافر؟»",
   options:[
-   {t:"راجع الطبيب عند حرارة فوق 38.5°، أو دم في البراز، أو جفاف شديد، أو إذا لم يتحسن الأمر بعد ثلاثة أيام. وإذا أخذتَ اللوبيراميد فأوقفه بعد يومين كحد أقصى، وفوراً إذا ظهرت حرارة أو دم.",p:25,tr:12,ok:true,h:"علامات واضحة وحدود واضحة",x:"علامات الخطر والحدود منفصلة بوضوح: ثلاثة أيام لمراجعة الطبيب، ويومان حداً صارماً للوبيراميد. فيحصل المشكك على ما يحترمه: حدود دقيقة وصادقة للعلاج دون طبيب."},
+   {t:"عند حرارة فوق 38,5°، أو دم في البراز، أو جفاف شديد، راجع الطبيب فوراً دون انتظار. ومع اللوبيراميد: إن استمر الإسهال بعد 48 ساعة فأوقفه وراجع الطبيب. ودون لوبيراميد بعد ثلاثة أيام على الأكثر.",p:25,tr:12,ok:true,h:"علامات واضحة وحدود واضحة",x:"علامات الخطر والحدود منفصلة بوضوح: الدم أو الجفاف الشديد يعنيان الطبيب فوراً، و48 ساعة مع اللوبيراميد هي حد الإيقاف ومراجعة الطبيب، وثلاثة أيام دونه. فيحصل المشكك على ما يحترمه: حدود دقيقة وصادقة للعلاج دون طبيب."},
    {t:"إذا ساءت حالتك فاذهب إلى المستشفى.",p:5,tr:-4,h:"كلام غير واضح",x:"ماذا تعني «ساءت»؟ دون علامات واضحة لا تفيد النصيحة."},
    {t:"مع ما نصحتك به لن تحتاج إلى طبيب.",p:0,tr:-10,h:"وعد مبالغ فيه",x:"هذا بالضبط نوع الكلام الذي يجعله لا يثق بالصيدليات."},
    {t:"كل شيء مكتوب في النشرة الداخلية.",p:5,tr:-6,h:"تهرب",x:"آخر ما سيتذكره: أنني أردت التخلص منه."}]}}

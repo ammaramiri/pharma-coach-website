@@ -81,14 +81,14 @@ window.PCQmsChapters.ch08={
           "rolle": "pflicht",
           "pos": 4,
           "text": {
-            "de": "Wie: Verfahren (aufsprühen, Einwirkzeit abwarten, wischen; von rein nach unrein).",
-            "en": "How: method (spray, wait for contact time, wipe; from clean to dirty).",
-            "ar": "كيف: الطريقة (أرش المادة، أنتظر مدة التأثير، ثم أمسح، وأبدأ من المكان النظيف إلى الأقل نظافة)."
+            "de": "Wie: Wischdesinfektion nach Herstellerangabe, Fläche vollständig benetzen, Einwirkzeit abwarten, von rein nach unrein; Sprühen nur nach Gefährdungsbeurteilung.",
+            "en": "How: wipe disinfection per the manufacturer, wet the surface completely, wait for the contact time, clean to dirty; spraying only after a risk assessment.",
+            "ar": "كيف: التطهير بالمسح بحسب تعليمات المنتج، مع ترطيب السطح كله، وانتظار مدة التأثير، والبدء من النظيف إلى الأقل نظافة؛ والرش فقط بعد تقييم المخاطر (Gefährdungsbeurteilung)."
           },
           "erkl": {
-            "de": "Das Wie entscheidet, ob das Womit wirkt.",
-            "en": "The how decides whether the what works.",
-            "ar": "طريقة الاستعمال هي التي تحدد هل تعمل المادة أم لا."
+            "de": "Das Wie entscheidet, ob das Womit wirkt. Wischen ist die Regel; Sprühen setzt Aerosole frei und bleibt der begründete Ausnahmefall.",
+            "en": "The how decides whether the what works. Wiping is the rule; spraying releases aerosols and stays the justified exception.",
+            "ar": "طريقة الاستعمال هي التي تحدد هل تعمل المادة أم لا. والمسح هو القاعدة؛ أما الرش فيطلق رذاذاً في الهواء ويبقى استثناءً له ما يبرره."
           }
         },
         {

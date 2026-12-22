@@ -24,7 +24,7 @@ TOPICS.sodbrennen_eilig = {
      {t:"Was genau haben Sie zuletzt gegessen?",p:5,tr:0,h:"Nebenschauplatz",x:"Auslöser sind interessant – aber erst NACH dem Ausschluss der Alarmzeichen."},
      {t:"Nehmen Sie regelmäßig Schmerzmittel wie Ibuprofen oder ASS – oder Blutverdünner wie Clopidogrel?",p:15,tr:3,h:"Gut, aber zweite Priorität",x:"NSAR sind ein relevanter Ulkus-Faktor, und Omeprazol sollte mit Clopidogrel nicht kombiniert werden – doch die Red Flags inklusive Brustschmerz kommen zuerst. Er verneint beides übrigens."},
      {t:"Möchten Sie lieber Tabletten oder Kautabletten?",p:0,tr:-6,h:"Produktfrage vor Sicherheit",x:"Du planst die Abgabe, bevor du weißt, ob abgegeben werden darf."}]}},
- {mech:"shelf",data:{kicker:"Szene 2 · Die Empfehlung",title:"Griff ins Regal – nach deiner Triage:",
+ {mech:"shelf",data:{kicker:"Szene 2 · Die Empfehlung",title:"Er verneint alle Alarmzeichen, ist 48 und nimmt keine Dauermedikation, auch kein Clopidogrel. Griff ins Regal:",
     boxes:[
      {n:"Omeprazol 20",s:"OTC, max. 14 Tage",col:"#1565C0",ok:true,p:20,tr:12,h:"Richtiger Griff",x:"Bei mehrtägigem, wiederkehrendem Sodbrennen ist der OTC-PPI erste Wahl: 1-mal täglich morgens vor dem Frühstück, maximal 14 Tage ohne Arzt. Vorher Dauermedikation prüfen: mit Clopidogrel nicht kombinieren."},
      {n:"Antazida",s:"Kautabletten",col:"#2E7D32",p:12,tr:4,h:"Schnell, aber kurz",x:"Wirkt in Minuten – gut für den Akutmoment, bei täglichen Beschwerden seit fünf Tagen aber zu kurz gedacht. Falls zusätzlich zu einem PPI: nur zeitversetzt und nach Packungsangabe."},
@@ -64,7 +64,7 @@ TOPICS.sodbrennen_eilig.steps_en=[
    {t:"What exactly did you eat last?",p:5,tr:0,h:"Side issue",x:"Triggers are interesting – but only AFTER ruling out the alarm signs."},
    {t:"Do you regularly take painkillers like ibuprofen or ASA – or blood thinners such as clopidogrel?",p:15,tr:3,h:"Good, but second priority",x:"NSAIDs are a relevant ulcer factor, and omeprazole should not be combined with clopidogrel – but the red flags, including chest pain, come first. He says no to both, by the way."},
    {t:"Would you prefer tablets or chewables?",p:0,tr:-6,h:"Product before safety",x:"You plan the sale before knowing whether selling is allowed."}]}},
- {mech:"shelf",data:{kicker:"Scene 2 · The recommendation",title:"Pick from the shelf – after your triage:",
+ {mech:"shelf",data:{kicker:"Scene 2 · The recommendation",title:"He denies every warning sign, is 48 and takes no regular medication, no clopidogrel either. Pick from the shelf:",
   boxes:[
    {n:"Omeprazole 20",s:"OTC, max 14 days",col:"#1565C0",ok:true,p:20,tr:12,h:"Right pick",x:"For recurring multi-day heartburn the OTC PPI is first choice: once daily in the morning before breakfast, max 14 days without a doctor. Check regular medication first: do not combine with clopidogrel."},
    {n:"Antacid",s:"chewables",col:"#2E7D32",p:12,tr:4,h:"Fast but short",x:"Works in minutes – fine for the acute moment, but not enough for symptoms every evening for five days. If used in addition to a PPI: only at a different time and as the pack directs."},
@@ -97,7 +97,7 @@ TOPICS.sodbrennen_eilig.steps_ar=[
    {t:"ماذا أكلت آخر مرة بالضبط؟",p:5,tr:0,h:"سؤال جانبي",x:"أسباب الحرقة مهمة، لكن بعد أن أستبعد علامات الخطر."},
    {t:"هل تأخذ بانتظام مسكنات مثل الإيبوبروفين أو الأسبرين، أو مميعات دم مثل الكلوبيدوغريل؟",p:15,tr:3,h:"سؤال جيد، لكنه ليس الأهم الآن",x:"مضادات الالتهاب عامل مهم في قرحة المعدة، والأوميبرازول لا ينبغي أن يجتمع مع الكلوبيدوغريل، لكن علامات الخطر، ومنها ألم الصدر، تأتي أولاً. وهو ينفي الأمرين."},
    {t:"هل تفضل أقراصاً عادية أم أقراصاً للمضغ؟",p:0,tr:-6,h:"سؤال عن الدواء قبل سؤال الأمان",x:"أفكر في البيع قبل أن أعرف هل يجوز البيع أصلاً."}]}},
- {mech:"shelf",data:{kicker:"المشهد 2 · التوصية",title:"اختر من الرف بعد فرزك للحالة:",
+ {mech:"shelf",data:{kicker:"المشهد 2 · التوصية",title:"ينفي كل علامات الخطر، وعمره 48، ولا يأخذ أدوية دائمة، ولا كلوبيدوغريل (Clopidogrel). اختر من الرف:",
   boxes:[
    {n:"أوميبرازول 20",s:"دون وصفة، حتى 14 يوماً",col:"#1565C0",ok:true,p:20,tr:12,h:"الاختيار الصحيح",x:"عند حرقة تتكرر منذ أيام يكون مثبط مضخة البروتون دون وصفة هو الخيار الأول: مرة واحدة يومياً صباحاً قبل الفطور، ولمدة 14 يوماً كحد أقصى دون طبيب. وافحص الأدوية الدائمة أولاً: لا يجتمع مع الكلوبيدوغريل."},
    {n:"دواء ضد الحموضة",s:"أقراص للمضغ",col:"#2E7D32",p:12,tr:4,h:"سريع، لكن مفعوله قصير",x:"يعمل خلال دقائق، فينفع للحظة الحادة، لكنه لا يكفي لأعراض يومية منذ خمسة أيام. وإذا استُعمل إضافة إلى مثبط مضخة البروتون فيكون في وقت مختلف وحسب تعليمات العلبة."},

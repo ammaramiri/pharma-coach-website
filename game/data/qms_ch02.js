@@ -111,14 +111,14 @@ window.PCQmsChapters.ch02={
           "rolle": "pflicht",
           "pos": 6,
           "text": {
-            "de": "Einlagern und die Prüfung mit Kürzel dokumentieren.",
-            "en": "Store and document the check with initials.",
-            "ar": "أخزن البضاعة، وأوثق الفحص بالأحرف الأولى من اسمي."
+            "de": "Einlagern und die Prüfung protokollieren: Präparat, Charge, Datum, Prüfmethode, Ergebnis, Kürzel des Prüfers, bei PTA auch des Aufsicht führenden Apothekers.",
+            "en": "Store and record the check: product, batch, date, method, result, the checker's initials, and for a PTA the supervising pharmacist's too.",
+            "ar": "أخزن البضاعة وأسجّل الفحص: المستحضر، والتشغيلة (Charge)، والتاريخ، وطريقة الفحص، والنتيجة، والأحرف الأولى لمن فحص، ومع PTA أيضاً للصيدلي المشرف."
           },
           "erkl": {
-            "de": "Was nicht dokumentiert ist, ist für die Aufsicht nicht geprüft.",
-            "en": "What is not documented has not been checked, as far as the inspector is concerned.",
-            "ar": "ما لم يُوثَّق، تعتبر جهة الرقابة (Aufsichtsbehörde) أنه لم يُفحص."
+            "de": "Ein Kürzel allein trennt die Prüfung nicht vom bloßen Wareneingang. Was nicht vollständig protokolliert ist, ist für die Aufsicht nicht geprüft.",
+            "en": "Initials alone do not separate the check from mere goods receipt. What is not fully recorded has not been checked, as far as the inspector is concerned.",
+            "ar": "الأحرف الأولى وحدها لا تفرّق بين الفحص ومجرد استلام البضاعة. وما لم يُسجَّل كاملاً، تعتبر جهة الرقابة (Aufsichtsbehörde) أنه لم يُفحص."
           }
         },
         {
@@ -146,9 +146,9 @@ window.PCQmsChapters.ch02={
             "ar": "أترك البضاعة المبردة (Kühlware) قليلاً في حرارة الغرفة قبل أن أضعها في الثلاجة."
           },
           "erkl": {
-            "de": "Falsch: Jede Minute außerhalb 2–8 °C ist eine Unterbrechung der Kühlkette.",
-            "en": "Wrong: every minute outside 2–8 °C breaks the cold chain.",
-            "ar": "خطأ: كل دقيقة خارج 2–8 °C تعني انقطاعاً في سلسلة التبريد (Kühlkette)."
+            "de": "Falsch: Kühlware kommt sofort in den Kühlschrank. Ob eine Abweichung schadet, hängt vom Produkt, von Dauer und Temperatur und von den Transportdaten ab; bis das bewertet ist, wird die Ware abgesondert.",
+            "en": "Wrong: cold-chain goods go straight into the fridge. Whether a deviation causes harm depends on the product, the duration and temperature, and the transport data; until that is assessed, the goods are kept apart.",
+            "ar": "خطأ: البضاعة المبردة تدخل الثلاجة فوراً. وهل يضرّ الانحراف أم لا، فذلك يتوقف على المنتج، ومدة الانحراف وحرارته، وبيانات النقل؛ وحتى يُقيَّم ذلك تُعزل البضاعة."
           }
         },
         {

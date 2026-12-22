@@ -486,9 +486,9 @@ window.PCRevisionChapters.ch07=[
     },
     "korrektur": {
       "text": {
-        "de": "Datumseingabe beim Wareneingang verpflichtend machen und jetzt die Verfallliste aus dem Gerät ziehen.",
-        "en": "Make date entry mandatory on receipt and pull the expiry list from the device now.",
-        "ar": "أجعل إدخال التاريخ إلزامياً عند الاستلام (Wareneingang)، وأُخرج قائمة المنتهي من الجهاز الآن."
+        "de": "Jetzt Verfallliste und Liste der Packungen ohne Datum ziehen, verdächtige Packungen sperren und von Hand prüfen. Datumseingabe beim Wareneingang verpflichtend machen und die Sperre mit einer Testpackung prüfen.",
+        "en": "Pull the expiry list and the list of packs without a date now, block suspect packs and check them by hand. Make date entry mandatory on receipt and test the block with a test pack.",
+        "ar": "أُخرج الآن قائمة المنتهي وقائمة العلب التي بلا تاريخ، وأوقف إخراج العلب المشكوك فيها وأفحصها بيدي. وأجعل إدخال التاريخ إلزامياً عند الاستلام (Wareneingang)، وأختبر المنع بعلبة تجريبية."
       },
       "wer": "pka",
       "frist": "sofort"
@@ -519,9 +519,9 @@ window.PCRevisionChapters.ch07=[
       "ar": "الاحتياطي (Notfallvorrat) الإلزامي: القائمة والكميات"
     },
     "frage": {
-      "de": "Liegt die Liste des Notfallvorrats nach § 15 ApBetrO vor, und ist jede Position in der geforderten Menge vorhanden – darunter Analgetika, Opioide (auch transdermal und transmucosal), Glucocorticoid und Antihistaminikum zur Injektion, inhalatives Glucocorticoid bei Rauchgas, Entschäumer, Medizinische Kohle 50 g, Tetanus-Impfstoff und -Hyperimmunglobulin 250 I.E., Epinephrin, NaCl 0,9 % zur Injektion, Spritzen, Kanülen, Katheter, Blutzuckertestprodukte, Verbandmittel?",
-      "en": "Is the § 15 ApBetrO emergency stock list on hand, and is every item there in the required quantity – among them analgesics, opioids (including transdermal and transmucosal), injectable glucocorticoid and antihistamine, inhaled glucocorticoid for smoke inhalation, antifoaming agent, medicinal charcoal 50 g, tetanus vaccine and hyperimmune globulin 250 IU, epinephrine, 0.9 % saline for injection, syringes, needles, catheters, blood glucose test products, dressings?",
-      "ar": "هل أجد قائمة الاحتياطي (Notfallvorrat) الإلزامي، وكل صنف فيها حاضر بالكمية المطلوبة؟ ومن أصنافها (§ 15 ApBetrO): مسكّنات، ومواد أفيونية (Opioide) منها اللصاقات والأشكال الفموية المخاطية، وكورتيزون ومضاد هستامين للحقن، وكورتيزون استنشاقي للتسمم بالدخان (Rauchgas)، ومضاد رغوة (Entschäumer)، وفحم طبي 50 g، ولقاح الكزاز وغلوبولينه المناعي 250 I.E.، وأدرينالين، ومحلول ملحي 0,9 % للحقن، ومحاقن وإبر، وقثاطر، ومستلزمات قياس السكر، وضمادات."
+      "de": "Liegt die Liste des Notfallvorrats nach § 15 ApBetrO vor, und ist jede Position in der geforderten Menge vorhanden – darunter Analgetika, Opioide zur Injektion und zum Einnehmen (siehe nächster Punkt; weitere Formen nur, wenn die eigene Liste sie vorsieht), Glucocorticoid und Antihistaminikum zur Injektion, inhalatives Glucocorticoid bei Rauchgas, Entschäumer, Medizinische Kohle 50 g, Tetanus-Impfstoff und -Hyperimmunglobulin 250 I.E., Epinephrin, NaCl 0,9 % zur Injektion, Spritzen, Kanülen, Katheter, Blutzuckertestprodukte, Verbandmittel?",
+      "en": "Is the § 15 ApBetrO emergency stock list on hand, and is every item there in the required quantity – among them analgesics, opioids for injection and oral use (see next item; further forms only if your own list includes them), injectable glucocorticoid and antihistamine, inhaled glucocorticoid for smoke inhalation, antifoaming agent, medicinal charcoal 50 g, tetanus vaccine and hyperimmune globulin 250 IU, epinephrine, 0.9 % saline for injection, syringes, needles, catheters, blood glucose test products, dressings?",
+      "ar": "هل أجد قائمة الاحتياطي (Notfallvorrat) الإلزامي، وكل صنف فيها حاضر بالكمية المطلوبة؟ ومن أصنافها (§ 15 ApBetrO): مسكّنات، ومواد أفيونية (Opioide) للحقن وللتناول بالفم (انظر البند التالي؛ والأشكال الأخرى فقط إن كانت في قائمة الصيدلية نفسها)، وكورتيزون ومضاد هستامين للحقن، وكورتيزون استنشاقي للتسمم بالدخان (Rauchgas)، ومضاد رغوة (Entschäumer)، وفحم طبي 50 g، ولقاح الكزاز وغلوبولينه المناعي 250 I.E.، وأدرينالين، ومحلول ملحي 0,9 % للحقن، ومحاقن وإبر، وقثاطر، ومستلزمات قياس السكر، وضمادات."
     },
     "stateText": {
       "voll": {

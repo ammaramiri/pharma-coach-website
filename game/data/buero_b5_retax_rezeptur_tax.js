@@ -211,15 +211,15 @@ TOPICS.retax_rezeptur_tax = Object.assign(TOPICS.retax_rezeptur_tax || {}, {
   progress:"{a} von {b} verbunden", /* TECHNIK */
   per:5,
   items:r3Items(["Falsche Menge berechnet","Doppelter Herstellungs\u00ADzuschlag","Falsche Sonder-PZN","Unwirtschaftliche Packungs\u00ADgröße","Unwirtschaftlicher Einkaufs\u00ADpreis",
-    "Lieferbeleg des Ausgangs\u00ADstoffes","Rezeptur\u00ADberechnung Position für Position","Herstellungs\u00ADart der Zubereitung","Herstellungs\u00ADfrequenz der Apotheke","Preisliste zum Bestellzeitpunkt"],
+    "Protokoll mit Ist-Einwaage und Lieferbeleg","Rezeptur\u00ADberechnung Position für Position","Herstellungs\u00ADart der Zubereitung","Herstellungs\u00ADfrequenz der Apotheke","Preisliste zum Bestellzeitpunkt"],
     "Vorwurf","Nachweis"),
-  pairs:r3Paare(["Zeigt Einkaufspreis und verwendete Packungsgröße.",
+  pairs:r3Paare(["Das Protokoll belegt die eingesetzte Menge, der Lieferbeleg Einkaufspreis und Packungsgröße.",
     "Ein Zuschlag je Zubereitung, nicht je Gefäß.",
     "Zubereitung oder unveränderter Stoff — daran hängt 1,77 oder 5 %.",
     "Anlage 10 stellt auf den zu erwartenden Bedarf ab.",
     "Der Preis von damals, nicht der von heute."]),
   okH:"Jeder Vorwurf hat seinen Nachweis", badH:"Zu viele Fehlgriffe", /* TECHNIK */
-  expl:"Der Streit ist in allen fünf Fällen rein rechnerisch oder rein sachlich. Weder die Identität des Stoffes noch seine Qualität noch der Vorgang der Herstellung stehen in Frage; in Frage steht die Zahl oder die Einordnung. Deshalb helfen Analysenzertifikat, Herstellungsprotokoll oder Patientenbestätigung hier nicht: Sie belegen nichts Streitiges. Der Lieferbeleg entscheidet Fall 1, weil er den tatsächlichen Einkaufspreis und die verwendete Packungsgröße zeigt und die Annahme der Kasse entkräftet, eine andere Packung sei verfügbar gewesen. Fall 4 hängt an der Herstellungsfrequenz, denn Anlage 10 stellt auf den zu erwartenden Bedarf der Apotheke ab. Fall 5 ist der schwerste, weil der Nachweis vergänglich ist: Ein Preis von damals lässt sich heute nicht mehr aufrufen. Diese Positionen haben in der gesamten Stichprobe die höchste Erfolgsquote. Im realen Fall wurde von einem Bescheid über 36,41 € allein die Rezepturposition über 24,97 € anerkannt, während die Rabattposition über 11,44 € stehen blieb."}},
+  expl:"Der Streit ist in allen fünf Fällen rein rechnerisch oder rein sachlich. Weder die Identität des Stoffes noch seine Qualität noch der Vorgang der Herstellung stehen in Frage; in Frage steht die Zahl oder die Einordnung. Deshalb helfen Analysenzertifikat oder Patientenbestätigung hier nicht: Sie belegen nichts Streitiges. Fall 1 entscheiden zwei Belege zusammen: Das Herstellungsprotokoll mit Ist-Einwaage zeigt, wie viel Stoff in genau dieser Zubereitung steckt, und damit die Menge für die Taxe. Der Lieferbeleg zeigt Einkaufspreis und Größe der gekauften Packung und entkräftet die Annahme der Kasse, eine andere Packung sei verfügbar gewesen. Allein beweist er nur den Kauf, nicht die verwendete Menge. Fall 4 hängt an der Herstellungsfrequenz, denn Anlage 10 stellt auf den zu erwartenden Bedarf der Apotheke ab. Fall 5 ist der schwerste, weil der Nachweis vergänglich ist: Ein Preis von damals lässt sich heute nicht mehr aufrufen. Diese Positionen haben in der gesamten Stichprobe die höchste Erfolgsquote. Im realen Fall wurde von einem Bescheid über 36,41 € allein die Rezepturposition über 24,97 € anerkannt, während die Rabattposition über 11,44 € stehen blieb."}},
 
  {mech:"mcq",data:{kicker:"Entscheidung · Der Einspruch",
   title:"Zwei Positionen, ein Bescheid. Wie baue ich den Einspruch auf?",
@@ -315,16 +315,16 @@ TOPICS.retax_rezeptur_tax = Object.assign(TOPICS.retax_rezeptur_tax || {}, {
   progress:"{a} of {b} connected", /* TECHNIK */
   per:5,
   items:r3Items(["Wrong quantity billed","Doubled compounding fee","Wrong special PZN","Uneconomical pack size","Uneconomical purchase price",
-    "Delivery note for the substance","The calculation item by item","The manner of manufacture","The pharmacy's compounding frequency","Price list at the time of ordering"],
+    "Record with actual weight and delivery note","The calculation item by item","The manner of manufacture","The pharmacy's compounding frequency","Price list at the time of ordering"],
     "Allegation","Evidence"),
   pairs:r3Paare([ /* TECHNIK: EN aus DE */
-    "Shows the purchase price and the pack size used.",
+    "The record proves the quantity used, the delivery note the purchase price and pack size.",
     "One fee per preparation, not per container.",
     "Preparation or unchanged substance: 1.77 or 5 % depends on it.",
     "Annex 10 looks to the expected need.",
     "The price back then, not today's."]),
   okH:"Every allegation has its evidence", badH:"Too many wrong links", /* TECHNIK */
-  expl:"In all five cases the dispute is purely arithmetical or purely factual. Neither the identity of the substance nor its quality nor the fact of manufacture is in question; the number or the classification is. That is why a certificate of analysis, a manufacturing record or a patient confirmation do not help here: they prove nothing in dispute. The delivery note decides case 1, because it shows the actual purchase price and the pack size used, and defeats the insurer's assumption that another pack was available. Case 4 turns on compounding frequency, because annex 10 looks to the pharmacy's expected need. Case 5 is the hardest, because the evidence is perishable: a price from back then cannot be called up today. These positions have the highest success rate in the whole sample. In the real case, of a notice for 36.41 € only the compounding position of 24.97 € was recognised, while the rebate position of 11.44 € stood."}},
+  expl:"In all five cases the dispute is purely arithmetical or purely factual. Neither the identity of the substance nor its quality nor the fact of manufacture is in question; the number or the classification is. That is why a certificate of analysis or a patient confirmation does not help here: they prove nothing in dispute. Case 1 is decided by two documents together: the manufacturing record with the actual weight shows how much substance went into exactly this preparation, and so the quantity for pricing. The delivery note shows the purchase price and the size of the pack bought, and defeats the insurer's assumption that another pack was available. On its own it proves only the purchase, not the quantity used. Case 4 turns on compounding frequency, because annex 10 looks to the pharmacy's expected need. Case 5 is the hardest, because the evidence is perishable: a price from back then cannot be called up today. These positions have the highest success rate in the whole sample. In the real case, of a notice for 36.41 € only the compounding position of 24.97 € was recognised, while the rebate position of 11.44 € stood."}},
 
  {mech:"mcq",data:{kicker:"Decision · The appeal",
   title:"Two positions, one notice. How do I build the appeal?",
@@ -422,15 +422,15 @@ TOPICS.retax_rezeptur_tax = Object.assign(TOPICS.retax_rezeptur_tax || {}, {
   progress:"وصلتُ {a} من {b}", /* TECHNIK */
   per:5,
   items:r3Items(["كمية حسبتها خطأً","رسم تحضير مضاعف","الرمز الخاص (Sonder-PZN) خاطئ","حجم عبوة غير اقتصادي","سعر شراء غير اقتصادي",
-    "إيصال توريد المادة","الحساب سطراً سطراً","طريقة تصنيع التحضيرة","عدد مرات التحضير عندي","قائمة الأسعار يوم الطلب"],
+    "السجل بالوزن الفعلي وإيصال التوريد","الحساب سطراً سطراً","طريقة تصنيع التحضيرة","عدد مرات التحضير عندي","قائمة الأسعار يوم الطلب"],
     "الحجة","الإثبات"),
-  pairs:r3Paare(["يُظهر سعر الشراء وحجم العبوة.",
+  pairs:r3Paare(["السجل يثبت الكمية المستعملة، والإيصال سعر الشراء وحجم العبوة.",
     "رسم واحد للتحضيرة، لا رسم لكل عبوة.",
     "تحضيرة أم مادة كما هي؟ على هذا يُبنى 1,77 أو 5 %.",
     "الملحق 10 يحسب الحاجة المتوقَّعة.",
     "سعر ذلك اليوم، لا سعر اليوم."]),
   okH:"لكل حجة إثباتها", badH:"أخطاء وصل كثيرة", /* TECHNIK */
-  expl:"الخلاف في الحالات الخمس كلها خلاف حساب أو خلاف تصنيف. لا أحد يشكّ في المادة ولا في جودتها ولا في أنني حضّرتُ فعلاً. الشكّ في الرقم أو في التصنيف.<br>لذلك لا تنفعني هنا شهادة التحليل ولا سجل التصنيع (Herstellungsprotokoll) ولا تأكيد المريض. هذه تُثبت أشياء لا أحد ينازع فيها.<br>إيصال التوريد يحسم الحالة 1، لأنه يُظهر سعر الشراء وحجم العبوة. وبه يسقط افتراض الشركة (Krankenkasse) أن عبوة أخرى كانت متاحة.<br>والحالة 4 تُحسم بعدد مرات التحضير عندي، لأن الملحق 10 يحسب الحاجة المتوقَّعة.<br>والحالة 5 أصعبها، لأن إثباتها يضيع بسرعة: سعر ذلك اليوم لا أستطيع استدعاءه اليوم.<br>وهذه البنود هي الأعلى نجاحاً في كل إشعاراتي. في الحالة الحقيقية: إشعار (Bescheid) بـ36,41 €، قُبل منه بند التحضيرة (Rezeptur) 24,97 €، وبقي بند الرابات 11,44 €."}},
+  expl:"الخلاف في الحالات الخمس كلها خلاف حساب أو خلاف تصنيف. لا أحد يشكّ في المادة ولا في جودتها ولا في أنني حضّرتُ فعلاً. الشكّ في الرقم أو في التصنيف.<br>لذلك لا تنفعني هنا شهادة التحليل ولا تأكيد المريض. هذه تُثبت أشياء لا أحد ينازع فيها.<br>الحالة 1 يحسمها إثباتان معاً: سجل التصنيع (Herstellungsprotokoll) بالوزن الفعلي (Ist-Einwaage) يُظهر كم من المادة دخل في هذه التحضيرة بالذات، أي الكمية التي يُبنى عليها التسعير. وإيصال التوريد يُظهر سعر الشراء وحجم العبوة المشتراة، وبه يسقط افتراض الشركة (Krankenkasse) أن عبوة أخرى كانت متاحة. والإيصال وحده يثبت الشراء فقط، لا الكمية المستعملة.<br>والحالة 4 تُحسم بعدد مرات التحضير عندي، لأن الملحق 10 يحسب الحاجة المتوقَّعة.<br>والحالة 5 أصعبها، لأن إثباتها يضيع بسرعة: سعر ذلك اليوم لا أستطيع استدعاءه اليوم.<br>وهذه البنود هي الأعلى نجاحاً في كل إشعاراتي. في الحالة الحقيقية: إشعار (Bescheid) بـ36,41 €، قُبل منه بند التحضيرة (Rezeptur) 24,97 €، وبقي بند الرابات 11,44 €."}},
 
  {mech:"mcq",data:{kicker:"قرار · الاعتراض (Einspruch)",
   title:"بندان في إشعار (Bescheid) واحد. كيف أبني اعتراضي (Einspruch)؟",

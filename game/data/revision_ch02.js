@@ -486,9 +486,9 @@ window.PCRevisionChapters.ch02=[
     },
     "korrektur": {
       "text": {
-        "de": "Einen Mitarbeiter zum Erste-Hilfe-Kurs anmelden und seinen Namen aushängen.",
-        "en": "Book an employee onto a first-aid course and post their name.",
-        "ar": "أسجّل أحد العاملين في دورة إسعاف أولي، وأعلّق اسمه."
+        "de": "Heute schon klären, wer mit gültiger Ausbildung in jeder Schicht da ist, und das aushängen. Dann Kurse und Vertreter planen, nach Zahl der Beschäftigten, Gefährdung und Schichten.",
+        "en": "Clarify today who with valid training is present on every shift, and post it. Then plan courses and deputies by staff numbers, hazards and shifts.",
+        "ar": "أحدد اليوم من يوجد في كل وردية ومعه تدريب إسعاف صالح، وأعلّق ذلك. ثم أخطط للدورات والبدلاء بحسب عدد العاملين والمخاطر والورديات."
       },
       "wer": "leitung",
       "frist": "4w"

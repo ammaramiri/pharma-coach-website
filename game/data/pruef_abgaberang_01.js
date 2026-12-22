@@ -84,7 +84,7 @@ de:{
       "7":"Die 7 ist das Wunscharzneimittel. Dann hätte Herr Köhler die Packung vollständig selbst bezahlt und eine Kopie des Rezepts zur Erstattung bei seiner Kasse bekommen. Er hat nichts gewünscht. Die Entscheidung ging von mir aus.",
       "2":"Die 2 behauptet Nichtverfügbarkeit. Formatris stand lieferbar in der Liste und steht es heute noch. Eine unzutreffende Begründung ist schlechter als eine fehlende."},
   fq5:"Was schreibe ich von Hand dazu?", /* TECHNIK */
-  a5:["Gerätewechsel bei 78-jährigem Patienten","Pharmazeutische Bedenken geltend gemacht","Patient wünscht dieses Präparat ausdrücklich","Rabattarzneimittel war nicht lieferbar"],
+  a5:["Gerätewechsel bei 77-jährigem Patienten","Pharmazeutische Bedenken geltend gemacht","Patient wünscht dieses Präparat ausdrücklich","Rabattarzneimittel war nicht lieferbar"],
   fb5:["","Das ist die Überschrift, nicht die Begründung. Dem Prüfer sagt sie nichts über diesen Patienten.","Das wäre die 7 und verschiebt die Kosten auf den Patienten.","Das wäre die 2 und ist schlicht unwahr."],
   ok5:"Die 8, begründet", /* TECHNIK */
   e5:"Die Leitlinie Gute Substitutionspraxis der DPhG nennt Darreichungsformen, bei denen die Eigenschaften des Geräts die Bioverfügbarkeit mitbestimmen. Inhalativa gehören dazu: Ein Wechsel zwischen zwei Pulverinhalatoren ist kein bloßer Produkttausch, sondern ein Gerätewechsel, und beim geübten älteren Patienten ist er praktisch nicht zumutbar: Wer das Gerät falsch bedient, bekommt keinen Wirkstoff, und der nächste Anfall bleibt unbehandelt. Meine Entscheidung heute Morgen war richtig. Zwei Dinge gehören dazu und keines ersetzt das andere: die 8 im Faktorfeld und ein handschriftlicher Vermerk mit konkretem Grund, Datum und Handzeichen. Beide fehlen.",
@@ -152,7 +152,7 @@ en:{
       "7":"The 7 is the requested product. Then Mr Köhler would have paid for the pack in full and received a copy of the prescription to claim from his insurer. He requested nothing. The decision came from me.",
       "2":"The 2 claims unavailability. Formatris was listed as available and still is. An untrue justification is worse than a missing one."},
   fq5:"What do I add by hand?",
-  a5:["Device change in a 78-year-old patient","Pharmaceutical concerns were raised here","Patient specifically requests this product","The rabatt product was not available"],
+  a5:["Device change in a 77-year-old patient","Pharmaceutical concerns were raised here","Patient specifically requests this product","The rabatt product was not available"],
   /* TECHNIK: EN fehlt in der Stufendatei */
   fb5:["","That is the heading, not the justification. It tells the auditor nothing about this patient.","That would be the 7 and shifts the cost to the patient.","That would be the 2 and is simply untrue."],
   ok5:"The 8, justified",
@@ -217,7 +217,7 @@ ar:{
       "7":"الرقم 7 هو الدواء بناء على رغبة المريض. وعندها كان السيد كولر سيدفع ثمن العلبة كاملاً ويأخذ نسخة من الوصفة ليستردّها من صندوقه. وهو لم يطلب شيئاً. القرار جاء مني.",
       "2":"الرقم 2 يدّعي عدم التوفّر (Nichtverfügbarkeit). وكان Formatris مدرجاً متوفراً ولا يزال. والتعليل غير المطابق أسوأ من غيابه."},
   fq5:"ما الذي أكتبه بخط اليد؟",
-  a5:["تغيير الجهاز لمريض في الثامنة والسبعين","أبديتُ تحفّظات صيدلانية على هذا البديل","المريض يطلب هذا المستحضر الأصلي تحديداً","دواء عقد الرابات (Rabattarzneimittel) لم يكن متوفراً (Nichtverfügbarkeit) لدينا"],
+  a5:["تغيير الجهاز لمريض في السابعة والسبعين","أبديتُ تحفّظات صيدلانية على هذا البديل","المريض يطلب هذا المستحضر الأصلي تحديداً","دواء عقد الرابات (Rabattarzneimittel) لم يكن متوفراً (Nichtverfügbarkeit) لدينا"],
   fb5:["","هذا عنوان لا تعليل. ولا يقول للمدقّق شيئاً عن هذا المريض.","هذه هي الخانة 7، وتنقل الكلفة إلى المريض.","هذه هي الخانة 2 وهي ببساطة غير صحيحة."],
   ok5:"الرقم 8 معلّلاً",
   e5:"إرشاد «الممارسة الجيدة للاستبدال» الصادر عن الجمعية الصيدلانية الألمانية يسمّي أشكالاً صيدلانية تُسهم خصائص الجهاز فيها في تحديد التوافر الحيوي. وأدوية الاستنشاق منها: فالانتقال من جهاز استنشاق مسحوق (Pulverinhalator) إلى آخر ليس مجرد تبديل منتج، بل تغيير جهاز، وهو عند مريض مسنّ اعتاد جهازه غير مقبول عملياً: من يسيء تشغيل الجهاز لا تصله المادة الفعالة، والنوبة التالية تبقى بلا علاج. وقراري هذا الصباح كان صحيحاً. ويلزمه شيئان لا يغني أحدهما عن الآخر: الرقم 8 في حقل العامل (Faktorfeld)، وملاحظة (Vermerk) مكتوبة بخط اليد بسبب محدد وتاريخ وحرف أول. وكلاهما ناقص.",

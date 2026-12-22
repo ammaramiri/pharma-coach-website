@@ -109,8 +109,8 @@ TOPICS.retax_rabatt_klein = {
   ledger:[
    {l:"Bescheid gesamt",v:"−35,83 €",cls:"minus"},
    {l:"Vier Positionen",v:"−35,77 €",cls:"minus"},
-   {l:"Abhängige Korrekturzeilen",v:"−0,06 €",cls:"minus"},
-   {l:"Einspruch Positionen 2 und 3",v:"+31,82 €",cls:"plus"},
+   {l:"Abhängige Korrekturzeilen zu Pos. 2 und 3",v:"−0,06 €",cls:"minus"},
+   {l:"Einspruch Positionen 2 und 3",v:"+31,88 €",cls:"plus"},
    {l:"Bleibt hängen",v:"−3,95 €",cls:"big minus"}],
   okH:"Genau gerechnet", badH:"Die Rechnung geht anders",
   expl:"1,86 + 2,09 = 3,95 €. Mehr ist nicht zu holen, weniger auch nicht. Drei Punkte, die über diesen Bescheid hinausgehen. Erstens: Ein Vergleichsfall bei einer BKK endete genau so. Von 36,41 € wurde nur die Rezepturposition über 24,97 € anerkannt, die Rabattposition über 11,44 € blieb. Teilerfolg ist der Normalfall, nicht die Ausnahme. Zweitens: Anerkennung schafft keinen Präzedenzfall. Wörtlich aus einem echten Bescheid: <b>Sollte dies im Rahmen einer Einzelfallentscheidung erfolgt sein, ist damit keine präjudizierende Wirkung für die Zukunft verbunden.</b> Dieselbe Begründung kommt im nächsten Prüflauf wieder. Drittens, und das ist der eigentliche Ertrag dieser Stunde: Die beiden aussichtslosen 63er-Positionen sind wertvoller als der gewonnene Einspruch. Sie zeigen, dass der Apothekenabschlag seit Monaten nicht sauber übertragen wird. Wer nur widerspricht und die Ursache nicht abstellt, arbeitet acht Monate blind weiter."}}
@@ -207,8 +207,8 @@ TOPICS.retax_rabatt_klein = {
   ledger:[
    {l:"Notice in total",v:"−35.83 €",cls:"minus"},
    {l:"Four positions",v:"−35.77 €",cls:"minus"},
-   {l:"Dependent correction lines",v:"−0.06 €",cls:"minus"},
-   {l:"Appeal on positions 2 and 3",v:"+31.82 €",cls:"plus"},
+   {l:"Dependent correction lines for items 2 and 3",v:"−0.06 €",cls:"minus"},
+   {l:"Appeal on positions 2 and 3",v:"+31.88 €",cls:"plus"},
    {l:"Remains lost",v:"−3.95 €",cls:"big minus"}],
   okH:"Calculated exactly", badH:"The calculation works out differently",
   expl:"1.86 + 2.09 = 3.95 €. Nothing more can be recovered, and nothing less. Three points beyond this notice. First: a comparable case at a BKK ended exactly this way. Of 36.41 €, only the compounding position of 24.97 € was accepted; the rebate position of 11.44 € was upheld. Partial success is the normal case, not the exception. Second: acceptance sets no precedent. Verbatim from a real notice: <b>Sollte dies im Rahmen einer Einzelfallentscheidung erfolgt sein, ist damit keine präjudizierende Wirkung für die Zukunft verbunden.</b> The same objection comes back in the next audit run. Third, and this is the real gain of the hour: the two hopeless code 63 positions are worth more than the appeal you won. They show the pharmacy discount has not been transmitted cleanly for months. Anyone who only appeals without fixing the cause keeps working blind for another eight months."}}
@@ -305,8 +305,8 @@ TOPICS.retax_rabatt_klein = {
   ledger:[
    {l:"مبلغ الخصم في الرسالة (Bescheid)",v:"−35,83 €",cls:"minus"},
    {l:"البنود الأربعة",v:"−35,77 €",cls:"minus"},
-   {l:"تصحيحات تلقائية",v:"−0,06 €",cls:"minus"},
-   {l:"ما يعود بالاعتراض (Einspruch) على البندين 2 و3",v:"+31,82 €",cls:"plus"},
+   {l:"تصحيحات تلقائية تابعة للبندين 2 و3",v:"−0,06 €",cls:"minus"},
+   {l:"ما يعود بالاعتراض (Einspruch) على البندين 2 و3",v:"+31,88 €",cls:"plus"},
    {l:"ما تخسره الصيدلية",v:"−3,95 €",cls:"big minus"}],
   okH:"حسبتُها بدقة", badH:"الحساب غير ذلك",
   expl:"1,86 + 2,09 = 3,95 €. هذا ما يبقى، لا أكثر ولا أقل. وهناك ثلاث نقاط أهم من هذه الرسالة (Bescheid) نفسها. أولاً: حالة مشابهة عند شركة BKK انتهت بالطريقة نفسها. من أصل 36,41 € قُبل الاعتراض (Einspruch) على بند التحضير (Rezeptur) فقط، وقيمته 24,97 €، وبقي خصم بند التخفيض، وقيمته 11,44 €. النجاح الجزئي هو المعتاد، لا الاستثناء. ثانياً: إذا قبلت شركة التأمين الاعتراض مرة، فهذا لا يعني أنها ستقبله في المرة القادمة. ففي رسالة حقيقية كُتب: <b>Sollte dies im Rahmen einer Einzelfallentscheidung erfolgt sein, ist damit keine präjudizierende Wirkung für die Zukunft verbunden.</b> أي أن القبول كان لهذه الحالة وحدها، ولا يُلزمها في المستقبل. وسيعود السبب نفسه في الفحص القادم. ثالثاً، وهذا أهم ما خرجتُ به: البندان الصغيران بالرمز 63، اللذان لا فائدة من الاعتراض عليهما، أهم من الاعتراض الذي ربحته. فهما يكشفان أن خصم الصيدلية لا يُرسل بشكل صحيح منذ أشهر. ومن يكتفي بالاعتراض ولا يصلح السبب، يبقى ثمانية أشهر أخرى يخسر دون أن يدري."}}

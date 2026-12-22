@@ -81,14 +81,14 @@ window.PCQmsChapters.ch05={
           "rolle": "pflicht",
           "pos": 4,
           "text": {
-            "de": "Ergebnis einordnen, schriftlich mitgeben; bei auffälligen Werten Arztbesuch empfehlen.",
-            "en": "Classify the result, give it in writing; recommend a doctor's visit for abnormal values.",
-            "ar": "نشرح النتيجة للمريض ونعطيه إياها مكتوبة، وإذا كانت القيم غير طبيعية ننصحه بزيارة الطبيب."
+            "de": "Ergebnis einordnen, schriftlich mitgeben; bei auffälligen Werten Arztbesuch empfehlen, über 180/110 mmHg laut Protokoll sofort ärztlich abklären, bei Brustschmerz oder starker Atemnot 112.",
+            "en": "Classify the result, give it in writing; recommend a doctor's visit for abnormal values, above 180/110 mmHg an immediate medical assessment per protocol, with chest pain or severe breathlessness 112.",
+            "ar": "نشرح النتيجة للمريض ونعطيه إياها مكتوبة، وإذا كانت القيم غير طبيعية ننصحه بزيارة الطبيب، وفوق 180/110 mmHg تقييم طبي فوري بحسب البروتوكول، ومع ألم الصدر أو ضيق التنفس الشديد 112."
           },
           "erkl": {
-            "de": "Die Apotheke erfasst das Risiko – die Diagnose stellt der Arzt.",
-            "en": "The pharmacy assesses the risk – the doctor makes the diagnosis.",
-            "ar": "الصيدلية تقيّم الخطر فقط، أما التشخيص فللطبيب."
+            "de": "Die Apotheke erfasst das Risiko – die Diagnose stellt der Arzt. Sehr hohe Werte haben einen eigenen Weg: nicht erst der Termin in den nächsten Wochen, sondern sofort ärztlich, mit Warnzeichen der Notruf.",
+            "en": "The pharmacy assesses the risk – the doctor makes the diagnosis. Very high values have their own path: not an appointment in the coming weeks but a doctor at once, and with warning signs the emergency number.",
+            "ar": "الصيدلية تقيّم الخطر فقط، أما التشخيص فللطبيب. وللقيم المرتفعة جداً طريق خاص: لا موعد في الأسابيع القادمة، بل الطبيب فوراً، ومع علامات الخطر رقم الطوارئ."
           }
         },
         {
@@ -667,9 +667,9 @@ window.PCQmsChapters.ch05={
         "ar": "قلم الأدرينالين المنتهي"
       },
       "text": {
-        "de": "November. Nach einer Impfung wird einer Patientin schwindelig; es geht ihr schnell wieder gut. Beim Griff zum Notfallset zeigt sich: Der Adrenalin-Pen ist seit zwei Monaten abgelaufen.",
-        "en": "November. After a vaccination a patient feels dizzy; she quickly recovers. When someone reaches for the emergency kit, it turns out the adrenaline pen expired two months ago.",
-        "ar": "نوفمبر. بعد اللقاح شعرت مريضة بدوخة، ثم تحسنت بسرعة. لكن عندما فتحنا حقيبة الطوارئ تبين أن قلم الأدرينالين انتهت صلاحيته منذ شهرين."
+        "de": "November. Nach einer Impfung wird einer Patientin schwindelig. Sie ist wach, atmet normal, keine Quaddeln, keine Atemnot: eine harmlose Kreislaufreaktion, es geht ihr schnell wieder gut. Bei der Kontrolle des Notfallsets zeigt sich trotzdem: Der Adrenalin-Pen ist seit zwei Monaten abgelaufen.",
+        "en": "November. After a vaccination a patient feels dizzy. She is awake, breathing normally, no hives, no breathlessness: a harmless fainting reaction, and she quickly recovers. Checking the emergency kit anyway shows the adrenaline pen expired two months ago.",
+        "ar": "نوفمبر. بعد اللقاح شعرت مريضة بدوخة. كانت واعية وتتنفس طبيعياً، ولا طفح ولا ضيق نفس: هبوط عابر في الدورة الدموية، وتحسنت بسرعة. ومع ذلك، عندما فحصنا حقيبة الطوارئ تبين أن قلم الأدرينالين انتهت صلاحيته منذ شهرين."
       },
       "fragen": [
         {
@@ -698,14 +698,14 @@ window.PCQmsChapters.ch05={
               "id": "b",
               "stufe": "teil",
               "text": {
-                "de": "Einen neuen Pen bestellen.",
-                "en": "Order a new pen.",
-                "ar": "أطلب قلماً جديداً."
+                "de": "Bestellung ausgelöst, Einsatzbereitschaft noch nicht bestätigt.",
+                "en": "Order placed, readiness not yet confirmed.",
+                "ar": "أرسلتُ الطلب، لكن جاهزية الحقيبة لم تُؤكَّد بعد."
               },
               "erkl": {
-                "de": "Heute ist das Set vollständig – in einem Jahr läuft der nächste Pen ab.",
-                "en": "Today the kit is complete – in a year the next pen will expire.",
-                "ar": "اليوم صارت الحقيبة كاملة، لكن بعد سنة ستنتهي صلاحية القلم الجديد أيضاً."
+                "de": "Bestellt ist nicht geliefert. Bis der Pen da ist und das Set geprüft wurde, wird nicht geimpft – und ohne Prüfplan läuft in einem Jahr der nächste Pen ab.",
+                "en": "Ordered is not delivered. Until the pen has arrived and the kit has been checked, no vaccinations – and without a check schedule the next pen expires in a year.",
+                "ar": "الطلب لا يعني الوصول. وحتى يصل القلم وتُفحص الحقيبة لا نُعطي أي لقاح، ومن دون خطة فحص تنتهي صلاحية القلم التالي بعد سنة."
               }
             },
             {
@@ -825,14 +825,14 @@ window.PCQmsChapters.ch05={
         "ar": "فبراير: المكان الفارغ في الحقيبة"
       },
       "text": {
-        "de": "Wieder eine Kreislaufreaktion nach einer Impfung. Im Notfallset ist das Fach für den Adrenalin-Pen leer – er wurde im Herbst entnommen und nie ersetzt. Der Rettungsdienst ist zum Glück schnell.",
-        "en": "Another circulatory reaction after a vaccination. In the emergency kit the slot for the adrenaline pen is empty – it was taken out in autumn and never replaced. Luckily the ambulance is quick.",
-        "ar": "مرة أخرى يشعر مريض بهبوط في الدورة الدموية بعد اللقاح. وفي حقيبة الطوارئ مكان قلم الأدرينالين فارغ: أُخذ منه في الخريف ولم يضع أحد قلماً جديداً. ولحسن الحظ يصل الإسعاف بسرعة."
+        "de": "Nach einer Impfung bekommt eine Patientin Quaddeln, Atemnot und einen schwachen Puls. Bewusstsein, Atmung und Kreislauf sprechen für eine Anaphylaxie, nicht für eine harmlose Ohnmacht. Im Notfallset ist das Fach für den Adrenalin-Pen leer – er wurde im Herbst entnommen und nie ersetzt. Der Rettungsdienst ist zum Glück schnell.",
+        "en": "After a vaccination a patient develops hives, breathlessness and a weak pulse. Consciousness, breathing and circulation point to anaphylaxis, not a harmless faint. In the emergency kit the slot for the adrenaline pen is empty – it was taken out in autumn and never replaced. Luckily the ambulance is quick.",
+        "ar": "بعد اللقاح ظهر على مريضة طفح وضيق نفس ونبض ضعيف. والوعي والتنفس والدورة الدموية تشير إلى صدمة تحسسية (Anaphylaxie)، لا إلى إغماء عابر. وفي حقيبة الطوارئ مكان قلم الأدرينالين فارغ: أُخذ منه في الخريف ولم يضع أحد قلماً جديداً. ولحسن الحظ يصل الإسعاف بسرعة."
       },
       "text_ok": {
-        "de": "Wieder eine Kreislaufreaktion nach einer Impfung. Das Notfallset ist vollständig und geprüft; der Pen ist sofort griffbereit.",
-        "en": "Another circulatory reaction after a vaccination. The emergency kit is complete and checked; the pen is immediately at hand.",
-        "ar": "مرة أخرى يشعر مريض بهبوط في الدورة الدموية بعد اللقاح. حقيبة الطوارئ كاملة ومفحوصة، والقلم جاهز في متناول اليد فوراً."
+        "de": "Nach einer Impfung bekommt eine Patientin Quaddeln, Atemnot und einen schwachen Puls: Verdacht auf Anaphylaxie, der Notfallplan greift. Das Notfallset ist vollständig und geprüft; der Pen ist sofort griffbereit.",
+        "en": "After a vaccination a patient develops hives, breathlessness and a weak pulse: suspected anaphylaxis, the emergency plan kicks in. The emergency kit is complete and checked; the pen is immediately at hand.",
+        "ar": "بعد اللقاح ظهر على مريضة طفح وضيق نفس ونبض ضعيف: اشتباه بصدمة تحسسية (Anaphylaxie)، فتبدأ خطة الطوارئ. حقيبة الطوارئ كاملة ومفحوصة، والقلم جاهز في متناول اليد فوراً."
       }
     }
   ]

@@ -206,9 +206,9 @@ window.PCRevisionChapters.ch09=[
     },
     "korrektur": {
       "text": {
-        "de": "Einen Mitarbeiter benennen, schulen lassen, Namen aushängen.",
-        "en": "Name an employee, have him trained, post the name.",
-        "ar": "أعيّن عاملاً، وأسجّله في التدريب، وأعلّق اسمه."
+        "de": "Anzahl nach Gefährdungsbeurteilung festlegen (in der Regel 5 % der Beschäftigten), so viele schulen lassen, dass in jeder Schicht, auch bei Urlaub und Krankheit, jemand da ist, und den Plan aushängen.",
+        "en": "Set the number by risk assessment (usually 5 % of staff), train enough people that someone is present on every shift, including holidays and sickness, and post the plan.",
+        "ar": "أحدد العدد بحسب تقييم المخاطر (عادةً 5 % من العاملين)، وأدرّب عدداً يكفي لوجود شخص في كل وردية، حتى في الإجازات والمرض، وأعلّق الخطة."
       },
       "wer": "leitung",
       "frist": "4w"

@@ -233,17 +233,17 @@ TOPICS.retax_nachweis = {
   okH:"Die Lücken erkannt", badH:"Ursachen verwechselt", /* TECHNIK */
   expl:"Der häufigste Ablehnungsgrund ist nicht das Fehlen des Nachweises, sondern seine Lücke. Alle drei plausiblen Ursachen sind Lücken: ein Protokoll, das einen Rabattpartner abdeckt, während die Kasse drei hat; ein Datum, das den Abgabetag nicht trifft; eine Abfrage bei einem Lieferanten, während die Apotheke mit zweien arbeitet. Die Karte zum zu kleinen Betrag ist trotz ihrer Verlockung ausgeschlossen: Die Prüfung läuft maschinell, der Betrag beeinflusst sie nicht. Die Karte, die Kasse prüfe Mehrkosten nicht, ebenfalls: Die Kasse prüft, sie verlangt nur einen Nachweis. Beachtenswert ist die Verschärfung der Begründung: <b>951 Mehrkosten nur erstattungsfähig bei Nichtlieferfähigkeit rabattierter Arzneimittel</b> spricht von Nichtlieferfähigkeit statt Nichtverfügbarkeit und lässt die Wendung <b>ggf. nachreichen</b> weg. Die Kasse lädt also nicht mehr zum Nachreichen ein, sie hat entschieden. Daraus folgt die praktische Regel: Bei Nichtverfügbarkeit werden alle Rabattpartner dieser Kasse abgefragt, nicht nur der erste, und bei mehreren Lieferanten alle."}},
 
- {mech:"euro",data:{kicker:"Bilanz · Was zurückkommt",
-  title:"Drei Positionen: 5,24 € · 15,49 € · 8,12 €. Protokolle nur für die ersten zwei. Ergebnis?",
+ {mech:"euro",data:{kicker:"Bilanz · Was rückforderbar ist",
+  title:"Drei Positionen: 5,24 € · 15,49 € · 8,12 €. Protokolle nur für die ersten zwei. Was ist rückforderbar?",
   visual:r2Muenzen(),
-  options:[{t:"28,85 € zurück",p:0},{t:"20,73 € zurück",p:50,ok:true},{t:"8,12 € zurück",p:0},{t:"Nichts zurück",p:0}],
+  options:[{t:"28,85 € rückforderbar",p:0},{t:"20,73 € rückforderbar",p:50,ok:true},{t:"8,12 € rückforderbar",p:0},{t:"Nichts rückforderbar",p:0}],
   ledger:[
    {l:"Celecoxib · Protokoll vorhanden",  v:"5,24 €",  cls:"plus"},
    {l:"Position 2 · Protokoll vorhanden", v:"15,49 €", cls:"plus"},
    {l:"Salbutamol · ohne Protokoll",      v:"8,12 €",  cls:"minus"},
-   {l:"Zurück",                           v:"20,73 €", cls:"big plus"}],
+   {l:"Rückforderbar bei vollem Nachweis", v:"20,73 €", cls:"big plus"}],
   okH:"Genau gerechnet", badH:"Die Rechnung geht anders", /* TECHNIK */
-  expl:"5,24 + 15,49 = 20,73 €. Die Salbutamol-Position bleibt stehen, und sie blieb im realen Fall auch stehen. Drei Anmerkungen. Erstens der Summeneffekt: Die drei Positionen zusammen liegen bei knapp neunundzwanzig Euro, deutlich über der Schwelle, ab der sich ein Einspruch lohnt, während einzelne Positionen nur knapp darüber liegen. Einsprüche gegen Mehrkosten-Positionen werden in einem Schreiben gebündelt, dadurch sinkt der Zeitaufwand je Position. Zweitens ist der Abstand zwischen 20,73 und 28,85 kein Zufall, sondern die Differenz einer nicht protokollierten Abfrage. Acht Euro gingen in einem Moment verloren, in dem die richtige Handlung keine zehn Sekunden gedauert hätte. Drittens kann der Apothekerverband zwischen dir und der Kasse stehen. Im realen Fall forderte der Verband Nachweise zu acht PZN per Fax unter Angabe der Vorgangsnummer und ergänzte: <b>Danach werden wir den Einspruch umgehend auf den Weg bringen</b>. Er kann den Einspruch aber auch gar nicht erst einlegen; dann endet die Sache bei dir, und du erfährst es erst aus dem nächsten Schreiben. Das Schreiben des Verbandes ist damit eine interne Frist, die kürzer ist als die der Kasse."}}
+  expl:"5,24 + 15,49 = 20,73 €. Das ist der rückforderbare Betrag, nicht schon das eingegangene Geld: Er gilt nur, wenn jedes Protokoll zum Abgabedatum und zu den Vertragspartnern passt, und eingenommen ist er erst, wenn die Kasse den Einspruch anerkennt. Die Salbutamol-Position bleibt stehen, und sie blieb im realen Fall auch stehen. Drei Anmerkungen. Erstens der Summeneffekt: Die drei Positionen zusammen liegen bei knapp neunundzwanzig Euro, deutlich über der Schwelle, ab der sich ein Einspruch lohnt, während einzelne Positionen nur knapp darüber liegen. Einsprüche gegen Mehrkosten-Positionen werden in einem Schreiben gebündelt, dadurch sinkt der Zeitaufwand je Position. Zweitens ist der Abstand zwischen 20,73 und 28,85 kein Zufall, sondern die Differenz einer nicht protokollierten Abfrage. Acht Euro gingen in einem Moment verloren, in dem die richtige Handlung keine zehn Sekunden gedauert hätte. Drittens kann der Apothekerverband zwischen dir und der Kasse stehen. Im realen Fall forderte der Verband Nachweise zu acht PZN per Fax unter Angabe der Vorgangsnummer und ergänzte: <b>Danach werden wir den Einspruch umgehend auf den Weg bringen</b>. Er kann den Einspruch aber auch gar nicht erst einlegen; dann endet die Sache bei dir, und du erfährst es erst aus dem nächsten Schreiben. Das Schreiben des Verbandes ist damit eine interne Frist, die kürzer ist als die der Kasse."}}
 ],
   steps_en:[
  {mech:"comic",data:{kicker:"Scene 1 · The office",
@@ -335,17 +335,17 @@ TOPICS.retax_nachweis = {
   okH:"Gaps spotted", badH:"Causes mixed up", /* TECHNIK */
   expl:"The most common reason for rejection is not missing evidence but evidence with gaps. All three plausible causes are gaps: a log covering one rebate partner while the insurer has three; a date that does not match the day of dispensing; a query at one wholesaler while the pharmacy works with two. The card about the amount being too small is ruled out, however tempting it looks: the review runs automatically and the amount does not affect it. The card claiming the insurer never reviews extra costs likewise: the insurer does review, it simply demands evidence. Note how the wording has hardened: <b>951</b> speaks of inability to supply rather than unavailability and drops the invitation to submit evidence later. The insurer is no longer inviting you to submit evidence later; it has made its decision. The practical rule follows: in case of unavailability, query all of that insurer's rebate partners, not just the first, and all wholesalers if you use several."}},
 
- {mech:"euro",data:{kicker:"Bottom line · What comes back",
-  title:"Three positions: 5.24 € · 15.49 € · 8.12 €. Logs for the first two only. Outcome?",
+ {mech:"euro",data:{kicker:"Bottom line · What is claimable",
+  title:"Three positions: 5.24 € · 15.49 € · 8.12 €. Logs for the first two only. What is claimable?",
   visual:r2Muenzen(),
-  options:[{t:"28.85 € recovered",p:0},{t:"20.73 € recovered",p:50,ok:true},{t:"8.12 € recovered",p:0},{t:"Nothing recovered",p:0}],
+  options:[{t:"28.85 € claimable",p:0},{t:"20.73 € claimable",p:50,ok:true},{t:"8.12 € claimable",p:0},{t:"Nothing claimable",p:0}],
   ledger:[
    {l:"Celecoxib · log on file",  v:"5.24 €",  cls:"plus"},
    {l:"Position 2 · log on file", v:"15.49 €", cls:"plus"},
    {l:"Salbutamol · no log",      v:"8.12 €",  cls:"minus"},
-   {l:"Recovered",                     v:"20.73 €", cls:"big plus"}],
+   {l:"Claimable with full evidence", v:"20.73 €", cls:"big plus"}],
   okH:"Calculated exactly", badH:"The calculation works out differently", /* TECHNIK */
-  expl:"5.24 + 15.49 = 20.73 €. The Salbutamol position is not recovered, and it was not recovered in the real case either. Three notes. First, the bundling effect: together the three positions come to nearly twenty-nine euros, well above the threshold at which an appeal pays off, while some positions on their own are only just above it. Appeals against extra-cost positions are bundled into one letter, which reduces the time spent per position. Second, the gap between 20.73 and 28.85 is not chance but the cost of one query that was never logged. Eight euros were lost at a moment when the right action would have taken less than ten seconds. Third, the pharmacists' association may stand between you and the insurer. In the real case it requested evidence for eight PZNs by fax, quoting the case number, and added that it would then lodge the appeal without delay. But it can also decide not to lodge the appeal at all; then the matter ends with you, and you only find out from the next letter. The association's letter therefore sets an internal deadline that is shorter than the insurer's."}}
+  expl:"5.24 + 15.49 = 20.73 €. That is the claimable amount, not money already received: it holds only if every log matches the dispensing date and the contract partners, and it is collected only once the insurer accepts the appeal. The Salbutamol position is not recovered, and it was not recovered in the real case either. Three notes. First, the bundling effect: together the three positions come to nearly twenty-nine euros, well above the threshold at which an appeal pays off, while some positions on their own are only just above it. Appeals against extra-cost positions are bundled into one letter, which reduces the time spent per position. Second, the gap between 20.73 and 28.85 is not chance but the cost of one query that was never logged. Eight euros were lost at a moment when the right action would have taken less than ten seconds. Third, the pharmacists' association may stand between you and the insurer. In the real case it requested evidence for eight PZNs by fax, quoting the case number, and added that it would then lodge the appeal without delay. But it can also decide not to lodge the appeal at all; then the matter ends with you, and you only find out from the next letter. The association's letter therefore sets an internal deadline that is shorter than the insurer's."}}
 ],
   steps_ar:[
  /* Arabisch neu geschrieben am 22.11.2026 (Ammar: die erste Fassung las
@@ -440,16 +440,16 @@ TOPICS.retax_nachweis = {
   okH:"عرفتُ أين النقص", badH:"خلطتُ الأسباب",
   expl:"أغلب الاعتراضات لا تُرفض لأن الإثبات غائب، بل لأنه ناقص. والأسباب الثلاثة الممكنة كلها نقص:<br>• السجلّ يغطي شركة متعاقدة واحدة، وشركة التأمين (Krankenkasse) متعاقدة مع ثلاث.<br>• تاريخ الاستعلام ليس يوم الصرف (Abgabe).<br>• استعلمتُ عند مورّد واحد، والصيدلية تتعامل مع اثنين.<br><br>أما «المبلغ صغير فلم يفحصوه» فليس سبباً: الفحص آلي، ولا يهمه حجم المبلغ. وكذلك «لا تفحص فرق السعر (Mehrkosten) أبداً»: شركة التأمين تفحص، لكنها تطلب إثباتاً.<br><br>وفي إشعار الرفض تتغيّر لغة شركة التأمين: الرمز <b dir=\"ltr\">951</b> يتكلم عن عدم قدرة الشركة على التوريد، ولا يقول «أرسلوا إثباتاً». أي أنها لم تعد تنتظر شيئاً، بل قرّرت.<br><br>القاعدة العملية: إذا لم يتوفر الدواء أستعلم عند كل الشركات المتعاقدة مع تلك شركة التأمين، لا الأولى فقط، وعند كل المورّدين."}},
 
- {mech:"euro",data:{kicker:"الحساب · كم يعود إليّ؟",
-  title:"ثلاثة خصومات: 5,24 € و15,49 € و8,12 €. عندي سجلّ للأول والثاني فقط. كم يعود؟",
+ {mech:"euro",data:{kicker:"الحساب · ما يمكن المطالبة به",
+  title:"ثلاثة خصومات: 5,24 € و15,49 € و8,12 €. عندي سجلّ للأول والثاني فقط. ما المبلغ الذي يمكن المطالبة به؟",
   visual:r2Muenzen(),
-  options:[{t:"يعود 28,85 €",p:0},{t:"يعود 20,73 €",p:50,ok:true},{t:"يعود 8,12 €",p:0},{t:"لا يعود شيء",p:0}],
+  options:[{t:"يمكن المطالبة بـ28,85 €",p:0},{t:"يمكن المطالبة بـ20,73 €",p:50,ok:true},{t:"يمكن المطالبة بـ8,12 €",p:0},{t:"لا شيء للمطالبة",p:0}],
   ledger:[
    {l:"Celecoxib · عندي سجلّ",       v:"5,24 €",  cls:"plus"},
    {l:"الخصم الثاني · عندي سجلّ",    v:"15,49 €", cls:"plus"},
    {l:"Salbutamol · لا سجلّ",        v:"8,12 €",  cls:"minus"},
-   {l:"يعود إليّ",                   v:"20,73 €", cls:"big plus"}],
+   {l:"قابل للمطالبة مع إثبات كامل", v:"20,73 €", cls:"big plus"}],
   okH:"حساب صحيح", badH:"الحساب غير ذلك",
-  expl:"5,24 + 15,49 = 20,73 €. أما Salbutamol فيبقى مخصوماً، وهذا ما حدث فعلاً في الحالة الحقيقية.<br><br>ثلاث ملاحظات:<br>• كل خصم وحده صغير، لكن الثلاثة معاً قرابة 29 يورو، وهذا يستحق الاعتراض (Einspruch). وأجمع الاعتراضات في رسالة واحدة لأوفّر الوقت.<br>• الفرق بين 20,73 و28,85 ليس حظاً، بل استعلام لم أوثّقه. ثمانية يوروات ضاعت، وكان الاستعلام سيأخذ أقل من عشر ثوانٍ.<br>• اتحاد الصيادلة قد يكون الوسيط بيني وبين شركة التأمين (Krankenkasse). في الحالة الحقيقية طلب الإثباتات بالفاكس مع رقم المعاملة، ثم يرفع الاعتراض. وقد لا يرفعه أصلاً، فلا أعرف إلا من الرسالة التالية. لذلك موعد الاتحاد أقصر من موعد شركة التأمين، وألتزم به."}}
+  expl:"5,24 + 15,49 = 20,73 €. هذا هو المبلغ القابل للمطالبة، لا المال الذي وصل فعلاً: فهو يصحّ فقط إذا طابق كل سجلّ تاريخ الصرف والشركاء في العقد، ولا يُحصَّل إلا عندما يقبل الصندوق الاعتراض. أما Salbutamol فيبقى مخصوماً، وهذا ما حدث فعلاً في الحالة الحقيقية.<br><br>ثلاث ملاحظات:<br>• كل خصم وحده صغير، لكن الثلاثة معاً قرابة 29 يورو، وهذا يستحق الاعتراض (Einspruch). وأجمع الاعتراضات في رسالة واحدة لأوفّر الوقت.<br>• الفرق بين 20,73 و28,85 ليس حظاً، بل استعلام لم أوثّقه. ثمانية يوروات ضاعت، وكان الاستعلام سيأخذ أقل من عشر ثوانٍ.<br>• اتحاد الصيادلة قد يكون الوسيط بيني وبين شركة التأمين (Krankenkasse). في الحالة الحقيقية طلب الإثباتات بالفاكس مع رقم المعاملة، ثم يرفع الاعتراض. وقد لا يرفعه أصلاً، فلا أعرف إلا من الرسالة التالية. لذلك موعد الاتحاد أقصر من موعد شركة التأمين، وألتزم به."}}
 ]
 };

@@ -162,9 +162,9 @@ window.PCQmsChapters.ch01={
         {
           "id": "t6",
           "text": {
-            "de": "Zustellung an der Haustür mit Übergabe an den Patienten",
-            "en": "Delivery at the door with hand-over to the patient",
-            "ar": "توصيل الدواء إلى باب البيت وتسليمه للمريض"
+            "de": "Zustellung an der Haustür; Rezept lag vor, Beratung ist schon erfolgt",
+            "en": "Delivery at the door; prescription was present, counselling already done",
+            "ar": "توصيل الدواء إلى باب البيت، والوصفة موجودة والنصيحة قُدّمت من قبل"
           },
           "richtig": [
             "bote"
@@ -179,9 +179,9 @@ window.PCQmsChapters.ch01={
             "reinigung"
           ],
           "erkl": {
-            "de": "Der Bote übergibt – beraten tut er nicht.",
-            "en": "The courier hands over – he does not counsel.",
-            "ar": "السائق يسلّم الدواء فقط، ولا يقدم أي نصيحة."
+            "de": "Der Bote darf übergeben, weil das Rezept vorlag und die Beratung vorher stattgefunden hat. Fehlt eins davon, stellt pharmazeutisches Personal zu (§ 17 ApBetrO). Beraten tut der Bote nicht.",
+            "en": "The courier may hand over because the prescription was present and counselling took place beforehand. If either is missing, pharmaceutical staff deliver (§ 17 ApBetrO). The courier does not counsel.",
+            "ar": "يجوز للسائق أن يسلّم لأن الوصفة كانت موجودة والنصيحة قُدّمت من قبل. وإن نقص أحدهما فيوصل الدواء موظف صيدلاني (§ 17 ApBetrO). والسائق لا يقدم أي نصيحة."
           }
         },
         {

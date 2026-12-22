@@ -160,7 +160,7 @@ window.REZ_FAELLE["02"] = {
             ar:"أفتح العلبة من الأسفل. هل المرهم متجانس، وليس فيه كتل ولا تجمعات من المسحوق؟" },
     /* Antworten DE aus dem Anhang; EN und AR: TECHNIK */
     antworten:[
-      { id:"homogen", de:"Homogen: Ich gebe die Salbe frei.", en:"Homogeneous: I release the ointment.", ar:"متجانس: أوافق على صرف المرهم." },
+      { id:"homogen", de:"Homogen, weiter zur Endkontrolle.", en:"Homogeneous, on to final control.", ar:"متجانس، وننتقل إلى الفحص النهائي (Endkontrolle)." },
       { id:"ruehren", de:"Klumpen oder Nester: noch einmal rühren.", en:"Lumps or pockets: I mix it again.", ar:"فيه كتل أو تجمعات: أعيد الخلط." },
       { id:"luft",    de:"Luftblasen: Ich entlüfte und notiere es.", en:"Air bubbles: I vent it and note it.", ar:"فيه فقاعات هواء: أُخرجها وأوثّق ذلك." }
     ],
@@ -260,9 +260,9 @@ window.REZ_FAELLE["02"] = {
     etikettFalle:{ st:7, art:"voll", grund:"etikett.erkl" },
     kuehl:       { st:7, art:"leicht", grund:"etikett.erkl" },
     etikettFehlt:{ st:7, art:"leicht", grund:{ /* wie rez_01.js */
-      de:"Auf dem Etikett fehlt eine Pflichtangabe.",
-      en:"A required item is missing from the label.",
-      ar:"معلومة إلزامية ناقصة على الملصق." } },
+      de:"Auf dem Etikett fehlt eine Pflichtangabe. Das ist korrigierbar, aber abgegeben wird erst, wenn das Etikett mit allen Pflichtangaben neu gedruckt ist.",
+      en:"A required item is missing from the label. This can be corrected, but nothing is dispensed until the label is reprinted with all required items.",
+      ar:"معلومة إلزامية ناقصة على الملصق. يمكن تصحيح ذلك، لكن لا يُصرف شيء قبل أن يُطبع الملصق من جديد بكل المعلومات الإلزامية." } },
     /* Zaehlt nur bei der Freigabe (Brief §5): Freigabe-Fehler luft */
     entlueften:  { st:8, art:"voll", grund:{
       de:"In der Kruke ist noch Luft. Der Patient dreht und bekommt zunächst keine Salbe.",

@@ -187,9 +187,9 @@ window.PC_TEAM["team_03"] = {
       id: "tafel", type: "aufgabentafel",
       img: "assets/Team/PCG_SCN_TEAM03_E_TAFEL_v001.webp",
       text: {
-        de: "Die Tafel in der Küche. Ich tippe eine Aufgabe an und dann die Person, die sie übernimmt. Die Balken zeigen, wie viel jeder trägt. Rezeptur und QMS brauchen außerdem eine Vertretung.",
-        en: "The board in the kitchen. I tap a task, then the person who takes it over. The bars show how much each person carries. Compounding and QMS also need a deputy.",
-        ar: "هذه لوحة المهام في المطبخ. اضغط على مهمة، ثم على الشخص الذي سيتولاها. الأشرطة تبين حجم العمل على كل واحد. ومكان التحضير (Rezeptur) ونظام إدارة الجودة (QMS) يحتاج كل منهما أيضاً إلى شخص بديل."
+        de: "Die Tafel in der Küche. Ich tippe eine Aufgabe an und dann die Person, die sie übernimmt. Die Balken zeigen, wie viel jeder trägt. Rezeptur und QMS brauchen außerdem eine Vertretung. Die pDL-Schulung für die Medikationsanalyse haben Karim, Emre und ich nachgewiesen, Michael noch nicht.",
+        en: "The board in the kitchen. I tap a task, then the person who takes it over. The bars show how much each person carries. Compounding and QMS also need a deputy. Karim, Emre and I have documented pDL training for medication reviews; Michael does not yet.",
+        ar: "هذه لوحة المهام في المطبخ. اضغط على مهمة، ثم على الشخص الذي سيتولاها. الأشرطة تبين حجم العمل على كل واحد. ومكان التحضير (Rezeptur) ونظام إدارة الجودة (QMS) يحتاج كل منهما أيضاً إلى شخص بديل. وتدريب الخدمات الصيدلانية (pDL) لتحليل الأدوية أنهيناه أنا وKarim وEmre، أما Michael فلم ينهه بعد."
       },
       people: [
         { id: "karim",   role: "apotheker", capacity: 4, name: { de: "Karim", en: "Karim", ar: "Karim" } },
@@ -204,9 +204,9 @@ window.PC_TEAM["team_03"] = {
           name: { de: "Rezeptur", en: "Compounding", ar: "مكان التحضير (Rezeptur)" } },
         { id: "qms",            load: 2, critical: true,  start: "emre",
           name: { de: "QMS-Beauftragter", en: "QMS officer", ar: "مسؤول نظام إدارة الجودة (QMS)" } },
-        { id: "medikationsanalyse", load: 2, start: "ich", roles: ["apotheker"],
+        { id: "medikationsanalyse", load: 2, start: "ich", roles: ["apotheker"], notPerson: ["michael"],
           name: { de: "Medikationsanalyse (pDL)", en: "Medication review (pDL)", ar: "تحليل الأدوية للمريض (Medikationsanalyse)" },
-          reject: { de: "Die Medikationsanalyse ist Apothekerinnen und Apothekern vorbehalten (§ 1a Abs. 3 Nr. 6 ApBetrO).", en: "Medication review is reserved for pharmacists (§ 1a(3) no. 6 ApBetrO).", ar: "تحليل الأدوية مسموح للصيادلة فقط (§ 1a Abs. 3 Nr. 6 ApBetrO)." } },
+          reject: { de: "Die Medikationsanalyse übernimmt nur, wer Apotheker ist (§ 1a Abs. 3 Nr. 6 ApBetrO) und die pDL-Schulung nachgewiesen hat. Michael hat sie noch nicht.", en: "Medication review is taken on only by pharmacists (§ 1a(3) no. 6 ApBetrO) with documented pDL training. Michael does not have it yet.", ar: "تحليل الأدوية لا يتولاه إلا صيدلي (§ 1a Abs. 3 Nr. 6 ApBetrO) أثبت أنه أنهى تدريب الخدمات الصيدلانية (pDL). وMichael لم ينهه بعد." } },
         { id: "touren",         load: 1, start: "emre",
           name: { de: "Botendienst-Touren planen", en: "Plan delivery routes", ar: "تخطيط جولات التوصيل (Botendienst)" } },
         { id: "bestellung",     load: 2, start: "lina",
