@@ -15,10 +15,10 @@ TOPICS.kopfschmerzen_kind = {
                   {who:"Vater",txt:"Geben Sie mir bitte eine Packung <b>Aspirin</b> – das hilft bei mir immer!"} ] } },
       { mech:"mcq", data:{ scene:"assets/PCG_SCN_CUS001_B_COUNTER_v003.webp", kicker:"Entscheidung", title:"Aspirin für einen 8-Jährigen?", timeoutH:"Zeit abgelaufen", timeoutX:"Der Vater wird ungeduldig. Richtig wäre gewesen: erst korrigieren, dann fragen.",
         options:[
-          {t:"Klar, eine Packung Aspirin. Kommt sofort.",p:0,tr:-15,h:"Gefährlicher Fehler",x:"ASS ist bei Kindern unter 12 nur auf Rezept vorgesehen; bei fieberhaften Infekten nur dann und wenn andere Mittel nicht wirken (Reye-Syndrom: seltene, lebensbedrohliche Leber- und Hirnschädigung). Rezeptfrei für Erwachsene heißt nicht risikofrei für Kinder."},
-          {t:"Aspirin ist für Kinder unter 12 nicht geeignet. Darf ich Ihnen ein paar kurze Fragen stellen?",p:25,tr:10,ok:true,h:"Falle erkannt",x:"Sachliche Korrektur (Reye-Syndrom) ohne Belehrung, sofort in die strukturierte Anamnese. Genau so."},
-          {t:"Nehmen Sie lieber Ibuprofen-Saft, der ist besser. Sonst noch etwas?",p:5,tr:-5,h:"Richtige Substanz, falscher Prozess",x:"Ibuprofen ist die richtige Klasse – aber eine Empfehlung ohne eine einzige Frage zum Kind ist ein Blindflug."},
-          {t:"Bei Kindern gebe ich grundsätzlich nichts – gehen Sie zum Kinderarzt.",p:5,tr:-10,h:"Reflexhafte Abweisung",x:"Die meisten Kinderkopfschmerzen sind harmlos. Deine Aufgabe ist es, durch Fragen zu unterscheiden."} ] } },
+          {t:"Klar, eine Packung Aspirin. Kommt sofort.",p:0,tr:-15,h:"Gefährlicher Fehler",x:"ASS ist bei Kindern unter 12 nur auf Rezept vorgesehen; bei fieberhaften Infekten nur dann und wenn andere Mittel nicht wirken (Reye-Syndrom: seltene, lebensbedrohliche Leber- und Hirnschädigung). Rezeptfrei für Erwachsene heißt nicht risikofrei für Kinder.", echo:"Super, danke. Dann hat er heute Abend endlich Ruhe.", gefahr:true, schaden:"Ein Achtjähriger bekommt ASS, ohne dass jemand nach einem Infekt gefragt hat – mit dem Risiko eines Reye-Syndroms."},
+          {t:"Aspirin ist für Kinder unter 12 nicht geeignet. Darf ich Ihnen ein paar kurze Fragen stellen?",p:25,tr:10,ok:true,h:"Falle erkannt",x:"Sachliche Korrektur (Reye-Syndrom) ohne Belehrung, sofort in die strukturierte Anamnese. Genau so.", echo:"Ach so? Das wusste ich nicht. Ja, fragen Sie, aber bitte schnell."},
+          {t:"Nehmen Sie lieber Ibuprofen-Saft, der ist besser. Sonst noch etwas?",p:5,tr:-5,h:"Richtige Substanz, falscher Prozess",x:"Ibuprofen ist die richtige Klasse – aber eine Empfehlung ohne eine einzige Frage zum Kind ist ein Blindflug.", echo:"Ibuprofen, okay. Wie viel denn davon? … Ach, egal, steht ja drauf."},
+          {t:"Bei Kindern gebe ich grundsätzlich nichts – gehen Sie zum Kinderarzt.",p:5,tr:-10,h:"Reflexhafte Abweisung",x:"Die meisten Kinderkopfschmerzen sind harmlos. Deine Aufgabe ist es, durch Fragen zu unterscheiden.", echo:"Zum Kinderarzt? Wegen Kopfweh? Da bekomme ich doch heute keinen Termin mehr."} ] } },
       { mech:"ask3", data:{ scene:"assets/PCG_SCN_CUS001_C_OTS_v003.webp", kicker:"Szene 2 · Anamnese – nur drei Fragen", title:"Der Vater hat es eilig. Du hast Zeit für drei Fragen.",
         hint:"Noch {n} Fragen übrig. Wähle die, die wirklich entscheiden.", pick:3,
         okH:"Die entscheidenden Fragen gestellt", badH:"Fragen verschenkt",
@@ -41,12 +41,12 @@ TOPICS.kopfschmerzen_kind = {
                 {t:"Trinkt sehr wenig",flag:false},{t:"Ist vorgestern hingefallen",flag:true} ] } },
       { mech:"shelf", data:{ kicker:"Szene 4 · Die Empfehlung", title:"Greif ins Regal – dosiert wird nach dem erfragten Gewicht:",
         boxes:[
-          {n:"ASS 500",s:"Tabletten",col:"#2E7D32",p:0,tr:-15,h:"Die Falle schnappt zu",x:"ASS unter 12 nur auf Rezept, bei fieberhaftem Infekt nur, wenn Alternativen nicht wirken (Reye) – hier nicht abgeben, egal wie schwer das Kind ist. Stand absichtlich im Regal."},
-          {n:"Ibuprofen 2%",s:"Kindersaft",col:"#1565C0",ok:true,p:20,tr:12,h:"Richtiger Griff",x:"Altersgerechte Darreichungsform. Beispiel 30 kg: 10 ml Ibuprofen 2 % (200 mg) pro Gabe, alle 6–8 Stunden, höchstens 4-mal täglich, zum oder nach dem Essen. Mit Dosierspritze abgeben und die Anwendung zeigen. Alternative wäre ein Kinder-Paracetamol-Präparat, ebenfalls gewichtsbezogen dosiert."},
-          {n:"Sumatriptan",s:"Migräne",col:"#6A1B9A",p:0,tr:-8,h:"Nicht für Kinder",x:"Triptane sind für Kinder in der Selbstmedikation nicht vorgesehen; Sumatriptan ist verschreibungspflichtig und hier keine Option."},
-          {n:"Paracetamol 1000",s:"Zäpfchen (Erw.)",col:"#E65100",p:0,tr:-8,h:"Erwachsenendosis",x:"1000 mg für 30 kg viel zu hoch. Und Zäpfchen teilen? Niemals – der Wirkstoff ist nicht homogen verteilt."},
-          {n:"Halstabletten",s:"lokal",col:"#00838F",p:0,tr:-3,h:"Falsche Baustelle",x:"Bei Kopfschmerz? Der Vater schaut irritiert."},
-          {n:"Vitamin C",s:"Brause",col:"#F9A825",p:0,tr:-3,h:"Keine Wirkung",x:"Keine evidenzbasierte Akuttherapie bei Kopfschmerz."} ] } },
+          {n:"ASS 500",s:"Tabletten",col:"#2E7D32",p:0,tr:-15,h:"Die Falle schnappt zu",x:"ASS unter 12 nur auf Rezept, bei fieberhaftem Infekt nur, wenn Alternativen nicht wirken (Reye) – hier nicht abgeben, egal wie schwer das Kind ist. Stand absichtlich im Regal.", echo:"Die kenne ich, die nehme ich selbst immer. Eine halbe für ihn reicht doch, oder?", gefahr:true, schaden:"Ein 30 Kilo schweres Kind geht mit ASS 500 nach Hause – bei einem fieberhaften Infekt droht ein Reye-Syndrom."},
+          {n:"Ibuprofen 2%",s:"Kindersaft",col:"#1565C0",ok:true,p:20,tr:12,h:"Richtiger Griff",x:"Altersgerechte Darreichungsform. Beispiel 30 kg: 10 ml Ibuprofen 2 % (200 mg) pro Gabe, alle 6–8 Stunden, höchstens 4-mal täglich, zum oder nach dem Essen. Mit Dosierspritze abgeben und die Anwendung zeigen. Alternative wäre ein Kinder-Paracetamol-Präparat, ebenfalls gewichtsbezogen dosiert.", echo:"Ein Saft mit Spritze, gut. Den nimmt er wenigstens."},
+          {n:"Sumatriptan",s:"Migräne",col:"#6A1B9A",p:0,tr:-8,h:"Nicht für Kinder",x:"Triptane sind für Kinder in der Selbstmedikation nicht vorgesehen; Sumatriptan ist verschreibungspflichtig und hier keine Option.", echo:"Migräne? Hat er doch gar nicht, oder?"},
+          {n:"Paracetamol 1000",s:"Zäpfchen (Erw.)",col:"#E65100",p:0,tr:-8,h:"Erwachsenendosis",x:"1000 mg für 30 kg viel zu hoch. Und Zäpfchen teilen? Niemals – der Wirkstoff ist nicht homogen verteilt.", echo:"Zäpfchen? Für ihn eins oder ein halbes?", gefahr:true, schaden:"Ein 30 Kilo schweres Kind bekommt Zäpfchen mit 1000 mg Paracetamol – mehr als das Doppelte der Einzeldosis, wiederholt gegeben eine Gefahr für die Leber."},
+          {n:"Halstabletten",s:"lokal",col:"#00838F",p:0,tr:-3,h:"Falsche Baustelle",x:"Bei Kopfschmerz? Der Vater schaut irritiert.", echo:"Halstabletten? Er hat Kopfweh, nicht Halsweh."},
+          {n:"Vitamin C",s:"Brause",col:"#F9A825",p:0,tr:-3,h:"Keine Wirkung",x:"Keine evidenzbasierte Akuttherapie bei Kopfschmerz.", echo:"Vitamin C? Gegen Kopfschmerzen?"} ] } },
       { mech:"truefalse", data:{ scene:"assets/PCG_CU_CUS001_P05_CU-TALK_v003.webp", kicker:"Szene 5 · Schnellrunde", title:"Der Vater fragt schnell nach. Richtig oder falsch?",
         trueLabel:"Richtig", falseLabel:"Falsch",
         okH:"Schnellrunde gemeistert", badH:"Ein paar Irrtümer",
@@ -60,10 +60,10 @@ TOPICS.kopfschmerzen_kind = {
       
       { mech:"mcq", data:{ scene:"assets/PCG_CU_CUS001_P04_CU-NEUTRAL_v003.webp", kicker:"Szene 6 · Abschluss", title:"„Woran erkenne ich, dass ich doch zum Arzt muss?“",
         options:[
-          {t:"Wenn die heutigen Punkte geklärt sind, gilt: Sofort zum Arzt bei Fieber mit Nackensteifheit, wiederholtem Erbrechen, Wesensveränderung oder nach Kopf-Sturz. Und: wenn Schmerzen nach 2-3 Tagen anhalten, stärker werden oder ihn nachts wecken.",p:25,tr:12,ok:true,h:"Perfekter Abschluss",x:"Zwei Kategorien: Notfallzeichen (sofort) und Verlaufszeichen (2-3 Tage). Nächtliches Aufwachen ist das oft vergessene Warnsignal beim Kind."},
-          {t:"Wenn's schlimmer wird, gehen Sie halt zum Arzt.",p:5,tr:-4,h:"Zu vage",x:"Was heißt „schlimmer“ für einen Laien? Ohne Kriterien pendelt der Vater zwischen Panik und Verharmlosung."},
-          {t:"Nicht nötig – die Anamnese war ja unauffällig.",p:0,tr:-8,h:"Falsche Sicherheit",x:"Eine Momentaufnahme ist keine Garantie. Kinderzustände ändern sich schnell."},
-          {t:"Kommen Sie in 2-3 Tagen einfach nochmal bei mir vorbei.",p:10,tr:-2,h:"Bindung ersetzt keine Kriterien",x:"Bei echten Warnzeichen führt der Weg nicht über die Offizin, sondern direkt zum Arzt."} ] } }
+          {t:"Wenn die heutigen Punkte geklärt sind, gilt: Sofort zum Arzt bei Fieber mit Nackensteifheit, wiederholtem Erbrechen, Wesensveränderung oder nach Kopf-Sturz. Und: wenn Schmerzen nach 2-3 Tagen anhalten, stärker werden oder ihn nachts wecken.",p:25,tr:12,ok:true,h:"Perfekter Abschluss",x:"Zwei Kategorien: Notfallzeichen (sofort) und Verlaufszeichen (2-3 Tage). Nächtliches Aufwachen ist das oft vergessene Warnsignal beim Kind.", echo:"Gut, das schreibe ich mir auf: Nacken, Erbrechen, anders als sonst, Sturz. Und wenn er nachts aufwacht."},
+          {t:"Wenn's schlimmer wird, gehen Sie halt zum Arzt.",p:5,tr:-4,h:"Zu vage",x:"Was heißt „schlimmer“ für einen Laien? Ohne Kriterien pendelt der Vater zwischen Panik und Verharmlosung.", echo:"Schlimmer … und woran merke ich das genau?"},
+          {t:"Nicht nötig – die Anamnese war ja unauffällig.",p:0,tr:-8,h:"Falsche Sicherheit",x:"Eine Momentaufnahme ist keine Garantie. Kinderzustände ändern sich schnell.", echo:"Na dann bin ich ja beruhigt."},
+          {t:"Kommen Sie in 2-3 Tagen einfach nochmal bei mir vorbei.",p:10,tr:-2,h:"Bindung ersetzt keine Kriterien",x:"Bei echten Warnzeichen führt der Weg nicht über die Offizin, sondern direkt zum Arzt.", echo:"Okay, dann komme ich am Freitag wieder vorbei."} ] } }
     ],
     badges:[
       {icon:"★",de:"Fallen-Detektor",en:"Trap Detector",ar:"كاشف الفخاخ",cond:function(s){return s.step1>=25;}},
@@ -78,10 +78,10 @@ TOPICS.kopfschmerzen_kind.steps_en=[
   bubbles:[{who:"Father",txt:"Hello! My 8-year-old son has had a headache since yesterday afternoon."},{who:"Father",txt:"Please give me a pack of <b>aspirin</b> – it always works for me!"}]}},
  {mech:"mcq",data:{scene:"assets/PCG_SCN_CUS001_B_COUNTER_v003.webp",kicker:"Decision",title:"Aspirin for an 8-year-old?",timeoutH:"Time's up",timeoutX:"The father grows impatient. The right move: correct first, then ask.",
   options:[
-   {t:"Sure, one pack of aspirin. Right away.",p:0,tr:-15,h:"Dangerous mistake",x:"ASA in children under 12 is prescription-only; with a febrile infection only on prescription and if other medicines do not work (Reye's syndrome: rare, life-threatening liver and brain damage). Over-the-counter for adults does not mean risk-free for children."},
-   {t:"Aspirin isn't suitable for children under 12. May I ask you a few quick questions?",p:25,tr:10,ok:true,h:"Trap spotted",x:"Factual correction (Reye's syndrome) without lecturing, straight into a structured history. Exactly right."},
-   {t:"Take ibuprofen syrup instead, it's better. Anything else?",p:5,tr:-5,h:"Right substance, wrong process",x:"Ibuprofen is the right class – but recommending for a child without a single question is flying blind."},
-   {t:"I never give children anything – go to the paediatrician.",p:5,tr:-10,h:"Knee-jerk refusal",x:"Most childhood headaches are harmless. Your job is to differentiate by asking."}]}},
+   {t:"Sure, one pack of aspirin. Right away.",p:0,tr:-15,h:"Dangerous mistake",x:"ASA in children under 12 is prescription-only; with a febrile infection only on prescription and if other medicines do not work (Reye's syndrome: rare, life-threatening liver and brain damage). Over-the-counter for adults does not mean risk-free for children.", echo:"Great, thanks. Then he'll finally get some peace tonight.", gefahr:true, schaden:"An eight-year-old is given aspirin without anyone asking about an infection – with the risk of Reye's syndrome."},
+   {t:"Aspirin isn't suitable for children under 12. May I ask you a few quick questions?",p:25,tr:10,ok:true,h:"Trap spotted",x:"Factual correction (Reye's syndrome) without lecturing, straight into a structured history. Exactly right.", echo:"Oh? I didn't know that. Yes, go ahead, but quickly please."},
+   {t:"Take ibuprofen syrup instead, it's better. Anything else?",p:5,tr:-5,h:"Right substance, wrong process",x:"Ibuprofen is the right class – but recommending for a child without a single question is flying blind.", echo:"Ibuprofen, okay. How much of it? … Never mind, it's on the label."},
+   {t:"I never give children anything – go to the paediatrician.",p:5,tr:-10,h:"Knee-jerk refusal",x:"Most childhood headaches are harmless. Your job is to differentiate by asking.", echo:"The paediatrician? For a headache? I won't get an appointment today."}]}},
  {mech:"ask3",data:{scene:"assets/PCG_SCN_CUS001_C_OTS_v003.webp",kicker:"Scene 2 · History – three questions only",title:"The father is in a hurry. You have time for three questions.",
   hint:"{n} questions left. Choose the ones that really decide.",pick:3,
   okH:"The decisive questions asked",badH:"Questions wasted",
@@ -102,12 +102,12 @@ TOPICS.kopfschmerzen_kind.steps_en=[
   cards:[{t:"Pain since yesterday afternoon",flag:false},{t:"No fever (measured today)",flag:false},{t:"Hours on the tablet",flag:false},{t:"Someone vomited during the night",flag:true},{t:"Drinks very little",flag:false},{t:"Fell over two days ago",flag:true}]}},
  {mech:"shelf",data:{kicker:"Scene 4 · The recommendation",title:"Pick from the shelf – dosing follows the weight you asked about:",
   boxes:[
-   {n:"ASA 500",s:"tablets",col:"#2E7D32",p:0,tr:-15,h:"The trap snaps shut",x:"ASA under 12 is prescription-only, and with a febrile infection only if alternatives do not work (Reye) – do not dispense it here, regardless of weight. It was on the shelf on purpose."},
-   {n:"Ibuprofen 2%",s:"children's syrup",col:"#1565C0",ok:true,p:20,tr:12,h:"Right pick",x:"Age-appropriate form. Example 30 kg: 10 ml ibuprofen 2% (200 mg) per dose, every 6–8 hours, at most 4 times a day, with or after food. Dispense with the dosing syringe and demonstrate its use. A children's paracetamol preparation, also dosed by weight, would be an alternative."},
-   {n:"Sumatriptan",s:"migraine",col:"#6A1B9A",p:0,tr:-8,h:"Not for children",x:"Triptans are not intended for paediatric self-medication; sumatriptan is prescription-only and not an option here."},
-   {n:"Paracetamol 1000",s:"suppository (adult)",col:"#E65100",p:0,tr:-8,h:"Adult dose",x:"1000 mg is far too much for 30 kg. And splitting suppositories? Never – the active substance is not evenly distributed."},
-   {n:"Throat lozenges",s:"local",col:"#00838F",p:0,tr:-3,h:"Wrong problem",x:"For a headache? The father looks puzzled."},
-   {n:"Vitamin C",s:"effervescent",col:"#F9A825",p:0,tr:-3,h:"No effect",x:"No evidence-based acute therapy for headache."}]}},
+   {n:"ASA 500",s:"tablets",col:"#2E7D32",p:0,tr:-15,h:"The trap snaps shut",x:"ASA under 12 is prescription-only, and with a febrile infection only if alternatives do not work (Reye) – do not dispense it here, regardless of weight. It was on the shelf on purpose.", echo:"I know these, I always take them myself. Half a tablet is enough for him, right?", gefahr:true, schaden:"A 30-kilo child goes home with aspirin 500 – with a febrile infection, Reye's syndrome is a risk."},
+   {n:"Ibuprofen 2%",s:"children's syrup",col:"#1565C0",ok:true,p:20,tr:12,h:"Right pick",x:"Age-appropriate form. Example 30 kg: 10 ml ibuprofen 2% (200 mg) per dose, every 6–8 hours, at most 4 times a day, with or after food. Dispense with the dosing syringe and demonstrate its use. A children's paracetamol preparation, also dosed by weight, would be an alternative.", echo:"A syrup with a syringe, good. At least he'll take that."},
+   {n:"Sumatriptan",s:"migraine",col:"#6A1B9A",p:0,tr:-8,h:"Not for children",x:"Triptans are not intended for paediatric self-medication; sumatriptan is prescription-only and not an option here.", echo:"Migraine? He doesn't have that, does he?"},
+   {n:"Paracetamol 1000",s:"suppository (adult)",col:"#E65100",p:0,tr:-8,h:"Adult dose",x:"1000 mg is far too much for 30 kg. And splitting suppositories? Never – the active substance is not evenly distributed.", echo:"Suppositories? One for him, or half?", gefahr:true, schaden:"A 30-kilo child is given 1000 mg paracetamol suppositories – more than twice the single dose, and a danger to the liver if repeated."},
+   {n:"Throat lozenges",s:"local",col:"#00838F",p:0,tr:-3,h:"Wrong problem",x:"For a headache? The father looks puzzled.", echo:"Throat lozenges? He has a headache, not a sore throat."},
+   {n:"Vitamin C",s:"effervescent",col:"#F9A825",p:0,tr:-3,h:"No effect",x:"No evidence-based acute therapy for headache.", echo:"Vitamin C? For a headache?"}]}},
  {mech:"truefalse",data:{scene:"assets/PCG_CU_CUS001_P05_CU-TALK_v003.webp",kicker:"Scene 5 · Rapid round",title:"The father fires off some questions. True or false?",
   trueLabel:"True",falseLabel:"False",
   okH:"Rapid round mastered",badH:"A few misconceptions",
@@ -121,10 +121,10 @@ TOPICS.kopfschmerzen_kind.steps_en=[
  
  {mech:"mcq",data:{scene:"assets/PCG_CU_CUS001_P04_CU-NEUTRAL_v003.webp",kicker:"Scene 6 · Closing",title:"\u201cHow do I know we DO need a doctor?\u201d",
   options:[
-   {t:"Once today's points are clarified: see a doctor immediately for fever with neck stiffness, repeated vomiting, altered behaviour, or after a head injury. And if pain persists past 2-3 days, worsens, or wakes him at night.",p:25,tr:12,ok:true,h:"Perfect closing",x:"Two categories: emergency signs (act now) and warning signs over time (2–3 days). Night waking is the often-forgotten warning sign in children."},
-   {t:"If it gets worse, just see a doctor.",p:5,tr:-4,h:"Too vague",x:"What does 'worse' mean to a layperson? Without criteria he swings between panic and dismissal."},
-   {t:"No need – the history was unremarkable.",p:0,tr:-8,h:"False reassurance",x:"A snapshot is no guarantee. A child's condition can change quickly."},
-   {t:"Just come back to me in 2-3 days.",p:10,tr:-2,h:"Loyalty is no substitute for criteria",x:"With true warning signs the path leads to the doctor, not through the pharmacy."}]}}
+   {t:"Once today's points are clarified: see a doctor immediately for fever with neck stiffness, repeated vomiting, altered behaviour, or after a head injury. And if pain persists past 2-3 days, worsens, or wakes him at night.",p:25,tr:12,ok:true,h:"Perfect closing",x:"Two categories: emergency signs (act now) and warning signs over time (2–3 days). Night waking is the often-forgotten warning sign in children.", echo:"Good, I'll write that down: neck, vomiting, not himself, a fall. And if he wakes at night."},
+   {t:"If it gets worse, just see a doctor.",p:5,tr:-4,h:"Too vague",x:"What does 'worse' mean to a layperson? Without criteria he swings between panic and dismissal.", echo:"Worse … and how exactly do I tell?"},
+   {t:"No need – the history was unremarkable.",p:0,tr:-8,h:"False reassurance",x:"A snapshot is no guarantee. A child's condition can change quickly.", echo:"Well, that's a relief then."},
+   {t:"Just come back to me in 2-3 days.",p:10,tr:-2,h:"Loyalty is no substitute for criteria",x:"With true warning signs the path leads to the doctor, not through the pharmacy.", echo:"Okay, then I'll come back on Friday."}]}}
 ];
 
 TOPICS.kopfschmerzen_kind.steps_ar=[
@@ -132,10 +132,10 @@ TOPICS.kopfschmerzen_kind.steps_ar=[
   bubbles:[{who:"الأب",txt:"مرحباً! ابني عمره 8 سنوات، وعنده صداع منذ عصر أمس."},{who:"الأب",txt:"أعطني من فضلك علبة <b>أسبرين</b>، فهو ينفعني دائماً!"}]}},
  {mech:"mcq",data:{scene:"assets/PCG_SCN_CUS001_B_COUNTER_v003.webp",kicker:"قرار",title:"أسبرين لطفل عمره 8 سنوات؟",timeoutH:"انتهى الوقت",timeoutX:"نفد صبر الأب. الصحيح كان: أصحح المعلومة أولاً، ثم أسأل.",
   options:[
-   {t:"طبعاً، علبة أسبرين. حالاً.",p:0,tr:-15,h:"خطأ خطير",x:"الأسبرين للأطفال تحت 12 سنة لا يكون إلا بوصفة طبية، وعند عدوى مع حرارة لا يكون إلا بوصفة وإذا لم تنفع الأدوية الأخرى، بسبب متلازمة راي: تلف نادر في الكبد والدماغ قد يهدد الحياة. وكونه بلا وصفة للكبار لا يعني أنه بلا خطر على الأطفال."},
-   {t:"الأسبرين لا يناسب الأطفال تحت 12 سنة. هل تسمح لي ببعض الأسئلة السريعة؟",p:25,tr:10,ok:true,h:"كشف الفخ",x:"صححتُ المعلومة العلمية (متلازمة راي) دون تعالٍ، ثم انتقلتُ مباشرة إلى الأسئلة المنظمة عن الحالة. هذا هو الصحيح تماماً."},
-   {t:"خذ بدلاً منه شراب إيبوبروفين، فهو أفضل للأطفال. هل تحتاج شيئاً آخر؟",p:5,tr:-5,h:"الدواء صحيح، لكن الطريقة خاطئة",x:"الإيبوبروفين من المجموعة الصحيحة، لكن أن أنصح به لطفل دون أن أسأل سؤالاً واحداً هو عمل دون أي معلومة."},
-   {t:"لا أعطي الأطفال أي دواء أبداً، اذهبوا إلى طبيب الأطفال.",p:5,tr:-10,h:"رفض دون تفكير",x:"أغلب حالات الصداع عند الأطفال غير خطيرة. ومهمتي أن أميّز الخطير منها بالأسئلة."}]}},
+   {t:"طبعاً، علبة أسبرين. حالاً.",p:0,tr:-15,h:"خطأ خطير",x:"الأسبرين للأطفال تحت 12 سنة لا يكون إلا بوصفة طبية، وعند عدوى مع حرارة لا يكون إلا بوصفة وإذا لم تنفع الأدوية الأخرى، بسبب متلازمة راي: تلف نادر في الكبد والدماغ قد يهدد الحياة. وكونه بلا وصفة للكبار لا يعني أنه بلا خطر على الأطفال.", echo:"ممتاز، شكراً. سيرتاح الليلة أخيراً.", gefahr:true, schaden:"طفل في الثامنة أخذ الأسبرين دون أن يسأل أحد عن عدوى، مع خطر الإصابة بمتلازمة راي (Reye-Syndrom)."},
+   {t:"الأسبرين لا يناسب الأطفال تحت 12 سنة. هل تسمح لي ببعض الأسئلة السريعة؟",p:25,tr:10,ok:true,h:"كشف الفخ",x:"صححتُ المعلومة العلمية (متلازمة راي) دون تعالٍ، ثم انتقلتُ مباشرة إلى الأسئلة المنظمة عن الحالة. هذا هو الصحيح تماماً.", echo:"حقاً؟ لم أكن أعرف. تفضّل اسأل، لكن بسرعة من فضلك."},
+   {t:"خذ بدلاً منه شراب إيبوبروفين، فهو أفضل للأطفال. هل تحتاج شيئاً آخر؟",p:5,tr:-5,h:"الدواء صحيح، لكن الطريقة خاطئة",x:"الإيبوبروفين من المجموعة الصحيحة، لكن أن أنصح به لطفل دون أن أسأل سؤالاً واحداً هو عمل دون أي معلومة.", echo:"إيبوبروفين، حسناً. وكم يأخذ منه؟… لا يهم، الجرعة مكتوبة على العلبة."},
+   {t:"لا أعطي الأطفال أي دواء أبداً، اذهبوا إلى طبيب الأطفال.",p:5,tr:-10,h:"رفض دون تفكير",x:"أغلب حالات الصداع عند الأطفال غير خطيرة. ومهمتي أن أميّز الخطير منها بالأسئلة.", echo:"طبيب الأطفال؟ من أجل صداع؟ لن أجد موعداً اليوم."}]}},
  {mech:"ask3",data:{scene:"assets/PCG_SCN_CUS001_C_OTS_v003.webp",kicker:"المشهد 2 · الأسئلة عن الحالة: ثلاثة أسئلة فقط",title:"الأب مستعجل. عندي وقت لثلاثة أسئلة فقط.",
   hint:"بقي لك {n} من الأسئلة. اختر الأسئلة التي تحسم الأمر فعلاً.",pick:3,
   okH:"الأسئلة المهمة",badH:"أسئلة ضائعة",
@@ -156,12 +156,12 @@ TOPICS.kopfschmerzen_kind.steps_ar=[
   cards:[{t:"الألم بدأ أمس بعد الظهر",flag:false},{t:"لا حرارة (قيست اليوم)",flag:false},{t:"ساعات كل يوم على التابلت",flag:false},{t:"تقيأ أحد الأولاد في الليل",flag:true},{t:"يشرب قليلاً جداً",flag:false},{t:"سقط قبل يومين",flag:true}]}},
  {mech:"shelf",data:{kicker:"المشهد 4 · التوصية",title:"اختر من الرف، فالجرعة تُحسب حسب الوزن الذي سألتَ عنه:",
   boxes:[
-   {n:"أسبرين 500",s:"أقراص",col:"#2E7D32",p:0,tr:-15,h:"الوقوع في الفخ",x:"الأسبرين تحت 12 سنة لا يكون إلا بوصفة، وعند عدوى مع حرارة لا يكون إلا إذا لم تنفع البدائل (متلازمة راي)، فلا يُصرف هنا مهما كان الوزن. وُضع على الرف عمداً."},
-   {n:"إيبوبروفين 2 %",s:"شراب أطفال",col:"#1565C0",ok:true,p:20,tr:12,h:"الاختيار الصحيح",x:"شكل مناسب لعمر الطفل. مثال وزن 30 kg: ‏10 ml من إيبوبروفين 2 % (200 mg) في الجرعة الواحدة، كل 6–8 ساعات، وبحد أقصى 4 مرات في اليوم، مع الطعام أو بعده. يُصرف مع حقنة القياس مع شرح طريقة استعمالها. والبديل الممكن مستحضر باراسيتامول للأطفال، وتُحسب جرعته أيضاً حسب الوزن."},
-   {n:"سوماتريبتان",s:"للشقيقة",col:"#6A1B9A",p:0,tr:-8,h:"ليس للأطفال",x:"أدوية التريبتان ليست للأطفال دون وصفة، والسوماتريبتان يحتاج إلى وصفة طبية، فليس خياراً هنا."},
-   {n:"باراسيتامول 1000",s:"تحميلة (للكبار)",col:"#E65100",p:0,tr:-8,h:"جرعة للكبار",x:"1000 mg كثير جداً لطفل وزنه 30 kg. وتقسيم التحميلة؟ أبداً، لأن المادة الفعالة غير موزعة فيها بالتساوي."},
-   {n:"أقراص مص للحلق",s:"تعمل في الحلق فقط",col:"#00838F",p:0,tr:-3,h:"لمشكلة أخرى",x:"للصداع؟ الأب ينظر إليّ مستغرباً."},
-   {n:"فيتامين C",s:"فوّار",col:"#F9A825",p:0,tr:-3,h:"لا فائدة منه",x:"لا يوجد دليل علمي على أنه يعالج الصداع."}]}},
+   {n:"أسبرين 500",s:"أقراص",col:"#2E7D32",p:0,tr:-15,h:"الوقوع في الفخ",x:"الأسبرين تحت 12 سنة لا يكون إلا بوصفة، وعند عدوى مع حرارة لا يكون إلا إذا لم تنفع البدائل (متلازمة راي)، فلا يُصرف هنا مهما كان الوزن. وُضع على الرف عمداً.", echo:"أعرف هذا الدواء، آخذه دائماً. نصف قرص يكفيه، أليس كذلك؟", gefahr:true, schaden:"طفل وزنه 30 كغ عاد إلى البيت ومعه أسبرين 500، ومع عدوى مصحوبة بحرارة يهدّده خطر متلازمة راي (Reye-Syndrom)."},
+   {n:"إيبوبروفين 2 %",s:"شراب أطفال",col:"#1565C0",ok:true,p:20,tr:12,h:"الاختيار الصحيح",x:"شكل مناسب لعمر الطفل. مثال وزن 30 kg: ‏10 ml من إيبوبروفين 2 % (200 mg) في الجرعة الواحدة، كل 6–8 ساعات، وبحد أقصى 4 مرات في اليوم، مع الطعام أو بعده. يُصرف مع حقنة القياس مع شرح طريقة استعمالها. والبديل الممكن مستحضر باراسيتامول للأطفال، وتُحسب جرعته أيضاً حسب الوزن.", echo:"شراب مع حقنة قياس، جيد. هذا على الأقل سيأخذه."},
+   {n:"سوماتريبتان",s:"للشقيقة",col:"#6A1B9A",p:0,tr:-8,h:"ليس للأطفال",x:"أدوية التريبتان ليست للأطفال دون وصفة، والسوماتريبتان يحتاج إلى وصفة طبية، فليس خياراً هنا.", echo:"الشقيقة؟ ليست عنده، أليس كذلك؟"},
+   {n:"باراسيتامول 1000",s:"تحميلة (للكبار)",col:"#E65100",p:0,tr:-8,h:"جرعة للكبار",x:"1000 mg كثير جداً لطفل وزنه 30 kg. وتقسيم التحميلة؟ أبداً، لأن المادة الفعالة غير موزعة فيها بالتساوي.", echo:"تحاميل؟ أعطيه واحدة أم نصفاً؟", gefahr:true, schaden:"طفل وزنه 30 كغ أخذ تحاميل باراسيتامول 1000 mg، أي أكثر من ضعف الجرعة الواحدة، وتكرارها خطر على الكبد."},
+   {n:"أقراص مص للحلق",s:"تعمل في الحلق فقط",col:"#00838F",p:0,tr:-3,h:"لمشكلة أخرى",x:"للصداع؟ الأب ينظر إليّ مستغرباً.", echo:"أقراص للحلق؟ عنده صداع، لا ألم في الحلق."},
+   {n:"فيتامين C",s:"فوّار",col:"#F9A825",p:0,tr:-3,h:"لا فائدة منه",x:"لا يوجد دليل علمي على أنه يعالج الصداع.", echo:"فيتامين C؟ للصداع؟"}]}},
  {mech:"truefalse",data:{scene:"assets/PCG_CU_CUS001_P05_CU-TALK_v003.webp",kicker:"المشهد 5 · أسئلة سريعة",title:"الأب يسأل بسرعة. هل الجملة صحيحة أم خاطئة؟",
   trueLabel:"صحيحة",falseLabel:"خاطئة",
   okH:"إجابات سريعة صحيحة",badH:"بعض المعلومات الخاطئة",
@@ -175,8 +175,8 @@ TOPICS.kopfschmerzen_kind.steps_ar=[
  
  {mech:"mcq",data:{scene:"assets/PCG_CU_CUS001_P04_CU-NEUTRAL_v003.webp",kicker:"المشهد 6 · الختام",title:"«متى نعرف أننا يجب أن نذهب إلى الطبيب؟»",
   options:[
-   {t:"إذا اتضحت نقاط اليوم، فالقاعدة هي: اذهبوا فوراً إلى الطبيب إذا ظهرت حرارة مع تيبس في الرقبة، أو قيء يتكرر، أو تغير في الوعي أو التصرفات، أو إذا أُصيب في رأسه. وكذلك إذا استمر الألم بعد يومين أو ثلاثة، أو اشتد، أو أيقظه من النوم.",p:25,tr:12,ok:true,h:"ختام ممتاز",x:"نوعان من العلامات: علامات الطوارئ (اذهبوا فوراً) وعلامات المتابعة (بعد يومين أو ثلاثة). والاستيقاظ في الليل بسبب الصداع هو العلامة التي ينساها كثيرون عند الأطفال."},
-   {t:"إذا ساءت حالته فاذهبوا إلى الطبيب.",p:5,tr:-4,h:"كلام غير واضح",x:"ماذا تعني «ساءت» لشخص غير مختص؟ دون علامات واضحة سيتنقل الأب بين الخوف الزائد والإهمال."},
-   {t:"لا داعي، فالأسئلة لم تكشف شيئاً.",p:0,tr:-8,h:"طمأنة في غير مكانها",x:"ما رأيته اليوم لا يضمن ما سيحدث غداً. وحالة الأطفال تتغير بسرعة."},
-   {t:"ارجعوا إليّ فقط بعد يومين أو ثلاثة.",p:10,tr:-2,h:"الثقة بالصيدلية لا تغني عن علامات واضحة",x:"إذا ظهرت علامات خطر حقيقية فالطريق إلى الطبيب مباشرة، لا عبر الصيدلية."}]}}
+   {t:"إذا اتضحت نقاط اليوم، فالقاعدة هي: اذهبوا فوراً إلى الطبيب إذا ظهرت حرارة مع تيبس في الرقبة، أو قيء يتكرر، أو تغير في الوعي أو التصرفات، أو إذا أُصيب في رأسه. وكذلك إذا استمر الألم بعد يومين أو ثلاثة، أو اشتد، أو أيقظه من النوم.",p:25,tr:12,ok:true,h:"ختام ممتاز",x:"نوعان من العلامات: علامات الطوارئ (اذهبوا فوراً) وعلامات المتابعة (بعد يومين أو ثلاثة). والاستيقاظ في الليل بسبب الصداع هو العلامة التي ينساها كثيرون عند الأطفال.", echo:"جيد، سأكتبها: تيبس الرقبة، القيء، تغيّر تصرفه، السقوط. وإذا استيقظ ليلاً."},
+   {t:"إذا ساءت حالته فاذهبوا إلى الطبيب.",p:5,tr:-4,h:"كلام غير واضح",x:"ماذا تعني «ساءت» لشخص غير مختص؟ دون علامات واضحة سيتنقل الأب بين الخوف الزائد والإهمال.", echo:"ساءت… وكيف أعرف ذلك بالضبط؟"},
+   {t:"لا داعي، فالأسئلة لم تكشف شيئاً.",p:0,tr:-8,h:"طمأنة في غير مكانها",x:"ما رأيته اليوم لا يضمن ما سيحدث غداً. وحالة الأطفال تتغير بسرعة.", echo:"إذن اطمأننت."},
+   {t:"ارجعوا إليّ فقط بعد يومين أو ثلاثة.",p:10,tr:-2,h:"الثقة بالصيدلية لا تغني عن علامات واضحة",x:"إذا ظهرت علامات خطر حقيقية فالطريق إلى الطبيب مباشرة، لا عبر الصيدلية.", echo:"حسناً، سأمرّ عليك يوم الجمعة."}]}}
 ];

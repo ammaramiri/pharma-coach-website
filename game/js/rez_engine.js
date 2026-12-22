@@ -3669,7 +3669,7 @@ function f6Suchen(){
   el('p','rz-text',k,tr(S.aufgabe));
   var ok=knopf(w('weiter'),f6SuchenTafel,k,'rz-btn rz-haupt');
   R.skip6={}; R.skip6[2]=function(){ f6SuchenErgebnis(true); };
-  R.f6={ marks:{}, tab:'protokoll', zm:{ anweisung:2, protokoll:2, etikett:3, streifen:2, gefaesse:1 }, gefaess:0 };
+  R.f6={ marks:{}, tab:'protokoll', zm:{ anweisung:1, protokoll:1, etikett:1, streifen:1, gefaesse:1 }  /* Ammar 22.12.: ganzes Blatt, Lupe fuer Naehe */, gefaess:0 };
   return ok;
 }
 function f6SuchenTafel(){
@@ -3797,7 +3797,7 @@ function f6KoederErkl(id){ return id==='p_ist_milch'? 'koeder_milch' : 'koeder_t
 
 /* ---------- 3 · Sinnesprüfung: Ausstrich ---------- */
 function f6Tipp(txt){ tippEl(txt); }
-function f6Zone(b,x0,x1,y0,y1,fn){ var z=el('div','f6-zone',b); z.style.left=x0+'%'; z.style.top=y0+'%'; z.style.width=(x1-x0)+'%'; z.style.height=(y1-y0)+'%';
+function f6Zone(b,x0,x1,y0,y1,fn){ var z=el('div','f6-zone f6-puls',b);  /* Ammar 22.12.: Ziel sichtbar */ z.style.left=x0+'%'; z.style.top=y0+'%'; z.style.width=(x1-x0)+'%'; z.style.height=(y1-y0)+'%';
   z.addEventListener('click',function(){ tonAn(); fn(); }); return z; }
 function f6Sinne(){
   R.skip6={}; R.skip6[3]=function(){ R.uebersprungen[3]=true; R.p6[3]=0; stFertig(3); f6SinneFrage(true); };
@@ -3817,11 +3817,14 @@ function f6Platte1(){
   ueber.style.clipPath='inset(0 0 100% 0)';
   var Z={x0:40,x1:62,y0:28,y1:68}, fertig=false, start=null;
   var zone=el('div','f6-zone f6-zieh',b); zone.style.left=(Z.x0-6)+'%'; zone.style.top=(Z.y0-4)+'%'; zone.style.width=(Z.x1-Z.x0+12)+'%'; zone.style.height=(Z.y1-Z.y0+8)+'%';
+  /* Ammar 22.12.: Finger zeigt, wo und wohin gestrichen wird */
+  var finger=el('div','f6-finger',zone); finger.innerHTML='<span class="f6-pfeil"></span><span class="f6-fhand">👆</span>';
   function lage(ev){ var r=b.getBoundingClientRect(); return { x:(ev.clientX-r.left)/r.width*100, y:(ev.clientY-r.top)/r.height*100 }; }
   function zeigen(f){ var yy=Z.y0+(Z.y1-Z.y0)*f; ueber.style.clipPath='inset(0 0 '+Math.max(0,100-yy).toFixed(1)+'% 0)'; }
   zone.addEventListener('pointerdown',function(ev){ if(fertig) return; tonAn(); start=lage(ev); try{ zone.setPointerCapture(ev.pointerId); }catch(e){} ev.preventDefault(); });
   zone.addEventListener('pointermove',function(ev){ if(fertig||!start) return; var p=lage(ev);
     var f=Math.max(0,Math.min(1,(p.y-Math.max(Z.y0,start.y-4))/(Z.y1-Z.y0))); zeigen(f); rauschen(0.15,900);
+    if(f>0.05 && finger.parentNode) finger.remove();
     if(f>=0.7){ fertig=true; rauschen(0); f6Ausstrich(ueber); } });
   function los(){ start=null; rauschen(0); }
   zone.addEventListener('pointerup',los); zone.addEventListener('pointercancel',los);
@@ -3961,6 +3964,13 @@ var F6STIL=[
 '.f6-klick.mark::after{content:"✕";position:absolute;right:-.2cqw;top:-.4cqw;font:900 2.2cqw/1 Inter,sans-serif;color:#E8192B}',
 '.f6-zone{position:absolute;cursor:pointer;border-radius:3cqw}',
 '.f6-zieh{touch-action:none;cursor:grab}',
+'.f6-puls{border:.6cqw solid rgba(22,184,166,.95);box-shadow:0 0 0 0 rgba(22,184,166,.55);animation:f6puls 1.4s ease-out infinite}',
+'@keyframes f6puls{0%{box-shadow:0 0 0 0 rgba(22,184,166,.55)}100%{box-shadow:0 0 0 4cqw rgba(22,184,166,0)}}',
+'.f6-finger{position:absolute;left:50%;top:6%;height:88%;width:0;pointer-events:none}',
+'.f6-pfeil{position:absolute;left:-.4cqw;top:0;width:.8cqw;height:100%;border-radius:1cqw;background:linear-gradient(rgba(22,184,166,0),rgba(22,184,166,.85))}',
+'.f6-pfeil::after{content:"";position:absolute;left:50%;bottom:-2.6cqw;transform:translateX(-50%);border:2.4cqw solid transparent;border-top:3cqw solid rgba(22,184,166,.9)}',
+'.f6-fhand{position:absolute;left:0;top:0;transform:translate(-50%,-30%);font-size:9cqw;filter:drop-shadow(0 1cqw 1.5cqw rgba(0,0,0,.5));animation:f6zieh 1.8s ease-in-out infinite}',
+'@keyframes f6zieh{0%{top:0;opacity:0}15%{opacity:1}80%{top:80%;opacity:1}100%{top:85%;opacity:0}}',
 '.f6-tabs,.f6-unter{display:flex;flex-wrap:wrap;gap:5px;padding:0 3% 5px;box-sizing:border-box;width:100%;max-width:600px;margin:0 auto}',
 '.f6-unter:empty{display:none}',
 '.f6-tab{font:700 12px Inter,sans-serif;border:1.5px solid #E5E0D8;background:#fff;color:#23272E;border-radius:10px;padding:6px 9px;cursor:pointer}',

@@ -564,7 +564,7 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--red);height:34px
 .pc-gefahr-acts{display:flex;gap:8px;flex-wrap:wrap}
 .pc-gefahr-acts .confirm-btn{margin:0}
 .opt.pc-gewaehlt{border-color:#E8A33D;background:#FFF6E5}
-.pc-schaden h2{color:var(--red)}
+#stageHost .result.pc-schaden h2{color:var(--red);font-family:inherit;font-size:clamp(17px,4.6vw,21px);line-height:1.4;font-weight:800;margin-bottom:12px}
 .fb.good{background:rgba(78,205,196,.1);border-left:4px solid var(--teal-dark)}
 .fb.bad{background:rgba(230,57,70,.08);border-left:4px solid var(--red)}
 body.rtl .fb{border-left:none;border-right:4px solid}
@@ -4550,6 +4550,8 @@ function custTapHint(){
 function custStop(){
   CUS.on=false;pcCustomerNotice(false);
   var l=document.getElementById('wCustLayer'); if(l) l.innerHTML='';
+  /* Kunden-Tipp gehoert zur Offizin: ausserhalb ausblenden (22.12.2026) */
+  var h=document.getElementById('wHint'); if(h && h.classList.contains('tap')) h.classList.add('hide');
 }
 /* Reihum in Runden. Jeder Fall zaehlt, wie oft er schon da war. Herein
    kommt immer einer mit der kleinsten Zahl: bevor irgendein Kunde ein
@@ -4852,8 +4854,10 @@ var PC_INTRO_T={de:'Jede Antwort zählt: Sie verändert das Vertrauen des Kunden
   en:"Every answer counts: it changes the customer's trust and your points.",
   ar:'كل إجابة لها أثر: تغيّر ثقة الزبون (Vertrauen) ونقاطك (Punkte).'};
 function pcIntroText(){ return pcEscape(PC_INTRO_T[state.lang]||PC_INTRO_T.de); }
+/* Ammar 22.12.2026: Satz entfernt («selbstverständlich»). Code bleibt, PC_INTRO_AN = false. */
+var PC_INTRO_AN=false;
 function pcIntroZeile(c){
-  if(W.introVorbei) return false;
+  if(!PC_INTRO_AN || W.introVorbei) return false;
   if(W.introCid==null){
     if(state.introZeile) return false;
     W.introCid=c.id; state.introZeile=Date.now(); try{ save(); }catch(e){}
@@ -6984,6 +6988,25 @@ function enterRoom(id, at){
   setTimeout(kraftPruefen, 900);
 }
 
+/* Ammar 22.12.2026: Raumwechsel durch die Tuer. Der Apotheker erscheint an der
+   Tuer des neuen Raums und geht von selbst zur Raummitte (start). Am Ziel oeffnet
+   sich kein Panel; tippt der Spieler unterwegs woanders hin, gilt sein Ziel. */
+function pcRaumDurchTuer(id){
+  var r=ROOMS[id]; if(!r){ enterRoom(id); return; }
+  var tuer=(r.spots||[]).filter(function(sp){ return /^door_/.test(sp.id); })[0];
+  if(!tuer){ enterRoom(id); return; }
+  enterRoom(id, tuer.approach);
+  W.dir='down'; W.zielDir='down';
+  setTimeout(function(){
+    if(W.room!==id || W.moving || (W.path&&W.path.length)) return;
+    if(goTo(r.start[0], r.start[1])){
+      W.nachAnkunft=function(){
+        if(Math.hypot(W.pos.x-r.start[0], W.pos.y-r.start[1])>1.5){ var sp=nearestSpot(); if(sp) openSpot(sp); }
+      };
+    }
+  }, 420);
+}
+
 /* ---------- panel ---------- */
 function openPanel(title, text, acts){
   document.getElementById('wPanel').classList.remove('voll');
@@ -7083,7 +7106,7 @@ function pcRaeumeUebersicht(){
     bar.appendChild(fill); meta.appendChild(bar);
     card.addEventListener('click',function(){
       if(hier){ closePanel(); return; }
-      closePanel(); enterRoom(rm.id);
+      closePanel(); pcRaumDurchTuer(rm.id);
     });
     grid.appendChild(card);
   });
@@ -7440,7 +7463,7 @@ document.getElementById('wCustLayer').addEventListener('click', function(e){
   window.addEventListener('resize',function(){ if(W.room) worldLayout(); });
 })();
 document.getElementById('wBack').addEventListener('click',function(){
-  if(W.room!=='offizin'){ enterRoom('offizin',[36,13]); return; }
+  if(W.room!=='offizin'){ pcRaumDurchTuer('offizin'); return; }
   pcWorldStop(); show('startScreen');
 });
 /* =====================================================================
