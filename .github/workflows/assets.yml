@@ -39,6 +39,11 @@ jobs:
         run: |
           git config user.name  "Bildpipeline"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Ohne _raw/ gibt es nichts einzuchecken (git add wuerde sonst abbrechen).
+          if [ ! -d _raw ]; then
+            echo "kein _raw/ - nichts zu tun."
+            exit 0
+          fi
           git add -A game/assets _raw
           if git diff --cached --quiet; then
             echo "Nichts zu tun."
