@@ -11,6 +11,7 @@ Zwei Arbeitsweisen:
    Lauf-Blaetter PCG_LAUF_CUS<nnn>_<key>_<down|side|up>: Magenta weg, 1024 x 1024,
    genau 9 Einzelbilder, nach game/assets/cust/cus_<key>_<richtung>_vNNN.webp;
    die Koordinaten fuer PC_CUSTOMER_ATLASES stehen im Bericht.
+   Szenen A-D mit eigenem Farbziel, E-Z mit dem Ziel von B (alle 1600 x 900).
    Szenen mit NACHT im Namen: nur Groesse und WebP, keine Farbkorrektur.
 
 2) Korrekturmodus fuer bestehende Assets (Bildschuld, Abnahmetest):
@@ -335,7 +336,7 @@ def art(st):
         return 'KARTE'
     if u.startswith('PCG_MAP_') or u.startswith('MAP_'):
         return 'MAP'
-    m = re.search(r'_SCN_[A-Z0-9]+_([ABCD])_', u)
+    m = re.search(r'_SCN_[A-Z0-9]+_([A-Z])_', u)      # A-D eigene Ziele, E-Z wie B
     if m:
         return 'SZENE_' + m.group(1)
     if '_BR_' in u or 'BERATUNG' in u:
@@ -406,7 +407,7 @@ def paket(pack_dir):
                 continue
             if a.startswith('SZENE_') or a == 'BERATUNG' or (office is not None and a in ('SONST', 'DETAIL')):
                 if a.startswith('SZENE_'):
-                    ziel = ZIELE[a[-1]]
+                    ziel = ZIELE.get(a[-1], ZIELE['B'])
                 elif a == 'BERATUNG':
                     ziel = ZIELE['BERATUNG']
                 else:
