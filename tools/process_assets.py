@@ -8,6 +8,10 @@ Zwei Arbeitsweisen:
    Verarbeitet jeden Ordner _raw/<pack_id>/ . Ergebnis nach game/assets/,
    Bericht nach _raw/REPORT_<pack_id>.md, danach wird _raw/<pack_id>/ geloescht.
    Ganz oder gar nicht: bei einem Fehler wird nichts geschrieben ausser dem Bericht.
+   Lauf-Blaetter PCG_LAUF_CUS<nnn>_<key>_<down|side|up>: Magenta weg, 1024 x 1024,
+   genau 9 Einzelbilder, nach game/assets/cust/cus_<key>_<richtung>_vNNN.webp;
+   die Koordinaten fuer PC_CUSTOMER_ATLASES stehen im Bericht.
+   Szenen mit NACHT im Namen: nur Groesse und WebP, keine Farbkorrektur.
 
 2) Korrekturmodus fuer bestehende Assets (Bildschuld, Abnahmetest):
      python tools/process_assets.py --fix office game/assets/Rezeptpruefung/*.webp
@@ -21,7 +25,7 @@ Messung (identisch mit Review-Runde 8, damit die Zahlen vergleichbar bleiben):
 
 Keine Bildgenerierung. Nur Pillow, NumPy, OpenCV.
 """
-import argparse, datetime, glob, io, os, re, shutil, statistics, sys, tempfile
+import argparse, datetime, glob, io, json, os, re, shutil, statistics, sys, tempfile
 import numpy as np
 import cv2
 from PIL import Image, ImageOps
@@ -220,6 +224,66 @@ def nahaufnahme(figur, hintergrund):
     out.paste(f, ((W - f.width) // 2, int(0.015 * H)), f)
     return out
 
+# ---------------------------------------------------------------- Lauf-Blaetter
+LAUF_GROESSE = 1024        # wie cus_inhal_*: 1024 x 1024, 3 x 3 Bilder
+LAUF_KOPF = 0.18           # Anker = Mitte der oberen 18 % der Figur
+
+def lauf_freistellen(img):
+    """Magenta weg, Saum entfaerbt, Rauschen weg. Blatt bleibt ganz (kein Zuschnitt).
+    Gibt (RGBA 1024 x 1024, lila_vorher, lila_nachher)."""
+    im = img.convert('RGBA')
+    if im.width != im.height:                    # quadratisch auffuellen, nichts abschneiden
+        s = max(im.size)
+        a0 = np.array(im)
+        echt = (a0[:, :, 3] < 250).mean() >= 0.02
+        bg = Image.new('RGBA', (s, s), (0, 0, 0, 0) if echt else (255, 0, 255, 255))
+        bg.paste(im, ((s - im.width) // 2, (s - im.height) // 2))
+        im = bg
+    if im.width != LAUF_GROESSE:
+        im = im.resize((LAUF_GROESSE, LAUF_GROESSE), Image.LANCZOS)
+    a = np.array(im)
+    rgb = a[:, :, :3].copy(); al = a[:, :, 3].copy()
+    if (al < 250).mean() < 0.02:
+        d = np.sqrt(((rgb.astype(np.int32) - (255, 0, 255)) ** 2).sum(axis=2))
+        al = np.clip((d - 60) * 255.0 / 80, 0, 255).astype(np.uint8)
+    vorher = lila_zaehlen(Image.fromarray(np.dstack([rgb, al])))
+    rgb, al = lila_entfernen(rgb, al)
+    n, lab, st, _ = cv2.connectedComponentsWithStats((al >= 128).astype(np.uint8), 8)
+    if n > 1:                                    # Krümel unter 0,05 % weg
+        keep = np.zeros(n, bool); keep[1:] = st[1:, cv2.CC_STAT_AREA] >= 0.0005 * al.size
+        al[~keep[lab] & (al >= 128)] = 0
+    al[al < 16] = 0
+    out = Image.fromarray(np.dstack([rgb, al]))
+    return out, vorher, lila_zaehlen(out)
+
+def lauf_bilder(blatt):
+    """Findet die Einzelbilder. Gibt Liste [x,y,w,h,anker] in Lesereihenfolge (oder Liste anderer Laenge)."""
+    al = np.array(blatt)[:, :, 3]
+    maske = (al >= 16).astype(np.uint8)
+    # Teile einer Figur (Tasche, Babyschale, Füße) zusammenfassen
+    zus = cv2.dilate(maske, np.ones((15, 15), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(zus, 8)
+    teile = []
+    for i in range(1, n):
+        if st[i, cv2.CC_STAT_AREA] < 0.004 * al.size:
+            continue
+        m = (lab == i) & (maske > 0)
+        ys, xs = np.nonzero(m)
+        if len(ys) == 0:
+            continue
+        x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+        h = y1 - y0 + 1
+        kopf = m[y0:y0 + max(1, int(round(h * LAUF_KOPF)))]
+        kx = np.nonzero(kopf)[1]
+        anker = round(float(kx.mean()), 1) if len(kx) else (x0 + x1) / 2.0
+        teile.append([int(x0), int(y0), int(x1 - x0 + 1), int(h), anker])
+    if len(teile) != 9:
+        return teile
+    # in drei Reihen ordnen
+    teile.sort(key=lambda t: t[1] + t[3] / 2)
+    reihen = [sorted(teile[i:i + 3], key=lambda t: t[0]) for i in (0, 3, 6)]
+    return [t for r in reihen for t in r]
+
 # ---------------------------------------------------------------- WebP
 def bpp_median(muster):
     werte = []
@@ -244,6 +308,7 @@ def webp(img, grenze_bpp=None):
 
 # ---------------------------------------------------------------- Namen
 RX_VER = re.compile(r'_v(\d{3})$')
+RX_LAUF = re.compile(r'^PCG_LAUF_CUS(\d{3})_([A-Za-z0-9]+)_(down|side|up)$', re.I)
 
 def stamm(name):
     st = os.path.splitext(os.path.basename(name))[0].strip()
@@ -262,6 +327,8 @@ def naechste_version(ordner, st):
 def art(st):
     """Art der Datei aus dem Namen."""
     u = st.upper()
+    if RX_LAUF.match(st):
+        return 'LAUF'
     if '_CHR_' in u and re.search(r'_P0[1-7]_', u):
         return 'POSE'
     if '_CARD_' in u:
@@ -310,8 +377,24 @@ def paket(pack_dir):
         ausgabe = []          # (zielname, bytes)
         posen = {}; szenen = {}
         n_posen = 0
+        atlas = {}            # Lauf-Blaetter: key -> richtung -> {src, frames}
+        cust = os.path.join(ASSETS, 'cust')
         for f, im in bilder.items():
             st = stamm(f); a = art(st)
+            if a == 'LAUF':
+                m = RX_LAUF.match(st)
+                key, richtung = m.group(2).lower(), m.group(3).lower()
+                blatt, lv, ln = lauf_freistellen(im)
+                fr = lauf_bilder(blatt)
+                if len(fr) != 9:
+                    raise Abbruch('Im Lauf-Blatt %s habe ich %d Einzelbilder gefunden statt 9.' % (os.path.basename(f), len(fr)))
+                name = naechste_version(cust, 'cus_%s_%s' % (key, richtung))
+                data, q, _ = webp(blatt)
+                ausgabe.append(('cust/' + name, data))
+                atlas.setdefault(key, {})[richtung] = {'src': 'assets/cust/' + name, 'frames': fr}
+                zeilen.append('%s Lauf %s %s · 9 Einzelbilder · Lila-Reste %d ← %d' % (
+                    '✓' if ln == 0 else '⚠', key, richtung, ln, lv))
+                continue
             if a == 'POSE':
                 fig, lv, ln = freistellen(im)
                 posen[st] = fig
@@ -329,11 +412,17 @@ def paket(pack_dir):
                 else:
                     ziel = ZIELE['OFFICE']
                 bild = fuellen(im.convert('RGB'), SZENE)
-                bild, v, n, ok = farbkorrektur(bild, ziel)
                 kurz = st.split('_', 3)[-1] if a.startswith('SZENE_') else st
-                zeilen.append('%s %s · Wärme %d ← %d · Sättigung %d ← %d%s' % (
-                    '✓' if ok else '⚠', kurz, round(n[0]), round(v[0]), round(n[1]), round(v[1]),
-                    '' if ok else ' · Ziel %g/%g nicht erreicht · bitte ansehen' % ziel))
+                if a.startswith('SZENE_') and 'NACHT' in st.upper():
+                    # Nachtszene: Farbziel wuerde die Nacht zerstoeren, daher nur Groesse und WebP
+                    v = messen(bild)
+                    zeilen.append('✓ %s · Nachtszene · ohne Farbkorrektur · Wärme %d · Sättigung %d' % (
+                        kurz, round(v[0]), round(v[1])))
+                else:
+                    bild, v, n, ok = farbkorrektur(bild, ziel)
+                    zeilen.append('%s %s · Wärme %d ← %d · Sättigung %d ← %d%s' % (
+                        '✓' if ok else '⚠', kurz, round(n[0]), round(v[0]), round(n[1]), round(v[1]),
+                        '' if ok else ' · Ziel %g/%g nicht erreicht · bitte ansehen' % ziel))
                 if a.startswith('SZENE_'):
                     szenen[a[-1]] = bild
                 grenze = bpp_median(glob.glob(os.path.join(ziel_ordner, 'PCG_SCN_*.webp' if office is None else '*.webp')))
@@ -398,19 +487,31 @@ def paket(pack_dir):
             raise Abbruch('Zwei Dateien ergeben denselben Namen: %s' % ', '.join(sorted({n for n in namen if namen.count(n) > 1})))
         # ----- alles bereit: erst jetzt schreiben
         os.makedirs(ziel_ordner, exist_ok=True)
+        if atlas:
+            os.makedirs(cust, exist_ok=True)
         summe = 0
+        def ordner_fuer(name):
+            if name.startswith('cust/') or name.startswith('PCG_CU_') or name.startswith('PCG_CARD_'):
+                return ASSETS
+            return ziel_ordner
         for name, data in ausgabe:
-            ordner = ASSETS if (name.startswith('PCG_CU_') or name.startswith('PCG_CARD_')) else ziel_ordner
-            with open(os.path.join(stage, name), 'wb') as fh:
+            with open(os.path.join(stage, name.replace('/', '__')), 'wb') as fh:
                 fh.write(data)
             summe += len(data)
         for name, _ in ausgabe:
-            ordner = ASSETS if (name.startswith('PCG_CU_') or name.startswith('PCG_CARD_')) else ziel_ordner
-            shutil.move(os.path.join(stage, name), os.path.join(ordner, name))
+            shutil.move(os.path.join(stage, name.replace('/', '__')), os.path.join(ordner_fuer(name), name))
         zeilen.append('✓ %d Dateien · zusammen %s' % (len(ausgabe), kb(summe)))
         zeilen.append('')
         zeilen.append('Neue Dateien:')
         zeilen += ['- `%s`' % n for n in sorted(namen)]
+        if atlas:
+            zeilen += ['', 'PC_CUSTOMER_ATLASES (zum Kopieren in index.html):', '', '```']
+            for key in sorted(atlas):
+                teile = ['"%s":{"src":"%s","frames":%s}' % (r, atlas[key][r]['src'],
+                         json.dumps(atlas[key][r]['frames'], separators=(',', ':')))
+                         for r in ('down', 'side', 'up') if r in atlas[key]]
+                zeilen.append('"%s":{%s}' % (key, ','.join(teile)))
+            zeilen.append('```')
         shutil.rmtree(pack_dir)
         ok = True
     except Abbruch as e:
@@ -449,6 +550,11 @@ def arabisch(zeilen):
         (r'Ich habe keine Szene B_COUNTER gefunden, also konnte ich die Nahaufnahmen nicht brennen\.', 'لم أجد B_COUNTER فلم أستطع حرق اللقطات القريبة.'),
         (r'Ich habe A_ENTRANCE nicht gefunden, also konnte ich die Karte nicht ableiten\.', 'لم أجد A_ENTRANCE فلم أستطع اشتقاق البطاقة.'),
         (r'Zwei Dateien ergeben denselben Namen: ', 'ملفان يعطيان الاسم نفسه: '),
+        (r'Lauf (\S+) (down|side|up) · 9 Einzelbilder', r'المشي \1 \2 · 9 لقطات'),
+        (r'Im Lauf-Blatt (.+) habe ich (\d+) Einzelbilder gefunden statt 9\.', r'في ورقة المشي \1 وجدتُ \2 لقطات بدلاً من 9.'),
+        (r' · Nachtszene · ohne Farbkorrektur · ', ' · مشهد ليلي · دون تصحيح لوني · '),
+        (r'Wärme (\d+) · Sättigung (\d+)$', r'الدفء \1 · التشبّع \2'),
+        (r'^PC_CUSTOMER_ATLASES \(zum Kopieren in index\.html\):$', 'PC_CUSTOMER_ATLASES (للنسخ إلى index.html):'),
     ]
     def zahl(m):
         n = int(m.group(1))
