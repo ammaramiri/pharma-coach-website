@@ -26,6 +26,15 @@
      Endpruefung), team_* / plan_* (options, cards, items)
    - Platzhalter fuer fehlende Helfer sind rekursiv (IA.build(...) laedt)
    - Ladefehler und "nichts gemessen" fuehren zu Exit 2
+
+   v3 · 28.12.2026 (Technik, Paket 02):
+   - U-310: QMS freigabe.optionen (Wer gibt frei?) wird gemessen
+   - U-311: Kartenreihen (sort.cards, ask3.questions, truefalse.items,
+     shelf.boxes, QMS baukasten.karten) als eigene Gruppe "⚠ Karten":
+     gezeigt, aber ohne Einfluss auf den Exit-Code. Ausgenommen
+     nachpruefung.ziffern (pruef) und zuordnung.aufgaben (qms).
+   - U-312: Bericht nach Bereich, mit beiden Kriterien und "beides zugleich"
+   - --json=<datei> schreibt alle Messungen (fuer pruef_alles.js)
    ===================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -72,7 +81,13 @@ function rein(t) {
 }
 const treffer = [], fehler = [];
 let passende = 0;
-function messen(quelle, id, sprache, texte, richtig) {
+let KAT = '';           /* Bereich der gerade gemessenen Datei */
+function bereich(f) {
+  return /^hv_/.test(f) ? 'HV' : /^(buero_|btm_)/.test(f) ? 'Büro' : /^pruef_/.test(f) ? 'Rezeptprüfung'
+       : /^qms_/.test(f) ? 'QMS' : /^rez_/.test(f) ? 'Rezeptur' : /^(team_|plan_)/.test(f) ? 'Team/Plan' : 'sonst';
+}
+function karte(quelle, id, sprache, texte, richtig) { messen(quelle, id, sprache, texte, richtig, true); }
+function messen(quelle, id, sprache, texte, richtig, warn) {
   if (!SPRACHEN.includes(sprache)) return;
   const L = texte.map(t => rein(t).length);
   if (L.length < 2 || L.some(x => x <= 3)) return;
@@ -81,11 +96,12 @@ function messen(quelle, id, sprache, texte, richtig) {
   const ri = Array.isArray(richtig) ? richtig : (richtig >= 0 ? [richtig] : []);
   const iMax = L.indexOf(mx);
   const laengsteIstRichtig = ri.length > 0 && ri.length < L.length && L.filter(x => x === mx).length === 1 && ri.includes(iMax);
-  treffer.push({ quelle, id, sprache, mn, mx, spreizung, laengsteIstRichtig });
+  treffer.push({ quelle, id, sprache, mn, mx, spreizung, laengsteIstRichtig, kat: warn ? '⚠ Karten' : KAT, datei: DATEI, warn: !!warn });
 }
 const txt = (v, l) => (v && typeof v === 'object') ? (v[l] || '') : (l === 'de' ? v : '');
 const dateien = re => fs.readdirSync(DATA).filter(f => re.test(f) && f.endsWith('.js') && (!NUR || f.includes(NUR))).sort();
-function geladen(f) { passende++; const sb = laden(f); if (sb._fehler) { fehler.push(f + ': ' + sb._fehler); return null; } return sb; }
+let DATEI = '';
+function geladen(f) { passende++; KAT = bereich(f); DATEI = f; const sb = laden(f); if (sb._fehler) { fehler.push(f + ': ' + sb._fehler); return null; } return sb; }
 
 /* ---- 1 · HV-Tisch, Buero, BtM, Rezeptpruefung: TOPICS[...].steps*[].data.options[] ---- */
 const STEPS = { de: 'steps', en: 'steps_en', ar: 'steps_ar' };
@@ -104,6 +120,19 @@ for (const f of dateien(/^(hv_|buero_|btm_|pruef_)/)) {
           if (o.some(x => x.ok === true)) ri = o.map((x, j) => x.ok === true ? j : -1).filter(j => j >= 0);
           else { const pts = o.map(x => (typeof x.p === 'number' ? x.p : 0)); const best = Math.max(...pts); ri = pts.filter(p => p === best).length === 1 ? pts.indexOf(best) : -1; }
           messen(thema, (s.mech || '?') + ' · Schritt ' + i + zusatz, l, o.map(x => x.t), ri);
+        }
+        /* U-311: Kartenreihen, nur als Warnung */
+        const tx = x => (x && (x.t != null ? x.t : (x.q != null ? x.q : x.n)));
+        const reihe = (arr, istRichtig, name) => {
+          if (!Array.isArray(arr) || arr.length < 2 || !arr.every(x => x && tx(x) != null)) return;
+          karte(thema, (s.mech || '?') + '.' + name + ' · Schritt ' + i, l, arr.map(tx), arr.map((x, j) => istRichtig(x, j, arr) ? j : -1).filter(j => j >= 0));
+        };
+        if (s.mech === 'sort') reihe(d.cards, x => x.flag === true, 'cards');
+        if (s.mech === 'truefalse') reihe(d.items, x => x.ok === true, 'items');
+        if (s.mech === 'shelf') reihe(d.boxes, (x, j, a) => (x.p || 0) === Math.max(...a.map(y => y.p || 0)) && (x.p || 0) > 0, 'boxes');
+        if (s.mech === 'ask3' && Array.isArray(d.questions)) {
+          const top = d.questions.map((q, j) => [q.val || 0, j]).sort((a, b) => b[0] - a[0]).slice(0, d.pick || 3).map(x => x[1]);
+          reihe(d.questions, (x, j) => top.includes(j), 'questions');
         }
         /* aktionen (pruef_heilung_01, 19.12.2026): dieselben drei Aktionen,
            richtig je Karte (rueckfrage) oder je Schritt (rezept m16heil) */
@@ -127,6 +156,16 @@ for (const f of dateien(/^qms_ch\d+\.js$/)) {
     if (o.length < 2) continue;
     for (const l of ['de', 'en', 'ar'])
       messen('QMS ' + kap.id, ev.id + ' · ' + (q.key || '?'), l, o.map(x => txt(x.text, l)), o.findIndex(x => x.stufe === 'richtig'));
+  }
+  for (const ev of (kap.ereignisse || [])) {
+    /* U-310: Freigabe-Frage der Baukaesten */
+    const fo = ((ev.freigabe || {}).optionen) || [];
+    if (fo.length > 1) for (const l of ['de', 'en', 'ar'])
+      messen('QMS ' + kap.id, ev.id + ' · freigabe', l, fo.map(x => txt(x.text, l)), fo.map((x, j) => x.stufe === 'richtig' ? j : -1).filter(j => j >= 0));
+    /* U-311: Bausteinkarten (pflicht = richtig), nur Warnung */
+    const ka = ev.karten || [];
+    if (ev.typ === 'baukasten' && ka.length > 1) for (const l of ['de', 'en', 'ar'])
+      karte('QMS ' + kap.id, ev.id + ' · karten', l, ka.map(x => txt(x.text, l)), ka.map((x, j) => x.rolle === 'pflicht' ? j : -1).filter(j => j >= 0));
   }
 }
 
@@ -173,6 +212,12 @@ for (const f of dateien(/^(team_|plan_)/)) {
 }
 
 /* ---------- Bericht ---------- */
+const JSONOUT = opt('json', '');
+if (JSONOUT) fs.writeFileSync(JSONOUT, JSON.stringify({ max: MAX, treffer, fehler }, null, 1));
+const warnT = treffer.filter(t => t.warn);
+const alleT = treffer.slice();
+const zaehlT = treffer.filter(t => !t.warn);
+treffer.length = 0; zaehlT.forEach(t => treffer.push(t));
 const reisser = treffer.filter(t => t.spreizung > MAX);
 const tell = treffer.filter(t => t.laengsteIstRichtig);
 console.log('Gemessene Fragen: ' + treffer.length + '  (Sprachen: ' + SPRACHEN.join('/') + ')');
@@ -182,6 +227,18 @@ for (const l of SPRACHEN) {
 }
 console.log('Spreizung ueber ' + Math.round(MAX * 100) + '%: ' + reisser.length + ' (' + pct(reisser.length, treffer.length) + ')');
 console.log('Richtige Option ist die eindeutig laengste: ' + tell.length + ' (' + pct(tell.length, treffer.length) + ')' + (STRENG ? '  [--streng: zaehlt als Fehler]' : ''));
+/* U-312: nach Bereich, beide Kriterien und beides zugleich */
+const kats = [...new Set(alleT.map(t => t.kat))];
+console.log('\nNach Bereich (Spreizung > ' + Math.round(MAX * 100) + '% · laengste = richtig · beides zugleich):');
+console.log('  ' + 'Bereich'.padEnd(15) + 'gemessen'.padStart(9) + '  >' + Math.round(MAX * 100) + '%'.padEnd(5) + 'laengste'.padStart(9) + 'beides'.padStart(8));
+for (const k of kats) {
+  const a = alleT.filter(t => t.kat === k), r = a.filter(t => t.spreizung > MAX).length, lg = a.filter(t => t.laengsteIstRichtig).length,
+        bd = a.filter(t => t.spreizung > MAX && t.laengsteIstRichtig).length;
+  console.log('  ' + k.padEnd(15) + String(a.length).padStart(9) + String(r).padStart(7) + String(lg).padStart(12) + String(bd).padStart(8));
+}
+const beides = treffer.filter(t => t.spreizung > MAX && t.laengsteIstRichtig);
+console.log('Beides zugleich (ohne ⚠ Karten): ' + beides.length + ' (' + pct(beides.length, treffer.length) + ')');
+if (warnT.length) console.log('⚠ Karten: ' + warnT.length + ' Reihen gemessen, nur zur Information, zaehlen nicht fuer den Exit-Code.');
 if (fehler.length) { console.log('\nNicht ladbar (' + fehler.length + '):'); fehler.forEach(e => console.log('  ! ' + e)); }
 if (reisser.length) {
   console.log('\nDie 20 schlimmsten:');

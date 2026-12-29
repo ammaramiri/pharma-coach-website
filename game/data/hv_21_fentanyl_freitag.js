@@ -1,3 +1,5 @@
+/* Rechtsstand und Gueltigkeit (U-207, 28.12.2026): Datum des Rechts- bzw. Leitlinienstands, gueltigBis = spaetestens dann fachlich neu pruefen. */
+window.PC_STAND=window.PC_STAND||{};window.PC_STAND["hv_21_fentanyl_freitag"]={rechtsstand:"2026-12-28",gueltigBis:"2027-12-31"};
 /* =====================================================================
    HV-TISCH · CUS021 · fentanyl_freitag (Kunde ohne Eigennamen)
    Umgestellt von Büro-Fall (BtM B3) auf Kundenfall am HV-Tisch · 10.10.2026

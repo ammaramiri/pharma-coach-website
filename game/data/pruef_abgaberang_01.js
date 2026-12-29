@@ -1,3 +1,5 @@
+/* Rechtsstand und Gueltigkeit (U-207, 28.12.2026): Datum des Rechts- bzw. Leitlinienstands, gueltigBis = spaetestens dann fachlich neu pruefen. */
+window.PC_STAND=window.PC_STAND||{};window.PC_STAND["pruef_abgaberang_01"]={rechtsstand:"2026-12-28",gueltigBis:"2027-12-31"};
 /* =====================================================================
    BÜRO · Rezeptprüfung · pruef_abgaberang_01 · 111 oder 128?
    Inhalt: 02_Fallsammlungen/STUFE_pruef_abgaberang_01_v2.0.md

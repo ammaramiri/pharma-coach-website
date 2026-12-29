@@ -1,0 +1,19 @@
+{
+  "_info": "Grenzwerte fuer pruef_alles.js (Sieb). Zahlen nur hier, nicht im Code. Stand 29.12.2026.",
+  "spreizungMax": 0.30,
+  "zielMinPx": 44,
+  "breiten": [320, 390],
+  "sprachen": ["de", "en", "ar"],
+  "szeneMaxKB": 400,
+  "atlasMaxKB": 1536,
+  "szeneMass": [1600, 900],
+  "gefahrTrMax": -30,
+  "blindAnteilMax": 0.50,
+  "sterneDeckelUeberspringen": 2,
+  "sterneDeckelGefahrZurueck": 2,
+  "verraeterWoerter": ["Nur ", "Einfach ", "Just ", "Simply "],
+  "gesetze": ["ApBetrO", "AMG", "AMVV", "BtMVV", "BtMG", "SGB V", "SGB IX", "SGB XI", "AMPreisV", "ArbZG", "BUrlG", "ArbSchG", "ApoG", "HilfsM-RL", "AM-RL", "Rahmenvertrag", "RV", "MuSchG", "JArbSchG", "IfSG", "HWG", "MPDG", "MPG", "MPBetreibV", "BGB", "DSGVO", "TFG", "BRTV", "StGB", "BUrlG", "EntgFG", "TzBfG", "KSchG", "BetrVG", "AMWHV", "GMP", "ApoVWG", "DAC", "NRF", "BAK", "Infektionsschutzgesetz", "Arzneimittelgesetz", "Apothekenbetriebsordnung", "Betäubungsmittel", "Sozialgesetzbuch", "Mutterschutzgesetz", "Arbeitszeitgesetz", "Bundesurlaubsgesetz", "Heilmittelwerbegesetz", "Arzneimittelverschreibungsverordnung", "Arzneimittelpreisverordnung", "Hilfsmittel-Richtlinie", "Infection Protection Act", "Medicines Act"],
+  "verboteneWoerter": ["Zertifikat", "Urkunde", "akkreditiert", "Fortbildungspunkte", "ATHINA", "Kammer"],
+  "erlaubteFiktiveWerte": [],
+  "testSchalterTor": "pcTestErlaubt"
+}

@@ -1,3 +1,5 @@
+/* Rechtsstand und Gueltigkeit (U-207, 28.12.2026): Datum des Rechts- bzw. Leitlinienstands, gueltigBis = spaetestens dann fachlich neu pruefen. */
+window.PC_STAND=window.PC_STAND||{};window.PC_STAND["rez_06"]={rechtsstand:"2026-12-28",gueltigBis:"2027-12-31"};
 /* =====================================================================
    REZ_06 · Freigabe: Harnstoff-Creme 10 % (NRF 11.71.)
    Brief REZ_06_TECHNIK_KOMPLETT (20.12.2026), Struktur von Ammar am

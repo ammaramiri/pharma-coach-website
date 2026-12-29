@@ -146,6 +146,8 @@ function laden_(){
     return Promise.all(meta.reihenfolge.map(function(id){ return script('data/qms_'+id+'.js'); }));
   }).then(function(){
     kapitel=window.PCQmsChapters||{};
+    /* U-309: Gesamtzahl aus den Daten, nicht als feste Zahl. Das Archiv liest sie aus state.qms.gesamt. */
+    var n=alleEreignisse().length; if(n && q().gesamt!==n){ q().gesamt=n; sichern(); }
   });
   return laden;
 }

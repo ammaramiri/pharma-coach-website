@@ -1,3 +1,5 @@
+/* Rechtsstand und Gueltigkeit (U-207, 28.12.2026): Datum des Rechts- bzw. Leitlinienstands, gueltigBis = spaetestens dann fachlich neu pruefen. */
+window.PC_STAND=window.PC_STAND||{};window.PC_STAND["plan_03_rueckkehr"]={rechtsstand:"2026-12-28",gueltigBis:"2027-12-31"};
 /* Pharma-Coach · Küche · Teamplan 03 · "Die Rückkehr"
    Konzept freigegeben von Ammar am 12.12.2026. Nur Daten, keine Logik.
    Bildpfade relativ zu game/. Punkte: gruen 10 · gelb 5 · rot 0; Stundenplan 40. Maximal 120.
@@ -129,14 +131,15 @@ window.PC_PLAN["plan_03"] = {
         ]
       },
       checks: [
-        { id: "plan", points: 20, partial: 10,
+        { id: "plan", points: 20, partial: 10, regel: { plan: true },
           ok:          { de: "Karims Stunden folgen genau dem Plan der Ärztin.", en: "Karim's hours follow the doctor's plan exactly.", ar: "ساعات Karim تتبع خطة الطبيبة بالضبط." },
           partialText: { de: "Nirgends über dem Plan, aber an manchen Tagen darunter. Das bremst die Wiedereingliederung ohne Grund.", en: "Never above the plan, but below it on some days. That slows down the return for no reason.", ar: "لا تتجاوز الخطة أبداً، لكنها أقل منها في بعض الأيام. وهذا يبطئ العودة بلا سبب." },
           fail:        { de: "An mindestens einem Tag arbeitet Karim mehr, als die Ärztin erlaubt.", en: "On at least one day Karim works more than the doctor allows.", ar: "في يوم واحد على الأقل يعمل Karim أكثر مما تسمح به الطبيبة." } },
-        { id: "nicht_besetzung", points: 10,
+        { id: "nicht_besetzung", points: 10, regel: { lueckeOhne: "karim" },
           ok:   { de: "Karim ist an keinem Tag als zweiter Apotheker eingeplant.", en: "Karim is not planned as second pharmacist on any day.", ar: "Karim ليس الصيدلي الثاني في أي يوم." },
           fail: { de: "Karim ist als zweiter Apotheker eingeplant. Während der Wiedereingliederung ist er arbeitsunfähig, das Verhältnis begründet keine Arbeitspflicht. Und sechs Stunden decken keinen vollen Tag.", en: "Karim is planned as second pharmacist. During the gradual return he is unfit for work and the arrangement creates no duty to work. And six hours don't cover a full day.", ar: "Karim مخطط له صيدلياً ثانياً. خلال العودة التدريجية هو عاجز عن العمل رسمياً، ولا التزام عليه بالعمل. ثم إن ست ساعات لا تغطي يوماً كاملاً." } },
         { id: "luecke", points: 10, partial: 5,
+          regel: { lueckeAlle: "vertretung" }, teil: { alle: [ { lueckeVoll: true }, { lueckeOhne: "karim" }, { lueckeMit: "emre" } ] },
           ok:          { de: "Die Lücke in Woche 3 ist mit einer Vertretung geschlossen.", en: "The gap in week 3 is closed with a locum.", ar: "الثغرة في الأسبوع 3 سُدّت بصيدلي بديل." },
           partialText: { de: "Emre verschiebt seine Fortbildung. Das geht, kostet aber ihn etwas, das ihm zusteht.", en: "Emre postpones his training. It works, but it costs him something he's entitled to.", ar: "Emre يؤجل دورته. هذا ممكن، لكنه يكلفه شيئاً من حقه." },
           fail:        { de: "Die Lücke ist nicht sauber geschlossen.", en: "The gap is not properly closed.", ar: "الثغرة لم تُسدّ كما يجب." } }

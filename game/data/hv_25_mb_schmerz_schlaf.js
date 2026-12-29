@@ -1,3 +1,5 @@
+/* Rechtsstand und Gueltigkeit (U-207, 28.12.2026): Datum des Rechts- bzw. Leitlinienstands, gueltigBis = spaetestens dann fachlich neu pruefen. */
+window.PC_STAND=window.PC_STAND||{};window.PC_STAND["hv_25_mb_schmerz_schlaf"]={rechtsstand:"2026-12-28",gueltigBis:"2027-12-31"};
 /* =====================================================================
    HV-TISCH · CUS025 · mb_schmerz_schlaf · Der Mann im Anzug
    Missbrauchsverdacht in der Selbstmedikation: Kombinationsanalgetikum

@@ -1,3 +1,5 @@
+/* Rechtsstand und Gueltigkeit (U-207, 28.12.2026): Datum des Rechts- bzw. Leitlinienstands, gueltigBis = spaetestens dann fachlich neu pruefen. */
+window.PC_STAND=window.PC_STAND||{};window.PC_STAND["rez_02"]={rechtsstand:"2026-12-28",gueltigBis:"2027-12-31"};
 /* =====================================================================
    REZEPTUR · Fall 02 · Clotrimazol 1 % + Triamcinolonacetonid 0,1 %
    in Emulgierender Salbe · 50 g · Elektrisches Ruehrsystem

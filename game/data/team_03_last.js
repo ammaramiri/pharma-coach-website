@@ -1,3 +1,5 @@
+/* Rechtsstand und Gueltigkeit (U-207, 28.12.2026): Datum des Rechts- bzw. Leitlinienstands, gueltigBis = spaetestens dann fachlich neu pruefen. */
+window.PC_STAND=window.PC_STAND||{};window.PC_STAND["team_03_last"]={rechtsstand:"2026-12-28",gueltigBis:"2027-12-31"};
 /* Pharma-Coach · Küche · Teamgespräch 03 · "Der Unersetzliche"
    Konzept freigegeben von Ammar am 21.11.2026. Nur Daten, keine Logik.
    Bildpfade relativ zu game/. Punkte: gruen 10 · gelb 5 · rot 0. Maximal 170.
@@ -225,24 +227,28 @@ window.PC_TEAM["team_03"] = {
       ],
       deputyLoad: 1,
       deputyFor: ["rezeptur", "qms"],
+      /* U-308: wessen Last die Checks selbst pruefen; alle anderen gegen capacity */
+      geprueft: ["emre", "ich", "michael"],
       checks: [
-        { id: "emre_frei",   points: 10,
+        { id: "emre_frei",   points: 10, regel: { last: "emre", max: 4 },
           ok:   { de: "Emre liegt in seiner Kapazität.", en: "Emre is within his capacity.", ar: "عمل Emre الآن ضمن طاقته." },
           fail: { de: "Emre trägt immer noch mehr, als er kann.", en: "Emre is still carrying more than he can handle.", ar: "Emre ما زال يحمل أكثر مما يستطيع." } },
-        { id: "ich_frei",    points: 10,
+        { id: "ich_frei",    points: 10, regel: { last: "ich", max: 4 },
           ok:   { de: "Ich habe mich nicht selbst überladen.", en: "I haven't overloaded myself.", ar: "لم أحمّل نفسي أكثر من طاقتي." },
           fail: { de: "Ich habe alles auf mich genommen. Jetzt bin ich der neue Emre.", en: "I took everything on myself. Now I'm the new Emre.", ar: "أخذت كل شيء على نفسي، فصرت أنا الـEmre الجديد." } },
         { id: "michael_ok",  points: 10,
+          regel: { alle: [ { last: "michael", max: 3 }, { oder: [ { nicht: { bei: { aufgabe: "rezeptur", wer: "michael" } } }, { vergeben: "einarbeitung" } ] } ] },
           ok:   { de: "Michael hat höchstens so viel, wie er tragen kann, und wird eingearbeitet, wo er Neues übernimmt.", en: "Michael has no more than he can carry, and is trained where he takes on something new.", ar: "Michael لم يأخذ أكثر من طاقته، ومعه من يدربه في كل عمل جديد يتولاه." },
           fail: { de: "Michael ist überladen oder steht ohne Einarbeitung in der Rezeptur.", en: "Michael is overloaded, or stands in the compounding room without training.", ar: "Michael عليه عمل كثير، أو يعمل في مكان التحضير (Rezeptur) دون تدريب." } },
         { id: "karim_rolle", points: 10, partial: 5,
+          regel: { bei: { aufgabe: "einarbeitung", wer: "karim" } }, teil: { vergeben: "einarbeitung" },
           ok:      { de: "Karim arbeitet Michael ein: seine Erfahrung als Rolle, nicht als Last.", en: "Karim trains Michael: his experience as a role, not a burden.", ar: "Karim يدرب Michael: خبرته صارت دوراً له، لا حملاً عليه." },
           partialText: { de: "Die Einarbeitung ist vergeben, aber nicht an Karim.", en: "The training is assigned, but not to Karim.", ar: "التدريب أُعطي لشخص، لكن ليس لKarim." },
           fail:    { de: "Niemand arbeitet Michael ein.", en: "Nobody is training Michael.", ar: "لا أحد يدرب Michael." } },
-        { id: "vertretung_rezeptur", points: 10,
+        { id: "vertretung_rezeptur", points: 10, regel: { vertretung: "rezeptur" },
           ok:   { de: "Die Rezeptur hat eine Vertretung.", en: "Compounding has a deputy.", ar: "مكان التحضير (Rezeptur) له شخص بديل." },
           fail: { de: "Fällt der Verantwortliche aus, steht die Rezeptur still.", en: "If the person in charge is off, compounding stops.", ar: "إذا غاب المسؤول، يتوقف العمل في مكان التحضير (Rezeptur)." } },
-        { id: "vertretung_qms", points: 10,
+        { id: "vertretung_qms", points: 10, regel: { vertretung: "qms" },
           ok:   { de: "Das QMS hat eine Vertretung.", en: "The QMS has a deputy.", ar: "نظام إدارة الجودة (QMS) له شخص بديل." },
           fail: { de: "Das QMS hängt wieder an einer einzigen Person.", en: "The QMS depends on a single person again.", ar: "نظام إدارة الجودة (QMS) يعتمد مرة أخرى على شخص واحد." } }
       ]
@@ -251,6 +257,12 @@ window.PC_TEAM["team_03"] = {
     /* ---------- Teil 6 · Sechs Wochen später ---------- */
     {
       id: "spaeter", type: "timeskip",
+      /* U-308: Ende aus den Daten (vorher im Motor). Erste passende Regel gilt. */
+      endeRegel: [
+        { ende: "B", wenn: { oder: [ { nicht: { check: "emre_frei" } }, { nicht: { punkteMin: 75 } } ] } },
+        { ende: "A", wenn: { alle: [ { punkteMin: 110 }, { check: "vertretung_rezeptur" }, { check: "vertretung_qms" } ] } },
+        { ende: "C" }
+      ],
       img: "assets/Team/PCG_SCN_TEAM03_F_SECHS_WOCHEN_v001.webp",
       text: { de: "Sechs Wochen später.", en: "Six weeks later.", ar: "بعد ستة أسابيع." },
       endings: {

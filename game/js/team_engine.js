@@ -1070,19 +1070,19 @@ function aufgabenTafel(s){
     /* 20.12.2026: Verteilen heisst nicht Verstecken – jede Aufgabe muss vergeben sein,
        und wer nicht eigens bewertet wird, darf auch nicht ueberladen werden. */
     if(s.tasks.some(function(t){ return !wo[t.id]; })){ sag(w('nochOffen')); try{ SND.bad(); }catch(e){} return; }
-    var geprueft=['emre','ich','michael'];
+    var geprueft=s.geprueft||[];
     var zuViel=s.people.filter(function(p){ return geprueft.indexOf(p.id)<0 && last(p.id)>(p.capacity||0); })[0];
     if(zuViel){ sag(w('ueberlastet').replace('{n}',tr(zuViel.name))); try{ SND.bad(); }catch(e){} return; }
     fertig=true; wahl=null; malen();
     fert.remove(); gitter.classList.add('fest'); offen.classList.add('fest');
     var E={}, p=0;
-    var ein=wo.einarbeitung;
-    E.emre_frei = last('emre')<=4;
-    E.ich_frei  = last('ich')<=4;
-    E.michael_ok = last('michael')<=3 && (wo.rezeptur!=='michael' || !!ein);
-    E.karim_rolle = ein==='karim' ? 'ok' : (ein ? 'teil' : false);
-    E.vertretung_rezeptur = !!vertr.rezeptur;
-    E.vertretung_qms = !!vertr.qms;
+    var pr={
+      last:function(pid,r){ return last(pid)<=r.max; },
+      bei:function(x){ return wo[x.aufgabe]===x.wer; },
+      vergeben:function(a){ return !!wo[a]; },
+      vertretung:function(a){ return !!vertr[a]; }
+    };
+    s.checks.forEach(function(c){ var st=regelStatus(c,pr); E[c.id]= st==='ok' ? true : (st==='teil' ? 'teil' : false); });
     var ul=el('ul','at-checks',erg);
     s.checks.forEach(function(c){
       var r=E[c.id], pk, txt, kl;
@@ -1111,6 +1111,27 @@ function aufgabenTafel(s){
    B wenn emre_frei verfehlt oder < 75 · A wenn >= 110 und beide
    Vertretungen · sonst C. Keine Punkte fuer den Zeitsprung selbst.
 ===================================================================== */
+/* U-308 (28.12.2026): Die Bewertungsregeln der Tafeln stehen in den Daten
+   (check.regel, check.teil, step.geprueft, timeskip.endeRegel). Der Motor
+   kennt keine Personennamen. Eine Regel ist ein Objekt mit einem Schluessel:
+   {alle:[..]} {oder:[..]} {nicht:R} und die Grundpruefungen der Tafel (pr). */
+function regelWert(r, pr){
+  if(r==null) return false;
+  if(Array.isArray(r.alle)) return r.alle.every(function(x){ return regelWert(x,pr)===true; });
+  if(Array.isArray(r.oder)) return r.oder.some(function(x){ return regelWert(x,pr)===true; });
+  if(r.nicht!==undefined) return regelWert(r.nicht,pr)!==true;
+  var k=Object.keys(r)[0];
+  if(!pr[k]){ try{ console.warn('Tafel-Regel unbekannt: '+k); }catch(e){} return false; }
+  return pr[k](r[k], r);
+}
+/* ok | teil | fail fuer einen Check */
+function regelStatus(c, pr){
+  var v=regelWert(c.regel, pr);
+  if(v===true || v==='ok') return 'ok';
+  if(v==='teil') return 'teil';
+  if(c.teil && regelWert(c.teil, pr)===true) return 'teil';
+  return 'fail';
+}
 function zeitsprungSchritt(s){
   textLeeren(); bild.classList.remove('flach');
   if(s.img) bildSetzen(s.img,0);
@@ -1127,7 +1148,11 @@ function zeitsprungSchritt(s){
     var o=gew ? (q.options||[]).filter(function(x){ return x.id===L.wahl[q.id]; })[0] : null;
     ende=(o && o.ending && s.endings[o.ending]) ? o.ending : (s.endings.B ? 'B' : Object.keys(s.endings)[0]);
   } else {
-    ende = (!E.emre_frei || bis<75) ? 'B' : ((bis>=110 && E.vertretung_rezeptur && E.vertretung_qms) ? 'A' : 'C');
+    var prE={ check:function(id){ return !!E[id]; }, punkteMin:function(n){ return bis>=n; } };
+    var er=s.endeRegel||[];
+    ende=null;
+    for(var ei=0; ei<er.length && !ende; ei++){ if(!er[ei].wenn || regelWert(er[ei].wenn,prE)===true) ende=er[ei].ende; }
+    if(!ende || !s.endings[ende]) ende=Object.keys(s.endings)[0];
   }
   L.ende=ende;
   var D=s.endings[ende];
@@ -1225,7 +1250,7 @@ function urlaubsKalender(s){
         z.addEventListener('click',function(){
           if(fertig) return;
           /* 20.12.2026: Ich plane die anderen, mein eigener Urlaub steht hier nicht zur Wahl */
-          if(p.id==='ich'){ sag(w('ukIch')); return; }
+          if(p.selbst){ sag(w('ukIch')); return; }
           url[p.id][d.id]=!url[p.id][d.id]; malen();
           if(zuWenig(d)) sag(tr(s.alarm)+' ('+d.id+')'); else sag('');
         });
@@ -1251,13 +1276,13 @@ function urlaubsKalender(s){
     if(ueber){ sag(w('ukNichtBeantragt').replace('{n}',tr(ueber.name))); return; }
     fertig=true; fert.remove(); sag(''); huelle.classList.add('fest');
     function hat(pid,ids){ return ids.every(function(id){ return !!url[pid][id]; }); }
-    var emre=person2('emre'), karim=person2('karim'), mich=person2('michael');
-    var E={
-      abdeckung: s.days.every(function(d){ return !zuWenig(d); }),
-      emre_sozial: hat('emre', emre? emre.request : []),
-      michael_rest: tageJahr('michael') === ((mich&&mich.restTage)||9),
-      karim_nicht_grundlos: hat('karim', karim? karim.request : [])
+    var pr={
+      abdeckung:function(){ return s.days.every(function(d){ return !zuWenig(d); }); },
+      wunsch:function(pid){ var q=person2(pid); return !!q && hat(pid, q.request||[]); },
+      resttage:function(pid){ var q=person2(pid); return !!q && q.restTage!=null && tageJahr(pid)===q.restTage; }
     };
+    var E={};
+    s.checks.forEach(function(c){ E[c.id]= regelStatus(c,pr)==='ok'; });
     var ul=el('ul','at-checks',erg), p=0;
     s.checks.forEach(function(c){
       var ok=!!E[c.id], pk=ok?(c.points||0):0; p+=pk;
@@ -1376,11 +1401,15 @@ function stundenPlan(s){
     if(fertig) return; fertig=true; fert.remove(); wahlBox.hidden=true; gitter.classList.add('fest'); gBox.classList.add('fest'); malen();
     var alle=[]; s.weeks.forEach(function(wk){ std[wk.id].forEach(function(v){ alle.push({v:v,mx:wk.planMax}); }); });
     var lw=G.days.map(function(d){ return luecke[d]; });
+    var pr={
+      plan:function(){ return alle.some(function(a){ return a.v>a.mx; }) ? 'fail' : (alle.every(function(a){ return a.v===a.mx; }) ? 'ok' : 'teil'); },
+      lueckeOhne:function(id){ return lw.indexOf(id)<0; },
+      lueckeMit:function(id){ return lw.indexOf(id)>=0; },
+      lueckeAlle:function(id){ return lw.every(function(x){ return x===id; }); },
+      lueckeVoll:function(){ return lw.every(function(x){ return !!x; }); }
+    };
     var E={};
-    E.plan = alle.some(function(a){ return a.v>a.mx; }) ? 'fail' : (alle.every(function(a){ return a.v===a.mx; }) ? 'ok' : 'teil');
-    E.nicht_besetzung = lw.indexOf('karim')<0 ? 'ok' : 'fail';
-    E.luecke = lw.every(function(x){ return x==='vertretung'; }) ? 'ok'
-             : (lw.every(function(x){ return !!x; }) && lw.indexOf('karim')<0 && lw.indexOf('emre')>=0) ? 'teil' : 'fail';
+    s.checks.forEach(function(c){ E[c.id]=regelStatus(c,pr); });
     var ul=el('ul','at-checks',erg), p=0;
     s.checks.forEach(function(c){
       var st=E[c.id]||'fail', pk=st==='ok'?(c.points||0):(st==='teil'?(c.partial||0):0); p+=pk;

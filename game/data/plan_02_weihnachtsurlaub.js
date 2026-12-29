@@ -1,3 +1,5 @@
+/* Rechtsstand und Gueltigkeit (U-207, 28.12.2026): Datum des Rechts- bzw. Leitlinienstands, gueltigBis = spaetestens dann fachlich neu pruefen. */
+window.PC_STAND=window.PC_STAND||{};window.PC_STAND["plan_02_weihnachtsurlaub"]={rechtsstand:"2026-12-28",gueltigBis:"2027-12-31"};
 /* Pharma-Coach · Küche · Teamplan 02 · "Urlaub zwischen den Jahren"
    Konzept freigegeben von Ammar am 05.12.2026. Nur Daten, keine Logik.
    Bildpfade relativ zu game/. Punkte: gruen 10 · gelb 5 · rot 0; Urlaubskalender 40. Maximal 100.
@@ -109,7 +111,7 @@ window.PC_PLAN["plan_02"] = {
         { id: "02.01", wd: "sa", type: "halb" }
       ],
       people: [
-        { id: "ich",     name: { de: "Ich", en: "Me", ar: "أنا" }, request: [] },
+        { id: "ich",     selbst: true, name: { de: "Ich", en: "Me", ar: "أنا" }, request: [] },
         { id: "karim",   name: { de: "Karim", en: "Karim", ar: "Karim" },
           request: ["21.12", "22.12", "23.12", "24.12", "28.12", "29.12", "30.12", "31.12", "02.01"] },
         { id: "emre",    name: { de: "Emre", en: "Emre", ar: "Emre" },
@@ -123,16 +125,16 @@ window.PC_PLAN["plan_02"] = {
         de: "Zu wenige Apotheker an diesem Tag.", en: "Too few pharmacists on this day.", ar: "عدد الصيادلة في هذا اليوم غير كافٍ."
       },
       checks: [
-        { id: "abdeckung", points: 10,
+        { id: "abdeckung", points: 10, regel: { abdeckung: true },
           ok:   { de: "An jedem Öffnungstag sind genug Apotheker da.", en: "There are enough pharmacists on every opening day.", ar: "في كل يوم عمل عدد كافٍ من الصيادلة." },
           fail: { de: "An mindestens einem Tag fehlt ein Apotheker. Allein an einem vollen Tag wären es über zehn Stunden ohne Pause.", en: "On at least one day a pharmacist is missing. Alone on a full day would mean over ten hours without a break.", ar: "في يوم واحد على الأقل ينقص صيدلي. وحدي في يوم كامل يعني أكثر من عشر ساعات بلا استراحة." } },
-        { id: "emre_sozial", points: 10,
+        { id: "emre_sozial", points: 10, regel: { wunsch: "emre" },
           ok:   { de: "Emre hat seinen Urlaub vom 24. bis 31., am Stück.", en: "Emre has his leave from the 24th to the 31st, in one block.", ar: "Emre أخذ إجازته من 24 إلى 31، متصلة." },
           fail: { de: "Emres Wunsch ist ganz oder teilweise gestrichen, obwohl er sozial Vorrang hat. Urlaub ist in der Regel zusammenhängend zu gewähren (§ 7 Abs. 2 BUrlG).", en: "Emre's request is cut wholly or in part, although it has social priority. Leave is as a rule to be granted in one block (§ 7(2) BUrlG).", ar: "طلب Emre حُذف كله أو بعضه، مع أن له الأولوية الاجتماعية. والأصل أن تُمنح الإجازة متصلة (§ 7 Abs. 2 BUrlG)." } },
-        { id: "michael_rest", points: 10,
+        { id: "michael_rest", points: 10, regel: { resttage: "michael" },
           ok:   { de: "Michael nimmt alle neun Resttage noch in diesem Jahr.", en: "Michael takes all nine remaining days this year.", ar: "Michael يأخذ أيامه التسعة المتبقية كلها هذه السنة." },
           fail: { de: "Michael hat nicht genau seine neun Resttage. Übertragen werden darf Urlaub nur aus dringenden Gründen (§ 7 Abs. 3 BUrlG). Verfallen können sie nur, wenn ich ihn rechtzeitig auffordere und auf den Verfall hinweise – also plane ich sie ein.", en: "Michael does not have exactly his nine remaining days. Leave may only be carried over for urgent reasons (§ 7(3) BUrlG). They can only lapse if I ask him in good time to take them and warn him that they will lapse – so I plan them in.", ar: "Michael لم يحصل على أيامه التسعة المتبقية بالضبط. ولا يجوز نقل الإجازة إلا لأسباب ملحّة (§ 7 Abs. 3 BUrlG). ولا تسقط الأيام إلا إذا طلبتُ منه في الوقت المناسب أن يأخذها ونبّهته إلى سقوطها، لذلك أدخلها في الخطة." } },
-        { id: "karim_nicht_grundlos", points: 10,
+        { id: "karim_nicht_grundlos", points: 10, regel: { wunsch: "karim" },
           ok:   { de: "Karim bekommt seine Tage, weil der Plan es zulässt.", en: "Karim gets his days because the plan allows it.", ar: "Karim يحصل على أيامه لأن الخطة تسمح بذلك." },
           fail: { de: "Karims Wunsch ist gekürzt, obwohl der Plan ohne ihn aufgeht. Ablehnen darf der Arbeitgeber nur bei dringenden betrieblichen Belangen, abgewogen gegen den Wunsch – und hier geht der Plan ohne ihn auf.", en: "Karim's request is cut although the plan works without him. The employer may refuse only for urgent operational reasons, weighed against the request – and here the plan works without him.", ar: "طلب Karim قُلّص مع أن الخطة تنجح بدونه. ولا يجوز لصاحب العمل الرفض إلا لأسباب عمل ملحّة، بعد موازنتها بطلب الموظف، وهنا تنجح الخطة بدونه." } }
       ]

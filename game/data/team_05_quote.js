@@ -1,3 +1,5 @@
+/* Rechtsstand und Gueltigkeit (U-207, 28.12.2026): Datum des Rechts- bzw. Leitlinienstands, gueltigBis = spaetestens dann fachlich neu pruefen. */
+window.PC_STAND=window.PC_STAND||{};window.PC_STAND["team_05_quote"]={rechtsstand:"2026-12-28",gueltigBis:"2027-12-31"};
 /* Pharma-Coach · Küche · Teamgespräch 05 · "Die Quote"
    Konzept freigegeben von Ammar am 20.12.2026. Nur Daten, keine Logik.
    Bildpfade relativ zu game/. Punkte: gruen 10 · gelb 5 · rot 0. Maximal 90.

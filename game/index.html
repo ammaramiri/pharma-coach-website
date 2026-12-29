@@ -464,18 +464,6 @@ body.rtl .sq-fix{margin-left:0;margin-right:auto}
 .tf-row.ok{background:rgba(78,205,196,.1)} .tf-row.bad{background:rgba(230,57,70,.07)}
 .tf-row b{margin-right:6px} body.rtl .tf-row b{margin-right:0;margin-left:6px}
 .tf-row span{display:block;color:var(--soft);margin-top:3px}
-/* --- sentence --- */
-.sn-line{background:#fff;border:2.5px dashed var(--line);border-radius:14px;padding:16px;
-  min-height:70px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:14px;font-size:15px;line-height:1.6}
-.sn-ph{color:#bbb}
-.sn-w{background:var(--bg);border-radius:8px;padding:4px 9px;font-weight:600}
-.sn-w.ok{background:rgba(78,205,196,.18);color:var(--teal-dark)}
-.sn-pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.sn-chip{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 13px;
-  font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .18s}
-.sn-chip:hover:not(:disabled){transform:translateY(-2px)}
-.sn-chip:disabled{opacity:.22;cursor:default}
-.sn-actions{display:flex;gap:10px;align-items:center}
 @media(max-width:640px){
   .a3-grid{grid-template-columns:minmax(0,1fr)}
   .tf-card{font-size:14px;padding:18px 14px}
@@ -1821,6 +1809,26 @@ var PKG = {
 /* Which packaging form each shelf slot uses. Keyed by topic id, in box order.
    Applied at runtime -> works for DE/EN/AR without touching level data. */
 var SHELF_FORMS = {
+  /* CUS046: Antistax extra, Venostasin retard, Venoruton intens, Aspirin 500, Heparin AL Gel, Magnesium Verla N (Auftrag HV-Tisch 27.12.2026) */
+  hz_venen:["PKG01_RED","PKG01_GREEN","PKG01_BLUE","PKG01_WHITE","PKG05_BLUE","PKG08_WHITE"],
+  /* CUS045: odaban, Antihydral, Tannolact, Finalgon CPD, Salvysat, GEHWOL Deo (Auftrag HV-Tisch 27.12.2026) */
+  ha_schwitzen:["PKG01_BLUE","PKG05_BLUE","PKG07","PKG05_WHITE","PKG01_GREEN","PKG08_TEAL"],
+  /* CUS043: cosmos Schürfwundenpflaster, Cosmopor, Heparin-Salbe, octenisept, Sprühpflaster, Tyrosur (Auftrag HV-Tisch 27.12.2026) */
+  ha_wundversorgung:["PKG07","PKG01_BLUE","PKG05_WHITE","PKG03","PKG02","PKG05_BLUE"],
+  /* CUS044: Loceryl, Ciclopoli, Ciclocutan, Guttaplast, Canesten Extra Nagelset, Canesten Creme (Auftrag HV-Tisch 27.12.2026) */
+  ha_nagelpilz:["PKG01_BLUE","PKG01_GREEN","PKG01_RED","PKG07","PKG08_TEAL","PKG05_WHITE"],
+  /* CUS042: Spülung, Tropfen, Gel, Tabletten, Lösung, Spülung (Auftrag HV-Tisch 26.12.2026) */
+  mg_zahnfleisch:["PKG02","PKG04","PKG05_BLUE","PKG01_GREEN","PKG04","PKG02"],
+  /* 27.12.2026 Regale statt mcq (Auftrag HV-Tisch). Abweichend vom Auftrag, weil die Form nicht passte:
+     bk_bindehaut Nr. 6 Kamillentee PKG04 -> PKG07 (Beutel), ha_huehneraugen Nr. 6 Hirschtalg-Creme PKG02 -> PKG05_WHITE (Creme),
+     mg_blaehungen Nr. 2 Iberogast PKG02 -> PKG04 (Tropfflasche) */
+  mg_lippenherpes:["PKG05_WHITE","PKG01_BLUE","PKG05_BLUE","PKG05_WHITE","PKG05_BLUE","PKG02"],
+  hz_zeckenstich:["PKG08_WHITE","PKG07","PKG04","PKG02","PKG05_BLUE","PKG03"],
+  bk_bindehaut:["PKG04","PKG05_WHITE","PKG04","PKG04","PKG05_BLUE","PKG07"],
+  ha_huehneraugen:["PKG08_WHITE","PKG08_TEAL","PKG01_RED","PKG05_BLUE","PKG05_WHITE","PKG05_WHITE"],
+  hn_heiserkeit:["PKG08_TEAL","PKG08_WHITE","PKG08_WHITE","PKG08_TEAL","PKG02","PKG01_BLUE"],
+  mg_blaehungen:["PKG01_WHITE","PKG04","PKG01_RED","PKG07","PKG01_BLUE","PKG01_GREEN"],
+  hn_schnupfen:["PKG03","PKG04","PKG05_BLUE","PKG04","PKG02","PKG01_WHITE"],
   kopfschmerzen_kind:  ["PKG01_WHITE","PKG02","PKG01_BLUE","PKG06","PKG08_WHITE","PKG07"],
   halsschmerzen_selbst:["PKG08_TEAL","PKG08_WHITE","PKG01_RED","PKG08_TEAL","PKG07","PKG02"],
   sodbrennen_eilig:    ["PKG01_BLUE","PKG01_GREEN","PKG01_RED","PKG01_GREEN","PKG07","PKG01_WHITE"],
@@ -2100,7 +2108,7 @@ var UNLOCK_ALL = (function(){
   }catch(e){ return false; }
 })();
 
-var PC_BUILD = "2026-12-22 · R01 v2 (A1-A7, B1-B8, C echo/gefahr/schaden) + E-Mail-Einwilligung v1 + Messpunkte (inaktiv)" +
+var PC_BUILD = "2026-12-29 · Paket 01+02 · Sieb · HV31-46 · Apotheker 3D" +
                (UNLOCK_ALL ? " \u00b7 ALLE F\u00c4LLE OFFEN" : "");
 try{ console.log('Pharma-Coach Build: '+PC_BUILD); }catch(e){}
 
@@ -2444,6 +2452,198 @@ var PERSONAS = {
           worried:"assets/PCG_CU_CUS030_P04_CU-NEUTRAL_v001.webp",
           handover:"assets/PCG_SCN_CUS030_D_GEHT_v001.webp" },
     trustStart:60, minLevelRank:0
+  },
+  /* CUS031 (24.12.2026): Opa mit Babyschale, Fieber beim Säugling (P06 gibt es nicht: happy = P05) */
+  opa: {
+    de:"Der Opa mit der Babyschale", en:"The Grandad with the Baby Carrier", ar:"الجد وكرسي الرضيع",
+    img:{ entrance:"assets/PCG_SCN_CUS031_A_NACHT_v001.webp",
+          neutral:"assets/PCG_CU_CUS031_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS031_P05_CU-TALK_v001.webp",
+          happy:"assets/PCG_CU_CUS031_P05_CU-TALK_v001.webp",
+          upset:"assets/PCG_CU_CUS031_P07_CU-WORRIED_v001.webp",
+          worried:"assets/PCG_CU_CUS031_P07_CU-WORRIED_v001.webp",
+          handover:"assets/PCG_SCN_CUS031_C_TELEFON_v001.webp" },
+    trustStart:60, minLevelRank:0
+  },
+  /* CUS032 (24.12.2026): Klavierstimmer, Digoxin + Clarithromycin */
+  klavier: {
+    de:"Der Klavierstimmer", en:"The Piano Tuner", ar:"ضابط أوتار البيانو",
+    img:{ entrance:"assets/PCG_SCN_CUS032_A_ENTRANCE_v001.webp",
+          neutral:"assets/PCG_CU_CUS032_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS032_P05_CU-TALK_v001.webp",
+          happy:"assets/PCG_CU_CUS032_P06_CU-RELIEVED_v001.webp",
+          upset:"assets/PCG_CU_CUS032_P07_CU-WORRIED_v001.webp",
+          worried:"assets/PCG_CU_CUS032_P07_CU-WORRIED_v001.webp",
+          handover:"assets/PCG_SCN_CUS032_I_TRAGE_v001.webp" },
+    trustStart:60, minLevelRank:0
+  },
+  /* CUS033 (24.12.2026): Buchhändler, Lippenherpes, Neugeborenes zu Hause */
+  papa: {
+    de:"Der Buchhändler", en:"The Bookseller", ar:"بائع الكتب",
+    img:{ entrance:"assets/PCG_SCN_CUS033_A_ENTRANCE_v001.webp",
+          neutral:"assets/PCG_CU_CUS033_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS033_P05_CU-TALK_v001.webp",
+          happy:"assets/PCG_CU_CUS033_P06_CU-HAPPY_v001.webp",
+          upset:"assets/PCG_CU_CUS033_P07_CU-WORRIED_v001.webp",
+          worried:"assets/PCG_CU_CUS033_P07_CU-WORRIED_v001.webp",
+          handover:"assets/PCG_SCN_CUS033_H_TRESEN_MILA_v001.webp" },
+    trustStart:60, minLevelRank:0
+  },
+  /* CUS034 (24.12.2026): Wanderer, Zeckenstich */
+  wander: {
+    de:"Der Wanderer", en:"The Hiker", ar:"المتنزّه",
+    img:{ entrance:"assets/PCG_SCN_CUS034_A_ENTRANCE_v001.webp",
+          neutral:"assets/PCG_CU_CUS034_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS034_P05_CU-TALK_v001.webp",
+          happy:"assets/PCG_CU_CUS034_P06_CU-RELIEVED_v001.webp",
+          upset:"assets/PCG_CU_CUS034_P07_CU-PANIC_v001.webp",
+          worried:"assets/PCG_CU_CUS034_P07_CU-PANIC_v001.webp",
+          handover:"assets/PCG_SCN_CUS034_I_GRUPPE_v001.webp" },
+    trustStart:60, minLevelRank:0
+  },
+  /* CUS035 (24.12.2026): Friseur, Bindehautentzündung (P06 mit klaren Augen nur am Ende) */
+  friseur: {
+    de:"Der Friseur", en:"The Barber", ar:"الحلّاق",
+    img:{ entrance:"assets/PCG_SCN_CUS035_A_ENTRANCE_v001.webp",
+          neutral:"assets/PCG_CU_CUS035_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS035_P05_CU-TALK_v001.webp",
+          happy:"assets/PCG_CU_CUS035_P06_CU-HAPPY_v001.webp",
+          upset:"assets/PCG_CU_CUS035_P07_CU-WORRIED_v001.webp",
+          worried:"assets/PCG_CU_CUS035_P07_CU-WORRIED_v001.webp",
+          handover:"assets/PCG_SCN_CUS035_I_ZURUECK_v001.webp" },
+    trustStart:60, minLevelRank:0
+  },
+  /* CUS036 (24.12.2026): Hausmeister, gedrückte Stimmung, Johanniskraut + Apixaban (P06 nur am Ende) */
+  hausm: {
+    de:"Der Hausmeister", en:"The School Caretaker", ar:"حارس المدرسة",
+    img:{ entrance:"assets/PCG_SCN_CUS036_A_ENTRANCE_v001.webp",
+          neutral:"assets/PCG_CU_CUS036_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS036_P05_CU-TALK_v001.webp",
+          happy:"assets/PCG_CU_CUS036_P06_CU-HAPPY_v001.webp",
+          upset:"assets/PCG_CU_CUS036_P07_CU-SAD_v001.webp",
+          worried:"assets/PCG_CU_CUS036_P07_CU-SAD_v001.webp",
+          handover:"assets/PCG_SCN_CUS036_I_FISCH_v001.webp" },
+    trustStart:60, minLevelRank:0
+  },
+  /* CUS037 (24.12.2026): Feuerwehrmann mit Tochter Emma, Kopfläuse */
+  feuer: {
+    de:"Der Feuerwehrmann", en:"The Firefighter", ar:"رجل الإطفاء",
+    img:{ entrance:"assets/PCG_SCN_CUS037_A_ENTRANCE_v001.webp",
+          neutral:"assets/PCG_CU_CUS037_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS037_P05_CU-TALK_v001.webp",
+          happy:"assets/PCG_CU_CUS037_P06_CU-HAPPY_v001.webp",
+          upset:"assets/PCG_CU_CUS037_P07_CU-EMBARRASSED_v001.webp",
+          worried:"assets/PCG_CU_CUS037_P07_CU-EMBARRASSED_v001.webp",
+          handover:"assets/PCG_SCN_CUS037_I_ZEICHNUNG_v001.webp" },
+    trustStart:60, minLevelRank:0
+  },
+  /* CUS038 (26.12.2026): Tangotänzer, Hühnerauge, zu enge Schuhe */
+  tango: {
+    de:"Der Tangotänzer", en:"The Tango Dancer", ar:"راقص التانغو",
+    img:{ entrance:"assets/PCG_SCN_CUS038_A_ENTRANCE_v001.webp",
+          neutral:"assets/PCG_CU_CUS038_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS038_P05_CU-TALK_v001.webp",
+          happy:"assets/PCG_CU_CUS038_P06_CU-HAPPY_v001.webp",
+          upset:"assets/PCG_CU_CUS038_P07_CU-PAIN_v001.webp",
+          worried:"assets/PCG_CU_CUS038_P07_CU-PAIN_v001.webp",
+          handover:"assets/PCG_SCN_CUS038_I_UMTAUSCH_v001.webp" },
+    trustStart:60, minLevelRank:0
+  },
+  /* CUS039 (26.12.2026): Fischverkäufer, Heiserkeit (P05 = Zettel statt Sprechen) */
+  fisch: {
+    de:"Der Fischverkäufer", en:"The Fishmonger", ar:"بائع السمك",
+    img:{ entrance:"assets/PCG_SCN_CUS039_A_ENTRANCE_v001.webp",
+          neutral:"assets/PCG_CU_CUS039_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS039_P05_CU-NOTE_v001.webp",
+          happy:"assets/PCG_CU_CUS039_P06_CU-HAPPY_v001.webp",
+          upset:"assets/PCG_CU_CUS039_P07_CU-DESPERATE_v001.webp",
+          worried:"assets/PCG_CU_CUS039_P07_CU-DESPERATE_v001.webp",
+          handover:"assets/PCG_SCN_CUS039_J_KOLLEGE_v001.webp" },
+    trustStart:60, minLevelRank:0
+  },
+  /* CUS040 (26.12.2026): Yogalehrer, Blähungen durch Zuckeraustauschstoffe */
+  yoga: {
+    de:"Der Yogalehrer", en:"The Yoga Teacher", ar:"مدرّب اليوغا",
+    img:{ entrance:"assets/PCG_SCN_CUS040_B_ENTRANCE_v001.webp",
+          neutral:"assets/PCG_CU_CUS040_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS040_P05_CU-TALK_v001.webp",
+          happy:"assets/PCG_CU_CUS040_P06_CU-HAPPY_v001.webp",
+          upset:"assets/PCG_CU_CUS040_P07_CU-EMBARRASSED_v001.webp",
+          worried:"assets/PCG_CU_CUS040_P07_CU-EMBARRASSED_v001.webp",
+          handover:"assets/PCG_SCN_CUS040_J_ADRESSE_v001.webp" },
+    trustStart:60, minLevelRank:0
+  },
+  /* CUS041 (26.12.2026): Tischler, müder Vater, Schnupfen bei Ida (3) */
+  tischler: {
+    de:"Der müde Vater", en:"The Tired Father", ar:"الأب المتعب",
+    img:{ entrance:"assets/PCG_SCN_CUS041_A_ENTRANCE_v001.webp",
+          neutral:"assets/PCG_CU_CUS041_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS041_P05_CU-TALK_v001.webp",
+          happy:"assets/PCG_CU_CUS041_P06_CU-HAPPY_v001.webp",
+          upset:"assets/PCG_CU_CUS041_P07_CU-WORRIED_v001.webp",
+          worried:"assets/PCG_CU_CUS041_P07_CU-WORRIED_v001.webp",
+          handover:"assets/PCG_DET_CUS041_04_KALENDER_v001.webp" },
+    trustStart:60, minLevelRank:0
+  },
+  /* CUS042 (26.12.2026): Konditor, Zahnfleischentzündung, Putzen am Modell */
+  kondit: {
+    de:"Der Konditor", en:"The Pastry Chef", ar:"صانع الحلويات",
+    img:{ entrance:"assets/PCG_SCN_CUS042_A_ENTRANCE_v001.webp",
+          neutral:"assets/PCG_CU_CUS042_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS042_P05_CU-TALK_v001.webp",
+          happy:"assets/PCG_CU_CUS042_P06_CU-HAPPY_v001.webp",
+          upset:"assets/PCG_CU_CUS042_P07_CU-WORRIED_v001.webp",
+          worried:"assets/PCG_CU_CUS042_P07_CU-WORRIED_v001.webp",
+          handover:"assets/PCG_SCN_CUS042_I_ZAHNTORTE_v001.webp" },
+    trustStart:60, minLevelRank:0
+  },
+  /* CUS043 (27.12.2026): Fahrradkurier, Schürfwunde, Verband am Arm */
+  kurier: {
+    de:"Der Fahrradkurier", en:"The Bicycle Courier", ar:"ساعي الدراجة",
+    img:{ entrance:"assets/PCG_SCN_CUS043_A_ENTRANCE_v001.webp",
+          neutral:"assets/PCG_CU_CUS043_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS043_P05_CU-TALK_v001.webp",
+          happy:"assets/PCG_CU_CUS043_P06_CU-HAPPY_v001.webp",
+          upset:"assets/PCG_CU_CUS043_P07_CU-PAIN_v001.webp",
+          worried:"assets/PCG_CU_CUS043_P07_CU-PAIN_v001.webp",
+          handover:"assets/PCG_SCN_CUS043_J_LIEFERT_SICH_v001.webp" },
+    trustStart:60, minLevelRank:0
+  },
+  /* CUS044 (27.12.2026): Schwimmtrainer, Nagelpilz, Nagelmodell und Bad */
+  schwimm: {
+    de:"Der Schwimmtrainer", en:"The Swimming Coach", ar:"مدرّب السباحة",
+    img:{ entrance:"assets/PCG_SCN_CUS044_A_ENTRANCE_v001.webp",
+          neutral:"assets/PCG_CU_CUS044_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS044_P05_CU-TALK_v001.webp",
+          happy:"assets/PCG_CU_CUS044_P06_CU-HAPPY_v001.webp",
+          upset:"assets/PCG_CU_CUS044_P07_CU-SHOCKED_v001.webp",
+          worried:"assets/PCG_CU_CUS044_P07_CU-SHOCKED_v001.webp",
+          handover:"assets/PCG_SCN_CUS044_K_AUFWAERMEN_v001.webp" },
+    trustStart:60, minLevelRank:0
+  },
+  /* CUS045 (27.12.2026): Möbelpacker, Schweißfüße, ein Tag am Modellfuß */
+  moebel: {
+    de:"Der Möbelpacker", en:"The Furniture Mover", ar:"عامل نقل الأثاث",
+    img:{ entrance:"assets/PCG_SCN_CUS045_A_ENTRANCE_v001.webp",
+          neutral:"assets/PCG_CU_CUS045_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS045_P05_CU-TALK_v001.webp",
+          happy:"assets/PCG_CU_CUS045_P06_CU-HAPPY_v001.webp",
+          upset:"assets/PCG_CU_CUS045_P07_CU-EMBARRASSED_v001.webp",
+          worried:"assets/PCG_CU_CUS045_P07_CU-EMBARRASSED_v001.webp",
+          handover:"assets/PCG_SCN_CUS045_J_ZWEITES_PAAR_v001.webp" },
+    trustStart:60, minLevelRank:0
+  },
+  /* CUS046 (27.12.2026): Küchenchef, Venenschwäche, Kompressionsstrümpfe */
+  koch: {
+    de:"Der Küchenchef", en:"The Head Chef", ar:"رئيس الطبّاخين",
+    img:{ entrance:"assets/PCG_SCN_CUS046_A_ENTRANCE_v001.webp",
+          neutral:"assets/PCG_CU_CUS046_P04_CU-NEUTRAL_v001.webp",
+          talking:"assets/PCG_CU_CUS046_P05_CU-TALK_v001.webp",
+          happy:"assets/PCG_CU_CUS046_P06_CU-HAPPY_v001.webp",
+          upset:"assets/PCG_CU_CUS046_P07_CU-SHOCKED_v001.webp",
+          worried:"assets/PCG_CU_CUS046_P07_CU-SHOCKED_v001.webp",
+          handover:"assets/PCG_SCN_CUS046_L_KAFFEE_v001.webp" },
+    trustStart:60, minLevelRank:0
   }
 };
 
@@ -2465,10 +2665,11 @@ function shuffled(arr){
    steht als Zeile UNTER dem Bild (12.12.2026, Auftrag CUS027). Mechaniken,
    die d.hint selbst ausgeben, rufen sceneStrip(d,true) und bekommen nur das Bild. */
 function sceneStrip(d, ohneHinweis){
-  if(d.visual) return visualHTML(d.visual);
+  var hint = (!ohneHinweis && d.hint && d.hint.indexOf('{n}')<0) ? '<div class="a3-hint sc-unter">'+d.hint+'</div>' : '';
+  /* 26.12.2026: Hinweis auch unter einer Bildfolge (vorher fiel er bei d.visual weg, hv_32 bis hv_40) */
+  if(d.visual) return visualHTML(d.visual)+hint;
   if(!d.scene) return '';
   var far = /_A_ENTRANCE|_B_COUNTER|S02_|S07_/.test(d.scene) ? '' : ' sc-far';
-  var hint = (!ohneHinweis && d.hint && d.hint.indexOf('{n}')<0) ? '<div class="a3-hint sc-unter">'+d.hint+'</div>' : '';
   return '<div class="scene-strip'+far+'"><img src="'+d.scene+'" alt=""></div>'+hint;
 }
 /* ================= السحب بالإصبع للتقدّم =================
@@ -2738,7 +2939,11 @@ Mech.shelf = function(host, d, done){
     var el=document.createElement('button'); el.className='box';
     var visual = b.img ? '<div class="pkgimg"><img src="'+b.img+'" alt=""></div>'
                        : '<div class="stripe" style="background:'+b.col+'"></div>';
-    el.innerHTML=visual+'<div class="bname">'+b.n+'</div><div class="bsub">'+b.s+'</div>';
+    /* Lateinische Produktnamen im arabischen Spiel deutsch trennen (sonst Bruch mitten im Wort, 320 px, hv_42) */
+    var latN = state.lang==='ar' && !/[\u0600-\u06FF]/.test(b.n);
+    /* Arabischer Name mit deutschem Namen in Klammern: Klammerteil isolieren und deutsch trennen (27.12.2026) */
+    var nameH = (state.lang==='ar' && !latN) ? String(b.n).replace(/\(([A-Za-zÄÖÜäöüß0-9 ,.%\-]+)\)/g,'<bdi lang="de">($1)</bdi>') : b.n;
+    el.innerHTML=visual+'<div class="bname"'+(latN?' lang="de" dir="ltr"':'')+'>'+nameH+'</div><div class="bsub">'+b.s+'</div>';
     el.addEventListener('click',function(){
       if(fertigS || el.disabled) return;
       /* R01 C2: gefaehrliche Wahl, eine Chance */
@@ -2767,6 +2972,61 @@ Mech.shelf = function(host, d, done){
      sieht aus wie ein Fehler, also kommt es gar nicht erst ins Regal. */
   sh.appendChild(r1); if(r2.children.length) sh.appendChild(r2);
 };
+
+/* Zähneputzen am Modell (hv_42). Der Motor liegt in js/putz_engine.js und
+   wird nur geladen, wenn eine Stufe ihn braucht. Bis dahin steht hier das
+   Gerüst des Schritts, damit Kopfzeile, Überspringen und Merkzettel sofort
+   ihren Platz haben. Der geladene Motor ersetzt Mech.putzen. */
+var PC_PUTZ_LADER = function(host, d, done){
+  host.innerHTML='<div class="stage"><div class="stage-head"><div class="kicker">'+d.kicker+'</div>'+
+    '<div class="stage-title">'+d.title+'</div></div><div class="stage-body"><div id="putzWrap"></div></div></div>';
+  function los(fehler){
+    var w=host.querySelector('#putzWrap'); if(!w || !document.body.contains(w)) return;
+    if(fehler || Mech.putzen===PC_PUTZ_LADER){ w.textContent=t('skipText').replace('{p}', d.p||30); return; }
+    Mech.putzen(host, d, done);
+  }
+  if(Mech.putzen!==PC_PUTZ_LADER) return Mech.putzen(host, d, done);
+  var da=document.querySelector('script[data-putz]');
+  if(da){ da.addEventListener('load',function(){ los(); }); da.addEventListener('error',function(){ los(true); }); return; }
+  var sc=document.createElement('script'); sc.src='js/putz_engine.js'; sc.async=true; sc.setAttribute('data-putz','1');
+  sc.onload=function(){ los(); }; sc.onerror=function(){ los(true); };
+  document.head.appendChild(sc);
+};
+Mech.putzen = PC_PUTZ_LADER;
+
+/* Nagelmodell und Bad (hv_44): Motor in js/nagel_engine.js, nur bei Bedarf geladen.
+   Ersetzt beim Laden Mech.nagel und Mech.versteck. */
+function pcNagelLader(mech, datei, marke){
+  datei=datei||'js/nagel_engine.js'; marke=marke||'data-nagel';
+  var stub=function(host, d, done){
+    host.innerHTML='<div class="stage"><div class="stage-head"><div class="kicker">'+d.kicker+'</div>'+
+      '<div class="stage-title">'+d.title+'</div></div><div class="stage-body"><div id="nagelWrap"></div></div></div>';
+    function los(fehler){
+      var w=host.querySelector('#nagelWrap'); if(!w || !document.body.contains(w)) return;
+      if(fehler || Mech[mech]===stub){ w.textContent=t('skipText').replace('{p}', schrittMax({mech:mech,data:d})); return; }
+      Mech[mech](host, d, done);
+    }
+    if(Mech[mech]!==stub) return Mech[mech](host, d, done);
+    var da=document.querySelector('script['+marke+']');
+    if(da){ da.addEventListener('load',function(){ los(); }); da.addEventListener('error',function(){ los(true); }); return; }
+    var sc=document.createElement('script'); sc.src=datei; sc.async=true; sc.setAttribute(marke,'1');
+    sc.onload=function(){ los(); }; sc.onerror=function(){ los(true); };
+    document.head.appendChild(sc);
+  };
+  return stub;
+}
+Mech.nagel = pcNagelLader('nagel');
+Mech.versteck = pcNagelLader('versteck');
+/* Verband am Arm (hv_43): Motor in js/verband_engine.js, gleicher Lader */
+Mech.verband = pcNagelLader('verband', 'js/verband_engine.js', 'data-verband');
+/* Ein Tag am Modellfuß (hv_45): Motor in js/fuss_engine.js, gleicher Lader */
+Mech.anziehen = pcNagelLader('anziehen', 'js/fuss_engine.js', 'data-fuss');
+/* Kompressionsstrumpf (hv_46): Messen und Anziehen in js/strumpf_engine.js,
+   Rezept prüfen und Unterschrift hinten in js/rezeptcheck_engine.js (Muster 16 über pcM16Laden) */
+Mech.messen = pcNagelLader('messen', 'js/strumpf_engine.js', 'data-strumpf');
+Mech.anlegen = pcNagelLader('anlegen', 'js/strumpf_engine.js', 'data-strumpf');
+Mech.rezeptcheck = pcNagelLader('rezeptcheck', 'js/rezeptcheck_engine.js', 'data-rezeptcheck');
+Mech.quittung = pcNagelLader('quittung', 'js/rezeptcheck_engine.js', 'data-rezeptcheck');
 
 /* dose slider */
 Mech.dose = function(host, d, done){
@@ -3020,45 +3280,6 @@ Mech.truefalse = function(host, d, done){
   }
 };
 
-/* ---------- sentence: build the counselling sentence from chips ---------- */
-Mech.sentence = function(host, d, done){
-  host.innerHTML='<div class="stage"><div class="stage-head"><div class="kicker">'+d.kicker+'</div>'+
-    '<div class="stage-title">'+d.title+'</div></div><div class="stage-body">'+sceneStrip(d,true)+
-    '<div class="a3-hint">'+d.hint+'</div>'+
-    '<div class="sn-line" id="snl"><span class="sn-ph">…</span></div>'+
-    '<div class="sn-pool" id="snp"></div>'+
-    '<div class="sn-actions"><button class="hud-back" id="snUndo">↶</button>'+
-    '<button class="confirm-btn" id="snOk">'+d.cta+'</button></div>'+
-    '<div id="fbz"></div></div></div>';
-  var order=d.chips.map(function(_,i){return i;});
-  for(var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t; }
-  var pool=document.getElementById('snp'), line=document.getElementById('snl'), built=[];
-  order.forEach(function(idx){
-    var b=document.createElement('button'); b.className='sn-chip'; b.textContent=d.chips[idx];
-    b.dataset.i=idx;
-    b.addEventListener('click',function(){ if(b.disabled) return; b.disabled=true; built.push(idx); render(); });
-    pool.appendChild(b);
-  });
-  function render(){
-    if(!built.length){ line.innerHTML='<span class="sn-ph">…</span>'; return; }
-    line.innerHTML = built.map(function(i){ return '<span class="sn-w">'+d.chips[i]+'</span>'; }).join(' ');
-  }
-  document.getElementById('snUndo').addEventListener('click',function(){
-    var last=built.pop();
-    if(last!==undefined){ pool.querySelector('.sn-chip[data-i="'+last+'"]').disabled=false; render(); }
-  });
-  document.getElementById('snOk').addEventListener('click',function(){
-    this.disabled=true;
-    pool.querySelectorAll('.sn-chip').forEach(function(x){ x.disabled=true; });
-    var hit=0;
-    d.target.forEach(function(t,pos){ if(built[pos]===t) hit++; });
-    var score=Math.round(hit/d.target.length*25), good=hit>=d.target.length-1;
-    line.innerHTML = d.target.map(function(i){ return '<span class="sn-w ok">'+d.chips[i]+'</span>'; }).join(' ');
-    fbBlock(document.getElementById('fbz'), good,
-      (good?d.okH:d.badH)+' ('+hit+'/'+d.target.length+') · +'+score, d.expl,
-      function(){ done(score, good?10:-4); });
-  });
-};
 
 /* =====================================================================
    BÜRO-ENGINE · Dokumente mit HTML und CSS, Sekundenzähler, Euro-Folge
@@ -3350,7 +3571,7 @@ function pcM16Laden(fertig){
 function rezeptRot(host, d, done){
   host.innerHTML='<div class="stage"><div class="stage-head"><div class="kicker">'+d.kicker+'</div>'+
     '<div class="stage-title">'+d.title+'</div></div><div class="stage-body">'+sceneStrip(d)+   /* Hinweis steht jetzt unter dem Bild (sceneStrip) */
-    (d.hint&&!d.scene?'<div class="a3-hint">'+d.hint+'</div>':'')+
+    (d.hint&&!d.scene&&!d.visual?'<div class="a3-hint">'+d.hint+'</div>':'')+
     '<div id="m16rot"></div><div id="fbz"></div></div></div>';
   pcM16Laden(function(fehler){
     var el=host.querySelector('#m16rot'); if(!el || !document.body.contains(el)) return;
@@ -3442,7 +3663,7 @@ Mech.gespraech = function(host, d, done){
       if(o.gefahr){
         if(chance) return pcSchadenEnde(o);
         chance=true; b.classList.add('pc-gewaehlt');
-        var gsp0=host.querySelector('#gsp'); gsp0.innerHTML=antwort(o.img, o.t, o.a||o.echo||'');
+        var gsp0=host.querySelector('#gsp'); gsp0.innerHTML=antwort(o.img, o.t, o.a||o.echo||'', '', o.echoWer);
         return pcGefahrFrage(host.querySelector('#fbz'), d, o,
           function(){ gefahrO=o; gsp0.innerHTML=''; b.classList.remove('pc-gewaehlt'); b.classList.add('wrong'); b.disabled=true; fin=false; },
           function(){ pcSchadenEnde(o); }, false);
@@ -3450,11 +3671,12 @@ Mech.gespraech = function(host, d, done){
       waehle(o,b); });
     box.appendChild(b);
   });
-  function antwort(img, frage, txt, kick){
+  /* echoWer (wie bei mcq): Antwort einer anderen Person als d.wer, z. B. das Kind (hv_37) */
+  function antwort(img, frage, txt, kick, wer){
     return (kick?'<div class="kicker" style="margin-top:14px">'+kick+'</div>':'')+
       (img?'<div class="scene-strip sc-far"><img src="'+img+'" alt=""></div>':'')+
       '<div class="a3-log"><div class="a3-answer">'+(frage?'<div class="a3-a-q">'+frage+'</div>':'')+
-      '<div class="a3-a-a"><b>'+(d.wer||'')+':</b> '+txt+'</div></div></div>';
+      '<div class="a3-a-a"><b>'+(wer||d.wer||'')+':</b> '+txt+'</div></div></div>';
   }
   function waehle(o, b){
     box.querySelectorAll('.opt').forEach(function(x,i){ x.disabled=true; if(OPTS[i].ok) x.classList.add('correct'); });
@@ -3462,7 +3684,9 @@ Mech.gespraech = function(host, d, done){
     if(typeof run!=='undefined' && run && d.flag){ run.flags=run.flags||{}; run.flags[d.flag]=o.flag; }
     pcPick(gefahrO||o);
     var gsp=host.querySelector('#gsp');
-    gsp.innerHTML=antwort(o.img, o.t, o.a||o.echo||'');
+    gsp.innerHTML=antwort(o.img, o.t, o.a||o.echo||'', '', o.echoWer);
+    /* d.nachImg: Bild erst nach der Wahl, weil es die Antwort verraten würde (hv_44 Kalender) */
+    if(d.nachImg) gsp.insertAdjacentHTML('beforeend','<div class="scene-strip"><img src="'+d.nachImg+'" alt=""></div>');
     var r=(d.options||[]).filter(function(q){ return q.ok; })[0];
     var text=(gefahrO&&gefahrO.x?gefahrO.x+'<br><br>':'')+(o.x?o.x+'<br><br>':'')+(d.expl||'')+(o.ok||!r?'':richtig(r.t));
     var pG=gefahrO?0:(o.p||0), trG=gefahrO?((gefahrO.tr||0)+(o.tr||0)):(o.tr||0);
@@ -4113,7 +4337,39 @@ var LEVELS = [
   /* Antibiotika-Trockensaft · CUS029 · Daten in data/hv_29_ts_trockensaft.js */
   { id:"L27", topic:"ts_trockensaft", persona:"saft", reqRank:0 },
   /* pDL Inhalationstechnik · CUS030 · Daten in data/hv_30_ih_inhalation.js */
-  { id:"L28", topic:"ih_inhalation", persona:"inhal", reqRank:0 }
+  { id:"L28", topic:"ih_inhalation", persona:"inhal", reqRank:0 },
+  /* Fieber beim Säugling · CUS031 · Daten in data/hv_31_fb_fieber.js */
+  { id:"L29", topic:"fb_fieber", persona:"opa", reqRank:0 },
+  /* Erbrechen unter Digoxin + Clarithromycin · CUS032 · Daten in data/hv_32_cw_erbrechen.js */
+  { id:"L30", topic:"cw_erbrechen", persona:"klavier", reqRank:0 },
+  /* Lippenherpes, Neugeborenes zu Hause · CUS033 · Daten in data/hv_33_mg_lippenherpes.js */
+  { id:"L31", topic:"mg_lippenherpes", persona:"papa", reqRank:0 },
+  /* Zeckenstich · CUS034 · Daten in data/hv_34_hz_zeckenstich.js */
+  { id:"L32", topic:"hz_zeckenstich", persona:"wander", reqRank:0 },
+  /* Bindehautentzündung · CUS035 · Daten in data/hv_35_bk_bindehaut.js */
+  { id:"L33", topic:"bk_bindehaut", persona:"friseur", reqRank:0 },
+  /* Depressive Verstimmungen · CUS036 · Daten in data/hv_36_ns_verstimmung.js */
+  { id:"L34", topic:"ns_verstimmung", persona:"hausm", reqRank:0 },
+  /* Kopfläuse · CUS037 · Daten in data/hv_37_ha_kopflaeuse.js */
+  { id:"L35", topic:"ha_kopflaeuse", persona:"feuer", reqRank:0 },
+  /* Hühneraugen · CUS038 · Daten in data/hv_38_ha_huehneraugen.js */
+  { id:"L36", topic:"ha_huehneraugen", persona:"tango", reqRank:0 },
+  /* Heiserkeit · CUS039 · Daten in data/hv_39_hn_heiserkeit.js */
+  { id:"L37", topic:"hn_heiserkeit", persona:"fisch", reqRank:0 },
+  /* Blähungen · CUS040 · Daten in data/hv_40_mg_blaehungen.js */
+  { id:"L38", topic:"mg_blaehungen", persona:"yoga", reqRank:0 },
+  /* Schnupfen beim Kleinkind · CUS041 · Daten in data/hv_41_hn_schnupfen.js */
+  { id:"L39", topic:"hn_schnupfen", persona:"tischler", reqRank:0 },
+  /* Zahnfleischentzündung · CUS042 · Daten in data/hv_42_mg_zahnfleisch.js · Mechanik putzen */
+  { id:"L40", topic:"mg_zahnfleisch", persona:"kondit", reqRank:0 },
+  /* Wundversorgung · CUS043 · Daten in data/hv_43_ha_wundversorgung.js · Mechanik verband */
+  { id:"L41", topic:"ha_wundversorgung", persona:"kurier", reqRank:0 },
+  /* Nagelpilz · CUS044 · Daten in data/hv_44_ha_nagelpilz.js · Mechaniken nagel und versteck */
+  { id:"L42", topic:"ha_nagelpilz", persona:"schwimm", reqRank:0 },
+  /* Schweißfüße · CUS045 · Daten in data/hv_45_ha_schwitzen.js · Mechanik anziehen */
+  { id:"L43", topic:"ha_schwitzen", persona:"moebel", reqRank:0 },
+  /* Venenschwäche · CUS046 · Daten in data/hv_46_hz_venen.js · Mechaniken rezeptcheck, messen, anlegen, quittung */
+  { id:"L44", topic:"hz_venen", persona:"koch", reqRank:0 }
   /* kommende Fälle werden hier ergänzt */
 ];
 /* Büro-Level. Eigene Sequenz, eigener Abschnitt auf der Karte.
@@ -4182,6 +4438,13 @@ function kraftAendern(v){
 function istMuede(){ return (state.kraft||0) <= KRAFT_MUEDE; }
 function istLeer(){  return (state.kraft||0) <= KRAFT_LEER; }
 
+/* U-309: Zahl der QMS-Ereignisse aus den Daten (geladene Kapitel, sonst der beim letzten Laden gemerkte Wert) */
+function pcQmsGesamt(){
+  var m=window.PCQmsMeta, k=window.PCQmsChapters;
+  if(m&&k&&(m.reihenfolge||[]).every(function(id){return k[id];}))
+    return m.reihenfolge.reduce(function(a,id){return a+((k[id].ereignisse||[]).length);},0);
+  return (state.qms&&state.qms.gesamt)||0;
+}
 function save(){
   window.state=state;
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){
@@ -4388,7 +4651,7 @@ var CUS_MAX  = 3;
 var CUS_GEDULD = 95;    /* Sekunden, bis einer von selbst geht */
 var CUS_STRAFE = -20;   /* Punkte, wenn er veraergert geht */
 
-var PC_CUSTOMER_ATLASES={"inhal":{"down":{"src":"assets/cust/cus_inhal_down_v001.webp","frames":[[113,19,118,307,170.0],[451,18,129,309,509.6],[791,20,129,307,850.8],[114,358,117,308,169.4],[453,357,122,305,509.9],[792,357,125,302,851.7],[109,698,126,301,169.5],[452,698,124,305,509.8],[795,698,122,305,851.4]]},"side":{"src":"assets/cust/cus_inhal_side_v001.webp","frames":[[144,19,97,310,179.3],[419,21,170,308,512.0],[780,28,138,299,845.3],[128,367,114,305,172.8],[440,359,136,312,507.8],[747,362,181,308,843.3],[117,709,127,302,172.1],[458,709,121,301,507.3],[766,701,153,309,847.3]]},"up":{"src":"assets/cust/cus_inhal_up_v001.webp","frames":[[118,20,106,303,170.3],[458,20,106,303,511.5],[798,20,107,303,852.3],[116,361,107,296,170.5],[457,361,108,296,511.6],[799,361,109,296,852.2],[117,702,109,297,170.4],[457,702,107,298,511.5],[798,702,107,298,852.3]]}},"saft":{"down":{"src":"assets/cust/cus_saft_down_v001.webp","frames":[[106,14,140,309,173.3],[447,14,140,309,514.6],[788,14,141,310,855.7],[106,355,140,310,173.1],[447,355,140,307,514.3],[789,355,139,310,855.6],[106,696,140,310,172.8],[447,696,140,310,514.0],[789,696,140,310,855.3]]},"side":{"src":"assets/cust/cus_saft_side_v001.webp","frames":[[109,13,128,313,176.8],[426,14,148,311,514.7],[778,16,138,310,852.4],[108,357,125,310,174.6],[443,357,128,310,512.9],[755,356,172,310,851.7],[108,698,132,311,174.5],[446,697,126,311,513.1],[751,698,171,310,852.8]]},"up":{"src":"assets/cust/cus_saft_up_v001.webp","frames":[[108,14,135,306,169.7],[450,15,135,305,512.0],[791,16,135,303,853.7],[109,358,134,303,171.2],[451,356,134,302,513.3],[792,356,134,302,854.1],[109,696,135,303,171.4],[451,696,134,303,512.6],[792,697,134,305,853.4]]}},"aerger":{"down":{"src":"assets/cust/cus_aerger_down_v001.webp","frames":[[91,21,159,298,170.0],[438,20,147,299,512.1],[778,21,149,298,853.4],[93,362,154,298,170.5],[434,362,154,299,509.8],[775,362,154,299,851.2],[93,703,153,298,169.3],[435,703,153,298,510.2],[777,703,150,298,853.3]]},"side":{"src":"assets/cust/cus_aerger_side_v001.webp","frames":[[124,21,91,298,171.9],[417,21,188,298,524.9],[763,21,179,298,852.8],[112,361,116,299,172.9],[437,361,149,299,515.1],[746,361,212,299,860.7],[80,703,181,298,163.0],[450,703,121,298,518.1],[777,703,151,298,855.3]]},"up":{"src":"assets/cust/cus_aerger_up_v001.webp","frames":[[98,20,143,299,169.7],[440,20,144,300,510.4],[782,20,140,299,851.9],[99,362,143,298,170.3],[440,362,142,298,511.6],[782,362,141,298,853.6],[100,703,140,298,169.6],[441,703,142,298,511.2],[780,703,144,299,849.5]]}},"bau":{"down":{"src":"assets/cust/cus_bau_down_v001.webp","frames":[[100,15,141,309,170.1],[441,16,141,308,511.5],[782,16,142,309,852.7],[99,357,142,309,171.4],[441,357,142,309,511.5],[783,357,142,301,853.0],[100,698,142,309,169.4],[441,698,143,309,512.1],[783,698,141,304,853.0]]},"side":{"src":"assets/cust/cus_bau_side_v001.webp","frames":[[127,19,84,301,172.9],[445,19,124,296,514.6],[764,19,167,294,857.2],[100,360,149,298,175.6],[452,360,120,298,514.4],[770,360,159,296,856.1],[105,702,145,299,172.7],[471,702,95,299,513.9],[806,702,84,299,854.9]]},"up":{"src":"assets/cust/cus_bau_up_v001.webp","frames":[[105,19,132,304,170.3],[441,19,139,304,510.5],[781,19,139,304,850.3],[100,360,136,303,167.9],[446,360,131,301,511.3],[789,360,135,303,854.9],[108,702,134,295,173.3],[447,702,130,298,511.6],[787,702,132,298,852.8]]}},"eilig":{"down":{"src":"assets/cust/cus_eilig_down_v002.webp","frames":[[66,9,119,273,126.5],[273,9,118,276,332.5],[466,9,119,276,526.5],[666,10,107,273,722.0],[837,9,115,271,895.0],[1032,9,111,275,1088.5],[1225,9,110,274,1282.5],[1426,9,115,275,1486.5],[1617,9,107,274,1672.0]]},"side":{"src":"assets/cust/cus_eilig_side_v002.webp","frames":[[81,0,93,278,128.0],[260,0,137,278,330.5],[451,2,140,277,524.0],[651,0,136,278,721.0],[850,0,94,278,898.0],[1007,1,138,278,1078.0],[1203,0,143,278,1276.5],[1403,0,140,279,1476.5],[1598,0,139,278,1670.5]]},"up":{"src":"assets/cust/cus_eilig_up_v002.webp","frames":[[66,0,117,276,124.5],[267,0,119,279,328.0],[460,1,118,278,520.0],[654,1,117,276,713.0],[836,0,116,276,893.5],[1019,0,119,279,1079.0],[1216,0,118,277,1275.5],[1414,0,120,280,1475.0],[1607,0,120,281,1667.5]]},"turn":{"src":"assets/cust/cus_eilig_turn_v001.webp","frames":[[164,23,187,464,257.0],[678,25,166,464,760.5],[1193,25,147,464,1258.5],[182,536,160,464,262.5],[669,535,194,464,765.5]]},"diagdown":{"src":"assets/cust/cus_eilig_diagdown_v001.webp","frames":[[64,38,229,451,177.5],[402,33,206,451,502.0],[740,26,208,451,841.5],[64,528,230,451,177.0],[406,539,186,451,495.0],[730,539,217,451,835.0],[76,1062,178,451,165.5],[393,1058,228,451,506.0],[725,1061,226,451,837.0]]},"diagup":{"src":"assets/cust/cus_eilig_diagup_v001.webp","frames":[[70,30,210,470,163.5],[398,21,207,470,499.5],[739,24,182,470,832.0],[63,539,194,470,159.5],[394,537,225,470,504.5],[732,535,215,470,837.0],[73,1032,215,470,177.5],[396,1039,222,470,505.0],[733,1043,204,470,836.5]]}},"vater":{"down":{"src":"assets/cust/cus_vater_down_v002.webp","frames":[[27,10,181,280,152.0],[248,11,182,279,375.0],[470,14,181,276,593.5],[688,14,179,276,810.0],[907,14,179,277,1030.5],[1123,13,173,278,1243.0],[1338,14,180,277,1457.5],[1562,14,174,276,1681.0]]},"side":{"src":"assets/cust/cus_vater_side_v002.webp","frames":[[72,10,226,437,227.5],[410,10,274,437,587.5],[757,11,290,436,950.0],[43,490,287,436,226.5],[401,490,290,438,584.0],[760,491,297,437,945.0],[44,971,285,443,227.0],[395,971,296,444,581.5],[759,970,259,449,929.5]]},"up":{"src":"assets/cust/cus_vater_up_v002.webp","frames":[[56,24,267,430,139.5],[411,32,280,422,507.0],[772,30,281,424,866.0],[51,499,289,432,147.5],[410,509,281,421,505.0],[778,506,280,425,868.0],[44,980,284,429,136.5],[419,981,278,428,508.0],[763,979,293,432,864.0]]},"width":1.65,"turn":{"src":"assets/cust/cus_vater_turn_v001.webp","frames":[[106,11,273,462,242.0],[638,15,237,462,756.0],[1158,17,223,462,1255.0],[120,532,266,462,253.5],[614,531,301,462,765.0]]},"diagdown":{"src":"assets/cust/cus_vater_diagdown_v001.webp","frames":[[40,37,271,423,178.5],[380,34,259,423,508.5],[714,34,239,423,837.5],[38,538,245,423,162.5],[379,540,246,423,502.5],[715,540,269,423,853.5],[39,1057,249,423,166.5],[375,1058,279,423,518.0],[713,1060,277,423,855.0]]},"diagup":{"src":"assets/cust/cus_vater_diagup_v001.webp","frames":[[38,58,286,419,178.0],[371,53,272,419,505.5],[717,48,261,419,842.0],[58,551,250,419,187.5],[379,556,268,419,506.5],[688,557,293,419,826.5],[30,1065,279,419,166.5],[364,1075,279,419,500.0],[702,1073,277,419,834.5]]}},"misstrau":{"down":{"src":"assets/cust/cus_misstrau_down_v002.webp","frames":[[44,8,128,271,108.0],[244,8,132,275,306.5],[437,8,132,276,501.5],[637,8,131,275,698.0],[833,8,128,276,892.5],[1023,8,126,276,1083.0],[1212,8,130,275,1272.5],[1401,8,129,275,1461.0],[1599,8,131,274,1661.5]]},"side":{"src":"assets/cust/cus_misstrau_side_v002.webp","frames":[[57,0,101,283,108.5],[236,0,140,282,305.5],[428,1,146,281,500.0],[622,0,150,282,697.5],[823,1,142,281,891.0],[1019,0,127,282,1083.0],[1202,1,145,281,1274.5],[1399,1,143,281,1468.0],[1589,1,135,281,1666.5]]},"up":{"src":"assets/cust/cus_misstrau_up_v002.webp","frames":[[44,0,129,276,108.0],[241,0,128,282,305.0],[436,0,123,281,499.5],[633,0,122,281,697.0],[827,0,124,281,892.0],[1019,0,122,281,1084.5],[1208,0,123,281,1273.5],[1399,0,124,282,1465.0],[1599,0,129,281,1664.0]]},"turn":{"src":"assets/cust/cus_misstrau_turn_v001.webp","frames":[[153,28,208,460,256.5],[669,29,182,460,759.5],[1179,29,154,460,1250.0],[174,537,173,460,260.0],[663,537,209,460,767.0]]},"diagdown":{"src":"assets/cust/cus_misstrau_diagdown_v001.webp","frames":[[55,47,241,447,171.5],[393,47,225,447,502.5],[726,35,231,447,837.0],[56,536,248,447,176.0],[404,543,194,447,501.0],[723,544,240,447,839.0],[74,1045,184,447,166.0],[387,1040,245,447,505.0],[721,1045,244,447,839.5]]},"diagup":{"src":"assets/cust/cus_misstrau_diagup_v001.webp","frames":[[71,39,221,460,175.0],[392,36,220,460,500.5],[736,36,187,460,829.5],[66,546,208,460,169.5],[385,544,243,460,505.0],[723,544,237,460,839.5],[67,1038,237,460,183.5],[387,1047,233,460,501.5],[724,1050,216,460,831.0]]}},"vielred":{"down":{"src":"assets/cust/cus_vielred_down_v002.webp","frames":[[52,18,126,265,116.0],[246,18,136,266,313.5],[453,18,128,266,514.5],[631,18,137,269,704.0],[824,18,133,269,890.0],[1004,18,132,266,1074.0],[1196,18,130,269,1260.0],[1384,18,128,265,1452.0],[1583,18,134,266,1649.0]]},"side":{"src":"assets/cust/cus_vielred_side_v002.webp","frames":[[61,5,102,268,111.5],[240,5,129,269,302.0],[428,6,140,268,500.5],[624,6,134,268,690.0],[816,8,136,266,882.0],[1005,6,145,268,1076.0],[1196,8,141,266,1264.0],[1380,7,143,267,1455.5],[1578,6,141,268,1650.0]]},"up":{"src":"assets/cust/cus_vielred_up_v002.webp","frames":[[48,0,131,274,113.5],[238,0,139,276,309.5],[432,0,142,276,503.5],[627,0,144,277,701.5],[817,0,140,278,888.5],[1005,0,138,278,1074.5],[1198,0,136,278,1270.5],[1393,0,135,278,1462.0],[1588,0,141,278,1660.5]]},"turn":{"src":"assets/cust/cus_vielred_turn_v001.webp","frames":[[152,11,208,472,256.0],[663,14,191,472,756.0],[1163,14,190,472,1246.5],[167,526,184,472,260.5],[650,525,221,472,759.5]]},"diagdown":{"src":"assets/cust/cus_vielred_diagdown_v001.webp","frames":[[44,29,242,465,161.5],[385,29,232,465,498.5],[731,21,237,465,844.0],[41,519,250,465,161.0],[394,532,205,465,497.5],[727,536,240,465,843.5],[59,1040,198,465,155.0],[379,1025,248,465,498.0],[723,1039,246,465,843.5]]},"diagup":{"src":"assets/cust/cus_vielred_diagup_v001.webp","frames":[[59,29,222,463,163.0],[397,26,219,463,505.0],[742,22,194,463,843.5],[52,535,210,463,156.5],[388,535,239,463,507.0],[727,534,238,463,843.0],[60,1036,228,463,172.0],[390,1044,234,463,505.0],[736,1046,205,463,839.5]]}},"chronik":{"down":{"src":"assets/cust/cus_chronik_down_v002.webp","frames":[[57,11,125,280,119.5],[256,10,123,281,319.5],[450,11,126,279,515.0],[647,11,121,279,712.5],[827,11,121,282,889.0],[1010,10,124,279,1071.0],[1209,10,119,279,1268.5],[1394,11,120,279,1453.5],[1588,11,124,279,1649.0]]},"side":{"src":"assets/cust/cus_chronik_side_v002.webp","frames":[[62,5,103,277,114.0],[247,4,138,278,311.0],[435,5,146,277,510.0],[629,4,150,278,701.0],[824,7,137,276,886.5],[1004,6,145,277,1068.5],[1191,4,144,279,1256.5],[1380,5,142,277,1445.5],[1595,4,102,278,1647.0]]},"up":{"src":"assets/cust/cus_chronik_up_v002.webp","frames":[[58,0,123,280,119.0],[262,0,118,279,318.0],[450,0,120,280,512.0],[640,0,119,276,702.0],[824,1,123,278,886.5],[1011,2,115,279,1069.5],[1198,0,118,281,1260.0],[1388,0,119,281,1450.0],[1587,0,123,280,1648.0]]},"turn":{"src":"assets/cust/cus_chronik_turn_v001.webp","frames":[[164,17,204,468,265.5],[661,21,183,468,752.0],[1156,21,178,468,1236.5],[175,533,183,468,266.0],[653,531,207,468,756.0]]},"diagdown":{"src":"assets/cust/cus_chronik_diagdown_v001.webp","frames":[[57,37,241,463,173.0],[399,32,219,463,505.0],[728,18,233,463,839.5],[57,515,251,463,176.5],[403,531,198,463,506.0],[722,529,247,463,842.0],[74,1033,185,463,167.0],[387,1031,243,463,504.0],[720,1040,242,463,836.5]]},"diagup":{"src":"assets/cust/cus_chronik_diagup_v001.webp","frames":[[75,48,212,453,174.5],[399,44,207,453,501.0],[739,44,178,453,828.0],[74,552,202,453,174.5],[393,551,229,453,506.5],[719,551,225,453,830.0],[83,1045,221,453,191.0],[392,1055,230,453,505.5],[728,1057,202,453,824.5]]}},"sportler":{"down":{"src":"assets/cust/cus_sportler_down_v002.webp","frames":[[64,16,130,282,129.5],[264,18,135,280,333.5],[467,22,127,276,534.0],[664,21,131,277,733.5],[852,17,134,281,920.5],[1044,20,130,278,1112.0],[1234,21,129,277,1300.0],[1420,21,124,277,1485.0],[1602,22,129,276,1668.5]]},"side":{"src":"assets/cust/cus_sportler_side_v002.webp","frames":[[78,8,112,285,129.5],[255,10,147,281,332.0],[454,13,150,278,534.5],[654,13,147,278,731.0],[846,8,150,282,920.5],[1039,10,149,283,1114.0],[1231,15,146,278,1301.5],[1414,15,151,277,1492.0],[1601,12,138,281,1668.5]]},"up":{"src":"assets/cust/cus_sportler_up_v002.webp","frames":[[64,0,125,279,126.0],[259,4,133,277,325.5],[454,4,136,277,523.0],[654,4,132,276,722.0],[849,4,132,276,915.0],[1046,4,135,274,1112.5],[1243,7,127,273,1306.0],[1419,6,133,274,1486.5],[1606,6,132,274,1671.5]]},"turn":{"src":"assets/cust/cus_sportler_turn_v001.webp","frames":[[159,21,202,469,259.5],[672,23,193,469,769.5],[1184,24,185,469,1283.5],[165,535,186,469,258.5],[663,534,211,469,768.0]]},"diagdown":{"src":"assets/cust/cus_sportler_diagdown_v001.webp","frames":[[55,37,220,456,163.5],[396,36,220,456,505.5],[735,36,224,456,846.0],[55,542,226,456,164.5],[406,549,210,456,510.5],[739,549,219,456,848.0],[74,1057,198,456,172.5],[388,1051,234,456,502.0],[731,1058,227,456,844.5]]},"diagup":{"src":"assets/cust/cus_sportler_diagup_v001.webp","frames":[[72,37,210,458,172.5],[394,31,203,458,495.0],[730,22,187,458,827.5],[71,537,202,458,172.0],[399,542,210,458,502.5],[717,542,221,458,825.5],[72,1046,224,458,182.0],[396,1052,206,458,498.5],[721,1053,209,458,827.0]]}},"handwerk":{"down":{"src":"assets/cust/cus_handwerk_down_v002.webp","frames":[[67,12,130,283,132.0],[278,10,127,282,341.5],[488,10,128,279,552.0],[691,7,128,283,755.0],[902,6,133,287,970.0],[1115,6,128,283,1178.0],[1326,7,132,283,1391.0],[1551,10,131,283,1617.0]]},"side":{"src":"assets/cust/cus_handwerk_side_v002.webp","frames":[[80,5,98,277,130.5],[271,5,142,273,339.0],[481,5,145,273,551.0],[688,5,150,273,756.5],[904,5,136,274,969.0],[1107,5,146,274,1180.5],[1327,5,141,273,1389.5],[1554,5,111,273,1610.5]]},"up":{"src":"assets/cust/cus_handwerk_up_v002.webp","frames":[[66,0,129,281,130.5],[269,0,133,279,333.5],[481,0,129,279,544.0],[688,0,132,281,751.5],[901,0,138,282,968.0],[1115,0,134,281,1179.5],[1329,0,137,282,1395.0],[1544,0,129,281,1608.5]]},"turn":{"src":"assets/cust/cus_handwerk_turn_v001.webp","frames":[[167,19,211,466,271.5],[670,22,181,466,760.5],[1178,23,163,466,1250.0],[180,532,180,466,270.5],[653,529,217,466,761.0]]},"diagdown":{"src":"assets/cust/cus_handwerk_diagdown_v001.webp","frames":[[54,39,241,459,169.5],[393,34,236,459,507.0],[738,26,232,459,848.0],[59,524,240,459,174.0],[407,533,205,459,508.5],[728,534,243,459,845.0],[80,1035,179,459,169.5],[384,1029,244,459,501.0],[725,1039,248,459,845.5]]},"diagup":{"src":"assets/cust/cus_handwerk_diagup_v001.webp","frames":[[65,25,221,470,165.5],[397,21,210,470,501.5],[733,21,206,470,835.5],[55,534,227,470,168.0],[388,531,238,470,506.0],[728,532,234,470,842.0],[67,1029,229,470,178.5],[396,1038,230,470,509.0],[738,1039,212,470,840.0]]}},"panisch":{"down":{"src":"assets/cust/cus_panisch_down_v002.webp","frames":[[17,14,181,282,146.0],[217,14,183,282,350.0],[422,14,183,282,554.0],[625,14,183,282,758.0],[828,14,185,282,960.0],[1032,14,184,282,1164.5],[1235,14,179,282,1368.0],[1426,14,173,282,1553.5]]},"side":{"src":"assets/cust/cus_panisch_side_v002.webp","frames":[[61,30,236,429,227.5],[399,31,292,430,588.0],[757,30,301,431,951.0],[31,504,308,426,217.5],[392,504,308,426,584.5],[754,503,299,427,946.5],[32,965,299,436,213.5],[395,966,300,434,575.0],[760,969,295,428,936.5]]},"up":{"src":"assets/cust/cus_panisch_up_v002.webp","frames":[[50,28,278,422,131.0],[401,33,286,416,493.0],[749,32,280,419,831.5],[44,492,283,425,126.5],[409,496,282,420,493.0],[754,496,283,420,838.0],[44,965,285,433,132.0],[411,966,289,433,497.5],[755,969,282,429,838.0]]},"width":1.65,"turn":{"src":"assets/cust/cus_panisch_turn_v001.webp","frames":[[115,17,282,459,255.5],[627,19,254,459,753.5],[1150,21,228,459,1254.5],[125,530,264,459,256.5],[613,530,289,459,757.0]]},"diagdown":{"src":"assets/cust/cus_panisch_diagdown_v001.webp","frames":[[43,58,269,419,179.0],[377,47,243,419,497.0],[719,47,242,419,839.5],[43,541,255,419,166.5],[371,550,268,419,508.0],[713,546,276,419,854.0],[45,1053,273,419,182.5],[372,1058,265,419,507.5],[717,1062,274,419,854.5]]},"diagup":{"src":"assets/cust/cus_panisch_diagup_v001.webp","frames":[[42,34,271,420,178.0],[376,28,270,420,510.5],[709,29,270,420,843.5],[36,541,276,420,173.5],[373,540,274,420,509.5],[709,540,271,420,844.0],[39,1057,273,420,175.0],[370,1062,277,420,508.0],[710,1065,270,420,845.0]]}},"senior":{"down":{"src":"assets/cust/cus_senior_down_v002.webp","frames":[[46,10,145,283,118.0],[253,9,144,284,326.5],[449,10,147,283,522.0],[635,11,143,282,707.5],[819,11,145,281,892.5],[1006,11,143,282,1077.5],[1194,10,143,282,1263.5],[1381,10,146,283,1454.0],[1582,10,147,279,1655.5]]},"side":{"src":"assets/cust/cus_senior_side_v002.webp","frames":[[56,6,121,284,116.0],[252,5,137,286,315.5],[443,5,148,286,516.0],[632,6,150,285,704.0],[813,7,152,283,890.0],[1003,7,152,283,1074.5],[1190,6,150,285,1260.0],[1380,8,148,282,1450.5],[1596,6,121,284,1656.0]]},"up":{"src":"assets/cust/cus_senior_up_v002.webp","frames":[[48,0,142,281,119.0],[249,2,142,279,322.5],[442,2,145,279,515.5],[633,2,143,278,705.5],[817,1,142,281,890.5],[1005,2,139,278,1076.5],[1187,3,146,279,1262.0],[1380,2,146,279,1454.0],[1585,0,143,281,1656.0]]},"turn":{"src":"assets/cust/cus_senior_turn_v001.webp","frames":[[139,17,238,475,257.5],[659,17,194,475,757.5],[1146,18,200,475,1241.5],[154,525,208,475,262.0],[639,525,243,475,760.0]]},"diagdown":{"src":"assets/cust/cus_senior_diagdown_v001.webp","frames":[[65,41,238,453,183.5],[400,40,223,453,509.5],[728,30,234,453,843.0],[62,520,246,453,181.5],[403,536,200,453,501.5],[724,536,243,453,842.0],[82,1049,186,453,175.0],[385,1047,251,453,507.5],[722,1051,243,453,842.0]]},"diagup":{"src":"assets/cust/cus_senior_diagup_v001.webp","frames":[[74,39,212,461,170.0],[405,36,207,461,507.5],[747,34,182,461,838.0],[62,543,209,461,166.0],[390,542,235,461,507.0],[729,540,234,461,845.5],[71,1034,231,461,185.0],[390,1044,237,461,507.5],[736,1048,207,461,843.0]]}},"screen":{"down":{"src":"assets/cust/cus_screen_down_v002.webp","frames":[[54,8,117,278,112.5],[260,8,116,278,320.0],[451,8,124,278,515.5],[654,8,120,277,713.5],[846,8,118,277,907.0],[1039,8,115,276,1097.0],[1226,8,116,277,1285.5],[1420,8,117,278,1479.5],[1615,8,120,278,1674.5]]},"side":{"src":"assets/cust/cus_screen_side_v002.webp","frames":[[69,4,92,275,114.5],[252,2,139,274,314.0],[438,4,151,273,507.5],[643,3,132,274,709.5],[820,3,158,274,903.5],[1023,2,146,274,1093.0],[1211,6,149,270,1283.5],[1409,3,144,275,1480.5],[1601,2,147,275,1676.0]]},"up":{"src":"assets/cust/cus_screen_up_v002.webp","frames":[[53,0,120,282,112.0],[258,0,124,279,319.0],[451,0,128,280,515.0],[650,0,124,280,712.0],[843,0,125,280,906.0],[1033,0,123,281,1094.0],[1225,0,123,281,1285.5],[1420,0,123,280,1481.0],[1613,0,123,281,1674.5]]},"turn":{"src":"assets/cust/cus_screen_turn_v001.webp","frames":[[167,17,188,464,260.5],[670,21,171,464,755.0],[1176,22,155,464,1242.5],[176,533,166,464,258.5],[659,533,196,464,756.5]]},"diagdown":{"src":"assets/cust/cus_screen_diagdown_v001.webp","frames":[[52,38,230,456,164.0],[383,38,226,456,492.0],[727,24,222,456,832.5],[51,531,232,456,166.0],[400,542,197,456,497.5],[721,543,238,456,836.5],[60,1049,189,456,154.5],[383,1045,235,456,497.5],[728,1051,232,456,842.0]]},"diagup":{"src":"assets/cust/cus_screen_diagup_v001.webp","frames":[[67,48,215,451,169.0],[393,45,219,451,501.5],[750,45,181,451,842.5],[65,557,200,451,164.5],[394,553,229,451,508.0],[734,551,220,451,843.0],[76,1050,215,451,182.0],[400,1055,223,451,510.5],[738,1058,202,451,835.5]]}},"fahrer":{"down":{"src":"assets/cust/cus_fahrer_down_v002.webp","frames":[[51,17,144,264,123.0],[257,16,148,269,332.0],[450,15,157,268,532.5],[644,16,144,267,716.5],[823,16,148,267,898.0],[1006,16,148,268,1081.5],[1192,17,148,267,1267.0],[1378,16,154,267,1454.0],[1580,15,149,270,1654.5]]},"side":{"src":"assets/cust/cus_fahrer_side_v002.webp","frames":[[75,9,96,271,121.0],[263,9,136,272,330.5],[462,9,138,273,530.5],[648,9,140,273,717.5],[834,9,137,273,903.0],[1015,9,141,273,1084.5],[1202,8,139,274,1270.5],[1388,9,139,272,1456.5],[1602,9,102,271,1653.5]]},"up":{"src":"assets/cust/cus_fahrer_up_v002.webp","frames":[[47,0,147,267,122.0],[253,0,152,266,330.0],[449,1,155,267,527.5],[638,1,147,266,712.5],[816,1,153,267,894.5],[1001,0,154,267,1080.0],[1187,1,154,268,1268.5],[1378,1,158,268,1455.5],[1581,0,148,267,1654.5]]},"turn":{"src":"assets/cust/cus_fahrer_turn_v001.webp","frames":[[134,24,248,466,257.5],[654,28,202,466,756.5],[1148,28,165,466,1230.0],[152,535,202,466,254.5],[627,535,256,466,755.0]]},"diagdown":{"src":"assets/cust/cus_fahrer_diagdown_v001.webp","frames":[[49,34,256,457,176.5],[377,34,231,457,492.0],[712,27,241,457,830.5],[59,525,255,457,185.5],[387,533,219,457,491.0],[702,535,261,457,832.0],[61,1048,209,457,165.0],[374,1036,258,457,501.5],[696,1050,268,457,829.5]]},"diagup":{"src":"assets/cust/cus_fahrer_diagup_v001.webp","frames":[[61,38,239,459,172.5],[385,39,232,459,500.0],[724,35,198,459,822.5],[50,545,230,459,164.5],[379,545,248,459,502.5],[711,542,250,459,835.5],[64,1039,246,459,186.0],[376,1049,255,459,503.0],[715,1050,231,459,826.0]]}},"entschl":{"down":{"src":"assets/cust/cus_entschl_down_v002.webp","frames":[[68,6,122,275,129.5],[270,6,122,275,330.5],[462,6,122,275,521.0],[660,6,116,276,717.0],[846,6,123,275,908.0],[1038,6,116,275,1096.0],[1222,6,119,275,1283.0],[1411,6,114,275,1466.0],[1585,6,120,275,1646.0]]},"side":{"src":"assets/cust/cus_entschl_side_v002.webp","frames":[[83,0,88,279,127.0],[258,0,129,279,323.5],[441,0,145,280,518.0],[641,0,137,279,711.0],[835,0,131,279,895.5],[1019,0,131,280,1087.5],[1207,0,139,279,1273.5],[1395,0,132,280,1457.5],[1588,0,109,279,1639.5]]},"up":{"src":"assets/cust/cus_entschl_up_v002.webp","frames":[[66,0,123,286,127.0],[264,0,121,286,327.0],[457,0,125,286,519.5],[654,0,119,286,716.5],[838,0,123,286,900.5],[1027,0,125,286,1088.5],[1217,0,122,286,1280.0],[1403,0,118,286,1465.0],[1587,0,122,285,1648.5]]},"turn":{"src":"assets/cust/cus_entschl_turn_v001.webp","frames":[[151,18,209,477,255.0],[666,20,173,477,753.5],[1173,20,154,477,1245.0],[168,527,177,477,257.5],[657,525,211,477,762.0]]},"diagdown":{"src":"assets/cust/cus_entschl_diagdown_v001.webp","frames":[[57,42,245,456,175.5],[390,42,222,456,498.0],[719,37,244,456,836.5],[58,527,245,456,176.0],[405,534,192,456,501.5],[721,536,242,456,839.0],[80,1036,181,456,170.5],[382,1028,244,456,499.5],[710,1037,253,456,832.0]]},"diagup":{"src":"assets/cust/cus_entschl_diagup_v001.webp","frames":[[71,40,209,464,169.0],[397,38,211,464,500.5],[735,33,194,464,831.5],[66,546,205,464,164.5],[393,546,233,464,508.5],[725,544,233,464,839.0],[71,1038,230,464,184.0],[391,1048,235,464,507.0],[737,1048,203,464,839.0]]}},"student":{"down":{"src":"assets/cust/cus_student_down_v002.webp","frames":[[52,4,120,285,111.0],[262,4,120,285,322.0],[469,4,121,285,530.0],[664,4,120,285,725.0],[858,4,115,285,917.0],[1042,4,115,285,1100.0],[1230,5,121,284,1292.0],[1416,4,120,285,1478.5],[1606,5,122,284,1666.0]]},"side":{"src":"assets/cust/cus_student_side_v002.webp","frames":[[63,3,105,281,106.0],[246,3,137,281,314.0],[445,2,151,281,521.0],[650,4,139,280,720.5],[840,2,145,282,911.0],[1020,3,151,280,1099.0],[1220,3,141,281,1285.5],[1415,3,140,280,1479.0],[1624,3,108,281,1667.5]]},"up":{"src":"assets/cust/cus_student_up_v002.webp","frames":[[50,1,119,285,109.0],[258,0,125,286,317.0],[463,0,123,285,522.5],[661,0,125,282,722.5],[853,0,123,286,913.0],[1041,0,125,286,1100.5],[1232,0,126,280,1293.0],[1422,0,125,280,1482.0],[1606,0,123,286,1666.5]]},"turn":{"src":"assets/cust/cus_student_turn_v001.webp","frames":[[159,15,201,483,259.5],[683,16,181,483,775.0],[1194,16,174,483,1284.5],[170,526,177,483,258.0],[666,526,204,483,767.5]]},"diagdown":{"src":"assets/cust/cus_student_diagdown_v001.webp","frames":[[73,34,213,462,177.5],[406,33,206,462,508.5],[734,33,205,462,836.0],[81,532,206,462,183.5],[411,538,205,462,513.0],[739,539,208,462,842.5],[82,1054,207,462,185.0],[402,1048,213,462,508.0],[732,1054,218,462,839.0]]},"diagup":{"src":"assets/cust/cus_student_diagup_v001.webp","frames":[[68,39,203,461,174.0],[395,36,214,461,501.5],[736,28,208,461,839.5],[69,543,211,461,174.0],[395,546,219,461,504.0],[728,546,216,461,835.5],[61,1051,223,461,172.0],[401,1059,212,461,506.5],[738,1062,202,461,843.0]]}},"planer":{"down":{"src":"assets/cust/cus_planer_down_v002.webp","frames":[[68,8,110,276,122.0],[257,8,112,278,312.0],[446,8,116,279,503.0],[640,8,113,278,693.0],[829,7,114,279,887.5],[1022,7,113,279,1078.5],[1211,7,117,281,1269.5],[1405,7,115,280,1463.0],[1598,8,110,279,1652.0]]},"side":{"src":"assets/cust/cus_planer_side_v002.webp","frames":[[76,3,99,283,129.0],[248,4,129,282,321.0],[434,3,136,284,509.5],[627,3,137,284,701.5],[818,3,139,283,893.0],[1015,4,131,282,1083.5],[1203,3,139,283,1277.0],[1396,3,138,283,1469.0],[1589,3,132,283,1657.5]]},"up":{"src":"assets/cust/cus_planer_up_v002.webp","frames":[[64,1,113,273,122.5],[250,0,117,277,310.5],[439,1,119,276,501.5],[631,2,119,278,692.5],[823,0,121,280,887.0],[1018,1,118,278,1079.5],[1208,0,120,279,1270.5],[1400,0,119,280,1462.5],[1588,1,119,278,1649.5]]},"turn":{"src":"assets/cust/cus_planer_turn_v001.webp","frames":[[163,19,190,478,257.0],[674,22,180,478,760.0],[1189,23,165,478,1260.0],[173,532,171,478,260.5],[664,531,200,478,767.0]]},"diagdown":{"src":"assets/cust/cus_planer_diagdown_v001.webp","frames":[[58,28,211,457,157.5],[393,28,217,457,495.5],[736,28,224,457,843.5],[55,526,224,457,163.0],[407,537,197,457,503.0],[740,537,208,457,842.0],[64,1049,195,457,163.0],[383,1038,229,457,491.0],[734,1049,226,457,840.0]]},"diagup":{"src":"assets/cust/cus_planer_diagup_v001.webp","frames":[[65,26,214,474,170.5],[410,18,186,474,505.5],[751,22,169,474,838.5],[88,536,199,474,191.5],[423,535,195,474,521.5],[758,532,192,474,854.0],[89,1037,198,474,188.5],[402,1043,202,474,502.5],[732,1043,211,474,834.0]]}},"zurueck":{"down":{"src":"assets/cust/cus_zurueck_down_v002.webp","frames":[[59,8,127,278,121.5],[272,8,134,278,335.0],[493,9,130,277,555.5],[708,9,135,277,770.5],[927,9,133,277,990.0],[1139,9,131,277,1207.5],[1365,9,133,277,1429.0],[1588,9,129,277,1651.5]]},"side":{"src":"assets/cust/cus_zurueck_side_v002.webp","frames":[[69,3,105,280,121.0],[263,4,139,280,325.0],[468,4,149,281,541.0],[687,4,144,280,755.5],[903,4,145,280,972.5],[1123,4,145,280,1194.5],[1348,4,143,281,1416.5],[1567,4,141,281,1639.0]]},"up":{"src":"assets/cust/cus_zurueck_up_v002.webp","frames":[[58,2,129,282,123.0],[266,0,133,280,337.5],[481,0,131,279,551.0],[697,0,136,281,769.0],[919,1,128,280,987.5],[1139,1,136,281,1208.5],[1363,0,135,281,1434.5],[1585,1,131,281,1653.5]]},"turn":{"src":"assets/cust/cus_zurueck_turn_v001.webp","frames":[[157,20,201,463,257.0],[682,23,171,463,765.5],[1202,23,165,463,1273.0],[171,535,178,463,261.5],[662,535,212,463,767.5]]},"diagdown":{"src":"assets/cust/cus_zurueck_diagdown_v001.webp","frames":[[61,44,237,456,178.0],[393,42,217,456,497.5],[725,36,226,456,833.5],[55,544,249,456,177.5],[398,541,196,456,491.5],[714,545,242,456,833.0],[74,1046,177,456,163.0],[379,1048,245,456,499.5],[711,1048,242,456,827.5]]},"diagup":{"src":"assets/cust/cus_zurueck_diagup_v001.webp","frames":[[67,26,223,474,165.5],[392,22,216,474,499.0],[728,23,193,474,824.5],[59,537,203,474,160.0],[391,536,231,474,505.5],[720,535,232,474,833.5],[72,1038,217,474,179.0],[391,1043,228,474,504.0],[725,1045,209,474,828.5]]}},"raucher":{"down":{"src":"assets/cust/cus_raucher_down_v002.webp","frames":[[58,12,116,275,116.0],[265,12,117,275,319.0],[460,12,120,275,520.0],[644,12,122,274,708.5],[836,13,117,274,893.5],[1019,13,115,274,1078.0],[1209,14,122,274,1270.0],[1407,13,110,275,1461.0],[1595,13,118,275,1654.5]]},"side":{"src":"assets/cust/cus_raucher_side_v002.webp","frames":[[70,5,97,271,118.5],[250,6,136,269,317.5],[442,5,141,270,518.0],[635,5,144,269,710.5],[830,5,132,270,895.5],[1013,5,140,270,1086.0],[1201,6,137,269,1270.0],[1391,6,139,269,1462.0],[1581,6,136,268,1654.0]]},"up":{"src":"assets/cust/cus_raucher_up_v002.webp","frames":[[55,0,118,275,114.0],[254,0,118,276,314.5],[453,0,121,277,514.5],[643,0,122,276,702.5],[835,0,117,277,893.0],[1018,0,125,276,1079.0],[1206,0,121,277,1268.5],[1402,0,119,277,1462.0],[1594,0,121,277,1655.0]]},"turn":{"src":"assets/cust/cus_raucher_turn_v001.webp","frames":[[158,18,191,467,253.5],[677,22,168,467,760.0],[1193,22,167,467,1267.5],[172,533,168,467,256.5],[670,533,197,467,768.0]]},"diagdown":{"src":"assets/cust/cus_raucher_diagdown_v001.webp","frames":[[64,33,231,465,178.0],[400,28,218,465,506.5],[739,19,221,465,846.0],[69,523,232,465,182.5],[408,533,193,465,500.0],[732,534,231,465,844.5],[85,1047,176,465,173.0],[391,1040,235,465,505.0],[725,1053,240,465,843.0]]},"diagup":{"src":"assets/cust/cus_raucher_diagup_v001.webp","frames":[[65,35,220,465,174.0],[391,32,210,465,495.0],[717,27,193,465,817.0],[60,540,205,465,162.0],[380,540,231,465,494.0],[710,537,220,465,818.5],[61,1037,227,465,173.0],[377,1047,232,465,492.0],[718,1049,209,465,818.0]]}},"urlaub":{"down":{"src":"assets/cust/cus_urlaub_down_v002.webp","frames":[[65,7,104,259,117.5],[265,7,111,261,320.0],[464,7,109,260,517.0],[652,7,113,260,709.0],[848,7,111,260,903.5],[1033,7,108,260,1087.5],[1215,7,113,260,1273.0],[1403,7,111,260,1458.0],[1600,7,112,260,1656.5]]},"side":{"src":"assets/cust/cus_urlaub_side_v002.webp","frames":[[72,0,84,267,113.5],[242,0,123,267,304.5],[424,0,136,267,493.5],[622,0,127,266,682.5],[819,0,130,267,879.5],[1009,0,126,267,1065.0],[1194,0,137,266,1258.0],[1399,0,123,266,1452.0],[1600,0,97,266,1654.5]]},"up":{"src":"assets/cust/cus_urlaub_up_v002.webp","frames":[[55,0,119,280,115.0],[246,0,121,281,309.0],[439,0,126,283,504.5],[639,0,121,281,700.0],[831,0,122,283,894.0],[1024,0,121,282,1085.0],[1211,0,126,284,1275.5],[1401,0,123,281,1464.5],[1598,0,123,282,1659.0]]},"turn":{"src":"assets/cust/cus_urlaub_turn_v001.webp","frames":[[171,29,193,470,267.5],[665,31,173,470,752.5],[1165,29,149,470,1244.0],[169,532,166,470,254.0],[661,532,198,470,760.0]]},"diagdown":{"src":"assets/cust/cus_urlaub_diagdown_v001.webp","frames":[[62,53,234,446,178.0],[394,53,216,446,497.0],[718,37,230,446,825.5],[59,536,237,446,174.5],[408,554,182,446,494.5],[714,553,232,446,827.5],[84,1048,167,446,167.0],[381,1039,245,446,501.5],[713,1046,240,446,831.0]]},"diagup":{"src":"assets/cust/cus_urlaub_diagup_v001.webp","frames":[[62,40,231,451,174.5],[405,35,206,451,504.5],[738,28,226,451,845.5],[49,552,236,451,164.0],[398,551,226,451,508.5],[743,546,225,451,851.5],[66,1066,227,451,177.0],[399,1063,227,451,509.5],[733,1052,206,451,833.5]]}},"selbst":{"down":{"src":"assets/cust/cus_selbst_down_v002.webp","frames":[[60,22,204,473,163.0],[406,22,205,475,509.5],[760,22,204,471,861.5],[60,526,204,476,163.5],[412,525,202,467,509.5],[763,524,203,478,862.0],[63,1030,202,481,164.0],[411,1030,199,482,510.0],[763,1030,203,465,862.0]]},"side":{"src":"assets/cust/cus_selbst_side_v002.webp","frames":[[81,18,180,479,170.5],[380,17,263,483,510.5],[754,16,202,482,858.5],[43,520,260,481,171.5],[406,520,206,478,511.5],[733,518,256,484,859.0],[53,1024,234,477,171.5],[383,1024,259,486,510.5],[766,1024,192,481,860.0]]},"up":{"src":"assets/cust/cus_selbst_up_v002.webp","frames":[[69,16,208,481,174.0],[398,16,212,481,512.5],[748,16,216,482,860.0],[58,518,219,506,171.0],[401,517,222,507,511.0],[747,517,220,507,862.0],[61,1024,211,488,173.5],[411,1024,217,482,512.0],[749,1024,213,482,862.0]]},"turn":{"src":"assets/cust/cus_selbst_turn_v001.webp","frames":[[155,18,204,474,257.0],[675,19,184,474,767.0],[1192,20,171,474,1265.0],[168,530,180,474,260.0],[659,530,216,474,766.5]]},"diagdown":{"src":"assets/cust/cus_selbst_diagdown_v001.webp","frames":[[55,46,235,451,168.0],[387,45,229,451,497.5],[725,33,234,451,837.0],[61,540,239,451,178.0],[399,541,200,451,498.5],[722,542,236,451,837.0],[67,1048,192,451,163.0],[379,1042,242,451,496.5],[719,1047,237,451,833.5]]},"diagup":{"src":"assets/cust/cus_selbst_diagup_v001.webp","frames":[[73,35,213,463,174.0],[394,30,221,463,503.5],[738,28,190,463,834.0],[65,540,205,463,167.0],[396,540,231,463,510.0],[729,540,232,463,843.0],[78,1040,227,463,188.5],[387,1047,237,463,503.0],[733,1049,202,463,835.5]]}},"angeh":{"side":{"src":"assets/cust/cus_angeh_side_v003.webp","frames":[[1107,9,82,275,1148.0],[980,10,107,274,1033.5],[838,10,122,274,899.0],[699,9,119,275,758.5],[547,6,132,278,613.0],[397,9,130,275,462.0],[258,9,119,275,317.5],[123,9,115,275,180.5],[20,9,83,275,61.5]]},"up":{"src":"assets/cust/cus_angeh_up_v002.webp","frames":[[20,7,109,277,74.5],[149,6,110,278,204.0],[279,7,109,277,333.5],[408,6,111,278,463.5],[539,6,109,278,593.5],[668,6,110,278,723.0],[798,6,110,278,853.0],[928,7,111,277,983.5],[1059,6,110,278,1114.0]]},"down":{"src":"assets/cust/cus_angeh_down_v002.webp","frames":[[20,6,105,278,72.5],[145,6,103,278,196.5],[268,7,106,277,321.0],[394,6,103,278,445.5],[517,6,105,278,569.5],[642,6,107,278,695.5],[769,6,106,278,822.0],[895,6,108,278,949.0],[1023,6,108,278,1077.0]]},"turn":{"src":"assets/cust/cus_angeh_turn_v001.webp","frames":[[156,21,192,472,251.5],[663,21,163,472,744.0],[1180,22,148,472,1245.5],[169,529,161,472,249.5],[659,528,197,472,757.0]]},"diagdown":{"src":"assets/cust/cus_angeh_diagdown_v001.webp","frames":[[65,41,221,459,173.0],[399,38,216,459,504.5],[738,34,216,459,843.0],[70,524,223,459,178.5],[412,540,205,459,512.5],[742,539,220,459,848.5],[79,1044,186,459,172.5],[393,1043,232,459,508.0],[737,1048,223,459,846.5]]},"diagup":{"src":"assets/cust/cus_angeh_diagup_v001.webp","frames":[[73,20,212,475,173.5],[398,18,213,475,503.0],[722,7,198,475,820.5],[61,528,203,475,162.0],[394,529,217,475,502.0],[728,527,217,475,836.0],[68,1040,216,475,175.5],[400,1040,213,475,506.0],[729,1044,206,475,829.0]]}},"lagerist":{"down":{"src":"assets/cust/cus_lagerist_down_v001.webp","frames":[[110,37,122,273,170.3],[448,37,128,273,511.0],[790,37,127,272,852.9],[106,378,128,274,168.8],[449,378,126,274,511.5],[790,378,127,274,852.5],[106,719,129,273,168.7],[448,719,127,273,511.7],[790,719,128,273,853.8]]},"side":{"src":"assets/cust/cus_lagerist_side_v001.webp","frames":[[134,37,72,273,172.5],[441,36,142,274,519.1],[783,36,140,274,856.9],[110,378,121,274,174.8],[449,379,125,273,514.0],[775,378,158,274,861.2],[104,719,132,273,172.7],[455,720,114,272,514.7],[788,720,131,272,850.9]]},"up":{"src":"assets/cust/cus_lagerist_up_v001.webp","frames":[[111,36,119,273,169.9],[451,36,122,274,512.0],[790,36,127,274,854.9],[106,378,128,274,171.4],[446,378,132,274,511.8],[791,379,125,273,851.7],[107,719,126,274,168.7],[449,719,126,274,510.4],[792,719,123,274,853.8]]},"turn":{"src":"assets/cust/cus_lagerist_turn_v001.webp","frames":[[154,19,228,478,267.5],[662,19,197,478,761.0],[1178,19,138,478,1250.0],[165,527,191,478,261.0],[650,527,232,478,765.5]]},"diagdown":{"src":"assets/cust/cus_lagerist_diagdown_v001.webp","frames":[[56,36,241,457,175.5],[387,32,223,457,498.0],[720,23,238,457,837.0],[53,534,249,457,177.0],[390,534,232,457,505.0],[712,529,241,457,831.0],[62,1041,225,457,174.0],[380,1045,250,457,504.5],[720,1046,237,457,837.5]]},"diagup":{"src":"assets/cust/cus_lagerist_diagup_v001.webp","frames":[[51,32,231,458,165.5],[386,29,242,458,505.0],[729,30,236,458,845.5],[59,538,239,458,178.0],[386,540,229,458,500.0],[725,540,235,458,842.0],[56,1040,236,458,173.5],[395,1048,231,458,510.0],[724,1049,231,458,839.0]]}},"pseudo":{"down":{"src":"assets/cust/cus_pseudo_down_v001.webp","frames":[[114,19,113,308,170.4],[453,19,122,309,511.6],[794,19,120,310,852.7],[112,360,118,310,169.4],[451,360,122,310,511.3],[790,360,122,309,852.6],[108,701,121,311,169.7],[456,701,114,311,511.3],[796,701,115,308,853.4]]},"side":{"src":"assets/cust/cus_pseudo_side_v001.webp","frames":[[135,30,80,292,174.2],[441,30,128,292,512.8],[785,30,140,292,855.6],[106,371,144,292,172.1],[475,371,92,292,515.2],[769,371,159,292,857.3],[89,712,163,292,174.9],[453,712,128,292,513.7],[822,712,75,293,856.5]]},"up":{"src":"assets/cust/cus_pseudo_up_v001.webp","frames":[[118,22,107,302,171.0],[460,21,111,303,513.6],[794,22,112,302,850.5],[110,363,112,301,166.5],[452,363,113,302,510.6],[802,363,112,302,855.4],[120,704,112,302,173.8],[454,704,108,302,508.0],[797,704,110,302,852.7]]},"turn":{"src":"assets/cust/cus_pseudo_turn_v001.webp","frames":[[170,20,181,479,260.0],[677,22,167,479,760.0],[1205,22,131,479,1265.5],[177,526,162,479,258.5],[669,525,188,479,762.5]]},"diagdown":{"src":"assets/cust/cus_pseudo_diagdown_v001.webp","frames":[[74,29,216,465,181.0],[409,27,208,465,510.0],[745,22,209,465,848.0],[73,524,218,465,181.0],[412,537,187,465,505.0],[751,537,185,465,843.0],[75,1054,192,465,170.5],[407,1051,209,465,509.5],[743,1054,217,465,849.0]]},"diagup":{"src":"assets/cust/cus_pseudo_diagup_v001.webp","frames":[[63,32,218,473,157.5],[394,28,198,473,492.5],[738,24,188,473,833.0],[64,541,186,473,156.5],[396,538,215,473,503.0],[729,537,216,473,836.5],[60,1024,211,473,165.0],[392,1037,213,473,498.0],[730,1043,213,473,837.0]]}},"tuete":{"down":{"src":"assets/cust/cus_tuete_down_v001.webp","frames":[[106,16,129,311,172.1],[447,16,129,311,513.9],[789,16,128,312,855.4],[106,358,129,312,172.3],[447,358,128,309,513.0],[789,357,130,313,855.2],[106,699,128,311,172.7],[448,699,127,309,513.9],[789,699,128,312,854.8]]},"side":{"src":"assets/cust/cus_tuete_side_v001.webp","frames":[[112,19,108,308,176.3],[453,19,121,305,517.3],[795,19,139,307,859.6],[113,360,132,307,177.8],[454,360,130,307,522.7],[794,360,141,307,865.2],[112,701,144,307,181.7],[453,701,118,306,517.5],[795,701,130,307,860.7]]},"up":{"src":"assets/cust/cus_tuete_up_v001.webp","frames":[[112,15,132,312,173.0],[448,15,136,311,512.3],[785,15,138,310,851.4],[106,357,134,308,169.2],[443,356,141,309,511.4],[789,357,137,308,853.4],[110,698,134,309,172.3],[454,699,130,307,513.7],[797,699,129,309,856.0]]},"turn":{"src":"assets/cust/cus_tuete_turn_v001.webp","frames":[[157,15,211,483,261.0],[642,17,212,483,747.5],[1177,17,169,483,1261.0],[192,528,178,483,281.0],[654,527,214,483,760.5]]},"diagdown":{"src":"assets/cust/cus_tuete_diagdown_v001.webp","frames":[[55,29,248,459,181.5],[396,27,228,459,509.0],[734,24,210,459,834.5],[53,536,207,459,161.5],[380,537,237,459,492.5],[721,540,249,459,851.0],[53,1051,245,459,179.5],[386,1051,246,459,514.0],[717,1055,256,459,849.5]]},"diagup":{"src":"assets/cust/cus_tuete_diagup_v001.webp","frames":[[74,31,233,451,187.5],[410,27,221,451,518.5],[747,22,216,451,852.5],[82,543,215,451,189.0],[405,539,223,451,516.0],[741,543,229,451,855.0],[76,1044,227,451,189.0],[408,1053,223,451,519.0],[743,1059,221,451,853.0]]}},"anzug":{"down":{"src":"assets/cust/cus_anzug_down_v001.webp","frames":[[111,15,120,313,170.7],[448,15,122,307,509.6],[788,15,124,310,850.2],[106,356,125,309,167.3],[451,356,122,309,510.6],[794,356,123,307,852.3],[111,697,122,310,170.4],[454,697,118,311,510.9],[790,697,123,311,851.5]]},"side":{"src":"assets/cust/cus_anzug_side_v001.webp","frames":[[135,14,84,311,178.7],[450,14,112,309,517.5],[768,14,171,308,858.2],[108,355,150,309,175.8],[472,355,97,310,521.7],[764,355,178,308,859.4],[88,696,180,309,177.4],[468,696,99,310,520.4],[800,696,130,310,861.5]]},"up":{"src":"assets/cust/cus_anzug_up_v001.webp","frames":[[113,14,118,313,171.2],[452,14,125,310,514.3],[792,14,128,310,856.7],[111,356,124,303,174.2],[451,356,125,303,514.0],[796,355,117,304,854.8],[113,697,114,307,170.9],[455,697,115,307,512.7],[796,697,121,307,855.7]]},"turn":{"src":"assets/cust/cus_anzug_turn_v001.webp","frames":[[169,14,179,481,258.0],[674,15,165,481,756.5],[1215,15,128,481,1283.5],[190,526,158,481,270.0],[674,525,188,481,767.5]]},"diagdown":{"src":"assets/cust/cus_anzug_diagdown_v001.webp","frames":[[65,26,223,469,176.0],[406,26,209,469,508.5],[748,20,203,469,846.5],[81,535,188,469,174.5],[414,533,186,469,498.0],[761,532,167,469,838.5],[89,1047,158,469,167.5],[399,1037,222,469,508.5],[735,1047,217,469,842.0]]},"diagup":{"src":"assets/cust/cus_anzug_diagup_v001.webp","frames":[[70,33,203,459,173.5],[398,33,212,459,503.5],[738,31,188,459,832.0],[59,545,225,459,171.0],[398,545,212,459,503.5],[728,544,218,459,836.5],[69,1047,221,459,179.0],[397,1051,221,459,507.0],[733,1052,200,459,839.0]]}},"spaet":{"down":{"src":"assets/cust/cus_spaet_down_v001.webp","frames":[[121,18,107,307,174.9],[461,18,107,307,516.0],[803,18,108,305,857.5],[120,359,107,306,173.9],[462,359,109,304,516.4],[804,359,109,306,858.2],[121,700,106,306,175.0],[461,700,107,305,515.5],[803,700,107,305,857.8]]},"side":{"src":"assets/cust/cus_spaet_side_v001.webp","frames":[[121,20,108,301,179.7],[462,20,108,301,520.2],[775,20,136,300,860.7],[98,361,131,298,178.2],[462,361,109,299,521.8],[803,361,108,297,863.6],[99,703,131,296,181.0],[462,703,118,298,522.5],[803,702,108,299,863.3]]},"up":{"src":"assets/cust/cus_spaet_up_v001.webp","frames":[[116,16,106,306,168.8],[453,16,112,305,509.1],[796,16,110,304,850.7],[110,357,110,305,166.5],[457,357,107,303,510.1],[803,357,105,304,855.4],[119,698,105,305,171.5],[460,698,104,303,512.2],[796,698,109,306,851.0]]},"turn":{"src":"assets/cust/cus_spaet_turn_v001.webp","frames":[[170,14,184,483,261.5],[670,16,197,483,768.0],[1186,16,186,483,1278.5],[170,529,173,483,256.0],[672,529,182,483,762.5]]},"diagdown":{"src":"assets/cust/cus_spaet_diagdown_v001.webp","frames":[[73,35,217,456,191.0],[422,33,197,456,520.0],[752,34,194,456,848.5],[75,538,216,456,191.0],[417,538,203,456,520.5],[751,538,197,456,849.0],[92,1054,199,456,191.0],[393,1048,227,456,520.5],[752,1050,199,456,851.0]]},"diagup":{"src":"assets/cust/cus_spaet_diagup_v001.webp","frames":[[63,35,222,458,167.5],[407,31,188,458,500.0],[761,34,173,458,847.0],[83,544,181,458,173.0],[413,541,188,458,506.5],[753,542,185,458,847.0],[77,1049,188,458,170.5],[409,1054,191,458,504.0],[743,1055,201,458,849.0]]}}};
+var PC_CUSTOMER_ATLASES={"inhal":{"down":{"src":"assets/cust/cus_inhal_down_v001.webp","frames":[[113,19,118,307,170.0],[451,18,129,309,509.6],[791,20,129,307,850.8],[114,358,117,308,169.4],[453,357,122,305,509.9],[792,357,125,302,851.7],[109,698,126,301,169.5],[452,698,124,305,509.8],[795,698,122,305,851.4]]},"side":{"src":"assets/cust/cus_inhal_side_v001.webp","frames":[[144,19,97,310,179.3],[419,21,170,308,512.0],[780,28,138,299,845.3],[128,367,114,305,172.8],[440,359,136,312,507.8],[747,362,181,308,843.3],[117,709,127,302,172.1],[458,709,121,301,507.3],[766,701,153,309,847.3]]},"up":{"src":"assets/cust/cus_inhal_up_v001.webp","frames":[[118,20,106,303,170.3],[458,20,106,303,511.5],[798,20,107,303,852.3],[116,361,107,296,170.5],[457,361,108,296,511.6],[799,361,109,296,852.2],[117,702,109,297,170.4],[457,702,107,298,511.5],[798,702,107,298,852.3]]}},"saft":{"down":{"src":"assets/cust/cus_saft_down_v001.webp","frames":[[106,14,140,309,173.3],[447,14,140,309,514.6],[788,14,141,310,855.7],[106,355,140,310,173.1],[447,355,140,307,514.3],[789,355,139,310,855.6],[106,696,140,310,172.8],[447,696,140,310,514.0],[789,696,140,310,855.3]]},"side":{"src":"assets/cust/cus_saft_side_v001.webp","frames":[[109,13,128,313,176.8],[426,14,148,311,514.7],[778,16,138,310,852.4],[108,357,125,310,174.6],[443,357,128,310,512.9],[755,356,172,310,851.7],[108,698,132,311,174.5],[446,697,126,311,513.1],[751,698,171,310,852.8]]},"up":{"src":"assets/cust/cus_saft_up_v001.webp","frames":[[108,14,135,306,169.7],[450,15,135,305,512.0],[791,16,135,303,853.7],[109,358,134,303,171.2],[451,356,134,302,513.3],[792,356,134,302,854.1],[109,696,135,303,171.4],[451,696,134,303,512.6],[792,697,134,305,853.4]]}},"aerger":{"down":{"src":"assets/cust/cus_aerger_down_v001.webp","frames":[[91,21,159,298,170.0],[438,20,147,299,512.1],[778,21,149,298,853.4],[93,362,154,298,170.5],[434,362,154,299,509.8],[775,362,154,299,851.2],[93,703,153,298,169.3],[435,703,153,298,510.2],[777,703,150,298,853.3]]},"side":{"src":"assets/cust/cus_aerger_side_v001.webp","frames":[[124,21,91,298,171.9],[417,21,188,298,524.9],[763,21,179,298,852.8],[112,361,116,299,172.9],[437,361,149,299,515.1],[746,361,212,299,860.7],[80,703,181,298,163.0],[450,703,121,298,518.1],[777,703,151,298,855.3]]},"up":{"src":"assets/cust/cus_aerger_up_v001.webp","frames":[[98,20,143,299,169.7],[440,20,144,300,510.4],[782,20,140,299,851.9],[99,362,143,298,170.3],[440,362,142,298,511.6],[782,362,141,298,853.6],[100,703,140,298,169.6],[441,703,142,298,511.2],[780,703,144,299,849.5]]}},"bau":{"down":{"src":"assets/cust/cus_bau_down_v001.webp","frames":[[100,15,141,309,170.1],[441,16,141,308,511.5],[782,16,142,309,852.7],[99,357,142,309,171.4],[441,357,142,309,511.5],[783,357,142,301,853.0],[100,698,142,309,169.4],[441,698,143,309,512.1],[783,698,141,304,853.0]]},"side":{"src":"assets/cust/cus_bau_side_v001.webp","frames":[[127,19,84,301,172.9],[445,19,124,296,514.6],[764,19,167,294,857.2],[100,360,149,298,175.6],[452,360,120,298,514.4],[770,360,159,296,856.1],[105,702,145,299,172.7],[471,702,95,299,513.9],[806,702,84,299,854.9]]},"up":{"src":"assets/cust/cus_bau_up_v001.webp","frames":[[105,19,132,304,170.3],[441,19,139,304,510.5],[781,19,139,304,850.3],[100,360,136,303,167.9],[446,360,131,301,511.3],[789,360,135,303,854.9],[108,702,134,295,173.3],[447,702,130,298,511.6],[787,702,132,298,852.8]]}},"eilig":{"down":{"src":"assets/cust/cus_eilig_down_v002.webp","frames":[[66,9,119,273,126.5],[273,9,118,276,332.5],[466,9,119,276,526.5],[666,10,107,273,722.0],[837,9,115,271,895.0],[1032,9,111,275,1088.5],[1225,9,110,274,1282.5],[1426,9,115,275,1486.5],[1617,9,107,274,1672.0]]},"side":{"src":"assets/cust/cus_eilig_side_v002.webp","frames":[[81,0,93,278,128.0],[260,0,137,278,330.5],[451,2,140,277,524.0],[651,0,136,278,721.0],[850,0,94,278,898.0],[1007,1,138,278,1078.0],[1203,0,143,278,1276.5],[1403,0,140,279,1476.5],[1598,0,139,278,1670.5]]},"up":{"src":"assets/cust/cus_eilig_up_v002.webp","frames":[[66,0,117,276,124.5],[267,0,119,279,328.0],[460,1,118,278,520.0],[654,1,117,276,713.0],[836,0,116,276,893.5],[1019,0,119,279,1079.0],[1216,0,118,277,1275.5],[1414,0,120,280,1475.0],[1607,0,120,281,1667.5]]},"turn":{"src":"assets/cust/cus_eilig_turn_v001.webp","frames":[[164,23,187,464,257.0],[678,25,166,464,760.5],[1193,25,147,464,1258.5],[182,536,160,464,262.5],[669,535,194,464,765.5]]},"diagdown":{"src":"assets/cust/cus_eilig_diagdown_v001.webp","frames":[[64,38,229,451,177.5],[402,33,206,451,502.0],[740,26,208,451,841.5],[64,528,230,451,177.0],[406,539,186,451,495.0],[730,539,217,451,835.0],[76,1062,178,451,165.5],[393,1058,228,451,506.0],[725,1061,226,451,837.0]]},"diagup":{"src":"assets/cust/cus_eilig_diagup_v001.webp","frames":[[70,30,210,470,163.5],[398,21,207,470,499.5],[739,24,182,470,832.0],[63,539,194,470,159.5],[394,537,225,470,504.5],[732,535,215,470,837.0],[73,1032,215,470,177.5],[396,1039,222,470,505.0],[733,1043,204,470,836.5]]}},"vater":{"down":{"src":"assets/cust/cus_vater_down_v002.webp","frames":[[27,10,181,280,152.0],[248,11,182,279,375.0],[470,14,181,276,593.5],[688,14,179,276,810.0],[907,14,179,277,1030.5],[1123,13,173,278,1243.0],[1338,14,180,277,1457.5],[1562,14,174,276,1681.0]]},"side":{"src":"assets/cust/cus_vater_side_v002.webp","frames":[[72,10,226,437,227.5],[410,10,274,437,587.5],[757,11,290,436,950.0],[43,490,287,436,226.5],[401,490,290,438,584.0],[760,491,297,437,945.0],[44,971,285,443,227.0],[395,971,296,444,581.5],[759,970,259,449,929.5]]},"up":{"src":"assets/cust/cus_vater_up_v002.webp","frames":[[56,24,267,430,139.5],[411,32,280,422,507.0],[772,30,281,424,866.0],[51,499,289,432,147.5],[410,509,281,421,505.0],[778,506,280,425,868.0],[44,980,284,429,136.5],[419,981,278,428,508.0],[763,979,293,432,864.0]]},"width":1.65,"turn":{"src":"assets/cust/cus_vater_turn_v001.webp","frames":[[106,11,273,462,242.0],[638,15,237,462,756.0],[1158,17,223,462,1255.0],[120,532,266,462,253.5],[614,531,301,462,765.0]]},"diagdown":{"src":"assets/cust/cus_vater_diagdown_v001.webp","frames":[[40,37,271,423,178.5],[380,34,259,423,508.5],[714,34,239,423,837.5],[38,538,245,423,162.5],[379,540,246,423,502.5],[715,540,269,423,853.5],[39,1057,249,423,166.5],[375,1058,279,423,518.0],[713,1060,277,423,855.0]]},"diagup":{"src":"assets/cust/cus_vater_diagup_v001.webp","frames":[[38,58,286,419,178.0],[371,53,272,419,505.5],[717,48,261,419,842.0],[58,551,250,419,187.5],[379,556,268,419,506.5],[688,557,293,419,826.5],[30,1065,279,419,166.5],[364,1075,279,419,500.0],[702,1073,277,419,834.5]]}},"misstrau":{"down":{"src":"assets/cust/cus_misstrau_down_v002.webp","frames":[[44,8,128,271,108.0],[244,8,132,275,306.5],[437,8,132,276,501.5],[637,8,131,275,698.0],[833,8,128,276,892.5],[1023,8,126,276,1083.0],[1212,8,130,275,1272.5],[1401,8,129,275,1461.0],[1599,8,131,274,1661.5]]},"side":{"src":"assets/cust/cus_misstrau_side_v002.webp","frames":[[57,0,101,283,108.5],[236,0,140,282,305.5],[428,1,146,281,500.0],[622,0,150,282,697.5],[823,1,142,281,891.0],[1019,0,127,282,1083.0],[1202,1,145,281,1274.5],[1399,1,143,281,1468.0],[1589,1,135,281,1666.5]]},"up":{"src":"assets/cust/cus_misstrau_up_v002.webp","frames":[[44,0,129,276,108.0],[241,0,128,282,305.0],[436,0,123,281,499.5],[633,0,122,281,697.0],[827,0,124,281,892.0],[1019,0,122,281,1084.5],[1208,0,123,281,1273.5],[1399,0,124,282,1465.0],[1599,0,129,281,1664.0]]},"turn":{"src":"assets/cust/cus_misstrau_turn_v001.webp","frames":[[153,28,208,460,256.5],[669,29,182,460,759.5],[1179,29,154,460,1250.0],[174,537,173,460,260.0],[663,537,209,460,767.0]]},"diagdown":{"src":"assets/cust/cus_misstrau_diagdown_v001.webp","frames":[[55,47,241,447,171.5],[393,47,225,447,502.5],[726,35,231,447,837.0],[56,536,248,447,176.0],[404,543,194,447,501.0],[723,544,240,447,839.0],[74,1045,184,447,166.0],[387,1040,245,447,505.0],[721,1045,244,447,839.5]]},"diagup":{"src":"assets/cust/cus_misstrau_diagup_v001.webp","frames":[[71,39,221,460,175.0],[392,36,220,460,500.5],[736,36,187,460,829.5],[66,546,208,460,169.5],[385,544,243,460,505.0],[723,544,237,460,839.5],[67,1038,237,460,183.5],[387,1047,233,460,501.5],[724,1050,216,460,831.0]]}},"vielred":{"down":{"src":"assets/cust/cus_vielred_down_v002.webp","frames":[[52,18,126,265,116.0],[246,18,136,266,313.5],[453,18,128,266,514.5],[631,18,137,269,704.0],[824,18,133,269,890.0],[1004,18,132,266,1074.0],[1196,18,130,269,1260.0],[1384,18,128,265,1452.0],[1583,18,134,266,1649.0]]},"side":{"src":"assets/cust/cus_vielred_side_v002.webp","frames":[[61,5,102,268,111.5],[240,5,129,269,302.0],[428,6,140,268,500.5],[624,6,134,268,690.0],[816,8,136,266,882.0],[1005,6,145,268,1076.0],[1196,8,141,266,1264.0],[1380,7,143,267,1455.5],[1578,6,141,268,1650.0]]},"up":{"src":"assets/cust/cus_vielred_up_v002.webp","frames":[[48,0,131,274,113.5],[238,0,139,276,309.5],[432,0,142,276,503.5],[627,0,144,277,701.5],[817,0,140,278,888.5],[1005,0,138,278,1074.5],[1198,0,136,278,1270.5],[1393,0,135,278,1462.0],[1588,0,141,278,1660.5]]},"turn":{"src":"assets/cust/cus_vielred_turn_v001.webp","frames":[[152,11,208,472,256.0],[663,14,191,472,756.0],[1163,14,190,472,1246.5],[167,526,184,472,260.5],[650,525,221,472,759.5]]},"diagdown":{"src":"assets/cust/cus_vielred_diagdown_v001.webp","frames":[[44,29,242,465,161.5],[385,29,232,465,498.5],[731,21,237,465,844.0],[41,519,250,465,161.0],[394,532,205,465,497.5],[727,536,240,465,843.5],[59,1040,198,465,155.0],[379,1025,248,465,498.0],[723,1039,246,465,843.5]]},"diagup":{"src":"assets/cust/cus_vielred_diagup_v001.webp","frames":[[59,29,222,463,163.0],[397,26,219,463,505.0],[742,22,194,463,843.5],[52,535,210,463,156.5],[388,535,239,463,507.0],[727,534,238,463,843.0],[60,1036,228,463,172.0],[390,1044,234,463,505.0],[736,1046,205,463,839.5]]}},"chronik":{"down":{"src":"assets/cust/cus_chronik_down_v002.webp","frames":[[57,11,125,280,119.5],[256,10,123,281,319.5],[450,11,126,279,515.0],[647,11,121,279,712.5],[827,11,121,282,889.0],[1010,10,124,279,1071.0],[1209,10,119,279,1268.5],[1394,11,120,279,1453.5],[1588,11,124,279,1649.0]]},"side":{"src":"assets/cust/cus_chronik_side_v002.webp","frames":[[62,5,103,277,114.0],[247,4,138,278,311.0],[435,5,146,277,510.0],[629,4,150,278,701.0],[824,7,137,276,886.5],[1004,6,145,277,1068.5],[1191,4,144,279,1256.5],[1380,5,142,277,1445.5],[1595,4,102,278,1647.0]]},"up":{"src":"assets/cust/cus_chronik_up_v002.webp","frames":[[58,0,123,280,119.0],[262,0,118,279,318.0],[450,0,120,280,512.0],[640,0,119,276,702.0],[824,1,123,278,886.5],[1011,2,115,279,1069.5],[1198,0,118,281,1260.0],[1388,0,119,281,1450.0],[1587,0,123,280,1648.0]]},"turn":{"src":"assets/cust/cus_chronik_turn_v001.webp","frames":[[164,17,204,468,265.5],[661,21,183,468,752.0],[1156,21,178,468,1236.5],[175,533,183,468,266.0],[653,531,207,468,756.0]]},"diagdown":{"src":"assets/cust/cus_chronik_diagdown_v001.webp","frames":[[57,37,241,463,173.0],[399,32,219,463,505.0],[728,18,233,463,839.5],[57,515,251,463,176.5],[403,531,198,463,506.0],[722,529,247,463,842.0],[74,1033,185,463,167.0],[387,1031,243,463,504.0],[720,1040,242,463,836.5]]},"diagup":{"src":"assets/cust/cus_chronik_diagup_v001.webp","frames":[[75,48,212,453,174.5],[399,44,207,453,501.0],[739,44,178,453,828.0],[74,552,202,453,174.5],[393,551,229,453,506.5],[719,551,225,453,830.0],[83,1045,221,453,191.0],[392,1055,230,453,505.5],[728,1057,202,453,824.5]]}},"sportler":{"down":{"src":"assets/cust/cus_sportler_down_v002.webp","frames":[[64,16,130,282,129.5],[264,18,135,280,333.5],[467,22,127,276,534.0],[664,21,131,277,733.5],[852,17,134,281,920.5],[1044,20,130,278,1112.0],[1234,21,129,277,1300.0],[1420,21,124,277,1485.0],[1602,22,129,276,1668.5]]},"side":{"src":"assets/cust/cus_sportler_side_v002.webp","frames":[[78,8,112,285,129.5],[255,10,147,281,332.0],[454,13,150,278,534.5],[654,13,147,278,731.0],[846,8,150,282,920.5],[1039,10,149,283,1114.0],[1231,15,146,278,1301.5],[1414,15,151,277,1492.0],[1601,12,138,281,1668.5]]},"up":{"src":"assets/cust/cus_sportler_up_v002.webp","frames":[[64,0,125,279,126.0],[259,4,133,277,325.5],[454,4,136,277,523.0],[654,4,132,276,722.0],[849,4,132,276,915.0],[1046,4,135,274,1112.5],[1243,7,127,273,1306.0],[1419,6,133,274,1486.5],[1606,6,132,274,1671.5]]},"turn":{"src":"assets/cust/cus_sportler_turn_v001.webp","frames":[[159,21,202,469,259.5],[672,23,193,469,769.5],[1184,24,185,469,1283.5],[165,535,186,469,258.5],[663,534,211,469,768.0]]},"diagdown":{"src":"assets/cust/cus_sportler_diagdown_v001.webp","frames":[[55,37,220,456,163.5],[396,36,220,456,505.5],[735,36,224,456,846.0],[55,542,226,456,164.5],[406,549,210,456,510.5],[739,549,219,456,848.0],[74,1057,198,456,172.5],[388,1051,234,456,502.0],[731,1058,227,456,844.5]]},"diagup":{"src":"assets/cust/cus_sportler_diagup_v001.webp","frames":[[72,37,210,458,172.5],[394,31,203,458,495.0],[730,22,187,458,827.5],[71,537,202,458,172.0],[399,542,210,458,502.5],[717,542,221,458,825.5],[72,1046,224,458,182.0],[396,1052,206,458,498.5],[721,1053,209,458,827.0]]}},"handwerk":{"down":{"src":"assets/cust/cus_handwerk_down_v002.webp","frames":[[67,12,130,283,132.0],[278,10,127,282,341.5],[488,10,128,279,552.0],[691,7,128,283,755.0],[902,6,133,287,970.0],[1115,6,128,283,1178.0],[1326,7,132,283,1391.0],[1551,10,131,283,1617.0]]},"side":{"src":"assets/cust/cus_handwerk_side_v002.webp","frames":[[80,5,98,277,130.5],[271,5,142,273,339.0],[481,5,145,273,551.0],[688,5,150,273,756.5],[904,5,136,274,969.0],[1107,5,146,274,1180.5],[1327,5,141,273,1389.5],[1554,5,111,273,1610.5]]},"up":{"src":"assets/cust/cus_handwerk_up_v002.webp","frames":[[66,0,129,281,130.5],[269,0,133,279,333.5],[481,0,129,279,544.0],[688,0,132,281,751.5],[901,0,138,282,968.0],[1115,0,134,281,1179.5],[1329,0,137,282,1395.0],[1544,0,129,281,1608.5]]},"turn":{"src":"assets/cust/cus_handwerk_turn_v001.webp","frames":[[167,19,211,466,271.5],[670,22,181,466,760.5],[1178,23,163,466,1250.0],[180,532,180,466,270.5],[653,529,217,466,761.0]]},"diagdown":{"src":"assets/cust/cus_handwerk_diagdown_v001.webp","frames":[[54,39,241,459,169.5],[393,34,236,459,507.0],[738,26,232,459,848.0],[59,524,240,459,174.0],[407,533,205,459,508.5],[728,534,243,459,845.0],[80,1035,179,459,169.5],[384,1029,244,459,501.0],[725,1039,248,459,845.5]]},"diagup":{"src":"assets/cust/cus_handwerk_diagup_v001.webp","frames":[[65,25,221,470,165.5],[397,21,210,470,501.5],[733,21,206,470,835.5],[55,534,227,470,168.0],[388,531,238,470,506.0],[728,532,234,470,842.0],[67,1029,229,470,178.5],[396,1038,230,470,509.0],[738,1039,212,470,840.0]]}},"panisch":{"down":{"src":"assets/cust/cus_panisch_down_v002.webp","frames":[[17,14,181,282,146.0],[217,14,183,282,350.0],[422,14,183,282,554.0],[625,14,183,282,758.0],[828,14,185,282,960.0],[1032,14,184,282,1164.5],[1235,14,179,282,1368.0],[1426,14,173,282,1553.5]]},"side":{"src":"assets/cust/cus_panisch_side_v002.webp","frames":[[61,30,236,429,227.5],[399,31,292,430,588.0],[757,30,301,431,951.0],[31,504,308,426,217.5],[392,504,308,426,584.5],[754,503,299,427,946.5],[32,965,299,436,213.5],[395,966,300,434,575.0],[760,969,295,428,936.5]]},"up":{"src":"assets/cust/cus_panisch_up_v002.webp","frames":[[50,28,278,422,131.0],[401,33,286,416,493.0],[749,32,280,419,831.5],[44,492,283,425,126.5],[409,496,282,420,493.0],[754,496,283,420,838.0],[44,965,285,433,132.0],[411,966,289,433,497.5],[755,969,282,429,838.0]]},"width":1.65,"turn":{"src":"assets/cust/cus_panisch_turn_v001.webp","frames":[[115,17,282,459,255.5],[627,19,254,459,753.5],[1150,21,228,459,1254.5],[125,530,264,459,256.5],[613,530,289,459,757.0]]},"diagdown":{"src":"assets/cust/cus_panisch_diagdown_v001.webp","frames":[[43,58,269,419,179.0],[377,47,243,419,497.0],[719,47,242,419,839.5],[43,541,255,419,166.5],[371,550,268,419,508.0],[713,546,276,419,854.0],[45,1053,273,419,182.5],[372,1058,265,419,507.5],[717,1062,274,419,854.5]]},"diagup":{"src":"assets/cust/cus_panisch_diagup_v001.webp","frames":[[42,34,271,420,178.0],[376,28,270,420,510.5],[709,29,270,420,843.5],[36,541,276,420,173.5],[373,540,274,420,509.5],[709,540,271,420,844.0],[39,1057,273,420,175.0],[370,1062,277,420,508.0],[710,1065,270,420,845.0]]}},"senior":{"down":{"src":"assets/cust/cus_senior_down_v002.webp","frames":[[46,10,145,283,118.0],[253,9,144,284,326.5],[449,10,147,283,522.0],[635,11,143,282,707.5],[819,11,145,281,892.5],[1006,11,143,282,1077.5],[1194,10,143,282,1263.5],[1381,10,146,283,1454.0],[1582,10,147,279,1655.5]]},"side":{"src":"assets/cust/cus_senior_side_v002.webp","frames":[[56,6,121,284,116.0],[252,5,137,286,315.5],[443,5,148,286,516.0],[632,6,150,285,704.0],[813,7,152,283,890.0],[1003,7,152,283,1074.5],[1190,6,150,285,1260.0],[1380,8,148,282,1450.5],[1596,6,121,284,1656.0]]},"up":{"src":"assets/cust/cus_senior_up_v002.webp","frames":[[48,0,142,281,119.0],[249,2,142,279,322.5],[442,2,145,279,515.5],[633,2,143,278,705.5],[817,1,142,281,890.5],[1005,2,139,278,1076.5],[1187,3,146,279,1262.0],[1380,2,146,279,1454.0],[1585,0,143,281,1656.0]]},"turn":{"src":"assets/cust/cus_senior_turn_v001.webp","frames":[[139,17,238,475,257.5],[659,17,194,475,757.5],[1146,18,200,475,1241.5],[154,525,208,475,262.0],[639,525,243,475,760.0]]},"diagdown":{"src":"assets/cust/cus_senior_diagdown_v001.webp","frames":[[65,41,238,453,183.5],[400,40,223,453,509.5],[728,30,234,453,843.0],[62,520,246,453,181.5],[403,536,200,453,501.5],[724,536,243,453,842.0],[82,1049,186,453,175.0],[385,1047,251,453,507.5],[722,1051,243,453,842.0]]},"diagup":{"src":"assets/cust/cus_senior_diagup_v001.webp","frames":[[74,39,212,461,170.0],[405,36,207,461,507.5],[747,34,182,461,838.0],[62,543,209,461,166.0],[390,542,235,461,507.0],[729,540,234,461,845.5],[71,1034,231,461,185.0],[390,1044,237,461,507.5],[736,1048,207,461,843.0]]}},"screen":{"down":{"src":"assets/cust/cus_screen_down_v002.webp","frames":[[54,8,117,278,112.5],[260,8,116,278,320.0],[451,8,124,278,515.5],[654,8,120,277,713.5],[846,8,118,277,907.0],[1039,8,115,276,1097.0],[1226,8,116,277,1285.5],[1420,8,117,278,1479.5],[1615,8,120,278,1674.5]]},"side":{"src":"assets/cust/cus_screen_side_v002.webp","frames":[[69,4,92,275,114.5],[252,2,139,274,314.0],[438,4,151,273,507.5],[643,3,132,274,709.5],[820,3,158,274,903.5],[1023,2,146,274,1093.0],[1211,6,149,270,1283.5],[1409,3,144,275,1480.5],[1601,2,147,275,1676.0]]},"up":{"src":"assets/cust/cus_screen_up_v002.webp","frames":[[53,0,120,282,112.0],[258,0,124,279,319.0],[451,0,128,280,515.0],[650,0,124,280,712.0],[843,0,125,280,906.0],[1033,0,123,281,1094.0],[1225,0,123,281,1285.5],[1420,0,123,280,1481.0],[1613,0,123,281,1674.5]]},"turn":{"src":"assets/cust/cus_screen_turn_v001.webp","frames":[[167,17,188,464,260.5],[670,21,171,464,755.0],[1176,22,155,464,1242.5],[176,533,166,464,258.5],[659,533,196,464,756.5]]},"diagdown":{"src":"assets/cust/cus_screen_diagdown_v001.webp","frames":[[52,38,230,456,164.0],[383,38,226,456,492.0],[727,24,222,456,832.5],[51,531,232,456,166.0],[400,542,197,456,497.5],[721,543,238,456,836.5],[60,1049,189,456,154.5],[383,1045,235,456,497.5],[728,1051,232,456,842.0]]},"diagup":{"src":"assets/cust/cus_screen_diagup_v001.webp","frames":[[67,48,215,451,169.0],[393,45,219,451,501.5],[750,45,181,451,842.5],[65,557,200,451,164.5],[394,553,229,451,508.0],[734,551,220,451,843.0],[76,1050,215,451,182.0],[400,1055,223,451,510.5],[738,1058,202,451,835.5]]}},"fahrer":{"down":{"src":"assets/cust/cus_fahrer_down_v002.webp","frames":[[51,17,144,264,123.0],[257,16,148,269,332.0],[450,15,157,268,532.5],[644,16,144,267,716.5],[823,16,148,267,898.0],[1006,16,148,268,1081.5],[1192,17,148,267,1267.0],[1378,16,154,267,1454.0],[1580,15,149,270,1654.5]]},"side":{"src":"assets/cust/cus_fahrer_side_v002.webp","frames":[[75,9,96,271,121.0],[263,9,136,272,330.5],[462,9,138,273,530.5],[648,9,140,273,717.5],[834,9,137,273,903.0],[1015,9,141,273,1084.5],[1202,8,139,274,1270.5],[1388,9,139,272,1456.5],[1602,9,102,271,1653.5]]},"up":{"src":"assets/cust/cus_fahrer_up_v002.webp","frames":[[47,0,147,267,122.0],[253,0,152,266,330.0],[449,1,155,267,527.5],[638,1,147,266,712.5],[816,1,153,267,894.5],[1001,0,154,267,1080.0],[1187,1,154,268,1268.5],[1378,1,158,268,1455.5],[1581,0,148,267,1654.5]]},"turn":{"src":"assets/cust/cus_fahrer_turn_v001.webp","frames":[[134,24,248,466,257.5],[654,28,202,466,756.5],[1148,28,165,466,1230.0],[152,535,202,466,254.5],[627,535,256,466,755.0]]},"diagdown":{"src":"assets/cust/cus_fahrer_diagdown_v001.webp","frames":[[49,34,256,457,176.5],[377,34,231,457,492.0],[712,27,241,457,830.5],[59,525,255,457,185.5],[387,533,219,457,491.0],[702,535,261,457,832.0],[61,1048,209,457,165.0],[374,1036,258,457,501.5],[696,1050,268,457,829.5]]},"diagup":{"src":"assets/cust/cus_fahrer_diagup_v001.webp","frames":[[61,38,239,459,172.5],[385,39,232,459,500.0],[724,35,198,459,822.5],[50,545,230,459,164.5],[379,545,248,459,502.5],[711,542,250,459,835.5],[64,1039,246,459,186.0],[376,1049,255,459,503.0],[715,1050,231,459,826.0]]}},"entschl":{"down":{"src":"assets/cust/cus_entschl_down_v002.webp","frames":[[68,6,122,275,129.5],[270,6,122,275,330.5],[462,6,122,275,521.0],[660,6,116,276,717.0],[846,6,123,275,908.0],[1038,6,116,275,1096.0],[1222,6,119,275,1283.0],[1411,6,114,275,1466.0],[1585,6,120,275,1646.0]]},"side":{"src":"assets/cust/cus_entschl_side_v002.webp","frames":[[83,0,88,279,127.0],[258,0,129,279,323.5],[441,0,145,280,518.0],[641,0,137,279,711.0],[835,0,131,279,895.5],[1019,0,131,280,1087.5],[1207,0,139,279,1273.5],[1395,0,132,280,1457.5],[1588,0,109,279,1639.5]]},"up":{"src":"assets/cust/cus_entschl_up_v002.webp","frames":[[66,0,123,286,127.0],[264,0,121,286,327.0],[457,0,125,286,519.5],[654,0,119,286,716.5],[838,0,123,286,900.5],[1027,0,125,286,1088.5],[1217,0,122,286,1280.0],[1403,0,118,286,1465.0],[1587,0,122,285,1648.5]]},"turn":{"src":"assets/cust/cus_entschl_turn_v001.webp","frames":[[151,18,209,477,255.0],[666,20,173,477,753.5],[1173,20,154,477,1245.0],[168,527,177,477,257.5],[657,525,211,477,762.0]]},"diagdown":{"src":"assets/cust/cus_entschl_diagdown_v001.webp","frames":[[57,42,245,456,175.5],[390,42,222,456,498.0],[719,37,244,456,836.5],[58,527,245,456,176.0],[405,534,192,456,501.5],[721,536,242,456,839.0],[80,1036,181,456,170.5],[382,1028,244,456,499.5],[710,1037,253,456,832.0]]},"diagup":{"src":"assets/cust/cus_entschl_diagup_v001.webp","frames":[[71,40,209,464,169.0],[397,38,211,464,500.5],[735,33,194,464,831.5],[66,546,205,464,164.5],[393,546,233,464,508.5],[725,544,233,464,839.0],[71,1038,230,464,184.0],[391,1048,235,464,507.0],[737,1048,203,464,839.0]]}},"student":{"down":{"src":"assets/cust/cus_student_down_v002.webp","frames":[[52,4,120,285,111.0],[262,4,120,285,322.0],[469,4,121,285,530.0],[664,4,120,285,725.0],[858,4,115,285,917.0],[1042,4,115,285,1100.0],[1230,5,121,284,1292.0],[1416,4,120,285,1478.5],[1606,5,122,284,1666.0]]},"side":{"src":"assets/cust/cus_student_side_v002.webp","frames":[[63,3,105,281,106.0],[246,3,137,281,314.0],[445,2,151,281,521.0],[650,4,139,280,720.5],[840,2,145,282,911.0],[1020,3,151,280,1099.0],[1220,3,141,281,1285.5],[1415,3,140,280,1479.0],[1624,3,108,281,1667.5]]},"up":{"src":"assets/cust/cus_student_up_v002.webp","frames":[[50,1,119,285,109.0],[258,0,125,286,317.0],[463,0,123,285,522.5],[661,0,125,282,722.5],[853,0,123,286,913.0],[1041,0,125,286,1100.5],[1232,0,126,280,1293.0],[1422,0,125,280,1482.0],[1606,0,123,286,1666.5]]},"turn":{"src":"assets/cust/cus_student_turn_v001.webp","frames":[[159,15,201,483,259.5],[683,16,181,483,775.0],[1194,16,174,483,1284.5],[170,526,177,483,258.0],[666,526,204,483,767.5]]},"diagdown":{"src":"assets/cust/cus_student_diagdown_v001.webp","frames":[[73,34,213,462,177.5],[406,33,206,462,508.5],[734,33,205,462,836.0],[81,532,206,462,183.5],[411,538,205,462,513.0],[739,539,208,462,842.5],[82,1054,207,462,185.0],[402,1048,213,462,508.0],[732,1054,218,462,839.0]]},"diagup":{"src":"assets/cust/cus_student_diagup_v001.webp","frames":[[68,39,203,461,174.0],[395,36,214,461,501.5],[736,28,208,461,839.5],[69,543,211,461,174.0],[395,546,219,461,504.0],[728,546,216,461,835.5],[61,1051,223,461,172.0],[401,1059,212,461,506.5],[738,1062,202,461,843.0]]}},"planer":{"down":{"src":"assets/cust/cus_planer_down_v002.webp","frames":[[68,8,110,276,122.0],[257,8,112,278,312.0],[446,8,116,279,503.0],[640,8,113,278,693.0],[829,7,114,279,887.5],[1022,7,113,279,1078.5],[1211,7,117,281,1269.5],[1405,7,115,280,1463.0],[1598,8,110,279,1652.0]]},"side":{"src":"assets/cust/cus_planer_side_v002.webp","frames":[[76,3,99,283,129.0],[248,4,129,282,321.0],[434,3,136,284,509.5],[627,3,137,284,701.5],[818,3,139,283,893.0],[1015,4,131,282,1083.5],[1203,3,139,283,1277.0],[1396,3,138,283,1469.0],[1589,3,132,283,1657.5]]},"up":{"src":"assets/cust/cus_planer_up_v002.webp","frames":[[64,1,113,273,122.5],[250,0,117,277,310.5],[439,1,119,276,501.5],[631,2,119,278,692.5],[823,0,121,280,887.0],[1018,1,118,278,1079.5],[1208,0,120,279,1270.5],[1400,0,119,280,1462.5],[1588,1,119,278,1649.5]]},"turn":{"src":"assets/cust/cus_planer_turn_v001.webp","frames":[[163,19,190,478,257.0],[674,22,180,478,760.0],[1189,23,165,478,1260.0],[173,532,171,478,260.5],[664,531,200,478,767.0]]},"diagdown":{"src":"assets/cust/cus_planer_diagdown_v001.webp","frames":[[58,28,211,457,157.5],[393,28,217,457,495.5],[736,28,224,457,843.5],[55,526,224,457,163.0],[407,537,197,457,503.0],[740,537,208,457,842.0],[64,1049,195,457,163.0],[383,1038,229,457,491.0],[734,1049,226,457,840.0]]},"diagup":{"src":"assets/cust/cus_planer_diagup_v001.webp","frames":[[65,26,214,474,170.5],[410,18,186,474,505.5],[751,22,169,474,838.5],[88,536,199,474,191.5],[423,535,195,474,521.5],[758,532,192,474,854.0],[89,1037,198,474,188.5],[402,1043,202,474,502.5],[732,1043,211,474,834.0]]}},"zurueck":{"down":{"src":"assets/cust/cus_zurueck_down_v002.webp","frames":[[59,8,127,278,121.5],[272,8,134,278,335.0],[493,9,130,277,555.5],[708,9,135,277,770.5],[927,9,133,277,990.0],[1139,9,131,277,1207.5],[1365,9,133,277,1429.0],[1588,9,129,277,1651.5]]},"side":{"src":"assets/cust/cus_zurueck_side_v002.webp","frames":[[69,3,105,280,121.0],[263,4,139,280,325.0],[468,4,149,281,541.0],[687,4,144,280,755.5],[903,4,145,280,972.5],[1123,4,145,280,1194.5],[1348,4,143,281,1416.5],[1567,4,141,281,1639.0]]},"up":{"src":"assets/cust/cus_zurueck_up_v002.webp","frames":[[58,2,129,282,123.0],[266,0,133,280,337.5],[481,0,131,279,551.0],[697,0,136,281,769.0],[919,1,128,280,987.5],[1139,1,136,281,1208.5],[1363,0,135,281,1434.5],[1585,1,131,281,1653.5]]},"turn":{"src":"assets/cust/cus_zurueck_turn_v001.webp","frames":[[157,20,201,463,257.0],[682,23,171,463,765.5],[1202,23,165,463,1273.0],[171,535,178,463,261.5],[662,535,212,463,767.5]]},"diagdown":{"src":"assets/cust/cus_zurueck_diagdown_v001.webp","frames":[[61,44,237,456,178.0],[393,42,217,456,497.5],[725,36,226,456,833.5],[55,544,249,456,177.5],[398,541,196,456,491.5],[714,545,242,456,833.0],[74,1046,177,456,163.0],[379,1048,245,456,499.5],[711,1048,242,456,827.5]]},"diagup":{"src":"assets/cust/cus_zurueck_diagup_v001.webp","frames":[[67,26,223,474,165.5],[392,22,216,474,499.0],[728,23,193,474,824.5],[59,537,203,474,160.0],[391,536,231,474,505.5],[720,535,232,474,833.5],[72,1038,217,474,179.0],[391,1043,228,474,504.0],[725,1045,209,474,828.5]]}},"raucher":{"down":{"src":"assets/cust/cus_raucher_down_v002.webp","frames":[[58,12,116,275,116.0],[265,12,117,275,319.0],[460,12,120,275,520.0],[644,12,122,274,708.5],[836,13,117,274,893.5],[1019,13,115,274,1078.0],[1209,14,122,274,1270.0],[1407,13,110,275,1461.0],[1595,13,118,275,1654.5]]},"side":{"src":"assets/cust/cus_raucher_side_v002.webp","frames":[[70,5,97,271,118.5],[250,6,136,269,317.5],[442,5,141,270,518.0],[635,5,144,269,710.5],[830,5,132,270,895.5],[1013,5,140,270,1086.0],[1201,6,137,269,1270.0],[1391,6,139,269,1462.0],[1581,6,136,268,1654.0]]},"up":{"src":"assets/cust/cus_raucher_up_v002.webp","frames":[[55,0,118,275,114.0],[254,0,118,276,314.5],[453,0,121,277,514.5],[643,0,122,276,702.5],[835,0,117,277,893.0],[1018,0,125,276,1079.0],[1206,0,121,277,1268.5],[1402,0,119,277,1462.0],[1594,0,121,277,1655.0]]},"turn":{"src":"assets/cust/cus_raucher_turn_v001.webp","frames":[[158,18,191,467,253.5],[677,22,168,467,760.0],[1193,22,167,467,1267.5],[172,533,168,467,256.5],[670,533,197,467,768.0]]},"diagdown":{"src":"assets/cust/cus_raucher_diagdown_v001.webp","frames":[[64,33,231,465,178.0],[400,28,218,465,506.5],[739,19,221,465,846.0],[69,523,232,465,182.5],[408,533,193,465,500.0],[732,534,231,465,844.5],[85,1047,176,465,173.0],[391,1040,235,465,505.0],[725,1053,240,465,843.0]]},"diagup":{"src":"assets/cust/cus_raucher_diagup_v001.webp","frames":[[65,35,220,465,174.0],[391,32,210,465,495.0],[717,27,193,465,817.0],[60,540,205,465,162.0],[380,540,231,465,494.0],[710,537,220,465,818.5],[61,1037,227,465,173.0],[377,1047,232,465,492.0],[718,1049,209,465,818.0]]}},"urlaub":{"down":{"src":"assets/cust/cus_urlaub_down_v002.webp","frames":[[65,7,104,259,117.5],[265,7,111,261,320.0],[464,7,109,260,517.0],[652,7,113,260,709.0],[848,7,111,260,903.5],[1033,7,108,260,1087.5],[1215,7,113,260,1273.0],[1403,7,111,260,1458.0],[1600,7,112,260,1656.5]]},"side":{"src":"assets/cust/cus_urlaub_side_v002.webp","frames":[[72,0,84,267,113.5],[242,0,123,267,304.5],[424,0,136,267,493.5],[622,0,127,266,682.5],[819,0,130,267,879.5],[1009,0,126,267,1065.0],[1194,0,137,266,1258.0],[1399,0,123,266,1452.0],[1600,0,97,266,1654.5]]},"up":{"src":"assets/cust/cus_urlaub_up_v002.webp","frames":[[55,0,119,280,115.0],[246,0,121,281,309.0],[439,0,126,283,504.5],[639,0,121,281,700.0],[831,0,122,283,894.0],[1024,0,121,282,1085.0],[1211,0,126,284,1275.5],[1401,0,123,281,1464.5],[1598,0,123,282,1659.0]]},"turn":{"src":"assets/cust/cus_urlaub_turn_v001.webp","frames":[[171,29,193,470,267.5],[665,31,173,470,752.5],[1165,29,149,470,1244.0],[169,532,166,470,254.0],[661,532,198,470,760.0]]},"diagdown":{"src":"assets/cust/cus_urlaub_diagdown_v001.webp","frames":[[62,53,234,446,178.0],[394,53,216,446,497.0],[718,37,230,446,825.5],[59,536,237,446,174.5],[408,554,182,446,494.5],[714,553,232,446,827.5],[84,1048,167,446,167.0],[381,1039,245,446,501.5],[713,1046,240,446,831.0]]},"diagup":{"src":"assets/cust/cus_urlaub_diagup_v001.webp","frames":[[62,40,231,451,174.5],[405,35,206,451,504.5],[738,28,226,451,845.5],[49,552,236,451,164.0],[398,551,226,451,508.5],[743,546,225,451,851.5],[66,1066,227,451,177.0],[399,1063,227,451,509.5],[733,1052,206,451,833.5]]}},"selbst":{"down":{"src":"assets/cust/cus_selbst_down_v002.webp","frames":[[60,22,204,473,163.0],[406,22,205,475,509.5],[760,22,204,471,861.5],[60,526,204,476,163.5],[412,525,202,467,509.5],[763,524,203,478,862.0],[63,1030,202,481,164.0],[411,1030,199,482,510.0],[763,1030,203,465,862.0]]},"side":{"src":"assets/cust/cus_selbst_side_v002.webp","frames":[[81,18,180,479,170.5],[380,17,263,483,510.5],[754,16,202,482,858.5],[43,520,260,481,171.5],[406,520,206,478,511.5],[733,518,256,484,859.0],[53,1024,234,477,171.5],[383,1024,259,486,510.5],[766,1024,192,481,860.0]]},"up":{"src":"assets/cust/cus_selbst_up_v002.webp","frames":[[69,16,208,481,174.0],[398,16,212,481,512.5],[748,16,216,482,860.0],[58,518,219,506,171.0],[401,517,222,507,511.0],[747,517,220,507,862.0],[61,1024,211,488,173.5],[411,1024,217,482,512.0],[749,1024,213,482,862.0]]},"turn":{"src":"assets/cust/cus_selbst_turn_v001.webp","frames":[[155,18,204,474,257.0],[675,19,184,474,767.0],[1192,20,171,474,1265.0],[168,530,180,474,260.0],[659,530,216,474,766.5]]},"diagdown":{"src":"assets/cust/cus_selbst_diagdown_v001.webp","frames":[[55,46,235,451,168.0],[387,45,229,451,497.5],[725,33,234,451,837.0],[61,540,239,451,178.0],[399,541,200,451,498.5],[722,542,236,451,837.0],[67,1048,192,451,163.0],[379,1042,242,451,496.5],[719,1047,237,451,833.5]]},"diagup":{"src":"assets/cust/cus_selbst_diagup_v001.webp","frames":[[73,35,213,463,174.0],[394,30,221,463,503.5],[738,28,190,463,834.0],[65,540,205,463,167.0],[396,540,231,463,510.0],[729,540,232,463,843.0],[78,1040,227,463,188.5],[387,1047,237,463,503.0],[733,1049,202,463,835.5]]}},"angeh":{"side":{"src":"assets/cust/cus_angeh_side_v003.webp","frames":[[1107,9,82,275,1148.0],[980,10,107,274,1033.5],[838,10,122,274,899.0],[699,9,119,275,758.5],[547,6,132,278,613.0],[397,9,130,275,462.0],[258,9,119,275,317.5],[123,9,115,275,180.5],[20,9,83,275,61.5]]},"up":{"src":"assets/cust/cus_angeh_up_v002.webp","frames":[[20,7,109,277,74.5],[149,6,110,278,204.0],[279,7,109,277,333.5],[408,6,111,278,463.5],[539,6,109,278,593.5],[668,6,110,278,723.0],[798,6,110,278,853.0],[928,7,111,277,983.5],[1059,6,110,278,1114.0]]},"down":{"src":"assets/cust/cus_angeh_down_v002.webp","frames":[[20,6,105,278,72.5],[145,6,103,278,196.5],[268,7,106,277,321.0],[394,6,103,278,445.5],[517,6,105,278,569.5],[642,6,107,278,695.5],[769,6,106,278,822.0],[895,6,108,278,949.0],[1023,6,108,278,1077.0]]},"turn":{"src":"assets/cust/cus_angeh_turn_v001.webp","frames":[[156,21,192,472,251.5],[663,21,163,472,744.0],[1180,22,148,472,1245.5],[169,529,161,472,249.5],[659,528,197,472,757.0]]},"diagdown":{"src":"assets/cust/cus_angeh_diagdown_v001.webp","frames":[[65,41,221,459,173.0],[399,38,216,459,504.5],[738,34,216,459,843.0],[70,524,223,459,178.5],[412,540,205,459,512.5],[742,539,220,459,848.5],[79,1044,186,459,172.5],[393,1043,232,459,508.0],[737,1048,223,459,846.5]]},"diagup":{"src":"assets/cust/cus_angeh_diagup_v001.webp","frames":[[73,20,212,475,173.5],[398,18,213,475,503.0],[722,7,198,475,820.5],[61,528,203,475,162.0],[394,529,217,475,502.0],[728,527,217,475,836.0],[68,1040,216,475,175.5],[400,1040,213,475,506.0],[729,1044,206,475,829.0]]}},"lagerist":{"down":{"src":"assets/cust/cus_lagerist_down_v001.webp","frames":[[110,37,122,273,170.3],[448,37,128,273,511.0],[790,37,127,272,852.9],[106,378,128,274,168.8],[449,378,126,274,511.5],[790,378,127,274,852.5],[106,719,129,273,168.7],[448,719,127,273,511.7],[790,719,128,273,853.8]]},"side":{"src":"assets/cust/cus_lagerist_side_v001.webp","frames":[[134,37,72,273,172.5],[441,36,142,274,519.1],[783,36,140,274,856.9],[110,378,121,274,174.8],[449,379,125,273,514.0],[775,378,158,274,861.2],[104,719,132,273,172.7],[455,720,114,272,514.7],[788,720,131,272,850.9]]},"up":{"src":"assets/cust/cus_lagerist_up_v001.webp","frames":[[111,36,119,273,169.9],[451,36,122,274,512.0],[790,36,127,274,854.9],[106,378,128,274,171.4],[446,378,132,274,511.8],[791,379,125,273,851.7],[107,719,126,274,168.7],[449,719,126,274,510.4],[792,719,123,274,853.8]]},"turn":{"src":"assets/cust/cus_lagerist_turn_v001.webp","frames":[[154,19,228,478,267.5],[662,19,197,478,761.0],[1178,19,138,478,1250.0],[165,527,191,478,261.0],[650,527,232,478,765.5]]},"diagdown":{"src":"assets/cust/cus_lagerist_diagdown_v001.webp","frames":[[56,36,241,457,175.5],[387,32,223,457,498.0],[720,23,238,457,837.0],[53,534,249,457,177.0],[390,534,232,457,505.0],[712,529,241,457,831.0],[62,1041,225,457,174.0],[380,1045,250,457,504.5],[720,1046,237,457,837.5]]},"diagup":{"src":"assets/cust/cus_lagerist_diagup_v001.webp","frames":[[51,32,231,458,165.5],[386,29,242,458,505.0],[729,30,236,458,845.5],[59,538,239,458,178.0],[386,540,229,458,500.0],[725,540,235,458,842.0],[56,1040,236,458,173.5],[395,1048,231,458,510.0],[724,1049,231,458,839.0]]}},"pseudo":{"down":{"src":"assets/cust/cus_pseudo_down_v001.webp","frames":[[114,19,113,308,170.4],[453,19,122,309,511.6],[794,19,120,310,852.7],[112,360,118,310,169.4],[451,360,122,310,511.3],[790,360,122,309,852.6],[108,701,121,311,169.7],[456,701,114,311,511.3],[796,701,115,308,853.4]]},"side":{"src":"assets/cust/cus_pseudo_side_v001.webp","frames":[[135,30,80,292,174.2],[441,30,128,292,512.8],[785,30,140,292,855.6],[106,371,144,292,172.1],[475,371,92,292,515.2],[769,371,159,292,857.3],[89,712,163,292,174.9],[453,712,128,292,513.7],[822,712,75,293,856.5]]},"up":{"src":"assets/cust/cus_pseudo_up_v001.webp","frames":[[118,22,107,302,171.0],[460,21,111,303,513.6],[794,22,112,302,850.5],[110,363,112,301,166.5],[452,363,113,302,510.6],[802,363,112,302,855.4],[120,704,112,302,173.8],[454,704,108,302,508.0],[797,704,110,302,852.7]]},"turn":{"src":"assets/cust/cus_pseudo_turn_v001.webp","frames":[[170,20,181,479,260.0],[677,22,167,479,760.0],[1205,22,131,479,1265.5],[177,526,162,479,258.5],[669,525,188,479,762.5]]},"diagdown":{"src":"assets/cust/cus_pseudo_diagdown_v001.webp","frames":[[74,29,216,465,181.0],[409,27,208,465,510.0],[745,22,209,465,848.0],[73,524,218,465,181.0],[412,537,187,465,505.0],[751,537,185,465,843.0],[75,1054,192,465,170.5],[407,1051,209,465,509.5],[743,1054,217,465,849.0]]},"diagup":{"src":"assets/cust/cus_pseudo_diagup_v001.webp","frames":[[63,32,218,473,157.5],[394,28,198,473,492.5],[738,24,188,473,833.0],[64,541,186,473,156.5],[396,538,215,473,503.0],[729,537,216,473,836.5],[60,1024,211,473,165.0],[392,1037,213,473,498.0],[730,1043,213,473,837.0]]}},"tuete":{"down":{"src":"assets/cust/cus_tuete_down_v001.webp","frames":[[106,16,129,311,172.1],[447,16,129,311,513.9],[789,16,128,312,855.4],[106,358,129,312,172.3],[447,358,128,309,513.0],[789,357,130,313,855.2],[106,699,128,311,172.7],[448,699,127,309,513.9],[789,699,128,312,854.8]]},"side":{"src":"assets/cust/cus_tuete_side_v001.webp","frames":[[112,19,108,308,176.3],[453,19,121,305,517.3],[795,19,139,307,859.6],[113,360,132,307,177.8],[454,360,130,307,522.7],[794,360,141,307,865.2],[112,701,144,307,181.7],[453,701,118,306,517.5],[795,701,130,307,860.7]]},"up":{"src":"assets/cust/cus_tuete_up_v001.webp","frames":[[112,15,132,312,173.0],[448,15,136,311,512.3],[785,15,138,310,851.4],[106,357,134,308,169.2],[443,356,141,309,511.4],[789,357,137,308,853.4],[110,698,134,309,172.3],[454,699,130,307,513.7],[797,699,129,309,856.0]]},"turn":{"src":"assets/cust/cus_tuete_turn_v001.webp","frames":[[157,15,211,483,261.0],[642,17,212,483,747.5],[1177,17,169,483,1261.0],[192,528,178,483,281.0],[654,527,214,483,760.5]]},"diagdown":{"src":"assets/cust/cus_tuete_diagdown_v001.webp","frames":[[55,29,248,459,181.5],[396,27,228,459,509.0],[734,24,210,459,834.5],[53,536,207,459,161.5],[380,537,237,459,492.5],[721,540,249,459,851.0],[53,1051,245,459,179.5],[386,1051,246,459,514.0],[717,1055,256,459,849.5]]},"diagup":{"src":"assets/cust/cus_tuete_diagup_v001.webp","frames":[[74,31,233,451,187.5],[410,27,221,451,518.5],[747,22,216,451,852.5],[82,543,215,451,189.0],[405,539,223,451,516.0],[741,543,229,451,855.0],[76,1044,227,451,189.0],[408,1053,223,451,519.0],[743,1059,221,451,853.0]]}},"anzug":{"down":{"src":"assets/cust/cus_anzug_down_v001.webp","frames":[[111,15,120,313,170.7],[448,15,122,307,509.6],[788,15,124,310,850.2],[106,356,125,309,167.3],[451,356,122,309,510.6],[794,356,123,307,852.3],[111,697,122,310,170.4],[454,697,118,311,510.9],[790,697,123,311,851.5]]},"side":{"src":"assets/cust/cus_anzug_side_v001.webp","frames":[[135,14,84,311,178.7],[450,14,112,309,517.5],[768,14,171,308,858.2],[108,355,150,309,175.8],[472,355,97,310,521.7],[764,355,178,308,859.4],[88,696,180,309,177.4],[468,696,99,310,520.4],[800,696,130,310,861.5]]},"up":{"src":"assets/cust/cus_anzug_up_v001.webp","frames":[[113,14,118,313,171.2],[452,14,125,310,514.3],[792,14,128,310,856.7],[111,356,124,303,174.2],[451,356,125,303,514.0],[796,355,117,304,854.8],[113,697,114,307,170.9],[455,697,115,307,512.7],[796,697,121,307,855.7]]},"turn":{"src":"assets/cust/cus_anzug_turn_v001.webp","frames":[[169,14,179,481,258.0],[674,15,165,481,756.5],[1215,15,128,481,1283.5],[190,526,158,481,270.0],[674,525,188,481,767.5]]},"diagdown":{"src":"assets/cust/cus_anzug_diagdown_v001.webp","frames":[[65,26,223,469,176.0],[406,26,209,469,508.5],[748,20,203,469,846.5],[81,535,188,469,174.5],[414,533,186,469,498.0],[761,532,167,469,838.5],[89,1047,158,469,167.5],[399,1037,222,469,508.5],[735,1047,217,469,842.0]]},"diagup":{"src":"assets/cust/cus_anzug_diagup_v001.webp","frames":[[70,33,203,459,173.5],[398,33,212,459,503.5],[738,31,188,459,832.0],[59,545,225,459,171.0],[398,545,212,459,503.5],[728,544,218,459,836.5],[69,1047,221,459,179.0],[397,1051,221,459,507.0],[733,1052,200,459,839.0]]}},"spaet":{"down":{"src":"assets/cust/cus_spaet_down_v001.webp","frames":[[121,18,107,307,174.9],[461,18,107,307,516.0],[803,18,108,305,857.5],[120,359,107,306,173.9],[462,359,109,304,516.4],[804,359,109,306,858.2],[121,700,106,306,175.0],[461,700,107,305,515.5],[803,700,107,305,857.8]]},"side":{"src":"assets/cust/cus_spaet_side_v001.webp","frames":[[121,20,108,301,179.7],[462,20,108,301,520.2],[775,20,136,300,860.7],[98,361,131,298,178.2],[462,361,109,299,521.8],[803,361,108,297,863.6],[99,703,131,296,181.0],[462,703,118,298,522.5],[803,702,108,299,863.3]]},"up":{"src":"assets/cust/cus_spaet_up_v001.webp","frames":[[116,16,106,306,168.8],[453,16,112,305,509.1],[796,16,110,304,850.7],[110,357,110,305,166.5],[457,357,107,303,510.1],[803,357,105,304,855.4],[119,698,105,305,171.5],[460,698,104,303,512.2],[796,698,109,306,851.0]]},"turn":{"src":"assets/cust/cus_spaet_turn_v001.webp","frames":[[170,14,184,483,261.5],[670,16,197,483,768.0],[1186,16,186,483,1278.5],[170,529,173,483,256.0],[672,529,182,483,762.5]]},"diagdown":{"src":"assets/cust/cus_spaet_diagdown_v001.webp","frames":[[73,35,217,456,191.0],[422,33,197,456,520.0],[752,34,194,456,848.5],[75,538,216,456,191.0],[417,538,203,456,520.5],[751,538,197,456,849.0],[92,1054,199,456,191.0],[393,1048,227,456,520.5],[752,1050,199,456,851.0]]},"diagup":{"src":"assets/cust/cus_spaet_diagup_v001.webp","frames":[[63,35,222,458,167.5],[407,31,188,458,500.0],[761,34,173,458,847.0],[83,544,181,458,173.0],[413,541,188,458,506.5],[753,542,185,458,847.0],[77,1049,188,458,170.5],[409,1054,191,458,504.0],[743,1055,201,458,849.0]]}},"yoga":{"down":{"src":"assets/cust/cus_yoga_down_v001.webp","frames":[[118,47,93,249,167.5],[457,47,101,248,509.8],[799,47,99,250,852.2],[114,388,98,251,167.2],[455,388,99,249,509.7],[796,389,99,246,851.9],[114,731,101,249,167.4],[457,731,95,248,510.0],[798,731,99,245,852.1]]},"side":{"src":"assets/cust/cus_yoga_side_v001.webp","frames":[[125,47,70,246,160.2],[441,47,132,242,503.4],[791,47,109,240,846.1],[121,388,85,246,162.5],[457,389,103,244,503.8],[777,388,146,241,846.2],[125,731,71,245,162.0],[464,731,89,245,503.9],[779,731,132,242,847.3]]},"up":{"src":"assets/cust/cus_yoga_up_v001.webp","frames":[[130,46,84,238,169.5],[469,46,87,243,511.4],[810,46,88,243,853.4],[125,388,89,234,169.5],[469,388,87,234,511.4],[814,388,84,235,853.4],[127,730,87,239,169.5],[472,730,84,239,511.4],[811,730,87,239,853.4]]}},"tischler":{"down":{"src":"assets/cust/cus_tischler_down_v001.webp","frames":[[125,44,91,248,167.8],[463,44,93,249,509.4],[807,44,94,250,852.1],[124,386,93,250,167.8],[466,386,94,247,509.3],[806,386,98,248,852.1],[121,728,99,249,167.7],[464,728,96,250,509.3],[807,728,95,248,851.8]]},"side":{"src":"assets/cust/cus_tischler_side_v001.webp","frames":[[126,46,69,241,159.4],[438,46,135,239,494.0],[786,46,101,241,833.7],[116,387,87,241,158.9],[441,387,116,240,497.1],[764,387,155,238,833.9],[121,728,85,243,159.7],[451,728,89,242,496.1],[774,727,131,243,834.0]]},"up":{"src":"assets/cust/cus_tischler_up_v001.webp","frames":[[127,47,84,242,168.3],[466,47,87,242,510.1],[808,47,87,242,852.2],[122,389,89,237,168.2],[465,389,85,240,510.1],[808,389,89,241,852.4],[124,731,88,242,168.3],[466,731,86,241,510.1],[809,731,86,241,852.2]]}},"kondit":{"down":{"src":"assets/cust/cus_kondit_down_v001.webp","frames":[[115,47,107,241,165.5],[457,47,111,242,507.6],[798,50,111,240,849.7],[115,389,109,244,165.6],[459,388,107,245,507.5],[800,386,109,246,850.0],[114,729,110,244,165.5],[457,729,107,246,507.5],[800,729,109,245,849.4]]},"side":{"src":"assets/cust/cus_kondit_side_v001.webp","frames":[[126,42,73,247,158.7],[443,43,131,244,498.7],[803,43,98,243,840.9],[124,384,86,247,156.6],[464,384,96,248,499.3],[787,384,136,245,841.5],[123,727,94,246,157.3],[466,727,73,248,498.5],[786,726,131,247,841.3]]},"up":{"src":"assets/cust/cus_kondit_up_v001.webp","frames":[[120,42,99,242,168.7],[464,42,95,243,510.9],[805,42,96,244,852.9],[121,383,97,243,168.6],[463,383,96,243,510.9],[801,383,101,244,853.0],[119,726,100,245,168.6],[464,726,95,245,510.9],[807,726,94,245,852.9]]}},"kurier":{"down":{"src":"assets/cust/cus_kurier_down_v001.webp","frames":[[119,45,85,246,167.2],[460,45,92,246,509.1],[802,45,91,246,851.1],[118,387,91,246,167.2],[460,386,91,241,509.0],[803,386,89,240,851.2],[119,728,90,239,167.3],[460,729,92,247,509.2],[802,729,93,238,851.1]]},"side":{"src":"assets/cust/cus_kurier_side_v001.webp","frames":[[130,45,72,246,169.8],[460,45,116,246,510.2],[799,47,102,244,853.0],[127,388,81,245,170.3],[465,387,83,246,511.5],[789,386,136,243,853.2],[116,728,93,247,170.1],[469,728,75,247,511.9],[796,730,119,246,852.7]]},"up":{"src":"assets/cust/cus_kurier_up_v001.webp","frames":[[135,46,78,246,168.1],[473,46,82,245,510.0],[814,46,84,247,852.2],[128,387,86,242,168.0],[470,387,86,244,509.9],[814,387,84,247,852.2],[132,730,82,245,168.0],[475,730,81,247,510.0],[817,730,81,245,852.2]]}},"schwimm":{"down":{"src":"assets/cust/cus_schwimm_down_v001.webp","frames":[[117,46,107,249,169.8],[456,46,112,251,511.6],[799,46,112,251,853.6],[115,388,114,251,169.7],[456,388,115,250,511.6],[795,388,116,251,853.7],[108,730,119,251,169.7],[456,730,113,251,511.6],[799,730,112,249,853.7]]},"side":{"src":"assets/cust/cus_schwimm_side_v001.webp","frames":[[134,47,65,236,166.3],[447,47,131,236,508.2],[798,49,103,233,850.3],[127,391,76,237,166.3],[459,390,100,239,508.2],[777,390,154,238,850.2],[117,732,95,239,166.3],[467,732,82,240,508.2],[786,732,135,237,850.1]]},"up":{"src":"assets/cust/cus_schwimm_up_v001.webp","frames":[[120,47,99,250,169.2],[461,47,98,250,511.3],[802,47,100,249,853.5],[116,389,101,245,169.3],[458,389,101,245,511.4],[803,389,102,245,853.5],[119,731,102,248,169.2],[461,731,100,248,511.3],[804,731,99,248,853.5]]}},"moebel":{"down":{"src":"assets/cust/cus_moebel_down_v001.webp","frames":[[100,47,141,243,166.2],[446,47,136,246,508.1],[788,47,136,246,850.2],[104,389,136,246,166.1],[446,389,132,241,508.2],[785,389,133,245,850.2],[101,731,132,246,166.2],[446,732,132,245,508.1],[789,732,132,239,850.2]]},"side":{"src":"assets/cust/cus_moebel_side_v001.webp","frames":[[118,47,92,243,162.7],[445,47,139,242,503.2],[796,48,120,241,846.3],[118,389,101,242,162.7],[458,389,108,242,503.8],[776,389,158,242,845.8],[118,731,91,242,163.0],[459,731,91,242,503.7],[786,731,144,244,846.2]]},"up":{"src":"assets/cust/cus_moebel_up_v001.webp","frames":[[108,45,123,248,169.1],[446,45,124,250,511.0],[788,45,126,250,853.2],[105,388,123,250,169.1],[449,388,122,249,511.1],[794,387,128,251,853.2],[110,729,124,251,169.2],[449,729,120,251,511.2],[790,729,123,251,853.3]]}},"koch":{"down":{"src":"assets/cust/cus_koch_down_v001.webp","frames":[[119,47,107,246,167.6],[455,47,120,251,509.6],[798,48,117,249,850.7],[115,388,115,249,167.8],[457,387,120,247,508.9],[796,387,120,250,850.8],[108,729,124,249,166.5],[458,729,113,250,509.3],[800,728,115,248,850.9]]},"side":{"src":"assets/cust/cus_koch_side_v001.webp","frames":[[126,47,83,243,169.2],[442,48,137,243,511.0],[802,53,90,237,857.1],[125,394,85,238,175.1],[464,392,100,240,513.3],[776,391,153,241,855.7],[102,733,127,241,174.4],[465,733,90,241,513.5],[802,734,103,240,852.3]]},"up":{"src":"assets/cust/cus_koch_up_v001.webp","frames":[[117,47,103,246,170.6],[457,47,103,247,512.5],[797,47,105,247,854.7],[110,389,109,247,170.6],[456,389,103,247,512.5],[798,389,111,247,854.9],[113,731,107,247,170.5],[458,731,103,247,512.6],[800,731,102,247,854.8]]}},"opa":{"down":{"src":"assets/cust/cus_opa_down_v001.webp","frames":[[117,41,129,250,169.0],[461,41,127,252,511.0],[801,42,129,251,853.1],[116,383,131,251,169.1],[461,383,128,248,511.2],[802,384,129,248,853.3],[118,725,129,250,169.2],[460,726,129,249,511.1],[806,725,125,246,853.1]]},"side":{"src":"assets/cust/cus_opa_side_v001.webp","frames":[[128,44,100,245,163.1],[445,44,130,244,505.0],[795,44,121,244,847.0],[122,386,113,245,163.0],[449,386,127,247,504.9],[772,386,153,245,846.9],[118,728,119,245,163.0],[470,728,106,245,505.0],[786,728,133,245,846.9]]},"up":{"src":"assets/cust/cus_opa_up_v001.webp","frames":[[92,49,124,239,169.3],[435,47,124,241,512.0],[777,47,124,238,854.2],[92,388,124,238,170.0],[435,390,123,236,512.0],[778,390,124,237,854.2],[92,733,124,236,169.3],[435,733,123,237,511.7],[777,732,124,236,854.1]]}},"klavier":{"down":{"src":"assets/cust/cus_klavier_down_v001.webp","frames":[[121,44,95,252,169.3],[460,44,103,252,509.2],[802,45,102,253,851.6],[117,385,101,251,166.8],[459,386,100,247,508.6],[802,387,100,242,852.6],[119,726,98,247,167.3],[460,726,100,251,509.4],[804,726,101,247,851.8]]},"side":{"src":"assets/cust/cus_klavier_side_v001.webp","frames":[[126,41,67,254,162.3],[437,42,130,248,503.0],[788,41,101,248,845.6],[115,383,80,250,160.8],[447,382,102,250,503.2],[769,383,145,249,845.1],[116,725,87,250,160.8],[456,725,76,250,503.1],[779,725,125,250,845.5]]},"up":{"src":"assets/cust/cus_klavier_up_v001.webp","frames":[[125,45,92,248,168.0],[466,45,93,248,509.9],[808,45,93,248,851.8],[124,386,93,243,168.0],[466,386,92,244,510.0],[808,386,92,246,851.9],[124,728,93,248,168.0],[466,728,92,245,509.9],[808,728,92,245,851.9]]}},"papa":{"down":{"src":"assets/cust/cus_papa_down_v001.webp","frames":[[128,42,84,250,167.7],[467,42,93,253,509.8],[810,42,93,253,852.1],[128,382,92,252,168.1],[466,382,93,250,510.1],[806,383,96,248,852.2],[121,724,97,250,168.2],[468,724,93,251,510.0],[811,724,92,249,852.2]]},"side":{"src":"assets/cust/cus_papa_side_v001.webp","frames":[[130,42,63,245,155.7],[441,43,136,241,497.5],[792,44,106,243,840.9],[125,385,94,243,156.7],[460,383,93,243,498.4],[764,383,152,242,839.8],[121,726,86,241,156.2],[461,725,91,244,498.2],[774,724,144,242,839.8]]},"up":{"src":"assets/cust/cus_papa_up_v001.webp","frames":[[131,44,78,246,169.8],[468,44,83,247,511.8],[809,44,85,247,854.0],[125,385,84,241,169.6],[467,385,85,247,511.9],[813,385,86,247,854.1],[129,727,83,246,169.7],[469,727,82,247,511.7],[810,728,83,246,853.9]]}},"wander":{"down":{"src":"assets/cust/cus_wander_down_v001.webp","frames":[[121,44,90,248,166.5],[460,44,104,249,510.8],[802,44,108,249,853.5],[119,384,98,249,166.5],[462,384,97,243,510.7],[800,384,106,248,854.0],[112,724,105,252,166.7],[462,724,100,252,510.6],[806,724,101,249,854.3]]},"side":{"src":"assets/cust/cus_wander_side_v001.webp","frames":[[117,44,92,250,170.3],[436,45,140,249,515.3],[788,48,119,246,860.4],[107,389,114,248,181.7],[434,389,130,246,524.5],[758,391,153,246,869.0],[100,734,124,242,182.4],[448,731,115,248,523.6],[769,731,147,247,866.4]]},"up":{"src":"assets/cust/cus_wander_up_v001.webp","frames":[[127,48,82,244,166.9],[467,48,85,244,511.1],[809,50,88,243,855.1],[123,392,87,239,169.1],[467,392,87,238,511.4],[811,392,87,240,854.7],[122,735,89,240,168.8],[467,735,85,240,511.9],[808,734,87,242,854.6]]}},"friseur":{"down":{"src":"assets/cust/cus_friseur_down_v001.webp","frames":[[124,40,89,255,167.4],[464,40,94,256,508.6],[806,40,94,256,850.5],[123,381,92,257,166.9],[466,381,94,256,508.9],[802,381,101,257,851.7],[119,723,96,258,166.9],[464,723,92,257,508.6],[807,723,94,252,850.8]]},"side":{"src":"assets/cust/cus_friseur_side_v001.webp","frames":[[136,44,63,250,166.1],[441,44,141,246,507.2],[808,44,93,249,849.5],[136,386,73,248,165.9],[459,386,106,247,508.3],[779,386,150,247,849.6],[128,728,75,249,165.8],[478,728,71,249,507.7],[793,728,129,244,849.9]]},"up":{"src":"assets/cust/cus_friseur_up_v001.webp","frames":[[127,44,87,245,168.7],[468,44,82,247,510.9],[810,44,82,246,853.3],[126,385,81,245,168.7],[468,385,83,246,511.1],[812,385,87,246,853.4],[127,727,87,246,168.8],[470,727,80,247,511.0],[810,727,83,247,853.4]]}},"hausm":{"down":{"src":"assets/cust/cus_hausm_down_v001.webp","frames":[[116,42,107,253,168.9],[457,42,112,255,510.8],[800,43,110,253,852.8],[117,384,109,256,168.9],[460,383,107,252,510.9],[798,383,112,255,853.0],[113,726,111,254,168.8],[458,726,109,255,510.8],[802,726,108,252,853.0]]},"side":{"src":"assets/cust/cus_hausm_side_v001.webp","frames":[[129,49,69,247,165.8],[444,50,134,245,507.4],[795,52,116,244,849.3],[121,391,95,246,165.7],[445,390,115,247,506.7],[772,391,154,246,849.2],[123,733,85,247,165.5],[463,734,82,246,507.3],[777,734,144,245,850.1]]},"up":{"src":"assets/cust/cus_hausm_up_v001.webp","frames":[[117,47,99,242,166.0],[456,47,102,244,507.5],[799,47,100,244,850.8],[116,389,99,240,166.3],[459,389,97,242,507.6],[800,389,103,244,850.2],[116,732,102,243,165.7],[457,732,99,243,507.6],[799,732,100,243,850.9]]}},"feuer":{"down":{"src":"assets/cust/cus_feuer_down_v001.webp","frames":[[87,48,170,231,134.7],[423,48,173,234,470.9],[761,48,174,234,809.8],[87,389,169,231,134.1],[423,388,172,231,470.9],[761,388,172,233,809.7],[84,729,173,233,134.3],[424,729,171,233,470.9],[761,730,171,233,809.6]]},"side":{"src":"assets/cust/cus_feuer_side_v001.webp","frames":[[89,49,143,228,197.9],[425,49,182,226,539.8],[771,48,166,229,881.6],[87,391,165,228,197.9],[425,391,169,228,539.8],[749,391,211,228,881.8],[86,733,156,228,197.9],[429,733,161,228,539.7],[761,733,187,228,881.8]]},"up":{"src":"assets/cust/cus_feuer_up_v001.webp","frames":[[90,49,167,239,208.8],[432,49,167,241,550.8],[775,49,164,240,892.9],[90,390,163,241,208.7],[433,391,162,236,550.7],[775,390,168,241,892.9],[90,733,170,240,208.8],[433,733,162,241,550.8],[775,733,162,241,893.0]]}},"tango":{"down":{"src":"assets/cust/cus_tango_down_v001.webp","frames":[[129,45,82,249,167.9],[464,45,97,250,509.4],[805,47,98,248,851.6],[122,385,97,252,167.8],[465,383,95,251,509.5],[805,383,99,252,852.0],[118,726,101,245,167.7],[465,726,94,253,509.7],[806,727,94,247,851.7]]},"side":{"src":"assets/cust/cus_tango_side_v001.webp","frames":[[142,49,65,245,168.7],[448,48,130,243,507.9],[795,53,103,239,848.6],[138,390,68,242,168.7],[473,389,90,243,509.4],[790,389,129,239,848.9],[129,730,92,246,167.1],[475,731,87,244,507.2],[798,732,109,240,849.7]]},"up":{"src":"assets/cust/cus_tango_up_v001.webp","frames":[[132,47,77,244,168.7],[469,47,82,245,510.0],[811,47,82,245,852.3],[127,388,82,241,168.5],[469,388,81,241,510.0],[812,388,85,242,852.6],[129,731,84,241,168.9],[471,731,80,241,510.6],[812,731,82,240,852.3]]}},"fisch":{"down":{"src":"assets/cust/cus_fisch_down_v001.webp","frames":[[115,41,108,254,165.7],[454,41,117,256,507.4],[796,41,114,256,849.4],[112,383,114,256,165.7],[454,383,115,253,507.6],[792,382,121,255,849.9],[108,725,119,257,165.9],[455,725,113,256,507.7],[799,725,112,252,849.9]]},"side":{"src":"assets/cust/cus_fisch_side_v001.webp","frames":[[127,47,76,244,162.8],[439,46,142,243,502.6],[783,46,122,244,843.9],[129,385,87,242,164.7],[437,384,151,239,504.4],[767,384,162,239,846.1],[116,726,104,245,166.0],[460,726,97,245,505.0],[784,726,134,245,846.7]]},"up":{"src":"assets/cust/cus_fisch_up_v001.webp","frames":[[119,45,101,242,168.8],[459,45,103,242,510.8],[802,45,102,241,853.2],[116,386,103,235,168.8],[460,387,98,239,510.6],[800,387,105,241,852.7],[117,729,103,242,168.8],[459,729,101,242,510.6],[801,729,102,241,853.1]]}}};
 var PC_KUNDE_BLAETTER=['down','side','up','diagdown','diagup','turn'];
 function pcTrimCustAtlases(keep){
  var active={};active[keep]=true;
@@ -4842,11 +5105,6 @@ function custById(id){
   return null;
 }
 /* wer wartet am laengsten */
-function custFirst(){
-  var b=null;
-  CUS.list.forEach(function(c){ if(c.state==='wait' && (!b||c.seit<b.seit)) b=c; });
-  return b;
-}
 /* R01 B8 (Ammar 22.12.2026): ein Satz ueber dem ersten wartenden Kunden, nur in der
    ersten Sitzung. Gespeichert in pc_sim_v1 (state.introZeile), sobald er erscheint:
    nach Neuladen kommt er nicht wieder, nach dem ersten Fall verschwindet er. */
@@ -5105,7 +5363,10 @@ function custDraw(){
 ===================================================================== */
 var FAHRER_ATLAS = {"up": {"src": "assets/cust/fahrer_up_v001.webp", "frames": [[0.0, 1.8, 105.0, 212.4, 52.5], [105.0, 1.2, 105.0, 213.0, 157.5], [210.0, 1.8, 105.0, 212.4, 262.5], [0.0, 216.0, 105.0, 212.4, 52.5], [105.0, 214.2, 105.0, 214.2, 157.5], [210.0, 214.2, 105.0, 214.2, 262.5], [0.0, 430.2, 105.0, 212.4, 52.5], [105.0, 430.2, 105.0, 212.4, 157.5], [210.0, 429.6, 105.0, 213.0, 262.5]]}, "diagup": {"src": "assets/cust/fahrer_diagup_v001.webp", "frames": [[0.0, 1.8, 144.0, 232.8, 102.0], [169.8, 1.8, 161.4, 232.8, 271.5], [339.6, 6.6, 157.2, 228.0, 442.8], [0.0, 248.4, 144.0, 220.8, 102.3], [169.8, 237.0, 163.8, 232.2, 271.8], [339.6, 236.4, 145.8, 232.8, 442.5], [0.0, 472.8, 144.0, 231.0, 102.3], [169.8, 477.6, 144.0, 226.2, 272.1], [339.6, 469.2, 169.8, 234.6, 442.8]]}, "side": {"src": "assets/cust/fahrer_side_v001.webp", "frames": [[0.0, 0.6, 160.2, 211.2, 131.4], [207.0, 0.6, 194.4, 211.2, 338.4], [414.0, 0.6, 186.6, 211.2, 546.6], [0.0, 212.4, 162.0, 211.2, 131.4], [207.0, 211.8, 207.0, 211.8, 338.4], [414.0, 212.4, 191.4, 211.2, 546.6], [0.0, 424.2, 165.6, 211.2, 131.7], [207.0, 424.2, 164.4, 211.2, 339.0], [414.0, 424.2, 201.0, 211.2, 546.0]]}};
 var PC_LAGER = { x:236/941, y:80/1672, w:63/941, h:152/1672 };      /* Tuerblatt in der Karte */
-var FAHRER_WEG = [[24.6,49.5],[24.6,27],[17.6,16],[17.6,9.6],[13.7,6.4]];
+/* 26.12.2026 (Ammar): Er biegt gleich hinter der Tuer nach links ab und bleibt
+   bis zur Hoehe des ersten Kunden auf x 19.6. Vorher ging er auf x 24.6 hoch
+   und streifte den dritten Kunden (Schlange auf x 27, y 16/24/32). */
+var FAHRER_WEG = [[24.6,49.5],[20.2,41],[19.6,27],[17.6,16],[17.6,9.6],[13.7,6.4]];
 var FAHRER = { aktiv:false, t:50+Math.random()*30, pos:null, path:[], phase:0, dir:'up', geht:false, rein:0, el:null };
 function fahrerLaden(){
   if(FAHRER_ATLAS._geladen) return; FAHRER_ATLAS._geladen=true;
@@ -5280,6 +5541,118 @@ TOPICS.ih_inhalation = {
   banner:"assets/PCG_CARD_CUS030_v001.webp",
   badges:[], src:"data/hv_30_ih_inhalation.js"
 };
+/* HV-Tisch · CUS031 · Fieber beim Säugling, Opa allein im Notdienst (Ammar 23./24.12.2026) */
+TOPICS.fb_fieber = {
+  de:"Ich brauche Fieberzäpfchen.", en:"I need fever suppositories.", ar:"أحتاج تحاميل خافضة للحرارة.",
+  persona:"opa", tag:"HV",
+  banner:"assets/PCG_CARD_CUS031_v001.webp",
+  badges:[], src:"data/hv_31_fb_fieber.js"
+};
+/* HV-Tisch · CUS032 · Erbrechen unter Digoxin + Clarithromycin (Ammar 24.12.2026) */
+TOPICS.cw_erbrechen = {
+  de:"Haben Sie etwas für den Magen?", en:"Do you have something for my stomach?", ar:"هل عندك شيء للمعدة؟",
+  persona:"klavier", tag:"HV",
+  banner:"assets/PCG_CARD_CUS032_v001.webp",
+  badges:[], src:"data/hv_32_cw_erbrechen.js"
+};
+/* HV-Tisch · CUS033 · Lippenherpes beim jungen Vater, Neugeborenes zu Hause (Ammar 24.12.2026) */
+TOPICS.mg_lippenherpes = {
+  de:"Einmal die Herpescreme, bitte.", en:"The cold sore cream, please.", ar:"كريم الهربس من فضلك.",
+  persona:"papa", tag:"HV",
+  banner:"assets/PCG_CARD_CUS033_v001.webp",
+  badges:[], src:"data/hv_33_mg_lippenherpes.js"
+};
+/* HV-Tisch · CUS034 · Zeckenstich beim panischen Wanderer (Ammar 24.12.2026) */
+TOPICS.hz_zeckenstich = {
+  de:"Da ist eine Zecke drin!", en:"There's a tick in there!", ar:"في ساقي قرادة!",
+  persona:"wander", tag:"HV",
+  banner:"assets/PCG_CARD_CUS034_v001.webp",
+  badges:[], src:"data/hv_34_hz_zeckenstich.js"
+};
+/* HV-Tisch · CUS035 · Bindehautentzündung beim Friseur, ansteckend (Ammar 24.12.2026) */
+TOPICS.bk_bindehaut = {
+  de:"Sind diese Augentropfen noch gut?", en:"Are these eye drops still good?", ar:"هل ما زالت هذه القطرة صالحة؟",
+  persona:"friseur", tag:"HV",
+  banner:"assets/PCG_CARD_CUS035_v001.webp",
+  badges:[], src:"data/hv_35_bk_bindehaut.js"
+};
+/* HV-Tisch · CUS036 · Depressive Verstimmungen, Johanniskraut und Apixaban (Ammar 24.12.2026) */
+TOPICS.ns_verstimmung = {
+  de:"Meine Frau hat mich geschickt.", en:"My wife sent me.", ar:"زوجتي أرسلتني.",
+  persona:"hausm", tag:"HV",
+  banner:"assets/PCG_CARD_CUS036_v001.webp",
+  badges:[], src:"data/hv_36_ns_verstimmung.js"
+};
+/* HV-Tisch · CUS037 · Kopfläuse, Vater mit Tochter (Ammar 24.12.2026) */
+TOPICS.ha_kopflaeuse = {
+  de:"Bitte nicht so laut.", en:"Not so loud, please.", ar:"اخفض صوتك من فضلك.",
+  persona:"feuer", tag:"HV",
+  banner:"assets/PCG_CARD_CUS037_v001.webp",
+  badges:[], src:"data/hv_37_ha_kopflaeuse.js"
+};
+/* HV-Tisch · CUS038 · Hühneraugen beim Tangotänzer (Ammar 26.12.2026) */
+TOPICS.ha_huehneraugen = {
+  de:"Bis Samstag muss es weg.", en:"It has to be gone by Saturday.", ar:"يجب أن يختفي قبل السبت.",
+  persona:"tango", tag:"HV",
+  banner:"assets/PCG_CARD_CUS038_v001.webp",
+  badges:[], src:"data/hv_38_ha_huehneraugen.js"
+};
+/* HV-Tisch · CUS039 · Heiserkeit beim Marktschreier (Ammar 26.12.2026) */
+TOPICS.hn_heiserkeit = {
+  de:"Stimme weg. HILFE!", en:"Voice gone. HELP!", ar:"ضاع صوتي. النجدة!",
+  persona:"fisch", tag:"HV",
+  banner:"assets/PCG_CARD_CUS039_v001.webp",
+  badges:[], src:"data/hv_39_hn_heiserkeit.js"
+};
+/* HV-Tisch · CUS040 · Blähungen beim Yogalehrer, zuckerfrei (Ammar 26.12.2026) */
+TOPICS.mg_blaehungen = {
+  de:"Etwas gegen Luft im Bauch. Etwas Starkes.", en:"Something for wind in the belly. Something strong.", ar:"أريد شيئاً لغازات البطن. شيئاً قوياً.",
+  persona:"yoga", tag:"HV",
+  banner:"assets/PCG_CARD_CUS040_v001.webp",
+  badges:[], src:"data/hv_40_mg_blaehungen.js"
+};
+/* HV-Tisch · CUS041 · Schnupfen, Vater will sein Erwachsenenspray für Ida (Ammar 26.12.2026) */
+TOPICS.hn_schnupfen = {
+  de:"Ist doch dasselbe, nur für eine kleinere Nase.", en:"It's the same thing, just for a smaller nose.", ar:"إنه الشيء نفسه، لكن لأنف أصغر.",
+  persona:"tischler", tag:"HV",
+  banner:"assets/PCG_CARD_CUS041_v001.webp",
+  badges:[], src:"data/hv_41_hn_schnupfen.js"
+};
+/* HV-Tisch · CUS042 · Zahnfleischentzündung beim Konditor, Putzen am Modell (Ammar 26.12.2026) */
+TOPICS.mg_zahnfleisch = {
+  de:"Mein Zahnfleisch blutet.", en:"My gums are bleeding.", ar:"لثتي تنزف.",
+  persona:"kondit", tag:"HV",
+  banner:"assets/PCG_CARD_CUS042_v001.webp",
+  badges:[], src:"data/hv_42_mg_zahnfleisch.js"
+};
+/* HV-Tisch · CUS043 · Schürfwunde beim Fahrradkurier, Verband am Arm (Ammar 27.12.2026) */
+TOPICS.ha_wundversorgung = {
+  de:"Haben Sie ein kleines Pflaster?", en:"Do you have a small plaster?", ar:"هل عندكم لاصقة صغيرة؟",
+  persona:"kurier", tag:"HV",
+  banner:"assets/PCG_CARD_CUS043_v001.webp",
+  badges:[], src:"data/hv_43_ha_wundversorgung.js"
+};
+/* HV-Tisch · CUS046 · Kompressionsstrümpfe beim Küchenchef, Rezept, Messen, Anziehen, Unterschrift (Ammar 27.12.2026) */
+TOPICS.hz_venen = {
+  de:"Strümpfe, bitte. Schuhgröße 44!", en:"Stockings, please. Shoe size 44!", ar:"جوارب من فضلك. مقاس 44!",
+  persona:"koch", tag:"HV",
+  banner:"assets/PCG_CARD_CUS046_v001.webp",
+  badges:[], src:"data/hv_46_hz_venen.js"
+};
+/* HV-Tisch · CUS045 · Schweißfüße beim Möbelpacker, ein Tag am Modellfuß (Ammar 27.12.2026) */
+TOPICS.ha_schwitzen = {
+  de:"Geben Sie mir das stärkste Duftspray!", en:"Give me your strongest scented spray!", ar:"أعطني أقوى بخاخ معطّر عندكم!",
+  persona:"moebel", tag:"HV",
+  banner:"assets/PCG_CARD_CUS045_v001.webp",
+  badges:[], src:"data/hv_45_ha_schwitzen.js"
+};
+/* HV-Tisch · CUS044 · Nagelpilz beim Schwimmtrainer, Nagelmodell und Bad (Ammar 27.12.2026) */
+TOPICS.ha_nagelpilz = {
+  de:"Geben Sie mir den stärksten Lack!", en:"Give me your strongest lacquer!", ar:"أعطني أقوى طلاء عندكم!",
+  persona:"schwimm", tag:"HV",
+  banner:"assets/PCG_CARD_CUS044_v001.webp",
+  badges:[], src:"data/hv_44_ha_nagelpilz.js"
+};
 
 function rankForPts(p){ var idx=0; for(var i=0;i<RANKS.length;i++){ if(p>=RANKS[i].pts) idx=i; } return idx; }
 function renderRankBar(){
@@ -5307,10 +5680,6 @@ function levelBanner(topic){
     ? '<img src="'+topic.banner+'" alt="" loading="lazy" decoding="async" '+
       'onerror="this.remove()">'
     : '<div class="lc-gen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div>';
-}
-function gridSection(grid, label){
-  var h=document.createElement('div'); h.className='grid-sec'; h.textContent=label;
-  grid.appendChild(h);
 }
 /* Die Fallliste ist zum Archiv geworden. Wer einen Fall noch nicht
    gespielt hat, sieht ihn hier nicht: die Faelle kommen ueber die
@@ -5477,20 +5846,6 @@ function pcClearCheckpoint(){
  if(run && state.checkpoints)delete state.checkpoints[run.lv.id];
  save();
 }
-function pcResumeChoice(lv, cp){
- stopMechTimer();stopRx();skipAufraeumen();CUS.on=false;run=null;
- show('gameScreen');
- var host=document.getElementById('stageHost');
- host.innerHTML='<div class="stage"><div class="stage-body"><div class="pc-resume"><h2>'+pcEscape(locName(TOPICS[lv.topic]))+'</h2><p>'+pcText('saved')+' '+pcText('step')+' '+(cp.stepIdx+1)+'.</p><button class="confirm-btn" id="pcResume">'+pcText('resume')+'</button><button class="hud-back" id="pcRestart">'+pcText('restart')+'</button><button class="hud-back" id="pcBack">'+pcText('back')+'</button></div></div></div>';
- document.getElementById('pcResume').onclick=function(){state.lang=cp.lang;applyLang();startLevel(lv,true);};
- document.getElementById('pcRestart').onclick=function(){delete state.checkpoints[lv.id];save();startLevel(lv);};
- document.getElementById('pcBack').onclick=zurueckInDenRaum;
-}
-function pcContinueOrWorld(){
- var cps=Object.values(state.checkpoints||{}).filter(function(c){return c.version===PC_SAVE_VERSION;}).sort(function(a,b){return b.at-a.at;});
- var lv=cps.length && LEVELS.concat(OFFICE_LEVELS).filter(function(l){return l.id===cps[0].id;})[0];
- if(lv)pcResumeChoice(lv,cps[0]);else openWorld();
-}
 /* Lernrueckblick (Review C1-001, C1-002, R1-029 · 22.12.2026):
    «Das gelang mir» und «Das übe ich noch» nennen eine Fähigkeit, keine Frage.
    «Das merke ich mir» gilt dem schwächsten Schritt und nennt die richtige
@@ -5502,7 +5857,6 @@ var PC_SKILL={
  mcq:['Die fachlich richtige Entscheidung treffen','Making the right professional decision','اتخاذ القرار المهني الصحيح'],
  entscheidung:['Die fachlich richtige Entscheidung treffen','Making the right professional decision','اتخاذ القرار المهني الصحيح'],
  gespraech:['Im Gespräch die richtigen Worte finden','Finding the right words in the conversation','اختيار الكلمات المناسبة في الحديث'],
- sentence:['Im Gespräch die richtigen Worte finden','Finding the right words in the conversation','اختيار الكلمات المناسبة في الحديث'],
  rueckfrage:['Richtig nachfragen','Asking the right follow-up question','طرح سؤال المتابعة الصحيح'],
  truefalse:['Richtig und falsch sicher unterscheiden','Telling right from wrong reliably','التمييز بثقة بين الصحيح والخطأ'],
  sequence:['Die Schritte in die richtige Reihenfolge bringen','Putting the steps in the right order','ترتيب الخطوات بالتسلسل الصحيح'],
@@ -5725,7 +6079,6 @@ function setTrust(v,delta){
    Der Preis ist die ganze Stufe, und die Loesung wird trotzdem gezeigt:
    ueberspringen ohne Erklaerung waere Vorbeigehen ohne Lernen.
 ===================================================================== */
-var SKIP_NACH = 0;         /* seit 20.12.2026 sofort (Ammar); Wert ungenutzt */
 var _skipT=null;
 
 /* Wie viele Punkte traegt dieser Schritt? */
@@ -5742,7 +6095,6 @@ function schrittMax(step){
       return (d.items||[]).length*(d.per||5);
     case 'connect':
       return (d.pairs||[]).length*(d.per||12);
-    case 'sentence': return 25;
     case 'gespraech':
       return (d.options||[]).reduce(function(m,o){ return Math.max(m, o.p||0); }, 0);
     case 'feedbackbogen': return 0;
@@ -5762,6 +6114,15 @@ function schrittMax(step){
       return d.pts || (d.cards||[]).length*5;
     case 'sequence':
       return (d.steps||[]).length*5;
+    case 'putzen': return d.p||30;      /* hv_42: wer spielt, bekommt alles */
+    case 'nagel': return (d.wege||[]).reduce(function(a,w){return a+(w.p||20);},0);   /* hv_44 */
+    case 'versteck': return d.p||30;   /* hv_44 */
+    case 'verband': return d.p||30;    /* hv_43 */
+    case 'anziehen': return d.p||30;   /* hv_45 */
+    case 'rezeptcheck': return (d.felder||[]).length*5;   /* hv_46 */
+    case 'messen': return (d.teile||[]).length*10;        /* hv_46 */
+    case 'anlegen': return d.p||30;                       /* hv_46 */
+    case 'quittung': return d.p||15;                      /* hv_46 */
     default: return d.p||0;
   }
 }
@@ -5803,7 +6164,6 @@ function schrittLoesung(step){
     case 'sort':
       L=(d.cards||[]).map(function(c){return s(c.t)+' → '+s(c.flag?d.flagLabel:d.safeLabel);}); break;
     case 'sequence': L=(d.steps||[]).map(s); break;
-    case 'sentence': L=[(d.target||[]).map(function(i){return d.chips[i];}).join(' ')]; break;
     case 'connect': L=(d.pairs||[]).map(function(p){return s(d.items[p[0]].n)+' ↔ '+s(d.items[p[1]].n);}); break;
     case 'hunt':
       if(d.answer) L.push(feldName(d.answer));
@@ -5854,6 +6214,8 @@ var _skipObs=null;
    falschen Antwort, nur ohne Punkte. */
 function skipAusfuehren(step, fertig){
   skipAufraeumen();
+  /* Mechaniken mit eigener Zeichenschleife (putzen) beenden sie hier */
+  if(window.__pcMechStop){ try{ window.__pcMechStop(); }catch(e){} window.__pcMechStop=null; }
   stopMechTimer(); stopRx();
   var host=document.getElementById('stageHost');
   var body=host.querySelector('.stage-body') || host.firstChild || host;
@@ -5881,10 +6243,12 @@ function skipAnbieten(step, fertig){
   function fragen(){
     var f=document.getElementById('skipFrage');
     document.getElementById('skipTitel').textContent=t('skipTitel');
-    document.getElementById('skipText').textContent=t('skipText').replace('{p}', max);
+    /* nagel (hv_44): Überspringen gilt nur für den aktuellen Nagel */
+    var hk=window.__pcSkipHook;
+    document.getElementById('skipText').textContent=t('skipText').replace('{p}', hk?hk.p():max);
     var ja=document.getElementById('skipJa'), nein=document.getElementById('skipNein');
     ja.textContent=t('skipJa'); nein.textContent=t('skipNein');
-    ja.onclick=function(){ f.classList.remove('on'); skipAusfuehren(step, fertig); };
+    ja.onclick=function(){ f.classList.remove('on'); if(hk && window.__pcSkipHook===hk) return hk.run(); skipAusfuehren(step, fertig); };
     nein.onclick=function(){ f.classList.remove('on'); };
     f.classList.add('on');
   }
@@ -5933,6 +6297,7 @@ function runStep(){
     runStep();
     window.scrollTo({top:0,behavior:'smooth'});
   };
+  window.__pcSkipHook=null;
   Mech[step.mech](host, step.data, _fertig);
   pcSchrittPos(host, idx, run.steps.length);
   mountDocs(host, step.data);
@@ -5998,13 +6363,18 @@ function customerLeaves(){
   document.getElementById('toMap2').addEventListener('click',function(){ renderMap(); show('mapScreen'); });
 }
 
+/* Sterne einer Stufe (Kanal fuer den Sieb, pruef_alles.js L2/L3). Die Deckel aus Paket 06
+   (Ueberspringen, Zuruecknehmen nach Gefahr) kommen hier hinein, nirgends sonst. */
+function pcSterne(s, maxP, r){
+  var q = maxP>0 ? (s/maxP) : 0;
+  return q>=0.55 ? 3 : q>=0.375 ? 2 : q>=0.225 ? 1 : 0;
+}
 function finishLevel(){
   var host=document.getElementById('stageHost');
   var s=run.score, tr=run.trust;
   // stars
   var maxP = stufenMax(run.steps);
-  var q = maxP>0 ? (s/maxP) : 0;
-  var stars = q>=0.55 ? 3 : q>=0.375 ? 2 : q>=0.225 ? 1 : 0;
+  var stars = pcSterne(s, maxP, run);
   commitScore(s, stars);
   // score meta for badges
   var meta={ total:s, trust:tr, step1:run.stepScores.step1||0, step2:run.stepScores.step2||0, step3:run.stepScores.step3||0, step4:run.stepScores.step4||0, step5:run.stepScores.step5||0, step6:run.stepScores.step6||0, step7:run.stepScores.step7||0 };
@@ -6172,7 +6542,7 @@ var ROOMS = {
 var PHAR = { down:"assets/phar_down.webp", up:"assets/phar_up.webp",
              left:"assets/phar_left.webp", right:"assets/phar_right.webp" };
 
-var PHAR_ATLAS = {"down":{"src":"assets/phar_down_v002.webp","frames":[[86,48,209,436,192.0],[409,49,204,442,510.0],[731,48,214,443,843.0],[84,543,203,444,191.5],[403,543,210,444,511.0],[743,544,203,443,837.0],[88,1037,211,445,189.5],[412,1037,206,441,511.0],[740,1037,207,445,839.0]]},"side":{"src":"assets/phar_side_v002.webp","frames":[[98,40,176,472,182.0],[387,40,254,472,502.0],[746,40,199,472,846.0],[61,512,258,493,183.5],[423,512,182,493,507.5],[714,512,277,496,845.5],[94,1029,188,470,185.0],[389,1029,247,463,505.5],[760,1029,174,472,845.5]]},"up":{"src":"assets/phar_up_v002.webp","frames":[[92,46,199,447,193.0],[408,46,203,455,512.5],[734,46,204,455,835.5],[89,539,199,449,192.0],[411,539,202,446,513.5],[738,540,196,449,835.0],[90,1032,204,447,191.5],[414,1031,197,450,512.5],[734,1031,200,448,834.5]]},"diagdown":{"src":"assets/phar_diagdown_v001.webp","frames":[[68,44,241,452,185.5],[397,44,224,452,506.0],[732,28,234,452,844.5],[67,523,248,452,187.0],[411,529,183,452,503.0],[726,531,239,452,841.0],[87,1029,179,452,176.0],[388,1026,243,452,505.5],[726,1030,239,452,843.0]]},"diagup":{"src":"assets/phar_diagup_v001.webp","frames":[[81,38,204,463,179.0],[404,36,205,463,506.0],[742,35,175,463,829.5],[81,543,195,463,178.0],[400,540,224,463,511.5],[723,540,226,463,835.0],[88,1032,220,463,196.5],[400,1042,225,463,511.5],[736,1044,190,463,829.5]]},"turn":{"src":"assets/phar_turn_v001.webp","frames":[[168,24,214,463,274.5],[670,25,182,463,761.5],[1158,25,163,463,1236.0],[183,537,180,463,274.5],[662,536,213,463,768.0]]}};
+var PHAR_ATLAS = {"down":{"src":"assets/phar_down_v003.webp","frames":[[80,46,182,420,168.0],[417,47,180,418,513.0],[757,53,177,414,856.5],[73,566,186,421,177.0],[413,562,189,419,514.5],[762,558,175,416,851.5],[89,1073,165,415,166.0],[430,1078,166,419,505.0],[764,1076,174,419,847.5]]},"side":{"src":"assets/phar_side_v003.webp","frames":[[81,45,139,423,154.0],[409,46,164,414,496.5],[739,53,197,408,843.0],[89,567,176,414,169.0],[435,563,145,417,509.0],[772,558,140,422,845.5],[55,1073,188,420,161.0],[390,1077,221,416,506.0],[766,1075,171,406,844.0]]},"up":{"src":"assets/phar_up_v003.webp","frames":[[79,44,182,411,172.5],[424,45,179,414,509.5],[768,52,176,414,848.0],[79,566,186,419,163.5],[422,562,187,411,509.5],[770,558,176,411,853.0],[89,1073,166,413,173.5],[430,1078,167,417,517.0],[769,1075,174,415,856.5]]},"diagdown":{"src":"assets/phar_diagdown_v002.webp","frames":[[83,45,162,422,151.0],[408,47,196,422,498.0],[731,53,223,417,846.0],[64,566,205,423,171.0],[431,562,149,421,509.0],[774,558,137,421,842.0],[60,1073,180,414,155.0],[418,1077,185,411,497.0],[768,1075,173,413,836.0]]},"diagup":{"src":"assets/phar_diagup_v002.webp","frames":[[87,44,151,419,155.0],[413,46,159,407,492.0],[747,53,186,406,834.5],[89,567,179,408,157.5],[431,563,158,409,499.5],[762,558,181,418,842.0],[71,1073,198,420,161.5],[407,1077,207,422,507.0],[749,1075,189,416,845.0]]},"turn":{"src":"assets/phar_turn_v002.webp","frames":[[81,67,184,411,166.0],[402,65,162,410,473.0],[745,63,168,406,811.0],[49,573,217,403,144.5],[423,573,181,410,517.5]]}};
 var PHAR_FRAMES={}, pcPharLoaded=false, pcPharFallback={};
 /* =====================================================================
    Acht Richtungen und gestuftes Drehen (09.12.2026, Ammar: Gehen und
@@ -6329,7 +6699,7 @@ function pcAtem(t,seed){
    derselben Linie: so bleibt die Bewegung im Bild erhalten. Apotheker:
    vorn, Seite, hinten. Kunden: Seite (sie warten nach rechts, gespiegelt).
    Fehlt ein Blatt, gilt das bisherige Atmen (pcAtem). */
-var PC_IDLE={"phar_idle_down":{"src":"assets/phar_idle_down_v001.webp","frames":[[0,38,341,444,170.0],[341,38,342,444,512.0],[683,38,341,444,852.0],[0,550,341,444,171.0],[341,550,342,444,511.0],[683,550,341,444,852.0],[0,1062,341,444,170.5],[341,1062,342,444,511.0],[683,1062,341,444,852.0]]},"phar_idle_side":{"src":"assets/phar_idle_side_v001.webp","frames":[[0,38,341,444,166.0],[341,38,342,444,507.5],[683,38,341,444,848.0],[0,550,341,444,165.0],[341,550,342,444,506.5],[683,550,341,444,847.5],[0,1062,341,444,166.0],[341,1062,342,444,506.5],[683,1062,341,444,847.5]]},"phar_idle_up":{"src":"assets/phar_idle_up_v001.webp","frames":[[0,37,341,445,170.0],[341,37,342,445,511.0],[683,37,341,445,852.0],[0,549,341,445,170.5],[341,549,342,445,511.0],[683,549,341,445,851.5],[0,1061,341,445,170.0],[341,1061,342,445,511.5],[683,1061,341,445,852.0]]},"cus_eilig_idle":{"src":"assets/cust/cus_eilig_idle_v001.webp","frames":[[0,38,341,444,155.5],[341,38,342,444,495.5],[683,38,341,444,837.0],[0,550,341,444,155.0],[341,550,342,444,496.5],[683,550,341,444,837.5],[0,1062,341,444,155.5],[341,1062,342,444,496.5],[683,1062,341,444,837.5]]},"cus_vater_idle":{"src":"assets/cust/cus_vater_idle_v001.webp","frames":[[0,38,341,444,159.5],[341,38,342,444,501.0],[683,38,341,444,841.5],[0,550,341,444,160.0],[341,550,342,444,501.5],[683,550,341,444,842.0],[0,1062,341,444,159.5],[341,1062,342,444,501.0],[683,1062,341,444,841.5]]},"cus_misstrau_idle":{"src":"assets/cust/cus_misstrau_idle_v001.webp","frames":[[0,39,341,443,162.0],[341,39,342,443,502.5],[683,39,341,443,844.0],[0,551,341,443,161.5],[341,551,342,443,503.0],[683,551,341,443,843.5],[0,1063,341,443,161.0],[341,1063,342,443,502.5],[683,1063,341,443,844.0]]},"cus_vielred_idle":{"src":"assets/cust/cus_vielred_idle_v001.webp","frames":[[0,39,341,443,159.0],[341,39,342,443,499.5],[683,39,341,443,840.5],[0,551,341,443,159.5],[341,551,342,443,499.0],[683,551,341,443,841.0],[0,1063,341,443,159.0],[341,1063,342,443,499.0],[683,1063,341,443,841.0]]},"cus_chronik_idle":{"src":"assets/cust/cus_chronik_idle_v001.webp","frames":[[0,38,341,444,159.0],[341,38,342,444,500.0],[683,38,341,444,841.5],[0,550,341,444,159.0],[341,550,342,444,500.5],[683,550,341,444,841.5],[0,1062,341,444,160.0],[341,1062,342,444,500.5],[683,1062,341,444,840.5]]},"cus_sportler_idle":{"src":"assets/cust/cus_sportler_idle_v001.webp","frames":[[0,38,341,444,145.0],[341,38,342,444,485.0],[683,38,341,444,826.5],[0,550,341,444,145.0],[341,550,342,444,485.0],[683,550,341,444,827.0],[0,1062,341,444,145.0],[341,1062,342,444,485.5],[683,1062,341,444,826.0]]},"cus_handwerk_idle":{"src":"assets/cust/cus_handwerk_idle_v001.webp","frames":[[0,36,341,446,162.5],[341,36,342,446,502.0],[683,36,341,446,843.5],[0,548,341,446,161.5],[341,548,342,446,502.0],[683,548,341,446,843.0],[0,1060,341,446,162.0],[341,1060,342,446,502.5],[683,1060,341,446,843.0]]},"cus_panisch_idle":{"src":"assets/cust/cus_panisch_idle_v001.webp","frames":[[0,38,341,444,160.0],[341,38,342,444,501.0],[683,38,341,444,841.5],[0,550,341,444,160.0],[341,550,342,444,501.0],[683,550,341,444,841.5],[0,1062,341,444,160.5],[341,1062,342,444,501.0],[683,1062,341,444,842.5]]},"cus_senior_idle":{"src":"assets/cust/cus_senior_idle_v001.webp","frames":[[0,38,341,444,165.5],[341,38,342,444,507.0],[683,38,341,444,846.5],[0,550,341,444,165.5],[341,550,342,444,506.0],[683,550,341,444,847.0],[0,1062,341,444,164.5],[341,1062,342,444,505.5],[683,1062,341,444,847.5]]},"cus_screen_idle":{"src":"assets/cust/cus_screen_idle_v001.webp","frames":[[0,38,341,444,157.0],[341,38,342,444,498.0],[683,38,341,444,839.5],[0,550,341,444,158.0],[341,550,342,444,498.0],[683,550,341,444,839.5],[0,1062,341,444,158.0],[341,1062,342,444,498.5],[683,1062,341,444,840.0]]},"cus_fahrer_idle":{"src":"assets/cust/cus_fahrer_idle_v001.webp","frames":[[0,38,341,446,167.0],[341,38,342,446,508.0],[683,38,341,446,848.5],[0,550,341,446,166.5],[341,550,342,446,507.5],[683,550,341,446,848.5],[0,1062,341,446,166.0],[341,1062,342,446,507.5],[683,1062,341,446,848.0]]},"cus_entschl_idle":{"src":"assets/cust/cus_entschl_idle_v001.webp","frames":[[0,38,341,444,159.0],[341,38,342,444,499.5],[683,38,341,444,841.5],[0,550,341,444,159.0],[341,550,342,444,499.0],[683,550,341,444,841.0],[0,1062,341,444,158.5],[341,1062,342,444,500.0],[683,1062,341,444,841.0]]},"cus_student_idle":{"src":"assets/cust/cus_student_idle_v001.webp","frames":[[0,38,341,444,145.5],[341,38,342,444,486.0],[683,38,341,444,827.0],[0,550,341,444,145.5],[341,550,342,444,486.0],[683,550,341,444,827.5],[0,1062,341,444,145.5],[341,1062,342,444,486.5],[683,1062,341,444,827.5]]},"cus_planer_idle":{"src":"assets/cust/cus_planer_idle_v001.webp","frames":[[0,37,341,445,152.5],[341,37,342,445,494.0],[683,37,341,445,835.0],[0,549,341,445,152.5],[341,549,342,445,493.5],[683,549,341,445,834.5],[0,1061,341,445,153.0],[341,1061,342,445,494.0],[683,1061,341,445,835.0]]},"cus_zurueck_idle":{"src":"assets/cust/cus_zurueck_idle_v001.webp","frames":[[0,37,341,445,153.5],[341,37,342,445,494.0],[683,37,341,445,836.0],[0,549,341,445,154.0],[341,549,342,445,494.0],[683,549,341,445,835.5],[0,1061,341,445,153.0],[341,1061,342,445,495.0],[683,1061,341,445,836.0]]},"cus_raucher_idle":{"src":"assets/cust/cus_raucher_idle_v001.webp","frames":[[0,36,341,446,153.0],[341,36,342,446,494.0],[683,36,341,446,835.0],[0,548,341,446,153.0],[341,548,342,446,494.0],[683,548,341,446,835.0],[0,1060,341,446,152.5],[341,1060,342,446,493.5],[683,1060,341,446,834.5]]},"cus_urlaub_idle":{"src":"assets/cust/cus_urlaub_idle_v001.webp","frames":[[0,37,341,445,162.5],[341,37,342,445,504.0],[683,37,341,445,844.5],[0,549,341,445,163.0],[341,549,342,445,504.0],[683,549,341,445,845.5],[0,1061,341,445,162.5],[341,1061,342,445,504.5],[683,1061,341,445,844.5]]},"cus_selbst_idle":{"src":"assets/cust/cus_selbst_idle_v001.webp","frames":[[0,37,341,447,161.0],[341,37,342,447,502.0],[683,37,341,447,843.0],[0,549,341,447,161.0],[341,549,342,447,502.0],[683,549,341,447,842.5],[0,1061,341,447,161.0],[341,1061,342,447,502.5],[683,1061,341,447,843.0]]},"cus_angeh_idle":{"src":"assets/cust/cus_angeh_idle_v001.webp","frames":[[0,38,341,445,162.5],[341,38,342,445,504.0],[683,38,341,445,845.0],[0,550,341,445,162.5],[341,550,342,445,504.0],[683,550,341,445,844.0],[0,1062,341,445,162.5],[341,1062,342,445,503.5],[683,1062,341,445,844.5]]},"cus_lagerist_idle":{"src":"assets/cust/cus_lagerist_idle_v001.webp","frames":[[0,38,341,444,166.5],[341,38,342,444,508.5],[683,38,341,444,848.5],[0,550,341,444,166.0],[341,550,342,444,507.0],[683,550,341,444,848.0],[0,1062,341,444,166.5],[341,1062,342,444,508.0],[683,1062,341,444,849.0]]},"cus_pseudo_idle":{"src":"assets/cust/cus_pseudo_idle_v001.webp","frames":[[0,37,341,446,163.0],[341,37,342,446,503.5],[683,37,341,446,846.0],[0,549,341,446,162.5],[341,549,342,446,503.5],[683,549,341,446,844.5],[0,1061,341,446,162.5],[341,1061,342,446,504.0],[683,1061,341,446,845.0]]},"cus_tuete_idle":{"src":"assets/cust/cus_tuete_idle_v001.webp","frames":[[0,38,341,444,168.5],[341,38,342,444,510.0],[683,38,341,444,850.5],[0,550,341,444,168.5],[341,550,342,444,509.5],[683,550,341,444,850.5],[0,1062,341,444,169.0],[341,1062,342,444,509.5],[683,1062,341,444,850.0]]},"cus_anzug_idle":{"src":"assets/cust/cus_anzug_idle_v001.webp","frames":[[0,38,341,444,155.0],[341,38,342,444,496.0],[683,38,341,444,837.0],[0,550,341,444,155.5],[341,550,342,444,495.5],[683,550,341,444,838.0],[0,1062,341,444,155.0],[341,1062,342,444,495.5],[683,1062,341,444,837.0]]},"cus_spaet_idle":{"src":"assets/cust/cus_spaet_idle_v001.webp","frames":[[0,37,341,445,156.5],[341,37,342,445,498.0],[683,37,341,445,839.5],[0,549,341,445,157.0],[341,549,342,445,497.5],[683,549,341,445,839.0],[0,1061,341,445,157.0],[341,1061,342,445,498.0],[683,1061,341,445,838.5]]},"cus_bau_idle":{"src":"assets/cust/cus_bau_idle_v001.webp","frames":[[0,38,341,444,165.5],[341,38,342,444,506.0],[683,38,341,444,847.5],[0,550,341,444,164.5],[341,550,342,444,506.5],[683,550,341,444,847.0],[0,1062,341,444,165.5],[341,1062,342,444,506.5],[683,1062,341,444,847.5]]}};
+var PC_IDLE={"phar_idle_down":{"src":"assets/phar_idle_down_v002.webp","frames":[[81,67,184,411,166.0],[425,66,175,412,507.0],[759,66,202,410,864.5],[89,578,192,408,199.5],[407,585,228,403,513.0],[732,581,170,408,801.5],[52,1089,172,409,121.5],[422,1088,158,413,494.0],[752,1091,194,411,849.0]]},"phar_idle_side":{"src":"assets/phar_idle_side_v002.webp","frames":[[63,63,168,406,129.0],[407,62,169,407,472.0],[752,64,169,405,821.5],[83,578,164,401,161.0],[395,582,189,399,463.0],[723,575,248,405,844.5],[54,1085,245,406,180.5],[385,1084,214,409,483.0],[746,1087,165,406,811.5]]},"phar_idle_up":{"src":"assets/phar_idle_up_v002.webp","frames":[[82,61,181,410,176.5],[429,60,172,411,519.0],[748,61,199,409,839.5],[56,575,193,405,140.5],[393,578,221,404,508.5],[804,578,166,405,902.0],[113,1089,176,406,219.0],[445,1084,154,411,529.0],[764,1085,191,410,857.0]]},"cus_eilig_idle":{"src":"assets/cust/cus_eilig_idle_v001.webp","frames":[[0,38,341,444,155.5],[341,38,342,444,495.5],[683,38,341,444,837.0],[0,550,341,444,155.0],[341,550,342,444,496.5],[683,550,341,444,837.5],[0,1062,341,444,155.5],[341,1062,342,444,496.5],[683,1062,341,444,837.5]]},"cus_vater_idle":{"src":"assets/cust/cus_vater_idle_v001.webp","frames":[[0,38,341,444,159.5],[341,38,342,444,501.0],[683,38,341,444,841.5],[0,550,341,444,160.0],[341,550,342,444,501.5],[683,550,341,444,842.0],[0,1062,341,444,159.5],[341,1062,342,444,501.0],[683,1062,341,444,841.5]]},"cus_misstrau_idle":{"src":"assets/cust/cus_misstrau_idle_v001.webp","frames":[[0,39,341,443,162.0],[341,39,342,443,502.5],[683,39,341,443,844.0],[0,551,341,443,161.5],[341,551,342,443,503.0],[683,551,341,443,843.5],[0,1063,341,443,161.0],[341,1063,342,443,502.5],[683,1063,341,443,844.0]]},"cus_vielred_idle":{"src":"assets/cust/cus_vielred_idle_v001.webp","frames":[[0,39,341,443,159.0],[341,39,342,443,499.5],[683,39,341,443,840.5],[0,551,341,443,159.5],[341,551,342,443,499.0],[683,551,341,443,841.0],[0,1063,341,443,159.0],[341,1063,342,443,499.0],[683,1063,341,443,841.0]]},"cus_chronik_idle":{"src":"assets/cust/cus_chronik_idle_v001.webp","frames":[[0,38,341,444,159.0],[341,38,342,444,500.0],[683,38,341,444,841.5],[0,550,341,444,159.0],[341,550,342,444,500.5],[683,550,341,444,841.5],[0,1062,341,444,160.0],[341,1062,342,444,500.5],[683,1062,341,444,840.5]]},"cus_sportler_idle":{"src":"assets/cust/cus_sportler_idle_v001.webp","frames":[[0,38,341,444,145.0],[341,38,342,444,485.0],[683,38,341,444,826.5],[0,550,341,444,145.0],[341,550,342,444,485.0],[683,550,341,444,827.0],[0,1062,341,444,145.0],[341,1062,342,444,485.5],[683,1062,341,444,826.0]]},"cus_handwerk_idle":{"src":"assets/cust/cus_handwerk_idle_v001.webp","frames":[[0,36,341,446,162.5],[341,36,342,446,502.0],[683,36,341,446,843.5],[0,548,341,446,161.5],[341,548,342,446,502.0],[683,548,341,446,843.0],[0,1060,341,446,162.0],[341,1060,342,446,502.5],[683,1060,341,446,843.0]]},"cus_panisch_idle":{"src":"assets/cust/cus_panisch_idle_v001.webp","frames":[[0,38,341,444,160.0],[341,38,342,444,501.0],[683,38,341,444,841.5],[0,550,341,444,160.0],[341,550,342,444,501.0],[683,550,341,444,841.5],[0,1062,341,444,160.5],[341,1062,342,444,501.0],[683,1062,341,444,842.5]]},"cus_senior_idle":{"src":"assets/cust/cus_senior_idle_v001.webp","frames":[[0,38,341,444,165.5],[341,38,342,444,507.0],[683,38,341,444,846.5],[0,550,341,444,165.5],[341,550,342,444,506.0],[683,550,341,444,847.0],[0,1062,341,444,164.5],[341,1062,342,444,505.5],[683,1062,341,444,847.5]]},"cus_screen_idle":{"src":"assets/cust/cus_screen_idle_v001.webp","frames":[[0,38,341,444,157.0],[341,38,342,444,498.0],[683,38,341,444,839.5],[0,550,341,444,158.0],[341,550,342,444,498.0],[683,550,341,444,839.5],[0,1062,341,444,158.0],[341,1062,342,444,498.5],[683,1062,341,444,840.0]]},"cus_fahrer_idle":{"src":"assets/cust/cus_fahrer_idle_v001.webp","frames":[[0,38,341,446,167.0],[341,38,342,446,508.0],[683,38,341,446,848.5],[0,550,341,446,166.5],[341,550,342,446,507.5],[683,550,341,446,848.5],[0,1062,341,446,166.0],[341,1062,342,446,507.5],[683,1062,341,446,848.0]]},"cus_entschl_idle":{"src":"assets/cust/cus_entschl_idle_v001.webp","frames":[[0,38,341,444,159.0],[341,38,342,444,499.5],[683,38,341,444,841.5],[0,550,341,444,159.0],[341,550,342,444,499.0],[683,550,341,444,841.0],[0,1062,341,444,158.5],[341,1062,342,444,500.0],[683,1062,341,444,841.0]]},"cus_student_idle":{"src":"assets/cust/cus_student_idle_v001.webp","frames":[[0,38,341,444,145.5],[341,38,342,444,486.0],[683,38,341,444,827.0],[0,550,341,444,145.5],[341,550,342,444,486.0],[683,550,341,444,827.5],[0,1062,341,444,145.5],[341,1062,342,444,486.5],[683,1062,341,444,827.5]]},"cus_planer_idle":{"src":"assets/cust/cus_planer_idle_v001.webp","frames":[[0,37,341,445,152.5],[341,37,342,445,494.0],[683,37,341,445,835.0],[0,549,341,445,152.5],[341,549,342,445,493.5],[683,549,341,445,834.5],[0,1061,341,445,153.0],[341,1061,342,445,494.0],[683,1061,341,445,835.0]]},"cus_zurueck_idle":{"src":"assets/cust/cus_zurueck_idle_v001.webp","frames":[[0,37,341,445,153.5],[341,37,342,445,494.0],[683,37,341,445,836.0],[0,549,341,445,154.0],[341,549,342,445,494.0],[683,549,341,445,835.5],[0,1061,341,445,153.0],[341,1061,342,445,495.0],[683,1061,341,445,836.0]]},"cus_raucher_idle":{"src":"assets/cust/cus_raucher_idle_v001.webp","frames":[[0,36,341,446,153.0],[341,36,342,446,494.0],[683,36,341,446,835.0],[0,548,341,446,153.0],[341,548,342,446,494.0],[683,548,341,446,835.0],[0,1060,341,446,152.5],[341,1060,342,446,493.5],[683,1060,341,446,834.5]]},"cus_urlaub_idle":{"src":"assets/cust/cus_urlaub_idle_v001.webp","frames":[[0,37,341,445,162.5],[341,37,342,445,504.0],[683,37,341,445,844.5],[0,549,341,445,163.0],[341,549,342,445,504.0],[683,549,341,445,845.5],[0,1061,341,445,162.5],[341,1061,342,445,504.5],[683,1061,341,445,844.5]]},"cus_selbst_idle":{"src":"assets/cust/cus_selbst_idle_v001.webp","frames":[[0,37,341,447,161.0],[341,37,342,447,502.0],[683,37,341,447,843.0],[0,549,341,447,161.0],[341,549,342,447,502.0],[683,549,341,447,842.5],[0,1061,341,447,161.0],[341,1061,342,447,502.5],[683,1061,341,447,843.0]]},"cus_angeh_idle":{"src":"assets/cust/cus_angeh_idle_v001.webp","frames":[[0,38,341,445,162.5],[341,38,342,445,504.0],[683,38,341,445,845.0],[0,550,341,445,162.5],[341,550,342,445,504.0],[683,550,341,445,844.0],[0,1062,341,445,162.5],[341,1062,342,445,503.5],[683,1062,341,445,844.5]]},"cus_lagerist_idle":{"src":"assets/cust/cus_lagerist_idle_v001.webp","frames":[[0,38,341,444,166.5],[341,38,342,444,508.5],[683,38,341,444,848.5],[0,550,341,444,166.0],[341,550,342,444,507.0],[683,550,341,444,848.0],[0,1062,341,444,166.5],[341,1062,342,444,508.0],[683,1062,341,444,849.0]]},"cus_pseudo_idle":{"src":"assets/cust/cus_pseudo_idle_v001.webp","frames":[[0,37,341,446,163.0],[341,37,342,446,503.5],[683,37,341,446,846.0],[0,549,341,446,162.5],[341,549,342,446,503.5],[683,549,341,446,844.5],[0,1061,341,446,162.5],[341,1061,342,446,504.0],[683,1061,341,446,845.0]]},"cus_tuete_idle":{"src":"assets/cust/cus_tuete_idle_v001.webp","frames":[[0,38,341,444,168.5],[341,38,342,444,510.0],[683,38,341,444,850.5],[0,550,341,444,168.5],[341,550,342,444,509.5],[683,550,341,444,850.5],[0,1062,341,444,169.0],[341,1062,342,444,509.5],[683,1062,341,444,850.0]]},"cus_anzug_idle":{"src":"assets/cust/cus_anzug_idle_v001.webp","frames":[[0,38,341,444,155.0],[341,38,342,444,496.0],[683,38,341,444,837.0],[0,550,341,444,155.5],[341,550,342,444,495.5],[683,550,341,444,838.0],[0,1062,341,444,155.0],[341,1062,342,444,495.5],[683,1062,341,444,837.0]]},"cus_spaet_idle":{"src":"assets/cust/cus_spaet_idle_v001.webp","frames":[[0,37,341,445,156.5],[341,37,342,445,498.0],[683,37,341,445,839.5],[0,549,341,445,157.0],[341,549,342,445,497.5],[683,549,341,445,839.0],[0,1061,341,445,157.0],[341,1061,342,445,498.0],[683,1061,341,445,838.5]]},"cus_bau_idle":{"src":"assets/cust/cus_bau_idle_v001.webp","frames":[[0,38,341,444,165.5],[341,38,342,444,506.0],[683,38,341,444,847.5],[0,550,341,444,164.5],[341,550,342,444,506.5],[683,550,341,444,847.0],[0,1062,341,444,165.5],[341,1062,342,444,506.5],[683,1062,341,444,847.5]]}};
 function pcIdleBlatt(key){
   var e=(typeof PC_IDLE!=='undefined')&&PC_IDLE[key]; if(!e||e.failed) return null;
   if(!e.started){
@@ -6392,7 +6762,6 @@ function maskAt(m,x,y){
   var nib=parseInt(m.charAt(idx),16);
   return ((nib>>(3-(x%4)))&1)===1;
 }
-function walkable(x,y){ return maskAt(W.mask, Math.round(x), Math.round(y)); }
 function pcPharBlocked(x,y){ return W.room==='offizin' && x>=38 && y<12; }
 
 /* BFS with diagonals */
@@ -6489,17 +6858,6 @@ function catLevels(cat){
 /* Auch im Buero keine Stufen: in jeder Kategorie kommt der Fall, der
    am seltensten dran war (Zufall bei Gleichstand). Zwischen der Wahl der
    Arbeit und dem Fall steht nie ein Bildschirm. */
-function catNext(cat){
-  var list=catLevels(cat);
-  if(!list.length) return null;
-  if(!state.bueroRunde || typeof state.bueroRunde!=='object') state.bueroRunde={};
-  var r=state.bueroRunde, n=function(lv){ return r[lv.id]||0; };
-  var min=Infinity; list.forEach(function(lv){ if(n(lv)<min) min=n(lv); });
-  var kand=list.filter(function(lv){ return n(lv)===min; });
-  var lv=kand[Math.floor(Math.random()*kand.length)];
-  r[lv.id]=n(lv)+1; try{ save(); }catch(e){}
-  return lv;
-}
 function openWorkPicker(raum){
   var cats=WORK_CATS[raum]||[];
   document.getElementById('wpTitle').textContent=t('workTitle');
@@ -6769,37 +7127,7 @@ function placeChar(){
   pcStyle(sh,'transform','translate3d('+px.toFixed(2)+'px,'+py.toFixed(2)+'px,0) translate(-50%,-50%)');
 }
 /* Die Leiste unter der Karte: jeder Punkt des Raumes als Knopf. */
-function drawDock(){
-  var dock=document.getElementById('wDock'); if(!dock) return;
-  dock.innerHTML='';
-  ROOMS[W.room].spots.forEach(function(sp){
-    var b=document.createElement('button');
-    b.className='d-btn'+(sp.key?' key':'');
-    b.innerHTML=ICONS.draw(sp.ico||'target')+'<span>'+locName(sp)+'</span>';
-    b.addEventListener('click',function(){
-      var ac=sp.approach||sp.c; var t=nearCell(ac[0], ac[1]);
-      if(t && (Math.abs(W.pos.x-sp.c[0])>1.5 || Math.abs(W.pos.y-sp.c[1])>1.5)) goTo(t.x,t.y);
-      openSpot(sp);
-    });
-    dock.appendChild(b);
-  });
-}
 /* naechstes begehbares Feld zu einem Punkt */
-function nearCell(x,y){
-  if(maskAt(W.mask,x,y)&&!pcPharBlocked(x,y)) return {x:x,y:y};
-  var best=null;
-  for(var r=1;r<=5;r++){
-    for(var dy=-r;dy<=r;dy++) for(var dx=-r;dx<=r;dx++){
-      var nx=x+dx, ny=y+dy;
-      if(nx<0||ny<0||nx>=WORLD_G||ny>=WORLD_G) continue;
-      if(!maskAt(W.mask,nx,ny)||pcPharBlocked(nx,ny)) continue;
-      var d=dx*dx+dy*dy;
-      if(!best||d<best.d) best={x:nx,y:ny,d:d};
-    }
-    if(best) return best;
-  }
-  return null;
-}
 
 function drawSpots(){
   var host=document.getElementById('wHot'); host.innerHTML='';
@@ -7472,9 +7800,6 @@ document.getElementById('wBack').addEventListener('click',function(){
    geht an keinen Server. Wird in den Gespraechen mit den Kolleginnen
    und auf der Abschlussurkunde gebraucht.
 ===================================================================== */
-function spielerName(){
-  return (state.player && state.player.name) ? state.player.name : t('nmDefault');
-}
 function nameSetzen(n){
   n = (n||'').trim().replace(/\s+/g,' ').slice(0,24);
   state.player = { name: n || t('nmDefault') };
@@ -7626,6 +7951,7 @@ document.getElementById('gameBack').addEventListener('click',function(){
     if(window._mechGrace){clearTimeout(window._mechGrace);window._mechGrace=null;}
     if(window._typeInt){clearInterval(window._typeInt);window._typeInt=null;}
     stopRx(); skipAufraeumen(); pcCheckpoint(); run=null;
+    if(window.__pcMechStop){ try{ window.__pcMechStop(); }catch(e){} window.__pcMechStop=null; }   /* putzen: Zeichenschleife beenden */
     zurueckInDenRaum();
   });
 });
@@ -8058,7 +8384,7 @@ function evidenceIcon(k,parent,color){var holder=node('span',null,parent,'rvs-ic
 function shake(el){el.classList.remove('rvs-shake');void el.offsetWidth;el.classList.add('rvs-shake');}
 function fallback(box,label){box.replaceChildren();var f=node('div',label,box,'rvs-fallback');return f;}
 function imageInto(box,src,label,pack){var img=new Image();img.alt=label;img.onload=function(){box.replaceChildren(img);};img.onerror=function(){if(pack){box.replaceChildren();var f=node('div',label,box);f.style.cssText='min-height:96px;display:grid;place-items:center;background:#23272E;color:white;border:2px solid #2DDDC4;padding:16px';}else fallback(box,label);};img.src=src;return img;}
-function open(){closePanel();openPanel(w('title'),w('loading'),[]);return load().then(function(){openPanel(w('title'),'',[{t:t('closeBtn'),fn:closePanel}]);var host=document.getElementById('wpText'),grid=node('div',null,host,'wk-grid');AKTEN_PACKS.forEach(function(pack){var card=button('',null,grid,'wk-card');card.dataset.pack=pack.id;card.style.position='relative';card.setAttribute('aria-label',w(pack.name)+(pack.locked?' · '+w('soon'):''));var box=node('div',null,card);if(pack.img)imageInto(box,pack.img,w(pack.name),true);else{box.className='rvs-pack-solid';node('strong',w(pack.name),box);node('span',w('soon'),box);}var content=node('div',null,card,'wk-body');node('div',w(pack.name),content,'wk-name');var info=node('div',null,content,'wk-meta'),p=r(),done=items.filter(function(i){var a=p&&p.items&&p.items[i.id];return a&&(a.checked||a.submitted);}).length;var qmsDone=(state.qms&&state.qms.v===1&&state.qms.ev)?Object.keys(state.qms.ev).length:0;node('span',pack.locked?w('soon'):(pack.id==='qms'?qmsDone+' / 40 '+w('doneWord'):done+' '+w('doneWord')),info);if(pack.id==='qms'){var bar=node('span',null,info,'wk-bar');var fill=node('span',null,bar,'wk-fill');fill.style.width=Math.min(100,qmsDone/40*100)+'%';card.onclick=function(){closePanel();qmsStarten();};}else if(!pack.locked){var bar=node('span',null,info,'wk-bar');var fill=node('span',null,bar,'wk-fill');fill.style.width=(items.length?done/items.length*100:0)+'%';card.onclick=enter;}else{card.setAttribute('aria-disabled','true');var shade=node('div',null,card);shade.style.cssText='position:absolute;inset:0;background:rgba(100,110,120,.30);display:flex;align-items:center;justify-content:center;gap:8px;color:#23272E;pointer-events:none';var lock=icon('lock',shade);lock.style.cssText='width:30px;height:30px;background:white;border-radius:8px';node('strong',w('soon'),shade).style.cssText='background:white;padding:6px 12px;border-radius:20px';card.onclick=function(){card.style.animation='none';void card.offsetWidth;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)card.style.animation='rvsShake .3s';};}});}).catch(function(){openPanel(w('title'),w('error'),[{t:t('closeBtn')}]);});}
+function open(){closePanel();openPanel(w('title'),w('loading'),[]);return load().then(function(){openPanel(w('title'),'',[{t:t('closeBtn'),fn:closePanel}]);var host=document.getElementById('wpText'),grid=node('div',null,host,'wk-grid');AKTEN_PACKS.forEach(function(pack){var card=button('',null,grid,'wk-card');card.dataset.pack=pack.id;card.style.position='relative';card.setAttribute('aria-label',w(pack.name)+(pack.locked?' · '+w('soon'):''));var box=node('div',null,card);if(pack.img)imageInto(box,pack.img,w(pack.name),true);else{box.className='rvs-pack-solid';node('strong',w(pack.name),box);node('span',w('soon'),box);}var content=node('div',null,card,'wk-body');node('div',w(pack.name),content,'wk-name');var info=node('div',null,content,'wk-meta'),p=r(),done=items.filter(function(i){var a=p&&p.items&&p.items[i.id];return a&&(a.checked||a.submitted);}).length;var qmsDone=(state.qms&&state.qms.v===1&&state.qms.ev)?Object.keys(state.qms.ev).length:0;var qmsGes=pcQmsGesamt();node('span',pack.locked?w('soon'):(pack.id==='qms'?(qmsGes?qmsDone+' / '+qmsGes:qmsDone)+' '+w('doneWord'):done+' '+w('doneWord')),info);if(pack.id==='qms'){var bar=node('span',null,info,'wk-bar');var fill=node('span',null,bar,'wk-fill');fill.style.width=(qmsGes?Math.min(100,qmsDone/qmsGes*100):0)+'%';card.onclick=function(){closePanel();qmsStarten();};}else if(!pack.locked){var bar=node('span',null,info,'wk-bar');var fill=node('span',null,bar,'wk-fill');fill.style.width=(items.length?done/items.length*100:0)+'%';card.onclick=enter;}else{card.setAttribute('aria-disabled','true');var shade=node('div',null,card);shade.style.cssText='position:absolute;inset:0;background:rgba(100,110,120,.30);display:flex;align-items:center;justify-content:center;gap:8px;color:#23272E;pointer-events:none';var lock=icon('lock',shade);lock.style.cssText='width:30px;height:30px;background:white;border-radius:8px';node('strong',w('soon'),shade).style.cssText='background:white;padding:6px 12px;border-radius:20px';card.onclick=function(){card.style.animation='none';void card.offsetWidth;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)card.style.animation='rvsShake .3s';};}});}).catch(function(){openPanel(w('title'),w('error'),[{t:t('closeBtn')}]);});}
 function enter(){closePanel();migrate();detail=null;if(!r().introSeen){introIndex=0;introReturn='resume';view='intro';}else resume();render();}
 function resume(){var p=r();view=p.phase===2?'report':p.phase===3?'visit':p.phase===4?'checklist':p.cursor?'item':'chapters';if(view==='item'){var i=item(p.cursor);if(i&&p.items[i.id].awaitingMigrationCheck&&complete(p.items[i.id])&&!p.items[i.id].checked){checked(i);freshResult=i.id;}}}
 function currentChapter(){if(view==='item'&&r().cursor)return item(r().cursor)?.ch;if(view==='result'&&detail)return item(detail)?.ch;if(view==='summary')return r().lastChapter;return null;}

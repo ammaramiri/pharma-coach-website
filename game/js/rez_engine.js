@@ -1223,7 +1223,6 @@ function spur(){
   return Math.max(c.d, Math.round(roh/c.d)*c.d);
 }
 function raster(v){ var c=cfg(); return Math.max(0, Math.round(v/c.d)*c.d); }
-function istMenge(){ return pulver(B.zutat)? B.schiff : B.inSchale.creme - B.sitzungStart + (B.ist.creme? 0:0); }
 function dosieren(n){
   var s=B.spatel; if(s.zustand!=='ueber') return;
   if(s.menge<=0){ klack(300,0.06); return; }
@@ -1886,7 +1885,6 @@ var LAB='assets/lab/';
 var OEFF={x:49.2, y:35.9, rx:25.2, ry:10.2};
 var DECKEL={x:49.0, y:35.2, w:62};                  /* Deckel auf der Kruke (R2-07) */          /* Krukenoeffnung (Prototyp §3) */
 var RING={x:50.35, y:78.1, w:15.1};                   /* Kruke im Ring (JAR) */
-function kruckeBild(){ return LAB+(R.kruke===100?'PCG_LAB_TKRUKE_GROSS_v001.webp':'PCG_LAB_TKRUKE_CLOSED_v001.webp'); }
 /* 04.12.2026: offene Kruke auf der Waage, Fuellung je nach Stand */
 function kruckeAufBild(){
   var cr=B.inSchale.creme||0, n;

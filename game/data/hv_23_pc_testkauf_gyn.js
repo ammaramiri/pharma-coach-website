@@ -1,3 +1,5 @@
+/* Rechtsstand und Gueltigkeit (U-207, 28.12.2026): Datum des Rechts- bzw. Leitlinienstands, gueltigBis = spaetestens dann fachlich neu pruefen. */
+window.PC_STAND=window.PC_STAND||{};window.PC_STAND["hv_23_pc_testkauf_gyn"]={rechtsstand:"2026-12-28",gueltigBis:"2027-12-31"};
 /* =====================================================================
    HV-TISCH · CUS023 · pc_testkauf_gyn · Der Testkäufer (Pseudo Customer)
    Inhalt: 02_Fallsammlungen/FALL_HV_23_pseudo_customer_v1.md,
