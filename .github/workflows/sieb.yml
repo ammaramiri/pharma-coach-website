@@ -1,6 +1,10 @@
-# Sieb · prueft das ganze Spiel nach jedem Push nach main (Befehl 11, 29.12.2026)
-# Durchgefallen = rotes ✗ bei GitHub. Der Upload wird nicht gesperrt, es ist eine Warnung.
-# Von Hand: Reiter "Actions", "Sieb", Knopf "Run workflow".
+# Sieb (Befehl 11). Geaendert 29.12.2026 nach dem ersten Lauf (1 h 11 min, Mail bei jedem Upload):
+# - Bei jedem Push nach main: nur der statische Teil (--ohne-browser), etwa 1 Minute.
+#   Er meldet das Ergebnis im Protokoll, macht aber kein rotes X, solange die Altfehler
+#   (Pakete 03 bis 18) noch offen sind. So kommt keine Mail bei jedem Upload.
+# - Einmal pro Woche (Montag 04:17 UTC) und von Hand ("Run workflow"): das ganze Sieb mit
+#   Browser. Dieser Lauf zeigt das rote X, wenn etwas durchfaellt.
+# Nach Paket 18: bei "statisch" die Zeile continue-on-error entfernen.
 name: Sieb
 
 on:
@@ -8,38 +12,57 @@ on:
     branches: [main]
     paths-ignore:
       - '_raw/**'
+  schedule:
+    - cron: '17 4 * * 1'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: sieb
+  group: sieb-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
-  sieb:
+  statisch:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 10
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-
-      - name: Browser einrichten
-        run: |
-          npm install --no-save --no-audit --no-fund playwright@1.49
-          npx playwright install --with-deps chromium
-
-      - name: Sieb (alle Stufen)
-        run: node pruef_alles.js --alle --json=sieb_ergebnis.json
-
+      - name: Sieb ohne Browser (alle Stufen)
+        run: node pruef_alles.js --alle --ohne-browser --json=sieb_ergebnis.json || echo "Sieb meldet Funde (Altfehler, siehe oben)"
       - name: Ergebnis aufheben
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sieb-ergebnis
+          name: sieb-statisch
+          path: sieb_ergebnis.json
+          if-no-files-found: ignore
+
+  voll:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Browser einrichten
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.49
+          npx playwright install --with-deps chromium
+      - name: Sieb (alle Stufen, mit Browser)
+        run: node pruef_alles.js --alle --json=sieb_ergebnis.json
+      - name: Ergebnis aufheben
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sieb-voll
           path: sieb_ergebnis.json
           if-no-files-found: ignore
