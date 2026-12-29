@@ -1,0 +1,45 @@
+# Sieb · prueft das ganze Spiel nach jedem Push nach main (Befehl 11, 29.12.2026)
+# Durchgefallen = rotes ✗ bei GitHub. Der Upload wird nicht gesperrt, es ist eine Warnung.
+# Von Hand: Reiter "Actions", "Sieb", Knopf "Run workflow".
+name: Sieb
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '_raw/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sieb
+  cancel-in-progress: true
+
+jobs:
+  sieb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Browser einrichten
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.49
+          npx playwright install --with-deps chromium
+
+      - name: Sieb (alle Stufen)
+        run: node pruef_alles.js --alle --json=sieb_ergebnis.json
+
+      - name: Ergebnis aufheben
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sieb-ergebnis
+          path: sieb_ergebnis.json
+          if-no-files-found: ignore

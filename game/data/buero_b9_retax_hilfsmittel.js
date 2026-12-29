@@ -1,3 +1,5 @@
+/* Rechtsstand und Gueltigkeit (U-207, 28.12.2026): Datum des Rechts- bzw. Leitlinienstands, gueltigBis = spaetestens dann fachlich neu pruefen. */
+window.PC_STAND=window.PC_STAND||{};window.PC_STAND["buero_b9_retax_hilfsmittel"]={rechtsstand:"2026-12-28",gueltigBis:"2027-12-31"};
 /* =====================================================================
    BÜRO · RETAX · B9 · retax_hilfsmittel · Das Hilfsmittel
    Quelle: FALL_Retax_Level_06_retax_hilfsmittel_v1.md (02_Fallsammlungen)

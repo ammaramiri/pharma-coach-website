@@ -1,3 +1,5 @@
+/* Rechtsstand und Gueltigkeit (U-207, 28.12.2026): Datum des Rechts- bzw. Leitlinienstands, gueltigBis = spaetestens dann fachlich neu pruefen. */
+window.PC_STAND=window.PC_STAND||{};window.PC_STAND["buero_b5_retax_rezeptur_tax"]={rechtsstand:"2027-01-01",gueltigBis:"2027-12-31"};
 /* =====================================================================
    BÜRO · RETAX · B5 · retax_rezeptur_tax
    Quelle: FALL_Retax_Level_03_retax_rezeptur_tax_v4.md (02_Fallsammlungen)
@@ -73,7 +75,7 @@ var R3_L_RECHNUNG = [
   {tx:"Herstellungszuschlag",             l:3,  t:55.0, w:44, fs:3.8},
   {tx:"zweimal berechnet",                l:52, t:55.0, w:45, fs:3.8},
   {tx:"Apothekenabschlag",                l:3,  t:76.5, w:44, fs:3.8},
-  {tx:"1,77 EUR",                         l:52, t:76.5, w:45, fs:3.8}
+  {tx:"2,07 EUR",                         l:52, t:76.5, w:45, fs:3.8}
 ];
 
 /* Bilder und Dokumente sind in allen drei Sprachen gleich: das Papier
@@ -178,9 +180,9 @@ TOPICS.retax_rezeptur_tax = Object.assign(TOPICS.retax_rezeptur_tax || {}, {
   wrong:{
    z1:"§ 5 Abs. 2 sauber angewandt: EK für 2 g, nicht für 10.",
    z2:"Die Grundlage ist korrekt berechnet.",
-   z4:"1,77 € ist richtig. Das ist eine Zubereitung."},
+   z4:"2,07 € ist richtig. Das ist eine Zubereitung."},
   okH:"Der doppelte Zuschlag", badH:"Nicht diese Zeile", /* TECHNIK */
-  expl:"Die Zeilen 1 und 2 wenden § 5 Abs. 2 sauber an. Zeile 4 ist korrekt: Eine Zubereitung nach § 5 Abs. 3 AMPreisV trägt einen Abschlag von 1,77 €, nicht 5 %. Der Fehler steckt im Herstellungszuschlag. Die Verordnung ist eine Zubereitung; sie auf zwei Endgefäße zu verteilen ist eine technische Entscheidung und verdoppelt den Zuschlag nicht. Genau das meint <b>Taxfehler, z. B. falsche Menge o. Aufschlag/Abschlag</b>. Zeile 4 ist eine bewusst gelegte Falle: Wer in einem früheren Level gelesen hat, dass Cannabisextrakt 5 % trägt, hält die 1,77 vielleicht für falsch. Der Unterschied ist, dass dies eine Zubereitung ist und jenes eine Abgabe in unverändertem Zustand."}},
+  expl:"Die Zeilen 1 und 2 wenden § 5 Abs. 2 sauber an. Zeile 4 ist korrekt: Eine Zubereitung nach § 5 Abs. 3 AMPreisV trägt einen Abschlag von 2,07 €, nicht 5 %. Der Fehler steckt im Herstellungszuschlag. Die Verordnung ist eine Zubereitung; sie auf zwei Endgefäße zu verteilen ist eine technische Entscheidung und verdoppelt den Zuschlag nicht. Genau das meint <b>Taxfehler, z. B. falsche Menge o. Aufschlag/Abschlag</b>. Zeile 4 ist eine bewusst gelegte Falle: Wer in einem früheren Level gelesen hat, dass Cannabisextrakt 5 % trägt, hält die 2,07 vielleicht für falsch. Der Unterschied ist, dass dies eine Zubereitung ist und jenes eine Abgabe in unverändertem Zustand."}},
 
  {mech:"truefalse",data:{kicker:"Aussage · Die günstigste Packung", title:"Richtig oder falsch?",
   visual:r3Dose(),
@@ -190,19 +192,19 @@ TOPICS.retax_rezeptur_tax = Object.assign(TOPICS.retax_rezeptur_tax || {}, {
   okH:"Der Bedarf entscheidet", badH:"Die naheliegende Falle", /* TECHNIK */
   expl:"Anlage 10 der Hilfstaxe, Ziffer 1.2, im Wortlaut: <b>Es sind grundsätzlich die am stoffbezogenen Versorgungsbedarf der Apotheke ausgerichteten wirtschaftlichen Packungen … zu verwenden, der im Zeitpunkt der Herstellung bzw. Abgabe zu erwarten ist.</b> Maßgeblich ist der zu erwartende Bedarf dieser Apotheke, nicht der theoretisch günstigste Grammpreis. Eine Apotheke, die dreimal im Jahr herstellt, ist nicht verpflichtet, eine Fünf-Gramm-Packung zu ordern, die sie nie aufbraucht; Verwurf ist nicht wirtschaftlich. Mit genau dieser Begründung wurde einem Einspruch stattgegeben, als die Kasse den Preis der Fünf-Gramm-Packung statt der tatsächlich benötigten 250 mg zugrunde gelegt hatte. Die Gegenrichtung ist schwerer: Legt eine Kasse den theoretisch günstigsten Stoff unabhängig von der Verfügbarkeit zugrunde, gelingt der Einspruch nur mit einem nachträglichen Nachweis der Nichtverfügbarkeit, und der ist rückwirkend kaum zu führen. Preise und Lieferstatus dokumentiere ich deshalb zum Bestellzeitpunkt, nicht danach."}},
 
- {mech:"mcq",data:{kicker:"Entscheidung · 5 % oder 1,77 €",
-  title:"Welcher Fall trägt 5 % statt 1,77 €?",
+ {mech:"mcq",data:{kicker:"Entscheidung · 5 % oder 2,07 €",
+  title:"Welcher Fall trägt 5 % statt 2,07 €?",
   visual:r3Moerser(),
   options:[ /* TECHNIK h/x: v4 hat fuer Schritt 5 keine Einzelbegruendungen */
-   {t:"Eine Salbenzubereitung",p:0,tr:0,h:"Zubereitung: 1,77 €",
-    x:"Eine Zubereitung nach § 5 Abs. 3 AMPreisV trägt 1,77 €."},
-   {t:"Ein Fertigarzneimittel",p:0,tr:0,h:"Fertigarzneimittel: 1,77 €",
-    x:"Ein verschreibungspflichtiges Fertigarzneimittel trägt 1,77 €."},
+   {t:"Eine Salbenzubereitung",p:0,tr:0,h:"Zubereitung: 2,07 €",
+    x:"Eine Zubereitung nach § 5 Abs. 3 AMPreisV trägt 2,07 €."},
+   {t:"Ein Fertigarzneimittel",p:0,tr:0,h:"Fertigarzneimittel: 2,07 €",
+    x:"Ein verschreibungspflichtiges Fertigarzneimittel trägt 2,07 €."},
    {t:"Unveränderter Stoff",p:25,tr:0,ok:true,h:"Unverändert: 5 %",
     x:"Abfüllen, Abpacken oder Kennzeichnen ohne Veränderung nach § 4 AMPreisV trägt 5 %."},
    {t:"Handgeteilte Kapseln",p:0,tr:0,h:"Auch eine Zubereitung",
-    x:"Kapseln herzustellen ist eine Zubereitung: 1,77 €."}],
-  expl:"§ 130 SGB V: Verschreibungspflichtige Fertigarzneimittel und Zubereitungen nach § 5 Abs. 3 AMPreisV tragen 1,77 €. Alles andere trägt 5 %, darunter Vorgänge nach § 4 AMPreisV, also das Abfüllen, Abpacken oder Kennzeichnen ohne Veränderung. Der Unterschied wirkt geringfügig und ist es nicht: In einem dokumentierten Fall wurde <b>06460748</b> für einen Cannabisextrakt in einer Zubereitung verwendet, die Kasse korrigierte auf <b>06460754</b> für einen Stoff in unverändertem Zustand. Die Differenz betrug rund dreißig Euro. Die Tücke liegt darin, dass beide über dieselbe Maske eingegeben werden. Wer nicht weiß, wann welche gilt, irrt jedes Mal, und der Fehler wiederholt sich lautlos. Eine Ausnahme bleibt: Parenterale Zubereitungen nach § 5 Abs. 6 tragen ebenfalls 5 %."}},
+    x:"Kapseln herzustellen ist eine Zubereitung: 2,07 €."}],
+  expl:"§ 130 SGB V: Verschreibungspflichtige Fertigarzneimittel und Zubereitungen nach § 5 Abs. 3 AMPreisV tragen 2,07 €. Alles andere trägt 5 %, darunter Vorgänge nach § 4 AMPreisV, also das Abfüllen, Abpacken oder Kennzeichnen ohne Veränderung. Der Unterschied wirkt geringfügig und ist es nicht: In einem dokumentierten Fall wurde <b>06460748</b> für einen Cannabisextrakt in einer Zubereitung verwendet, die Kasse korrigierte auf <b>06460754</b> für einen Stoff in unverändertem Zustand. Die Differenz betrug rund dreißig Euro. Die Tücke liegt darin, dass beide über dieselbe Maske eingegeben werden. Wer nicht weiß, wann welche gilt, irrt jedes Mal, und der Fehler wiederholt sich lautlos. Eine Ausnahme bleibt: Parenterale Zubereitungen nach § 5 Abs. 6 tragen ebenfalls 5 %."}},
 
  {mech:"connect",data:{kicker:"Verbinden · fünf Vorwürfe",
   title:"Ordne jedem Vorwurf den Nachweis zu, der ihn entscheidet.",
@@ -215,7 +217,7 @@ TOPICS.retax_rezeptur_tax = Object.assign(TOPICS.retax_rezeptur_tax || {}, {
     "Vorwurf","Nachweis"),
   pairs:r3Paare(["Das Protokoll belegt die eingesetzte Menge, der Lieferbeleg Einkaufspreis und Packungsgröße.",
     "Ein Zuschlag je Zubereitung, nicht je Gefäß.",
-    "Zubereitung oder unveränderter Stoff — daran hängt 1,77 oder 5 %.",
+    "Zubereitung oder unveränderter Stoff — daran hängt 2,07 oder 5 %.",
     "Anlage 10 stellt auf den zu erwartenden Bedarf ab.",
     "Der Preis von damals, nicht der von heute."]),
   okH:"Jeder Vorwurf hat seinen Nachweis", badH:"Zu viele Fehlgriffe", /* TECHNIK */
@@ -282,9 +284,9 @@ TOPICS.retax_rezeptur_tax = Object.assign(TOPICS.retax_rezeptur_tax || {}, {
   wrong:{ /* TECHNIK: EN aus DE */
    z1:"§ 5 (2) applied cleanly: purchase price for 2 g, not for 10.",
    z2:"The base is calculated correctly.",
-   z4:"1.77 € is right. This is a preparation."},
+   z4:"2.07 € is right. This is a preparation."},
   okH:"The doubled fee", badH:"Not this line", /* TECHNIK */
-  expl:"Lines 1 and 2 apply § 5 Abs. 2 AMPreisV cleanly. Line 4 is correct: a preparation under § 5 (3) AMPreisV carries a discount of 1.77 €, not 5 %. The error sits in the compounding fee. The prescription is one preparation; splitting it across two final containers is a technical decision and does not double the fee. That is exactly what <b>Taxfehler, z. B. falsche Menge o. Aufschlag/Abschlag</b> means. Line 4 is a deliberate trap: anyone who read in an earlier level that cannabis extract carries 5 % may think the 1.77 is wrong. The difference is that this is a preparation and that was a dispensing in unchanged state."}},
+  expl:"Lines 1 and 2 apply § 5 Abs. 2 AMPreisV cleanly. Line 4 is correct: a preparation under § 5 (3) AMPreisV carries a discount of 2.07 €, not 5 %. The error sits in the compounding fee. The prescription is one preparation; splitting it across two final containers is a technical decision and does not double the fee. That is exactly what <b>Taxfehler, z. B. falsche Menge o. Aufschlag/Abschlag</b> means. Line 4 is a deliberate trap: anyone who read in an earlier level that cannabis extract carries 5 % may think the 2.07 is wrong. The difference is that this is a preparation and that was a dispensing in unchanged state."}},
 
  {mech:"truefalse",data:{kicker:"Statement · The cheapest pack", title:"True or false?",
   visual:r3Dose(),
@@ -294,19 +296,19 @@ TOPICS.retax_rezeptur_tax = Object.assign(TOPICS.retax_rezeptur_tax || {}, {
   okH:"Need decides", badH:"The obvious trap", /* TECHNIK */
   expl:"Annex 10 of the Hilfstaxe, item 1.2, requires the economical packs aligned to the pharmacy's substance-related supply need as expected at the time of manufacture or dispensing. What governs is this pharmacy's expected need, not the theoretically cheapest price per gram. A pharmacy compounding three times a year is not obliged to order a five-gram pack it will never use up; waste is not economical. On exactly this reasoning an appeal succeeded where the insurer had based the price on the five-gram pack instead of the 250 mg actually needed. The reverse direction is harder: if an insurer bases the price on the theoretically cheapest substance regardless of availability, the appeal succeeds only with retrospective proof of unavailability, and that can hardly be furnished after the fact. I therefore document prices and supply status at the time of ordering, not afterwards."}},
 
- {mech:"mcq",data:{kicker:"Decision · 5 % or 1.77 €",
-  title:"Which case carries 5 % rather than 1.77 €?",
+ {mech:"mcq",data:{kicker:"Decision · 5 % or 2.07 €",
+  title:"Which case carries 5 % rather than 2.07 €?",
   visual:r3Moerser(),
   options:[ /* TECHNIK h/x */
-   {t:"An ointment preparation",p:0,tr:0,h:"Preparation: 1.77 €",
-    x:"A preparation under § 5 (3) AMPreisV carries 1.77 €."},
-   {t:"A finished medicine",p:0,tr:0,h:"Finished medicine: 1.77 €",
-    x:"A prescription-only finished medicine carries 1.77 €."},
+   {t:"An ointment preparation",p:0,tr:0,h:"Preparation: 2.07 €",
+    x:"A preparation under § 5 (3) AMPreisV carries 2.07 €."},
+   {t:"A finished medicine",p:0,tr:0,h:"Finished medicine: 2.07 €",
+    x:"A prescription-only finished medicine carries 2.07 €."},
    {t:"Unchanged substance",p:25,tr:0,ok:true,h:"Unchanged: 5 %",
     x:"Filling, packing or labelling without alteration under § 4 AMPreisV carries 5 %."},
    {t:"Hand-divided capsules",p:0,tr:0,h:"Also a preparation",
-    x:"Making capsules is a preparation: 1.77 €."}],
-  expl:"§ 130 SGB V: prescription-only finished medicines and preparations under § 5 (3) AMPreisV carry 1.77 €. Everything else carries 5 %, including operations under § 4 AMPreisV, that is, filling, packing or labelling without alteration. The difference looks trivial and is not: in a documented case <b>06460748</b> was used for a cannabis extract in a preparation; the insurer corrected it to <b>06460754</b> for a substance in unchanged state. The difference was about thirty euros. The trap is that both are entered through the same screen. Anyone who does not know which applies when errs every time, and the error repeats silently. One exception remains: parenteral preparations under § 5 (6) also carry 5 %."}},
+    x:"Making capsules is a preparation: 2.07 €."}],
+  expl:"§ 130 SGB V: prescription-only finished medicines and preparations under § 5 (3) AMPreisV carry 2.07 €. Everything else carries 5 %, including operations under § 4 AMPreisV, that is, filling, packing or labelling without alteration. The difference looks trivial and is not: in a documented case <b>06460748</b> was used for a cannabis extract in a preparation; the insurer corrected it to <b>06460754</b> for a substance in unchanged state. The difference was about thirty euros. The trap is that both are entered through the same screen. Anyone who does not know which applies when errs every time, and the error repeats silently. One exception remains: parenteral preparations under § 5 (6) also carry 5 %."}},
 
  {mech:"connect",data:{kicker:"Connect · five allegations",
   title:"Match each allegation to the evidence that decides it.",
@@ -320,7 +322,7 @@ TOPICS.retax_rezeptur_tax = Object.assign(TOPICS.retax_rezeptur_tax || {}, {
   pairs:r3Paare([ /* TECHNIK: EN aus DE */
     "The record proves the quantity used, the delivery note the purchase price and pack size.",
     "One fee per preparation, not per container.",
-    "Preparation or unchanged substance: 1.77 or 5 % depends on it.",
+    "Preparation or unchanged substance: 2.07 or 5 % depends on it.",
     "Annex 10 looks to the expected need.",
     "The price back then, not today's."]),
   okH:"Every allegation has its evidence", badH:"Too many wrong links", /* TECHNIK */
@@ -389,9 +391,9 @@ TOPICS.retax_rezeptur_tax = Object.assign(TOPICS.retax_rezeptur_tax || {}, {
   wrong:{
    z1:"هذا صحيح: سعر غرامين لا عشرة.",
    z2:"الحامل محسوب صحيحاً.",
-   z4:"الـ1,77 € صحيحة. هذه تحضيرة، لا صرف دواء كما هو."},
+   z4:"الـ2,07 € صحيحة. هذه تحضيرة، لا صرف دواء كما هو."},
   okH:"الرسم المضاعف", badH:"ليس هذا السطر", /* TECHNIK */
-  expl:"السطران 1 و2 صحيحان. حسبتُ فيهما سعر الكمية المستعملة لا سعر العبوة (<span dir=\"ltr\">§ 5 Abs. 2 AMPreisV</span>).<br>والسطر 4 صحيح أيضاً. التحضيرة حسمها 1,77 € لا 5 %، حسب <span dir=\"ltr\">§ 5 Abs. 3 AMPreisV</span>.<br>الخطأ في رسم التحضير. الوصفة تحضيرة واحدة. وزّعتُها على عبوتين، وهذا قرار تقني لا يضاعف الرسم.<br>وهذا ما تعنيه عبارة <b dir=\"ltr\">Taxfehler, z. B. falsche Menge o. Aufschlag/Abschlag</b>.<br>والسطر 4 فخّ وضعتُه عمداً. من لعب مرحلة القنب يتذكر أن حسمها 5 %، فيظنّ الـ1,77 خطأً. الفرق أن تلك مادة تُصرف كما هي، وهذه تحضيرة."}},
+  expl:"السطران 1 و2 صحيحان. حسبتُ فيهما سعر الكمية المستعملة لا سعر العبوة (<span dir=\"ltr\">§ 5 Abs. 2 AMPreisV</span>).<br>والسطر 4 صحيح أيضاً. التحضيرة حسمها 2,07 € لا 5 %، حسب <span dir=\"ltr\">§ 5 Abs. 3 AMPreisV</span>.<br>الخطأ في رسم التحضير. الوصفة تحضيرة واحدة. وزّعتُها على عبوتين، وهذا قرار تقني لا يضاعف الرسم.<br>وهذا ما تعنيه عبارة <b dir=\"ltr\">Taxfehler, z. B. falsche Menge o. Aufschlag/Abschlag</b>.<br>والسطر 4 فخّ وضعتُه عمداً. من لعب مرحلة القنب يتذكر أن حسمها 5 %، فيظنّ الـ2,07 خطأً. الفرق أن تلك مادة تُصرف كما هي، وهذه تحضيرة."}},
 
  {mech:"truefalse",data:{kicker:"عبارة · أرخص عبوة", title:"صحيح أم خطأ؟",
   visual:r3Dose(),
@@ -401,19 +403,19 @@ TOPICS.retax_rezeptur_tax = Object.assign(TOPICS.retax_rezeptur_tax || {}, {
   okH:"الحاجة هي المرجع", badH:"الفخّ القريب", /* TECHNIK */
   expl:"الملحق 10 من الـHilfstaxe، البند 1.2، لا يقول «الأرخص». يقول: العبوة الاقتصادية بحسب حاجة الصيدلية المتوقَّعة وقت التحضير أو الصرف (Abgabe).<br>فالمرجع حاجتي أنا، لا أرخص سعر للغرام نظرياً.<br>أنا أحضّر هذه التحضيرة ثلاث مرات في السنة. فلا يُلزمني أحد بطلب عبوة خمسة غرامات لن أستهلكها. الفائض ليس اقتصاداً.<br>وبهذه الحجة قُبل اعتراض (Einspruch) صيدلية حسبت لها شركة التأمين (Krankenkasse) سعر عبوة الخمسة غرامات بدل 250 ملغ استعملتها فعلاً.<br>والاتجاه المعاكس أصعب عليّ. إذا حسبت الشركة على أرخص مادة في السوق دون النظر إلى توفرها، فلا ينجح اعتراضي إلا بإثبات أن الأرخص لم يكن متوفراً (Nichtverfügbarkeit). وهذا الإثبات لا يُجمع بعد عام.<br>لذلك أوثّق السعر وحالة التوفر يوم الطلب، لا بعده."}},
 
- {mech:"mcq",data:{kicker:"قرار · 5 % أم 1,77 €",
-  title:"أي حالة حسمها 5 % لا 1,77 €؟",
+ {mech:"mcq",data:{kicker:"قرار · 5 % أم 2,07 €",
+  title:"أي حالة حسمها 5 % لا 2,07 €؟",
   visual:r3Moerser(),
   options:[ /* TECHNIK h/x */
-   {t:"تحضيرة مرهم مركبة",p:0,tr:0,h:"تحضيرة: 1,77 €",
-    x:"التحضيرة حسب <span dir=\"ltr\">§ 5 Abs. 3 AMPreisV</span> حسمها 1,77 €."},
-   {t:"دواء جاهز (Fertigarzneimittel) موصوف",p:0,tr:0,h:"دواء جاهز (Fertigarzneimittel): 1,77 €",
-    x:"الدواء الجاهز (Fertigarzneimittel) الموصوف حسمه 1,77 €."},
+   {t:"تحضيرة مرهم مركبة",p:0,tr:0,h:"تحضيرة: 2,07 €",
+    x:"التحضيرة حسب <span dir=\"ltr\">§ 5 Abs. 3 AMPreisV</span> حسمها 2,07 €."},
+   {t:"دواء جاهز (Fertigarzneimittel) موصوف",p:0,tr:0,h:"دواء جاهز (Fertigarzneimittel): 2,07 €",
+    x:"الدواء الجاهز (Fertigarzneimittel) الموصوف حسمه 2,07 €."},
    {t:"مادة غير متغيرة",p:25,tr:0,ok:true,h:"كما هي: 5 %",
     x:"ما أُعبّئه أو أُغلّفه أو أُلصق عليه بطاقة دون تغيير، حسب <span dir=\"ltr\">§ 4 AMPreisV</span>، حسمه 5 %."},
    {t:"كبسولات مقسّمة",p:0,tr:0,h:"تحضيرة أيضاً",
-    x:"تحضير الكبسولات تحضيرة أيضاً: 1,77 €."}],
-  expl:"<span dir=\"ltr\">§ 130 SGB V</span>: الدواء الجاهز (Fertigarzneimittel) الموصوف والتحضيرة حسب <span dir=\"ltr\">§ 5 Abs. 3 AMPreisV</span> حسمهما 1,77 €.<br>وكل ما عداهما حسمه 5 %. ومنه ما أُعبّئه أو أُغلّفه أو أُلصق عليه بطاقة دون أي تغيير، حسب <span dir=\"ltr\">§ 4 AMPreisV</span>.<br>الفارق يبدو صغيراً وهو ليس كذلك. في حالة موثّقة استُعملت <b dir=\"ltr\">06460748</b> لمستخلص قنب داخل تحضيرة، فصحّحتها شركة التأمين (Krankenkasse) إلى <b dir=\"ltr\">06460754</b> لمادة تُصرف كما هي. الفرق نحو ثلاثين يورو.<br>والمصيدة أن الرقمين يُدخلان في الشاشة نفسها. فإن لم أعرف متى يُستعمل كلٌّ منهما أخطأتُ كل مرة. والخطأ يتكرر بصمت.<br>واستثناء واحد: التحضيرات الحقنية حسب <span dir=\"ltr\">§ 5 Abs. 6</span> حسمها 5 % أيضاً."}},
+    x:"تحضير الكبسولات تحضيرة أيضاً: 2,07 €."}],
+  expl:"<span dir=\"ltr\">§ 130 SGB V</span>: الدواء الجاهز (Fertigarzneimittel) الموصوف والتحضيرة حسب <span dir=\"ltr\">§ 5 Abs. 3 AMPreisV</span> حسمهما 2,07 €.<br>وكل ما عداهما حسمه 5 %. ومنه ما أُعبّئه أو أُغلّفه أو أُلصق عليه بطاقة دون أي تغيير، حسب <span dir=\"ltr\">§ 4 AMPreisV</span>.<br>الفارق يبدو صغيراً وهو ليس كذلك. في حالة موثّقة استُعملت <b dir=\"ltr\">06460748</b> لمستخلص قنب داخل تحضيرة، فصحّحتها شركة التأمين (Krankenkasse) إلى <b dir=\"ltr\">06460754</b> لمادة تُصرف كما هي. الفرق نحو ثلاثين يورو.<br>والمصيدة أن الرقمين يُدخلان في الشاشة نفسها. فإن لم أعرف متى يُستعمل كلٌّ منهما أخطأتُ كل مرة. والخطأ يتكرر بصمت.<br>واستثناء واحد: التحضيرات الحقنية حسب <span dir=\"ltr\">§ 5 Abs. 6</span> حسمها 5 % أيضاً."}},
 
  {mech:"connect",data:{kicker:"وصل · خمس حجج",
   title:"أصِل كل حجة بالإثبات الذي يحسمها.",
@@ -426,7 +428,7 @@ TOPICS.retax_rezeptur_tax = Object.assign(TOPICS.retax_rezeptur_tax || {}, {
     "الحجة","الإثبات"),
   pairs:r3Paare(["السجل يثبت الكمية المستعملة، والإيصال سعر الشراء وحجم العبوة.",
     "رسم واحد للتحضيرة، لا رسم لكل عبوة.",
-    "تحضيرة أم مادة كما هي؟ على هذا يُبنى 1,77 أو 5 %.",
+    "تحضيرة أم مادة كما هي؟ على هذا يُبنى 2,07 أو 5 %.",
     "الملحق 10 يحسب الحاجة المتوقَّعة.",
     "سعر ذلك اليوم، لا سعر اليوم."]),
   okH:"لكل حجة إثباتها", badH:"أخطاء وصل كثيرة", /* TECHNIK */

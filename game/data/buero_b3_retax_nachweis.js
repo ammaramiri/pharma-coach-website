@@ -1,3 +1,5 @@
+/* Rechtsstand und Gueltigkeit (U-207, 28.12.2026): Datum des Rechts- bzw. Leitlinienstands, gueltigBis = spaetestens dann fachlich neu pruefen. */
+window.PC_STAND=window.PC_STAND||{};window.PC_STAND["buero_b3_retax_nachweis"]={rechtsstand:"2027-01-01",gueltigBis:"2027-12-31"};
 /* =====================================================================
    BÜRO · RETAX · B3 · retax_nachweis
    Quelle: FALL_Retax_Level_02_retax_nachweis_v2.md (02_Fallsammlungen)
