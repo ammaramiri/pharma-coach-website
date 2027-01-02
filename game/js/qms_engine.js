@@ -128,17 +128,7 @@ function q(){
 function sichern(){ try{ save(); }catch(e){} try{ pcSync(); }catch(e){} }   /* QMS wandert seit Paket 03 mit in die Cloud */
 
 /* ---------- Daten laden ---------- */
-function script(src){
-  return new Promise(function(ok,fail){
-    var vorhanden=document.querySelector('script[data-qms="'+src+'"]');
-    if(vorhanden){ return ok(); }
-    var s=document.createElement('script');
-    s.src=src; s.async=true; s.dataset.qms=src;
-    s.onload=function(){ ok(); };
-    s.onerror=function(){ fail(new Error(src)); };
-    document.head.appendChild(s);
-  });
-}
+function script(src){ return pcSkriptP(src); }   /* Paket 04: Lader in index.html, nach Fehler neuer Versuch */
 function laden_(){
   if(laden) return laden;
   laden=script('data/qms_meta.js').then(function(){
@@ -149,6 +139,7 @@ function laden_(){
     /* U-309: Gesamtzahl aus den Daten, nicht als feste Zahl. Das Archiv liest sie aus state.qms.gesamt. */
     var n=alleEreignisse().length; if(n && q().gesamt!==n){ q().gesamt=n; sichern(); }
   });
+  laden.catch(function(){ laden=null; });   /* U-360: der naechste Versuch fragt neu an */
   return laden;
 }
 
@@ -211,7 +202,9 @@ function geruest(titel, zurueckFn){
   showNow('qmsScreen');
   try{ window.scrollTo(0,0); }catch(e){}
 }
+var OFFEN=0;   /* wer waehrend des Ladens geht, wird nicht zurueckgeholt */
 function raus(){
+  OFFEN++;
   try{ showNow('worldScreen'); }catch(e){}
 }
 
@@ -745,17 +738,21 @@ function open(){
   root.replaceChildren();
   node('p', w('laden'), node('main',null,root,'qms-body'), 'qms-text');
   showNow('qmsScreen');
+  var nr=++OFFEN;
   return laden_().then(function(){
+    if(nr!==OFFEN) return;
     /* Die Erklaerung kommt bei jedem Eintritt, nicht nur beim ersten
        Mal: wer nach Wochen zurueckkehrt, hat sie vergessen
        (Ammar 06.11.2026). Ueberspringen geht mit einem Knopf, und
        vom Jahresbrett aus ist sie jederzeit wieder erreichbar. */
     introIdx=0; intro();
-  }).catch(function(){
+  }).catch(function(e){
+    if(nr!==OFFEN) return; try{ console.warn(e); }catch(x){}
     root.replaceChildren();
     var b=node('main',null,root,'qms-body');
     node('p', w('fehler'), b, 'qms-text');
-    button(w('zurApo'), raus, b, 'qms-btn qms-primary');
+    button(pcLadeText('nochmal'), open, b, 'qms-btn qms-primary');
+    button(w('zurApo'), raus, b, 'qms-btn');
   });
 }
 

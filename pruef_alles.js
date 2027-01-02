@@ -325,12 +325,16 @@ function pruefBild(p, rel) {
 
 /* T8 Versionsmarke */
 {
-  const ziele = STUFE ? STUFEN_HIER.map(s => 'data/' + s.datei) : null;
-  for (const m of INDEX.matchAll(/(?:src\s*[:=]\s*|script\(\s*|lade\w*\(\s*)["']((?:data|js)\/[A-Za-z0-9_\-.]+\.js)(\?v=[^"']*)?["']/g)) {
-    if (ziele && !ziele.includes(m[1])) continue;
-    if (!m[2]) fund('T8', 'index.html', m[1], 'ohne ?v=<PC_BUILD>');
+  /* Seit Paket 04 haengt pcSkript() die Marke an. Also: nur ein einziger Lader, er benutzt pcV(),
+     und jedes feste Script-Tag traegt genau PC_V. */
+  const pcv = (INDEX.match(/var PC_V='([^']+)'/) || [])[1];
+  if (!pcv || !/s\.src=pcV\(src\)/.test(INDEX)) fund('T8', 'index.html', 'pcSkript', 'Lader ohne ?v=<PC_V>');
+  const code = [['index.html', INDEX], ...fs.readdirSync(path.join(GAME, 'js')).filter(f => f.endsWith('.js')).map(f => ['js/' + f, fs.readFileSync(path.join(GAME, 'js', f), 'utf8')])];
+  for (const [f, q] of code) {
+    const n = (q.match(/createElement\(\s*["']script["']\s*\)/g) || []).length;
+    if (n > (f === 'index.html' ? 1 : 0)) fund('T8', f, 'createElement(script)', 'laedt am Lader pcSkript vorbei, ohne ?v=');
   }
-  for (const m of INDEX.matchAll(/<script[^>]+src="([^"]+)"/g)) if (!/\?v=/.test(m[1]) && !/^https?:/.test(m[1]) && !ziele) fund('T8', 'index.html', m[1], 'Script-Tag ohne ?v=');
+  for (const m of INDEX.matchAll(/<script[^>]+src="([^"]+)"/g)) if (!/^https?:/.test(m[1]) && !m[1].endsWith('?v=' + pcv)) fund('T8', 'index.html', m[1], 'Script-Tag ohne ?v=' + pcv);
   gemessen.add('T8');
 }
 

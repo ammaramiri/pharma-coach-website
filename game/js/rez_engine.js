@@ -22,7 +22,6 @@ var META=null, F=null;           /* Kategorie und Fall */
 var root=null, buehne=null, kopf=null, debugEl=null, tippZeile=null, obenDock=null, untenDock=null, wrapEl=null;
 var R=null;                       /* Lauf */
 var DEBUG=pcTestErlaubt('debug') && /[?&]debug=1/.test(location.search);
-var LADEN={};
 
 /* ---------- Woerter der Oberflaeche (de · en · ar) ---------- */
 var WT={
@@ -222,22 +221,49 @@ function gut(){ klack(660,0.12); setTimeout(function(){ klack(880,0.16); },110);
 function schlecht(){ klack(220,0.22,'sawtooth'); }
 
 /* ---------- Laden ---------- */
-function skript(src){
-  if(LADEN[src]) return LADEN[src];
-  LADEN[src]=new Promise(function(ok,nein){
-    var s=document.createElement('script'); s.src=src; s.async=true;
-    s.onload=function(){ ok(); }; s.onerror=function(){ delete LADEN[src]; s.remove(); nein(new Error(src)); };
-    document.head.appendChild(s);
-  });
-  return LADEN[src];
-}
+function skript(src){ return pcSkriptP(src); }   /* Paket 04: Lader in index.html */
 function bilderVorladen(liste){ liste.forEach(function(u){ var i=new Image(); i.decoding='async'; i.src=u; }); }
+
+/* ---------- Bild fehlt (Paket 04, U-361) ----------
+   Erst ein stiller zweiter Versuch, dann ein Ersatz in derselben Groesse. Er sagt in Worten,
+   was das Bild zeigt, wenn die Entscheidung daran haengt; Texte auf Blaettern bleiben lesbar. */
+var BILDTEXT=[
+  [/BOTTOM_LUMPS|CREAM_LUMPS|PASTE_LUMPY/,['Klumpen sichtbar','Lumps visible','تكتّلات ظاهرة']],
+  [/BOTTOM_SMOOTH|CREAM_SMOOTH|PASTE_SMOOTH/,['glatt und gleichmäßig','smooth and even','أملس ومتجانس']],
+  [/BOTTOM_POCKETS/,['Pulvernester sichtbar','Pockets of powder visible','جيوب مسحوق ظاهرة']],
+  [/BOTTOM_AIR/,['Luftblasen sichtbar','Air bubbles visible','فقاعات هواء ظاهرة']],
+  [/UNEVEN/,['ungleich gefüllt','filled unevenly','تعبئة غير متساوية']],
+  [/KAPSELGERAET_FILLED/,['gleichmäßig gefüllt','filled evenly','تعبئة متساوية']]
+];
+function bildErsatz(src,voll){
+  var i=(state.lang==='en')?1:(state.lang==='ar'?2:0), B=voll?864:420, H=voll?1536:420, tx='';
+  BILDTEXT.forEach(function(x){ if(!tx && x[0].test(src)) tx=x[1][i]; });
+  var z=function(t,y,g){ return '<text x="'+B/2+'" y="'+y+'" font-size="'+g+'" font-family="Inter,Arial,sans-serif" font-weight="700" text-anchor="middle" fill="#23272E">'+t+'</text>'; };
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+B+'" height="'+H+'" viewBox="0 0 '+B+' '+H+'"><rect x="3" y="3" width="'+(B-6)+'" height="'+(H-6)+'" rx="'+(voll?0:40)+'" fill="#F3ECDF" stroke="#B9A98A" stroke-width="6" stroke-dasharray="18 14"/>'+
+    (tx ? z(tx,H/2,voll?52:38) : z(pcLadeText('bild'),H/2,voll?44:32))+'</svg>');
+}
+function bildFehler(ev){
+  var im=ev.target; if(!im || im.tagName!=='IMG') return;
+  var src=im.getAttribute('src')||''; if(!src || src.indexOf('data:')===0) return;
+  var rein=src.replace(/[?&]r=\d+$/,'');
+  if(rein===src){ setTimeout(function(){ if(im.getAttribute('src')===src) im.src=src+'?r='+Date.now(); },600); return; }
+  im._fehlt=rein; im.src=bildErsatz(rein, /rz-szene|f6-bild/.test(im.className));
+  bildLeiste();
+}
+function bildLeiste(){
+  if(!root || root.querySelector('.rz-bildfehlt')) return;
+  var b=el('button','rz-bildfehlt',root,pcLadeText('bild')+' · '+pcLadeText('nochmal')); b.type='button'; b.dir=state.lang==='ar'?'rtl':'ltr';
+  b.style.cssText='position:fixed;left:50%;top:58px;transform:translateX(-50%);z-index:90;min-height:44px;padding:8px 16px;border:0;border-radius:14px;background:#23272E;color:#fff;font:600 13px Inter,sans-serif;max-width:92vw';
+  b.addEventListener('click',function(ev){ ev.stopPropagation(); b.remove();
+    [].forEach.call(root.querySelectorAll('img'),function(im){ if(im._fehlt && (im.getAttribute('src')||'').indexOf('data:')===0){ var s=im._fehlt; im._fehlt=null; im.src=s+'?r='+Date.now(); } }); });
+}
 
 /* ---------- Geruest ---------- */
 function geruest(){
   stil();
   if(!root){
     root=el('section','screen',document.body); root.id='rezScreen';
+    root.addEventListener('error',bildFehler,true);   /* U-361: Bildfehler aller Bilder der Rezeptur */
   }
   root.replaceChildren();
   root.dir=state.lang==='ar'?'rtl':'ltr';
@@ -333,8 +359,9 @@ function karte(cls){
 }
 /* Hinweiszeile ueber der Buehne (eine je Ansicht) */
 function tippEl(txt){ var t=tippZeile.querySelector('.rz-tipp')||el('div','rz-tipp',tippZeile); if(txt!=null) t.textContent=txt; return t; }
+var OFFEN=0;
 function raus(){
-  stopSchleife();
+  OFFEN++; stopSchleife();
   try{ enterRoom('rezeptur'); openWorld(); }catch(e){ try{ showNow('worldScreen'); }catch(e2){} }
 }
 
@@ -4164,9 +4191,10 @@ function stil(){ if(document.getElementById('rzStil')) return; var s=document.cr
 
 /* ---------- Eintritt ---------- */
 function start(id){
-  stopSchleife();
+  stopSchleife(); var nr=++OFFEN;
   var fall=META.faelle.filter(function(f){ return f.id===id; })[0] || META.faelle[0];
   return Promise.all([skript(fall.src), skript('js/m16.js')]).then(function(){
+    if(nr!==OFFEN) return;
     F=window.REZ_FAELLE[fall.id];
     R={ fall:fall, falsch:false, fehler:[], uebersprungen:{}, fertig:{}, p1:0, p2:0, p8:0, werte:{}, ticks:[] };
     if(window.pcTrack) pcTrack('case-start-rez_'+fall.id);
@@ -4178,10 +4206,12 @@ function start(id){
 function open(id){
   stil(); geruest();
   el('p','rz-laden',buehne,w('laden')).style.cssText='position:absolute;inset:0;display:grid;place-items:center;font:600 14px Inter,sans-serif';
-  return skript('data/rez_meta.js').then(function(){ META=window.REZ_META; return start(id||'01'); })
-  .catch(function(){
+  var nr=++OFFEN;
+  return skript('data/rez_meta.js').then(function(){ META=window.REZ_META; if(nr!==OFFEN) return; var p=start(id||'01'); nr=OFFEN; return p; })
+  .catch(function(e){
+    if(nr!==OFFEN) return; try{ console.warn(e); }catch(x){}
     buehne.replaceChildren();
-    var k=el('div','rz-karte rz-unten',buehne); el('p','rz-text',k,w('ladeFehler')); knopf(w('zurueck'),raus,k,'rz-btn rz-haupt');
+    var k=el('div','rz-karte rz-unten',buehne); el('p','rz-text',k,w('ladeFehler')); knopf(pcLadeText('nochmal'),function(){ open(id); },k,'rz-btn rz-haupt'); knopf(w('zurueck'),raus,k,'rz-btn');
   });
 }
 

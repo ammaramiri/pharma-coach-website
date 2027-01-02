@@ -222,10 +222,11 @@ Mech.pruefkette=function(host, d, done){
   /* Papier: rotes Muster 16, ganzes Blatt */
   var papierDa=false;
   function papierLaden(){
-    if(papierDa) return; papierDa=true;
+    if(papierDa) return; papierDa=true;   /* gilt nur, wenn das Blatt wirklich kommt (U-360) */
     var P=Q.papier, wrap=stage.querySelector('.pf-m16'), log=stage.querySelector('.pf-panel[data-p="papier"] [data-log]');
     pcM16Laden(function(fehler){
-      if(fehler || !(window.M16 && M16.rot) || !document.body.contains(wrap)) return;
+      if(!document.body.contains(wrap)) return;
+      if(fehler || !(window.M16 && M16.rot)){ papierDa=false; return pcSchrittFehler(wrap); }
       var I=M16.rot.create(wrap);
       /* Blatt ganz ins Bild holen: Einleitung oben, Blatt darunter */
       setTimeout(function(){ try{ var y=wrap.parentNode.getBoundingClientRect().top+window.pageYOffset-12; window.scrollTo({top:y,behavior:'smooth'}); }catch(e){} }, 60);
@@ -602,7 +603,7 @@ Mech.rezept=function(host, d, done){
   var p=d.p||25, falsch={}, fin=false;
   pcM16Laden(function(fehler){
     var wrap=host.querySelector('.pf-m16'); if(!wrap || !document.body.contains(wrap)) return;
-    if(fehler || !(window.M16 && M16.rot)) return fbBlock(host.querySelector('#fbz'), false, '—', '', function(){ done(0,0); });
+    if(fehler || !(window.M16 && M16.rot)) return pcSchrittFehler(wrap);
     var I=M16.rot.create(wrap);
     I.clear(); I.set(d.doc.set||{});
     (d.doc.checks||[]).forEach(function(c){ I.check(c,true); });
@@ -864,7 +865,7 @@ Mech.rezept=function(host, d, done){
   function abzug(){ p=Math.max(0,p-5); try{ SND.bad(); }catch(e){} }
   pcM16Laden(function(fehler){
     var wrap=host.querySelector('.pf-m16'); if(!wrap || !document.body.contains(wrap)) return;
-    if(fehler || !(window.M16 && M16.rot)) return fbBlock(host.querySelector('#fbz'), false, '—', '', function(){ done(0,0); });
+    if(fehler || !(window.M16 && M16.rot)) return pcSchrittFehler(wrap);
     var I=M16.rot.create(wrap);
     I.clear(); I.set(d.doc.set||{});
     (d.doc.checks||[]).forEach(function(c){ I.check(c,true); });
@@ -1181,7 +1182,7 @@ Mech.rezept=function(host, d, done){
   host.innerHTML=kopf(d, bilderReihe(d.bilder)+'<p class="pa-folge">'+d.text+'</p><div class="pf-m16"></div><div id="hkAkt"></div>');
   var pF=d.pFelder||10, pA=0, gefunden={}, falsch={}, fin=false, I=null;
   m16Bauen(host, d, function(inst){
-    if(!inst) return fbBlock(host.querySelector('#fbz'), false, '—', '', function(){ done(0,0); });
+    if(!inst) return pcSchrittFehler(host.querySelector('.pf-m16'));
     I=inst;
     I.rahmen.addEventListener('click', function(e){
       e.stopPropagation(); e.preventDefault();
@@ -1255,7 +1256,7 @@ function heilGriffe(host, d, done){
   var p=0, fin=false, I=null, gi=0, farbe=null, E=d.ergaenzung||{};
   var box=host.querySelector('#hkG'), waehle=function(){};
   m16Bauen(host, d, function(inst){
-    if(!inst) return fbBlock(host.querySelector('#fbz'), false, '—', '', function(){ done(0,0); });
+    if(!inst) return pcSchrittFehler(host.querySelector('.pf-m16'));
     I=inst;
     I.rahmen.addEventListener('click', function(e){
       e.stopPropagation(); e.preventDefault();

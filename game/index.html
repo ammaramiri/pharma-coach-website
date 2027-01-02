@@ -1594,6 +1594,8 @@ function mitFrist(p, ms){
    Bildschirm stehen, sonst raet man. Ein Tipp schliesst den Balken. */
 let fehlerGezeigt={};
 function pcFehler(txt, einmal){
+  /* U-305: Fehlercodes nur auf dem eigenen Rechner, sonst ein verstaendlicher Satz */
+  try{ if(window.PC_LOKAL===false){ console.error(txt); txt=pcDreisprachig({de:'Das Konto ist gerade nicht erreichbar. Der Spielstand bleibt auf diesem Gerät gespeichert.',en:'Your account cannot be reached right now. Your progress stays saved on this device.',ar:'لا يمكن الوصول إلى حسابك الآن. تقدّمك محفوظ على هذا الجهاز.'}); } }catch(e){}
   try{
     if(einmal){ if(fehlerGezeigt[einmal]) return; fehlerGezeigt[einmal]=true; }
     const d=document.createElement('div');
@@ -1858,12 +1860,118 @@ window.PCKonto = {
 
 
 <script>
-window.onerror=function(msg,src,line){
-  var d=document.createElement('div');
-  d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:#C1121F;color:#fff;padding:10px 16px;font:600 13px Inter,sans-serif';
-  d.textContent='FEHLER: '+msg+' (Zeile '+line+')';
-  document.body.appendChild(d); return false;
+/* =====================================================================
+   PAKET 04 · LADEN UND FEHLER (02.01.2027, U-302 bis U-306, U-360, U-361)
+   Jede JS- und Datendatei kommt ueber pcSkript: einmal eingefuegt, mit
+   Versionsmarke, mit Zeitgrenze, und nach einem Fehler neu anforderbar.
+   PC_V ist die Kennung aus PC_BUILD. Bei jedem Upload, der js/ oder data/
+   aendert, PC_V hochzaehlen, auch im Script-Tag am Dateiende.
+===================================================================== */
+var PC_V='2027-01-02e';
+function pcV(src){ return src+(src.indexOf('?')<0?'?':'&')+'v='+PC_V; }
+function pcDreisprachig(o){ var l='de'; try{ l=state.lang||'de'; }catch(e){} return o[l]||o.de; }
+var PC_LADE_T={
+  titel:{de:'Nicht geladen',en:'Not loaded',ar:'لم يكتمل التحميل'},
+  text:{de:'Ein Teil des Spiels konnte nicht geladen werden. Bitte die Verbindung prüfen. Es wurden keine Punkte abgezogen.',
+        en:'Part of the game could not be loaded. Please check your connection. No points were deducted.',
+        ar:'تعذّر تحميل جزء من اللعبة. تأكد من اتصالك بالإنترنت. لم تُخصم أي نقاط.'},
+  schritt:{de:'Dieser Schritt kann gerade nicht angezeigt werden. Er zählt nicht, und es wurden keine Punkte abgezogen.',
+        en:'This step cannot be shown right now. It does not count, and no points were deducted.',
+        ar:'لا يمكن عرض هذه الخطوة الآن. لن تُحتسب، ولم تُخصم أي نقاط.'},
+  nochmal:{de:'Nochmal versuchen',en:'Try again',ar:'إعادة المحاولة'},
+  zurueck:{de:'Zurück',en:'Back',ar:'رجوع'},
+  ohne:{de:'Weiter ohne diesen Schritt',en:'Continue without this step',ar:'المتابعة بدون هذه الخطوة'},
+  laedt:{de:'Wird geladen …',en:'Loading …',ar:'جارٍ التحميل…'},
+  panne:{de:'Hier ist etwas schiefgegangen. Wenn es hängt, die Seite neu laden. Der gespeicherte Punktestand bleibt.',
+         en:'Something went wrong here. If it is stuck, reload the page. Your saved points remain.',
+         ar:'حدث خطأ هنا. إذا توقفت اللعبة فأعد تحميل الصفحة، ونقاطك المحفوظة تبقى.'},
+  neu:{de:'Neu laden',en:'Reload',ar:'إعادة التحميل'},
+  bild:{de:'Bild nicht geladen',en:'Image not loaded',ar:'لم تُحمَّل الصورة'}
 };
+function pcLadeText(k){ return pcDreisprachig(PC_LADE_T[k]); }
+var PC_SKRIPT={}, PC_SKRIPT_URL={}, PC_SKRIPT_NEU={};
+/* ok() nach dem Laden, fehler() bei Netzfehler, Zeitablauf oder kaputter Datei.
+   pruef() darf false liefern: geladen, aber der Inhalt fehlt. */
+function pcSkript(src, ok, fehler, pruef){
+  var e=PC_SKRIPT[src];
+  if(e && e.da){ if(ok) ok(); return; }
+  if(e){ e.warte.push([ok,fehler]); return; }
+  e=PC_SKRIPT[src]={ warte:[[ok,fehler]], kaputt:false, da:false };
+  var s=document.createElement('script'); s.async=true;
+  /* Nach einem Fehler nicht dieselbe (vielleicht abgeschnittene) Kopie aus dem Zwischenspeicher */
+  s.src=pcV(src)+(PC_SKRIPT_NEU[src]?'&r='+Date.now():'');
+  PC_SKRIPT_URL[s.src]=e;
+  var zu=false;
+  function ende(gut){
+    if(zu) return; zu=true; clearTimeout(uhr);
+    if(gut){ e.da=true; delete PC_SKRIPT_NEU[src]; }
+    else { delete PC_SKRIPT[src]; PC_SKRIPT_NEU[src]=true; s.remove(); try{ console.warn('Nicht geladen: '+src+(e.kaputt?' (Datei kaputt)':'')); }catch(x){} }
+    var w=e.warte; e.warte=[];
+    w.forEach(function(p){ var f=gut?p[0]:p[1]; if(!f) return; try{ f(); }catch(x){ setTimeout(function(){ throw x; },0); } });
+  }
+  var uhr=setTimeout(function(){ ende(false); },25000);
+  s.onload=function(){ var gut=!e.kaputt; if(gut && pruef){ try{ gut=pruef()!==false; }catch(x){ gut=false; } } ende(gut); };
+  s.onerror=function(){ ende(false); };
+  document.head.appendChild(s);
+}
+function pcSkriptP(src, pruef){ return new Promise(function(ok,nein){ pcSkript(src, ok, function(){ nein(new Error(src)); }, pruef); }); }
+/* Fenster bei einem Ladefehler: nochmal oder zurueck */
+function pcLadeFehler(nochmal, zurueck){
+  pcLadeZeichen(false); pcLadeFehlerZu();
+  var d=document.createElement('div'); d.id='pcLadeFehler'; d.className='skip-frage on'; d.dir=pcDreisprachig({de:'ltr',en:'ltr',ar:'rtl'});
+  d.setAttribute('role','alertdialog'); d.setAttribute('aria-modal','true');
+  d.innerHTML='<div class="skip-box"><h4></h4><p></p><div class="sb-acts"><button type="button" class="sb-ja" style="background:var(--teal-dark);border-color:var(--teal-dark)"></button><button type="button" class="sb-z"></button></div></div>';
+  d.querySelector('h4').textContent=pcLadeText('titel'); d.querySelector('p').textContent=pcLadeText('text');
+  var a=d.querySelector('.sb-ja'), b=d.querySelector('.sb-z'); a.textContent=pcLadeText('nochmal'); b.textContent=pcLadeText('zurueck');
+  a.onclick=function(){ pcLadeFehlerZu(); if(nochmal) nochmal(); };
+  b.onclick=function(){ pcLadeFehlerZu(); if(zurueck) zurueck(); };
+  document.body.appendChild(d); try{ a.focus(); }catch(e){}
+}
+function pcLadeFehlerZu(){ var d=document.getElementById('pcLadeFehler'); if(d) d.remove(); }
+/* Kleines Zeichen, wenn das Laden laenger als 0,7 s dauert. Sperrt nichts. */
+var _pcLadeUhr=null;
+function pcLadeZeichen(an){
+  clearTimeout(_pcLadeUhr); _pcLadeUhr=null;
+  var d=document.getElementById('pcLaedt');
+  if(!an){ if(d) d.remove(); return; }
+  if(d) return;
+  _pcLadeUhr=setTimeout(function(){
+    d=document.createElement('div'); d.id='pcLaedt'; d.setAttribute('role','status'); d.dir='auto';
+    d.style.cssText='position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);z-index:8000;background:rgba(35,39,46,.9);color:#fff;font:600 14px Inter,sans-serif;padding:10px 18px;border-radius:14px;pointer-events:none;white-space:nowrap';
+    d.textContent=pcLadeText('laedt'); document.body.appendChild(d);
+  },700);
+}
+/* Nur die letzte Wahl startet (U-361): L1, dann schnell L2 ergibt L2. */
+var PC_WAHL=0;
+function pcStarten(laden, los){
+  var nr=++PC_WAHL; pcLadeFehlerZu(); pcLadeZeichen(true);
+  laden(function(){ if(nr!==PC_WAHL) return; pcLadeZeichen(false); los(); },
+        function(){ if(nr!==PC_WAHL) return; pcLadeFehler(function(){ pcStarten(laden, los); }); });
+}
+function pcWahlAbbrechen(){ PC_WAHL++; pcLadeZeichen(false); pcLadeFehlerZu(); }
+/* Fehlerleiste. Auf dem eigenen Rechner mit Technik, auf der Seite verstaendlich und nur einmal. */
+var PC_FEHLER=[];
+window.onerror=function(msg,src,line){
+  msg=String(msg||'');
+  if(/ResizeObserver loop/.test(msg)) return false;
+  PC_FEHLER.push(msg+' · '+src+':'+line); if(PC_FEHLER.length>20) PC_FEHLER.shift();
+  var e=src && PC_SKRIPT_URL[src];
+  if(e && !e.da){ e.kaputt=true; return false; }            /* meldet der Lader */
+  pcPanne(/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname) ? 'FEHLER: '+msg+' (Zeile '+line+')' : null);
+  return false;
+};
+function pcPanne(technik){
+  if(!technik && document.getElementById('pcPanne')) return;
+  if(!document.body) return;
+  var d=document.createElement('div'); if(!technik) d.id='pcPanne'; d.setAttribute('role','alert');
+  d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:'+(technik?'#C1121F':'#23272E')+';color:#fff;padding:10px 16px;font:600 13px/1.5 Inter,sans-serif;display:flex;gap:10px;align-items:center;flex-wrap:wrap';
+  var t=document.createElement('span'); t.style.cssText='flex:1 1 200px'; t.textContent=technik||pcLadeText('panne'); d.appendChild(t);
+  if(!technik){ d.dir=pcDreisprachig({de:'ltr',en:'ltr',ar:'rtl'});
+    var k='min-height:44px;min-width:44px;border:1px solid #fff;border-radius:10px;background:transparent;color:#fff;font:inherit;padding:0 14px;cursor:pointer';
+    var n=document.createElement('button'); n.type='button'; n.style.cssText=k; n.textContent=pcLadeText('neu'); n.onclick=function(){ location.reload(); }; d.appendChild(n);
+    var x=document.createElement('button'); x.type='button'; x.style.cssText=k; x.textContent='×'; x.setAttribute('aria-label',pcLadeText('zurueck')); x.onclick=function(){ d.remove(); }; d.appendChild(x); }
+  document.body.appendChild(d);
+}
 
 /* =====================================================================
    PHARMA-COACH: THE GAME  —  Engine v1
@@ -2251,7 +2359,7 @@ var UNLOCK_ALL = (function(){
   }catch(e){ return false; }
 })();
 
-var PC_BUILD = "2027-01-02d · Paket 03 Konto und Daten · 2027-01-02c · Sessel, Glastuer, Rufen, Pause ohne Fenster · 2027-01-02b · Durch die Tuer + Bilder hv_43 · 2027-01-02 · Modelle M01-M07 in den Stufen + Warten im Sessel v2 + 3D-Kunden v2" +
+var PC_BUILD = PC_V+" · Paket 04 Robust bei Fehlern · 2027-01-02d · Paket 03 Konto und Daten · 2027-01-02c · Sessel, Glastuer, Rufen, Pause ohne Fenster · 2027-01-02b · Durch die Tuer + Bilder hv_43 · 2027-01-02 · Modelle M01-M07 in den Stufen + Warten im Sessel v2 + 3D-Kunden v2" +
                (UNLOCK_ALL ? " \u00b7 ALLE F\u00c4LLE OFFEN" : "");
 try{ console.log('Pharma-Coach Build: '+PC_BUILD); }catch(e){}
 
@@ -3125,62 +3233,67 @@ var PC_PUTZ_LADER = function(host, d, done){
     '<div class="stage-title">'+d.title+'</div></div><div class="stage-body"><div id="putzWrap"></div></div></div>';
   function los(fehler){
     var w=host.querySelector('#putzWrap'); if(!w || !document.body.contains(w)) return;
-    if(fehler || Mech.putzen===PC_PUTZ_LADER){ w.textContent=t('skipText').replace('{p}', d.p||30); return; }
+    if(fehler || Mech.putzen===PC_PUTZ_LADER) return pcSchrittFehler(w);
     Mech.putzen(host, d, done);
   }
   if(Mech.putzen!==PC_PUTZ_LADER) return Mech.putzen(host, d, done);
-  var da=document.querySelector('script[data-putz]');
-  if(da){ da.addEventListener('load',function(){ los(); }); da.addEventListener('error',function(){ los(true); }); return; }
-  var sc=document.createElement('script'); sc.src='js/putz_engine.js'; sc.async=true; sc.setAttribute('data-putz','1');
-  sc.onload=function(){ los(); }; sc.onerror=function(){ los(true); };
-  document.head.appendChild(sc);
+  pcSkript('js/putz_engine.js', function(){ los(); }, function(){ los(true); });
 };
 Mech.putzen = PC_PUTZ_LADER;
 
 /* Nagelmodell und Bad (hv_44): Motor in js/nagel_engine.js, nur bei Bedarf geladen.
    Ersetzt beim Laden Mech.nagel und Mech.versteck. */
-function pcNagelLader(mech, datei, marke){
-  datei=datei||'js/nagel_engine.js'; marke=marke||'data-nagel';
+function pcNagelLader(mech, datei){
+  datei=datei||'js/nagel_engine.js';
   var stub=function(host, d, done){
     host.innerHTML='<div class="stage"><div class="stage-head"><div class="kicker">'+d.kicker+'</div>'+
       '<div class="stage-title">'+d.title+'</div></div><div class="stage-body"><div id="nagelWrap"></div></div></div>';
     function los(fehler){
       var w=host.querySelector('#nagelWrap'); if(!w || !document.body.contains(w)) return;
-      if(fehler || Mech[mech]===stub){ w.textContent=t('skipText').replace('{p}', schrittMax({mech:mech,data:d})); return; }
+      if(fehler || Mech[mech]===stub)return pcSchrittFehler(w);
       Mech[mech](host, d, done);
     }
     if(Mech[mech]!==stub) return Mech[mech](host, d, done);
-    var da=document.querySelector('script['+marke+']');
-    if(da){ da.addEventListener('load',function(){ los(); }); da.addEventListener('error',function(){ los(true); }); return; }
-    var sc=document.createElement('script'); sc.src=datei; sc.async=true; sc.setAttribute(marke,'1');
-    sc.onload=function(){ los(); }; sc.onerror=function(){ los(true); };
-    document.head.appendChild(sc);
+    pcSkript(datei, function(){ los(); }, function(){ los(true); });
   };
   return stub;
 }
 Mech.nagel = pcNagelLader('nagel');
 Mech.versteck = pcNagelLader('versteck');
 /* Verband am Arm (hv_43): Motor in js/verband_engine.js, gleicher Lader */
-Mech.verband = pcNagelLader('verband', 'js/verband_engine.js', 'data-verband');
+Mech.verband = pcNagelLader('verband', 'js/verband_engine.js');
 /* Ein Tag am Modellfuß (hv_45): Motor in js/fuss_engine.js, gleicher Lader */
-Mech.anziehen = pcNagelLader('anziehen', 'js/fuss_engine.js', 'data-fuss');
+Mech.anziehen = pcNagelLader('anziehen', 'js/fuss_engine.js');
 /* Kompressionsstrumpf (hv_46): Messen und Anziehen in js/strumpf_engine.js,
    Rezept prüfen und Unterschrift hinten in js/rezeptcheck_engine.js (Muster 16 über pcM16Laden) */
-Mech.messen = pcNagelLader('messen', 'js/strumpf_engine.js', 'data-strumpf');
-Mech.anlegen = pcNagelLader('anlegen', 'js/strumpf_engine.js', 'data-strumpf');
-Mech.rezeptcheck = pcNagelLader('rezeptcheck', 'js/rezeptcheck_engine.js', 'data-rezeptcheck');
-Mech.quittung = pcNagelLader('quittung', 'js/rezeptcheck_engine.js', 'data-rezeptcheck');
+Mech.messen = pcNagelLader('messen', 'js/strumpf_engine.js');
+Mech.anlegen = pcNagelLader('anlegen', 'js/strumpf_engine.js');
+Mech.rezeptcheck = pcNagelLader('rezeptcheck', 'js/rezeptcheck_engine.js');
+Mech.quittung = pcNagelLader('quittung', 'js/rezeptcheck_engine.js');
 /* Modell-Schritte M01-M05 (hv_30, hv_34, hv_29, hv_24, hv_39), eingebaut 02.01.2027:
    gemeinsamer Motor js/modell_engine.js, gleicher Lader. Er bringt auch pcKarte
    (team_01, M06) und pcMonat (team_05, M07) fuer den Team-Motor mit. */
-Mech.modell = pcNagelLader('modell', 'js/modell_engine.js', 'data-modell');
+Mech.modell = pcNagelLader('modell', 'js/modell_engine.js');
 function pcModellMotor(cb){
   if(window.pcKarte && window.pcMonat){ cb(true); return; }
-  var da=document.querySelector('script[data-modell]');
-  if(da){ da.addEventListener('load',function(){ cb(!!window.pcKarte); }); da.addEventListener('error',function(){ cb(false); }); return; }
-  var sc=document.createElement('script'); sc.src='js/modell_engine.js'; sc.async=true; sc.setAttribute('data-modell','1');
-  sc.onload=function(){ cb(!!window.pcKarte); }; sc.onerror=function(){ cb(false); };
-  document.head.appendChild(sc);
+  pcSkript('js/modell_engine.js', function(){ cb(!!window.pcKarte); }, function(){ cb(false); });
+}
+
+/* Schritt nicht ladbar oder unbekannt (Paket 04): Meldung im Schritt, neu versuchen oder
+   ohne ihn weiter. _aus nimmt ihn aus dem Maximum der Stufe: kein Abzug. */
+function pcSchrittFehler(zone, ohneNochmal){
+  if(!run || !zone) return;
+  var idx=run.stepIdx, r0=run, body=(zone.closest && zone.closest('.stage-body')) || zone;
+  if(window.__pcMechStop){ try{ window.__pcMechStop(); }catch(e){} window.__pcMechStop=null; }
+  stopMechTimer(); run.timerDeadline=null;
+  body.innerHTML='<div class="fb pc-ladefehler" role="alert"><h5></h5><p></p></div><button class="next-btn" id="pcNochmal"></button><button class="next-btn" id="nx" style="background:transparent;color:inherit;border:1.5px solid currentColor;box-shadow:none;margin-top:10px"></button>';
+  body.querySelector('h5').textContent=pcLadeText('titel');
+  body.querySelector('p').textContent=pcLadeText(ohneNochmal?'schritt':'text');
+  var n=body.querySelector('#pcNochmal'), w=body.querySelector('#nx');
+  n.textContent=pcLadeText('nochmal'); w.textContent=ohneNochmal?t('weiter'):pcLadeText('ohne');
+  if(ohneNochmal) n.remove();
+  n.onclick=function(){ if(run===r0 && run.stepIdx===idx) runStep(); };
+  w.onclick=function(){ if(run!==r0 || run.stepIdx!==idx) return; run.steps[idx]._aus=true; if(run._fertig) run._fertig(0,0); };
 }
 
 /* dose slider */
@@ -3644,7 +3757,7 @@ function m16RotBauen(host, doc, weiter){
   var box=host.querySelector('.m16rb'); if(!box) return weiter();
   pcM16Laden(function(fehler){
     if(!document.body.contains(box)) return;
-    if(fehler || !(window.M16 && M16.rot)){ box.outerHTML=M16.build({r:{},open:[]}); return weiter(); }
+    if(fehler || !(window.M16 && M16.rot)) return pcSchrittFehler(box);
     var r=doc.r, I=M16.rot.create(box);
     I.clear(); I.set(r.set||{}); (r.checks||[]).forEach(function(c){ I.check(c,true); });
     /* Ohne den Zuhoerer des Blatts: die Stufe entscheidet, was Treffer ist */
@@ -3717,11 +3830,7 @@ Mech.rezept = function(host, d, done){
 ===================================================================== */
 function pcM16Laden(fertig){
   if(window.M16 && M16.rot) return fertig();
-  var da=document.querySelector('script[data-m16]');
-  if(da){ da.addEventListener('load',function(){ fertig(); }); da.addEventListener('error',function(){ fertig(true); }); return; }
-  var sc=document.createElement('script'); sc.src='js/m16.js'; sc.async=true; sc.setAttribute('data-m16','1');
-  sc.onload=function(){ fertig(); }; sc.onerror=function(){ fertig(true); };
-  document.head.appendChild(sc);
+  pcSkript('js/m16.js', function(){ fertig(); }, function(){ fertig(true); }, function(){ return !!(window.M16 && M16.rot); });
 }
 function rezeptRot(host, d, done){
   host.innerHTML='<div class="stage"><div class="stage-head"><div class="kicker">'+d.kicker+'</div>'+
@@ -3731,10 +3840,7 @@ function rezeptRot(host, d, done){
   pcM16Laden(function(fehler){
     var el=host.querySelector('#m16rot'); if(!el || !document.body.contains(el)) return;
     if(fehler || !(window.M16 && M16.rot)){
-      return fbBlock(host.querySelector('#fbz'), false,
-        {de:'Rezept nicht geladen',en:'Prescription not loaded',ar:'لم يتم تحميل الوصفة'}[state.lang]||'Fehler',
-        {de:'Bitte Verbindung prüfen.',en:'Please check your connection.',ar:'تأكد من اتصالك بالإنترنت.'}[state.lang]||'',
-        function(){ done(0,0); });
+      return pcSchrittFehler(el);
     }
     var I=M16.rot.create(el);
     I.clear(); I.set(d.doc.set||{});
@@ -4865,6 +4971,17 @@ var PC_CUSTOMER_ATLASES={"inhal":{"down":{"src":"assets/cust/cus_inhal_down_v3d2
 /* 3D-Kunden (01.01.2027): ...R = eigene Blaetter nach rechts (Eltern mit Kind: das Kind bleibt
    immer rechts im Bild, darum nicht spiegeln); ungeduld/winken = kurze Gesten, nach rechts. */
 var PC_KUNDE_BLAETTER=['down','side','up','diagdown','diagup','turn','sideR','diagdownR','diagupR','turnR','ungeduld','winken','sitzen'];
+/* U-511 (02.01.2027): Gesten kommen einzeln, kurz bevor sie gebraucht werden:
+   sitzen beim Hereinkommen (Sessel), ungeduld beim Warten, winken beim Bedienen. */
+var PC_KUNDE_GESTEN={ungeduld:1,winken:1,sitzen:1};
+function pcSparen(){ try{ return !!(navigator.connection && navigator.connection.saveData); }catch(e){ return false; } }
+function pcLoadGeste(id,key){
+ var set=PC_CUSTOMER_ATLASES[id],a=set&&set[key]; if(!a||!a.src||a.image||a.laedt) return;
+ a.laedt=true; var im=new Image(); im.decoding='async';
+ im.onload=function(){ var da=function(){ a.laedt=false; a.image=im; }; if(im.decode) im.decode().then(da,da); else da(); };
+ im.onerror=function(){ a.laedt=false; };
+ im.src=a.src;
+}
 function pcTrimCustAtlases(keep){
  var active={};active[keep]=true;
  CUS.list.forEach(function(c){active[c.p]=true;});
@@ -4881,7 +4998,7 @@ function pcTrimCustAtlases(keep){
 }
 function pcLoadCustAtlas(id){
  var set=PC_CUSTOMER_ATLASES[id];if(!set)return;set.used=Date.now();pcTrimCustAtlases(id);pcIdleBlatt('cus_'+id+'_idle');pcIdleBlatt('cus_'+id+'_idleR');if(set.started)return;
- var keys=PC_KUNDE_BLAETTER.filter(function(k){return set[k];});
+ var keys=PC_KUNDE_BLAETTER.filter(function(k){return set[k]&&!PC_KUNDE_GESTEN[k];});
  set.started=true;set.pending=keys.length;set.tries=(set.tries||0)+1;
  var watchdog=setTimeout(function(){if(!set.ready)set.failed=true;},12000);
  keys.forEach(function(key){
@@ -5042,7 +5159,14 @@ function custErstenBereit(){
   if(pcTestErlaubt('kunde') && /[?&](kunde|rez)=/.test(location.search||'')) return;
   if(CUS.pendingLv || CUS.list.length) return;
   var lv=custPickLevel(); if(!lv) return;
-  CUS.pendingLv=lv; custPreload(lv.persona);
+  CUS.pendingLv=lv;
+  /* Auf dem Startbildschirm nur das Eintrittsblatt, der Rest beim Betreten (U-511) */
+  var a=(PC_CUSTOMER_ATLASES[lv.persona]||{}).up;
+  if(pcSparen()) return;
+  if(!a){ custPreload(lv.persona); return; }
+  if(!a.image){ var im=new Image(); im.decoding='async';
+    im.onload=function(){ var da=function(){ if(!a.image) a.image=im; }; if(im.decode) im.decode().then(da,da); else da(); };
+    im.src=a.src; }
 }
 /* Der Tipp erscheint genau einmal (Ammar 19.12.2026). Eigenes Flag
    neben dem Fortschritt: Wer die erste Beratung abbricht, hat noch
@@ -5348,6 +5472,7 @@ function custArrive(){
   if(CUS.bildTimer){ clearTimeout(CUS.bildTimer); CUS.bildTimer=null; }
   CUS.pendingLv=null;pcCustomerNotice(false);
   pcFallVorladen(lv.topic);
+  if(slot>=2) pcLoadGeste(lv.persona,'sitzen');
   var path = slot>=2
     ? [CUS_IN[0],[27,42],[16,40],CUS_SESSEL[slot-2].vor,CUS_SESSEL[slot-2].steh].map(function(c){ return {x:c[0],y:c[1]}; })
     : CUS_IN.concat([CUS_SLOT[slot]]).map(function(c){ return {x:c[0],y:c[1]}; });
@@ -5404,6 +5529,7 @@ function custServe(c){
       o.abgang='mad';
     }
   });
+  pcLoadGeste(c.p,'winken');
   c.state='served';
   c.abgang='out';
   return c;
@@ -5488,6 +5614,7 @@ function custTick(dt){
       /* 3D-Kunden (01.01.2027): im letzten Drittel der Geduld ab und zu eine
          ungeduldige Geste, etwa alle 7 bis 10 Sekunden. */
       else if(c.geduld<CUS_GEDULD*0.33 && !c.geste && !c.animMoving && !c.sitzt){
+        pcLoadGeste(c.p,'ungeduld');
         c.gesteIn=(c.gesteIn==null?1.5:c.gesteIn)-dt;
         if(c.gesteIn<=0){ c.geste={name:'ungeduld',t0:performance.now(),ms:150}; c.gesteIn=7+Math.random()*3; }
       }
@@ -6241,47 +6368,23 @@ var run = null;
    Faellt der Download aus, startet der Fall gar nicht erst: ein halb
    geladener Fall waere schlimmer als eine ehrliche Meldung.
 ===================================================================== */
-var LEVEL_DATEN={};
-function levelDaten(topicId, weiter){
+function pcFallDa(topicId){ var T=TOPICS[topicId]; return !!(T && T.steps && T.steps.length); }
+function levelDaten(topicId, weiter, fehler){
   var t=TOPICS[topicId];
   if(t && t.src) PC_TOPIC_SRC[topicId]=t.src;
-  /* Eigener Motor einer Stufe (t.engine) wird vor ihren Daten geladen. */
-  if(t && t.engine && !t._engineOk){
-    var se=document.createElement('script'); se.src=t.engine; se.async=true;
-    se.onload=function(){ t._engineOk=true; levelDaten(topicId, weiter); };
-    se.onerror=function(){ se.remove(); window.alert({de:'Die Falldaten konnten nicht geladen werden. Bitte Verbindung prüfen.',en:'The case data could not be loaded. Please check your connection.',ar:'لم يتم تحميل بيانات الحالة. تأكد من اتصالك بالإنترنت.'}[state.lang]||'Fehler'); };
-    document.head.appendChild(se);
-    return;
-  }
-  if(!t || !t.src || t.steps) return weiter();
-  if(LEVEL_DATEN[t.src]==='ok') return weiter();
-  /* Laeuft der stille Vorlauf noch, auf ihn warten statt doppelt laden. */
-  if(LEVEL_DATEN[t.src]==='laedt'){
-    var warte=Date.now();
-    (function pruef(){
-      if(LEVEL_DATEN[t.src]==='ok' || TOPICS[topicId].steps) return weiter();
-      if(LEVEL_DATEN[t.src]==='laedt' && Date.now()-warte<15000) return setTimeout(pruef,60);
-      delete LEVEL_DATEN[t.src]; levelDaten(topicId, weiter);
-    })();
-    return;
-  }
-  var s=document.createElement('script');
-  s.src=t.src; s.async=true;
-  s.onload=function(){ LEVEL_DATEN[t.src]='ok'; weiter(); };
-  s.onerror=function(){
-    LEVEL_DATEN[t.src]='fehler';
-    window.alert({de:'Die Falldaten konnten nicht geladen werden. Bitte Verbindung prüfen.',
-                  en:'The case data could not be loaded. Please check your connection.',
-                  ar:'لم يتم تحميل بيانات الحالة. تأكد من اتصالك بالإنترنت.'}[state.lang]||'Fehler');
+  /* Eigener Motor einer Stufe (t.engine) wird vor ihren Daten geladen, einmal fuer alle Stufen. */
+  var daten=function(){
+    if(!t || !t.src || t.steps) return weiter();
+    pcSkript(t.src, weiter, fehler, function(){ return pcFallDa(topicId); });
   };
-  document.head.appendChild(s);
+  if(t && t.engine) pcSkript(t.engine, daten, fehler); else daten();
 }
 /* Vorlauf am HV-Tisch: kommt ein Kunde herein, liegen seine Falldaten
    und das Eingangsbild schon bereit, bevor der Spieler ihn bedient.
    Still: kein Hinweis bei Fehler, levelDaten() versucht es beim Start
    erneut. Mit Datensparmodus entfaellt der Vorlauf ganz. */
 function pcFallVorladen(topicId){
-  try{ if(navigator.connection && navigator.connection.saveData) return; }catch(e){}
+  if(pcSparen()) return;
   var t=TOPICS[topicId];
   var bild=function(){
     var T=TOPICS[topicId], s0=T && T.steps && T.steps[0];
@@ -6289,18 +6392,12 @@ function pcFallVorladen(topicId){
     if(u && !_preloaded[u]){ _preloaded[u]=true; var im=new Image(); im.decoding='async'; im.src=u; }
   };
   if(!t || !t.src || t.steps){ bild(); return; }
-  var st=LEVEL_DATEN[t.src];
-  if(st==='ok'){ bild(); return; }
-  if(st==='laedt') return;
-  LEVEL_DATEN[t.src]='laedt';
-  var s=document.createElement('script');
-  s.src=t.src; s.async=true;
-  s.onload=function(){ LEVEL_DATEN[t.src]='ok'; bild(); };
-  s.onerror=function(){ delete LEVEL_DATEN[t.src]; s.remove(); };
-  document.head.appendChild(s);
+  pcSkript(t.src, bild, null, function(){ return pcFallDa(topicId); });
 }
-function startLevel(lv, resume){
-  levelDaten(lv.topic, function(){ startLevelJetzt(lv, resume); });
+/* beiStart laeuft erst, wenn der Fall da ist: bis dahin gilt kein Kunde als bedient (U-360). */
+function startLevel(lv, resume, beiStart){
+  pcStarten(function(ok,nein){ levelDaten(lv.topic, ok, nein); },
+            function(){ var z=beiStart && beiStart(); startLevelJetzt(lv, resume); if(z && run) run.fromCustomer=true; });
 }
 function startLevelJetzt(lv, resume){
   pcTrack('case-start-'+pcEvLevel(lv));
@@ -6331,6 +6428,7 @@ function startLevelJetzt(lv, resume){
   });
   /* Hybrid loading: fetch every image this level needs, in the background,
      while the player is still reading the opening comic panel. */
+  langSteps.forEach(function(s){ delete s._aus; });
   preloadLevel(langSteps.slice(0,2), persona);
   /* Waehrend der Beratung laeuft die Zeit der Wartenden nicht weiter.
      Niemand soll aus Geduldsmangel gehen, waehrend der Spieler gar
@@ -6384,6 +6482,7 @@ var _skipT=null;
 
 /* Wie viele Punkte traegt dieser Schritt? */
 function schrittMax(step){
+  if(step._aus) return 0;              /* Paket 04: nicht ladbar, zaehlt nicht */
   var d=step.data||{};
   switch(step.mech){
     case 'comic': return 0;
@@ -6590,7 +6689,7 @@ function runStep(){
     finished=true; run.timerDeadline=null;
     skipAufraeumen();
     stopMechTimer(); stopRx();
-    captureReview(host, idx, scoreDelta);
+    if(!step._aus) captureReview(host, idx, scoreDelta);
     run.score+=scoreDelta; run.stepScores['step'+idx]=scoreDelta;
     document.getElementById('score').textContent=run.score;
     if(trustDelta && !run.office) setTrust(run.trust+trustDelta, trustDelta);
@@ -6600,7 +6699,17 @@ function runStep(){
     window.scrollTo({top:0,behavior:'smooth'});
   };
   window.__pcSkipHook=null;
-  Mech[step.mech](host, step.data, _fertig);
+  run._fertig=_fertig;
+  /* U-303: unbekannte Mechanik oder kaputte Schrittdaten halten das Spiel nicht an */
+  try{
+    if(typeof Mech[step.mech]!=='function') throw new Error('Mechanik unbekannt: '+step.mech);
+    Mech[step.mech](host, step.data, _fertig);
+  }catch(e){
+    try{ console.error('Schritt '+(idx+1)+' ('+step.mech+'): '+((e&&e.stack)||e)); }catch(x){}
+    step._aus=true;
+    host.innerHTML='<div class="stage"><div class="stage-head"><div class="kicker"></div></div><div class="stage-body"></div></div>';
+    pcSchrittFehler(host.querySelector('.stage-body'), true);
+  }
   pcSchrittPos(host, idx, run.steps.length);
   mountDocs(host, step.data);
   mountVisual(host);
@@ -6919,17 +7028,26 @@ function pcLoadPhar(){
     };
     im.src=atlas.src;
   });
-  /* Die beiden Aktionsblaetter. Fehlt eines, bleibt alles beim Alten:
-     dann laeuft die Pause ohne Bewegung, wie bisher. */
-  Object.keys(PHAR_AKTION).forEach(function(key){
-    var atlas=PHAR_AKTION[key], im=new Image(); im.decoding='async';
-    im.onload=function(){
-      var ready=function(){ atlas.image=im; atlas.ready=true; };
-      if(im.decode) im.decode().then(ready,ready); else ready();
-    };
-    im.onerror=function(){ atlas.ready=false; };
-    im.src=atlas.src;
-  });
+}
+/* Aktionsblaetter (U-511): beim Betreten des Raums, in dem man sie braucht, nicht beim
+   ersten Laden. Fehlt eines, laeuft die Pause ohne Bewegung, und der naechste Versuch laedt neu. */
+var PC_AKTION_RAUM={kueche:['kaffee','tragen','trinken','sofa','sitzen'],buero:['sitzen']};
+function pcAktionLaden(key){
+  var atlas=PHAR_AKTION[key]; if(!atlas || atlas.ready || atlas.laedt) return;
+  atlas.laedt=true; var im=new Image(); im.decoding='async';
+  im.onload=function(){ var da=function(){ atlas.image=im; atlas.ready=true; atlas.laedt=false; }; if(im.decode) im.decode().then(da,da); else da(); };
+  im.onerror=function(){ atlas.laedt=false; };
+  im.src=atlas.src;
+}
+function pcMitAktion(keys, los){
+  var raum=W.room, t0=performance.now(); keys.forEach(pcAktionLaden);
+  if(W.aktionWartet) return;
+  (function pruef(){
+    W.aktionWartet=false; if(W.room!==raum) return;
+    var offen=keys.some(function(k){ return PHAR_AKTION[k] && PHAR_AKTION[k].laedt; });
+    if(offen && performance.now()-t0<4000){ W.aktionWartet=true; setTimeout(pruef,60); return; }
+    los();
+  })();
 }
 function pcDrawPhar(h){
   var el=document.getElementById('wChar'),dir=W.dir,bl=pcPharBlatt(dir),atlas=PHAR_ATLAS[bl.key],spiegel=bl.spiegel;
@@ -7598,6 +7716,7 @@ function pcGeheZu(cx,cy){ return goTo(cx,cy); }
 var PC_MAP_CACHE=null;
 function pcPreloadMaps(){
   if(PC_MAP_CACHE) return; PC_MAP_CACHE=[];
+  if(pcSparen()) return;
   var los=function(){
     Object.keys(ROOMS).forEach(function(k){
       var src=ROOMS[k].img; if(!src || PC_RAUM_AUS[k]) return;
@@ -7615,6 +7734,7 @@ function enterRoom(id, at){
   if(PC_RAUM_AUS[id] || !ROOMS[id]){ id='offizin'; at=null; }
   pcLoadPhar();
   pcPreloadMaps();
+  if(!pcSparen()) (PC_AKTION_RAUM[id]||[]).forEach(pcAktionLaden);
   W.room=id; W.mask=WORLD_MASKS[ROOMS[id].mask]; W.tasseLeer=false; W.nachAnkunft=null;
   var r=ROOMS[id];
   W.pos={x:(at||r.start)[0], y:(at||r.start)[1]}; W.path=[]; W.moving=false; W.walkPhase=0; W.dir='down'; W.zielDir='down'; W.drehtImStand=false; W.near=null;
@@ -7806,7 +7926,7 @@ function openSpot(sp){
     acts.push({t:t('workOpen'), cls:'main', fn:function(){ openWorkPicker('buero'); }});
   }
   if(sp.id==='kaffee') acts.push({t:t('pauseKaffee'), cls:'main', fn:function(){
-    closePanel();
+    closePanel(); pcMitAktion(['kaffee','tragen','trinken'],function(){
     var vorher=state.kraft||0;
     var ende=function(){
       dampf(false); tasseLeer(false);
@@ -7870,9 +7990,10 @@ function openSpot(sp){
       [3,150,function(){ tasseLeer(false); }]
     ], ende);
     }
+    });
   }});
   if(sp.id==='sofa') acts.push({t:t('pauseSofa'), cls:'main', fn:function(){
-    closePanel();
+    closePanel(); pcMitAktion(['sofa'],function(){
     var vorher=state.kraft||0;
     var atlas=PHAR_AKTION.sofa;
     var schluss=function(){
@@ -7918,6 +8039,7 @@ function openSpot(sp){
         })();
       };
       setTimeout(function(){ document.addEventListener('click', aufstehen, true); }, 300);
+    });
     });
   }});
   /* allgemeiner Punkt: oeffnet einen Link nach draussen */
@@ -8040,7 +8162,8 @@ function pcGehTween(ms,von,nach,dir,done){
   pcTween(ms,function(k){ W.pos.x=von[0]+(nach[0]-von[0])*k; W.pos.y=von[1]+(nach[1]-von[1])*k; W.walkPhase=(W.walkPhase||0)+0.32; placeChar(); },
     function(){ W.moving=false; placeChar(); done(); });
 }
-function pcSitzen(weiter){
+function pcSitzen(weiter){ pcMitAktion(['sitzen'],function(){ pcSitzenJetzt(weiter); }); }
+function pcSitzenJetzt(weiter){
   var r=ROOMS[W.room], A=PHAR_AKTION.sitzen;
   if(!r||!r.sitz||!r.stuhl||!A||!A.ready||W.sitzt){ weiter(); return; }
   W.locked=true; W.path=[]; W.moving=false; W.drehtImStand=false;
@@ -8254,7 +8377,7 @@ document.getElementById('wCustLayer').addEventListener('click', function(e){
   if(_h){ _h.classList.add('hide'); _h.classList.remove('tap'); }
   /* R01 B2: kein Zwischenfenster mehr, die Beratung beginnt sofort */
   try{ closePanel(); }catch(_){}
-  var k=custServe(c); startLevel(k.lv); if(run) run.fromCustomer=true;
+  startLevel(c.lv, false, function(){ custServe(c); return true; });
 });
 
 (function(){
@@ -8584,16 +8707,8 @@ var AKTEN_PACKS=[{id:'revision',img:'assets/Revision/rev_pack_card.webp',name:'p
    js/rez_engine.js, data/rez_meta.js und data/rez_01.js und werden
    erst geladen, wenn der Spieler die Rezeptur-Arbeit oeffnet. */
 function rezStarten(id){
-  if(window.PCRez) return window.PCRez.open(id);
-  var s=document.createElement('script');
-  s.src='js/rez_engine.js'; s.async=true;
-  s.onload=function(){ if(window.PCRez) window.PCRez.open(id); };
-  s.onerror=function(){ s.remove();
-    window.alert({de:'Die Stufe konnte nicht geladen werden. Bitte Verbindung prüfen.',
-                  en:'The stage could not be loaded. Please check your connection.',
-                  ar:'لم يتم تحميل المرحلة. تأكد من اتصالك بالإنترنت.'}[state.lang]||'Fehler');
-  };
-  document.head.appendChild(s);
+  if(window.PCRez){ pcWahlAbbrechen(); return window.PCRez.open(id); }
+  pcStarten(function(ok,nein){ pcSkript('js/rez_engine.js', ok, nein, function(){ return !!window.PCRez; }); }, function(){ window.PCRez.open(id); });
 }
 /* Rezeptur-Faelle als Kartenliste (15.11.2026), wie Team und Retax.
    Hier nur Titel, Karte und Spielstand-Id; alles andere laedt
@@ -8660,28 +8775,12 @@ function teamAuswahl(liste,titel){
   }) });
 }
 function teamStarten(st){
-  if(window.PCTeam) return window.PCTeam.open(st.id, st.src);
-  var s=document.createElement('script');
-  s.src='js/team_engine.js'; s.async=true;
-  s.onload=function(){ if(window.PCTeam) window.PCTeam.open(st.id, st.src); };
-  s.onerror=function(){ s.remove();
-    window.alert({de:'Die Stufe konnte nicht geladen werden. Bitte Verbindung prüfen.',
-                  en:'The stage could not be loaded. Please check your connection.',
-                  ar:'لم يتم تحميل المرحلة. تأكد من اتصالك بالإنترنت.'}[state.lang]||'Fehler');
-  };
-  document.head.appendChild(s);
+  if(window.PCTeam){ pcWahlAbbrechen(); return window.PCTeam.open(st.id, st.src); }
+  pcStarten(function(ok,nein){ pcSkript('js/team_engine.js', ok, nein, function(){ return !!window.PCTeam; }); }, function(){ window.PCTeam.open(st.id, st.src); });
 }
 function qmsStarten(){
-  if(window.PCQms) return window.PCQms.open();
-  var s=document.createElement('script');
-  s.src='js/qms_engine.js'; s.async=true;
-  s.onload=function(){ if(window.PCQms) window.PCQms.open(); };
-  s.onerror=function(){
-    window.alert({de:'Die Stufe konnte nicht geladen werden. Bitte Verbindung prüfen.',
-                  en:'The stage could not be loaded. Please check your connection.',
-                  ar:'لم يتم تحميل المرحلة. تأكد من اتصالك بالإنترنت.'}[state.lang]||'Fehler');
-  };
-  document.head.appendChild(s);
+  if(window.PCQms){ pcWahlAbbrechen(); return window.PCQms.open(); }
+  pcStarten(function(ok,nein){ pcSkript('js/qms_engine.js', ok, nein, function(){ return !!window.PCQms; }); }, function(){ window.PCQms.open(); });
 }
 var PCRevision=(function(){
 'use strict';
@@ -8933,7 +9032,7 @@ function migrate(){var p=r();if(!p||p.phase===0){newProject();return;}var old=p.
 function checked(i){var a=r().items[i.id];if(a.checked||!complete(a))return false;var g=grade(i,a);a.checked=true;a.awaitingMigrationCheck=false;a.submitted=true;a.points=g.points;a.ok=g.ok;if(chapterDone(i.ch)&&window.pcTrack)pcTrack('case-done-revision_'+i.ch);
  if(!a.legacyCredited){r().points+=a.points;/* 20.12.2026: ein neues Projekt zaehlt fuer den Gesamtstand nur, was ueber den bisherigen Bestwert des Punktes hinausgeht */if(!state.revBest)state.revBest={};var alt=state.revBest[i.id]||0,neu=Math.max(0,a.points-alt);if(a.points>alt)state.revBest[i.id]=a.points;state.totalPts=(state.totalPts||0)+neu;var prev=state.rankIdx||0;state.rankIdx=Math.max(prev,rankForPts(state.totalPts));if(state.rankIdx>prev)r().pendingRankup=state.rankIdx;}
  updateChapters();persist();return true;}
-function script(src){return new Promise(function(resolve,reject){var s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=function(){s.remove();reject(new Error(src));};document.head.appendChild(s);});}
+var script=pcSkriptP;
 function load(){if(loading)return loading;loading=script('data/revision_meta.js').then(function(){meta=window.PCRevisionMeta;return Promise.all(meta.available.map(function(ch){return script('data/revision_'+ch+'.js');}));}).then(function(){items=[];meta.available.forEach(function(ch){items=items.concat(window.PCRevisionChapters[ch]||[]);});}).catch(function(e){loading=null;throw e;});return loading;}
 var paths={folder:'M3 7V5h7l2 2h9v13H3Z',person:'M16 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 16v-2a4 4 0 0 1 8 0v2',check:'m5 12 4 4L19 6',cross:'m6 6 12 12M18 6 6 18',half:'M12 3a9 9 0 1 0 0 18V3Zm0 0a9 9 0 0 1 0 18',wrench:'m14 4 3 3 3-3a5 5 0 0 1-6 7L6 19l-2-2 8-8a5 5 0 0 1 2-5Z',gear:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2',pin:'M4 6h16v15H4ZM9 3h6v5H9ZM12 8v7',list:'M7 5h14M7 12h14M7 19h14M3 5h.1M3 12h.1M3 19h.1',door:'M5 21V3h13v18M2 21h20M14 12h.1',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',none:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M6 6l12 12',lock:'M6 10h12v11H6ZM8 10V7a4 4 0 0 1 8 0v3',bag:'M3 8h18v12H3Zm6-4h6v4H9ZM3 13h18',back:'m14 5-7 7 7 7',star:'m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z'};
 function icon(name,parent){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.8');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');var p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',paths[name]||paths.folder);s.appendChild(p);if(parent)parent.appendChild(s);return s;}
@@ -8941,7 +9040,8 @@ function evidenceIcon(k,parent,color){var holder=node('span',null,parent,'rvs-ic
 function shake(el){el.classList.remove('rvs-shake');void el.offsetWidth;el.classList.add('rvs-shake');}
 function fallback(box,label){box.replaceChildren();var f=node('div',label,box,'rvs-fallback');return f;}
 function imageInto(box,src,label,pack){var img=new Image();img.alt=label;img.onload=function(){box.replaceChildren(img);};img.onerror=function(){if(pack){box.replaceChildren();var f=node('div',label,box);f.style.cssText='min-height:96px;display:grid;place-items:center;background:#23272E;color:white;border:2px solid #2DDDC4;padding:16px';}else fallback(box,label);};img.src=src;return img;}
-function open(){closePanel();openPanel(w('title'),w('loading'),[]);return load().then(function(){openPanel(w('title'),'',[{t:t('closeBtn'),fn:closePanel}]);var host=document.getElementById('wpText'),grid=node('div',null,host,'wk-grid');AKTEN_PACKS.forEach(function(pack){var card=button('',null,grid,'wk-card');card.dataset.pack=pack.id;card.style.position='relative';card.setAttribute('aria-label',w(pack.name)+(pack.locked?' · '+w('soon'):''));var box=node('div',null,card);if(pack.img)imageInto(box,pack.img,w(pack.name),true);else{box.className='rvs-pack-solid';node('strong',w(pack.name),box);node('span',w('soon'),box);}var content=node('div',null,card,'wk-body');node('div',w(pack.name),content,'wk-name');var info=node('div',null,content,'wk-meta'),p=r(),done=items.filter(function(i){var a=p&&p.items&&p.items[i.id];return a&&(a.checked||a.submitted);}).length;var qmsDone=(state.qms&&state.qms.v===1&&state.qms.ev)?Object.keys(state.qms.ev).length:0;var qmsGes=pcQmsGesamt();node('span',pack.locked?w('soon'):(pack.id==='qms'?(qmsGes?qmsDone+' / '+qmsGes:qmsDone)+' '+w('doneWord'):done+' '+w('doneWord')),info);if(pack.id==='qms'){var bar=node('span',null,info,'wk-bar');var fill=node('span',null,bar,'wk-fill');fill.style.width=(qmsGes?Math.min(100,qmsDone/qmsGes*100):0)+'%';card.onclick=function(){closePanel();qmsStarten();};}else if(!pack.locked){var bar=node('span',null,info,'wk-bar');var fill=node('span',null,bar,'wk-fill');fill.style.width=(items.length?done/items.length*100:0)+'%';card.onclick=enter;}else{card.setAttribute('aria-disabled','true');var shade=node('div',null,card);shade.style.cssText='position:absolute;inset:0;background:rgba(100,110,120,.30);display:flex;align-items:center;justify-content:center;gap:8px;color:#23272E;pointer-events:none';var lock=icon('lock',shade);lock.style.cssText='width:30px;height:30px;background:white;border-radius:8px';node('strong',w('soon'),shade).style.cssText='background:white;padding:6px 12px;border-radius:20px';card.onclick=function(){card.style.animation='none';void card.offsetWidth;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)card.style.animation='rvsShake .3s';};}});}).catch(function(){openPanel(w('title'),w('error'),[{t:t('closeBtn')}]);});}
+/* U-360: fehlt ein Revision-Kapitel, bleibt die QMS-Karte trotzdem offen */
+function open(){pcWahlAbbrechen();closePanel();openPanel(w('title'),w('loading'),[]);return load().then(function(){return false;},function(){return true;}).then(function(fehlt){openPanel(w('title'),'',[{t:t('closeBtn'),fn:closePanel}]);var host=document.getElementById('wpText'),grid=node('div',null,host,'wk-grid');AKTEN_PACKS.forEach(function(pack){var card=button('',null,grid,'wk-card');card.dataset.pack=pack.id;card.style.position='relative';card.setAttribute('aria-label',w(pack.name)+(pack.locked?' · '+w('soon'):''));var box=node('div',null,card);if(pack.img)imageInto(box,pack.img,w(pack.name),true);else{box.className='rvs-pack-solid';node('strong',w(pack.name),box);node('span',w('soon'),box);}var content=node('div',null,card,'wk-body');node('div',w(pack.name),content,'wk-name');var info=node('div',null,content,'wk-meta'),p=r(),done=items.filter(function(i){var a=p&&p.items&&p.items[i.id];return a&&(a.checked||a.submitted);}).length;var qmsDone=(state.qms&&state.qms.v===1&&state.qms.ev)?Object.keys(state.qms.ev).length:0;var qmsGes=pcQmsGesamt();node('span',pack.locked?w('soon'):(pack.id==='qms'?(qmsGes?qmsDone+' / '+qmsGes:qmsDone)+' '+w('doneWord'):done+' '+w('doneWord')),info);if(pack.id==='qms'){var bar=node('span',null,info,'wk-bar');var fill=node('span',null,bar,'wk-fill');fill.style.width=(qmsGes?Math.min(100,qmsDone/qmsGes*100):0)+'%';card.onclick=function(){closePanel();qmsStarten();};}else if(fehlt){info.textContent=pcLadeText('titel');card.onclick=function(){pcLadeFehler(open);};}else if(!pack.locked){var bar=node('span',null,info,'wk-bar');var fill=node('span',null,bar,'wk-fill');fill.style.width=(items.length?done/items.length*100:0)+'%';card.onclick=enter;}else{card.setAttribute('aria-disabled','true');var shade=node('div',null,card);shade.style.cssText='position:absolute;inset:0;background:rgba(100,110,120,.30);display:flex;align-items:center;justify-content:center;gap:8px;color:#23272E;pointer-events:none';var lock=icon('lock',shade);lock.style.cssText='width:30px;height:30px;background:white;border-radius:8px';node('strong',w('soon'),shade).style.cssText='background:white;padding:6px 12px;border-radius:20px';card.onclick=function(){card.style.animation='none';void card.offsetWidth;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)card.style.animation='rvsShake .3s';};}});}).catch(function(){openPanel(w('title'),w('error'),[{t:t('closeBtn')}]);});}
 function enter(){closePanel();migrate();detail=null;if(!r().introSeen){introIndex=0;introReturn='resume';view='intro';}else resume();render();}
 function resume(){var p=r();view=p.phase===2?'report':p.phase===3?'visit':p.phase===4?'checklist':p.cursor?'item':'chapters';if(view==='item'){var i=item(p.cursor);if(i&&p.items[i.id].awaitingMigrationCheck&&complete(p.items[i.id])&&!p.items[i.id].checked){checked(i);freshResult=i.id;}}}
 function currentChapter(){if(view==='item'&&r().cursor)return item(r().cursor)?.ch;if(view==='result'&&detail)return item(detail)?.ch;if(view==='summary')return r().lastChapter;return null;}
@@ -9041,6 +9141,6 @@ custErstenBereit();
   startLevel(lv);
 })();
 </script>
-<script src="js/tuer_gang.js"></script>
+<script src="js/tuer_gang.js?v=2027-01-02e"></script>
 </body>
 </html>

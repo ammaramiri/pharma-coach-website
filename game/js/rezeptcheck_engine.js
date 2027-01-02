@@ -68,7 +68,7 @@ function formular(el, D, rx2){
   var s=F.el.querySelector('[data-field="'+(D.sieben||'hilfsmittel')+'"]'); if(s) s.classList.add('sieben');
   return F;
 }
-function fehlerText(host, mech, d){ var w=host.querySelector('.rc-blatt'); if(w) w.textContent=t('skipText').replace('{p}', schrittMax({mech:mech,data:d})); }
+function fehlerText(host, mech, d){ pcSchrittFehler(host.querySelector('.rc-blatt')); }
 
 /* ---------- rezeptcheck ---------- */
 Mech.rezeptcheck=function(host, D, done){

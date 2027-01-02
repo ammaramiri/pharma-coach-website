@@ -20,7 +20,6 @@
 var root=null, bild=null, text=null, kopf=null;
 var T=null;      /* Stufendaten */
 var L=null;      /* Lauf */
-var GELADEN={};
 
 var WT={
   weiter:['Weiter','Continue','متابعة'],
@@ -156,7 +155,7 @@ function fortschritt(){
 }
 function textLeeren(){ text.replaceChildren(); try{ root.querySelector('.tm-spalte').scrollTo(0,0); }catch(e){} }
 function raus(){
-  stopUhr(); if(window.__pcMechStop){ try{ window.__pcMechStop(); }catch(e){} }
+  OFFEN++; stopUhr(); if(window.__pcMechStop){ try{ window.__pcMechStop(); }catch(e){} }
   try{ enterRoom('kueche'); openWorld(); }catch(e){ try{ showNow('worldScreen'); }catch(e2){} }
 }
 
@@ -386,11 +385,16 @@ function monatSchritt(s){
     var k=el('div','tm-folge gruen',zone); if(X.okH) el('p','tm-besser',k,X.okH); absatz(k,X.expl||X.geschafft||''); pktZeile(k,p||0);
     var nx=el('div','tm-reihe',zone); knopf(w('weiter'),weiterSchritt,nx,'tm-btn tm-haupt');
   }
-  pcModellMotor(function(ok){
+  function lade(){ pcModellMotor(function(ok){
     if(T.steps[L.idx-1]!==s) return;
-    if(!ok || !window.pcMonat){ host.textContent=t('skipText').replace('{p}', s.points||10); knopf(w('weiter'),weiterSchritt,text,'tm-btn tm-haupt'); return; }
+    if(!ok || !window.pcMonat){   /* Paket 04: nicht geladen zaehlt nicht gegen den Spieler */
+      host.replaceChildren(); var kn=[]; el('p','tm-p',host,pcLadeText('text'));
+      function weg(){ host.replaceChildren(); kn.forEach(function(b){ b.remove(); }); }
+      kn.push(knopf(pcLadeText('nochmal'),function(){ weg(); lade(); },text,'tm-btn tm-haupt'));
+      kn.push(knopf(pcLadeText('ohne'),function(){ L.punkte[s.id]=s.points||10; weiterSchritt(); },text,'tm-btn')); return; }
     window.pcMonat(host,{txt:X, modell:s.modell, p:s.points||10, calm:matchMedia('(prefers-reduced-motion:reduce)').matches},weiter);
-  });
+  }); }
+  lade();
   L.aktuell={ monatFertig:function(){ if(window.__pcMechStop) window.__pcMechStop(); weiter(s.points||10); } };
 }
 
@@ -1736,15 +1740,8 @@ var STIL=[
 function stil(){ if(document.getElementById('tmStil')) return; var s=document.createElement('style'); s.id='tmStil'; s.textContent=STIL; document.head.appendChild(s); }
 
 /* ---------- Eintritt ---------- */
-function skript(src){
-  if(GELADEN[src]) return GELADEN[src];
-  GELADEN[src]=new Promise(function(ok,nein){
-    var s=document.createElement('script'); s.src=src; s.async=true;
-    s.onload=function(){ ok(); }; s.onerror=function(){ delete GELADEN[src]; s.remove(); nein(new Error(src)); };
-    document.head.appendChild(s);
-  });
-  return GELADEN[src];
-}
+function skript(src){ return pcSkriptP(src); }   /* Paket 04: Lader in index.html */
+var OFFEN=0;
 function start(id){
   stopUhr();
   T=(window.PC_TEAM||{})[id] || (window.PC_PLAN||{})[id];
@@ -1759,8 +1756,10 @@ function start(id){
 function open(id, src){
   T=null; L=null; geruest();
   el('p','tm-p',text,w('laden'));
-  return skript(src).then(function(){ start(id); }).catch(function(){
-    text.replaceChildren(); el('p','tm-p',text,w('ladeFehler')); knopf(w('zurueck'),raus,text,'tm-btn tm-haupt');
+  var nr=++OFFEN;
+  return skript(src).then(function(){ if(nr===OFFEN) start(id); }).catch(function(e){
+    if(nr!==OFFEN) return; try{ console.warn(e); }catch(x){}
+    text.replaceChildren(); el('p','tm-p',text,w('ladeFehler')); knopf(pcLadeText('nochmal'),function(){ open(id,src); },text,'tm-btn tm-haupt'); knopf(w('zurueck'),raus,text,'tm-btn');
   });
 }
 
