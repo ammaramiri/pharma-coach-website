@@ -958,7 +958,8 @@ body.rtl .rx-hint{right:auto;left:14px}
 .w-cust.tapp{pointer-events:auto;cursor:pointer;touch-action:manipulation}
 .w-cust.tapp::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
 .w-cust.tapp .cu-tag::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
-.w-cust.sitzt .cu-tag{top:30%}
+.w-cust.sitzt .cu-tag{top:24%}
+.w-cust.setzt .cu-tag{visibility:hidden}   /* beim Hinsetzen verdeckte die Marke das Gesicht */
 .cu-tag{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);
   background:rgba(255,255,255,.96);border:2px solid var(--teal-dark);border-radius:999px;
   padding:4px 8px;line-height:0;box-shadow:0 3px 10px rgba(0,0,0,.3);
@@ -979,11 +980,12 @@ body.rtl .rx-hint{right:auto;left:14px}
 .tf-soll{display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--teal-dark);margin-top:3px}
 .a3-answer.a3-soll{border-color:var(--teal-dark);background:#EAF4F1}
 .a3-answer.a3-soll .a3-a-q{color:var(--teal-dark)}
-.ph-say{position:absolute;transform:translate(-50%,-100%);z-index:40;pointer-events:none;
+.ph-say{position:absolute;width:max-content;transform:translate(-50%,-100%);z-index:40;pointer-events:none;
   background:rgba(255,255,255,.97);border:2px solid var(--ink);border-radius:14px;
   padding:7px 12px;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:12px;
   color:var(--ink);max-width:210px;line-height:1.35;box-shadow:0 5px 16px rgba(0,0,0,.32);
-  animation:pop .3s ease-out}
+  animation:phSay .25s ease-out}   /* pop setzte transform zurueck: die Blase sprang */
+@keyframes phSay{from{opacity:0}to{opacity:1}}
 .ph-say.leer{border-color:var(--red);color:var(--red)}
 @media(max-width:760px){.ph-say{font-size:11px;max-width:170px}}
 .tri-prog{margin:4px 0 12px}
@@ -1273,7 +1275,8 @@ body.rtl .rv-nav{flex-direction:row-reverse}
 #pcDoor .fluegel.links::after{right:7px} #pcDoor .fluegel.rechts::after{left:7px}
 #pcDoor.offen .fluegel.links{transform:translateX(-92%)}
 #pcDoor.offen .fluegel.rechts{transform:translateX(92%)}
-#pcDoor .schwelle{position:absolute;left:0;right:0;bottom:0;height:4px;
+/* Bodenschiene: liegt UNTER den Figuren, man tritt darauf (Ammar 02.01.2027) */
+#pcSchwelle{position:absolute;z-index:4;pointer-events:none;height:4px;
   background:linear-gradient(90deg,#8b928b,#d4d8d2,#8b928b)}
 @media(prefers-reduced-motion:reduce){
   #pcDoor .fluegel{transition:none}
@@ -1286,6 +1289,7 @@ body.rtl .rv-nav{flex-direction:row-reverse}
 #pcHallFx .rain{position:absolute;left:0;top:0;width:9%;height:82%;opacity:0;background:repeating-linear-gradient(105deg,transparent 0 9px,rgba(210,235,255,.35) 9px 10px,transparent 10px 18px);animation:pcRain 1.1s linear infinite}
 @keyframes pcRain{to{background-position:18px 36px}}
 #pcShelfCard{position:absolute;z-index:30;inset:auto 12px 12px 12px;background:#fffdf7;border:2px solid #16b8a6;border-radius:16px;padding:12px;box-shadow:0 8px 30px #0005;display:none}
+#pcShelfCard button{min-width:44px;min-height:44px;font-size:20px;border:0;border-radius:12px;background:#efeae0;color:#23272e}
 #pcShelfCard .zoom{height:150px;border-radius:12px;background-image:url(assets/maps/map_offizin_v010.webp);background-size:260%;margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){#pcHallFx .rain{animation:none}}
 </style>
@@ -1389,7 +1393,7 @@ body.rtl .rv-nav{flex-direction:row-reverse}
     <canvas class="w-char" id="wChar" width="1" height="1" aria-label="Pharmacist"></canvas>
     <div class="w-custlayer" id="wCustLayer"></div>
     <div id="pcLager" aria-hidden="true" style="display:none"><div class="blatt"></div></div><div class="w-custlayer" id="wFahrerLayer"></div>
-    <div id="pcHallFx" style="display:none"><div class="win"></div><div class="rain"></div></div><div id="pcShelfCard"></div><div id="pcDoor" aria-hidden="true" style="display:none"><div class="fluegel links"></div><div class="fluegel rechts"></div><div class="schwelle"></div></div>
+    <div id="pcHallFx" style="display:none"><div class="win"></div><div class="rain"></div></div><div id="pcShelfCard"></div><div id="pcDoor" aria-hidden="true" style="display:none"><div class="fluegel links"></div><div class="fluegel rechts"></div></div><div id="pcSchwelle" aria-hidden="true" style="display:none"></div>
     <div class="ph-say" id="wSay" style="display:none"></div>
     <div class="w-tap" id="wTap"></div>
   </div>
@@ -1905,6 +1909,7 @@ var I18N = {
     roomOrder:"Empfohlene Reihenfolge {n}", stagesDone:"{a} von {b} Stufen gespielt",
     serveNow:"Beraten", backShop:"Zurück an den HV-Tisch", backTo:"Zurück · {r}",
     custHere:"Jemand steht am Tisch", custHint:"Der Fall zeigt sich im Gespräch.",
+    custGleich:"Einen Moment bitte. Ich berate zuerst die Kunden am Tresen.",
     custMad:"Ich stand vor ihm.", custMadTime:"So lange warte ich nicht.",
     workTitle:"Woran arbeitest du?", workOpen:"Arbeit wählen",
     catDone:"Diese Arbeit ist durch",
@@ -1977,6 +1982,7 @@ var I18N = {
     roomOrder:"Suggested order {n}", stagesDone:"{a} of {b} stages played",
     serveNow:"Advise", backShop:"Back to the counter", backTo:"Back · {r}",
     custHere:"Someone is at the counter", custHint:"The case unfolds in conversation.",
+    custGleich:"One moment, please. I'll see the customers at the counter first.",
     custMad:"I was here before him.", custMadTime:"I'm not waiting this long.",
     workTitle:"What are you working on?", workOpen:"Choose a task",
     catDone:"All done here",
@@ -2049,6 +2055,7 @@ var I18N = {
     roomOrder:"الترتيب المقترح {n}", stagesDone:"لعبت {a} من {b} مرحلة",
     serveNow:"ابدأ الاستشارة", backShop:"العودة إلى الكاونتر", backTo:"العودة · {r}",
     custHere:"زبون ينتظر عند الكاونتر", custHint:"ستعرف حالته أثناء الحديث معه.",
+    custGleich:"لحظة من فضلك. أخدم الواقفين عند الطاولة أولًا.",
     custMad:"أنا جئت قبله!", custMadTime:"لن أنتظر كل هذا الوقت.",
     workTitle:"بماذا تريد أن تعمل؟", workOpen:"اختر العمل",
     catDone:"أنهيت كل ما هنا",
@@ -2113,7 +2120,7 @@ var UNLOCK_ALL = (function(){
   }catch(e){ return false; }
 })();
 
-var PC_BUILD = "2027-01-02b · Durch die Tuer + Bilder hv_43 · 2027-01-02 · Modelle M01-M07 in den Stufen + Warten im Sessel v2 + 3D-Kunden v2" +
+var PC_BUILD = "2027-01-02c · Sessel, Glastuer, Rufen, Pause ohne Fenster · 2027-01-02b · Durch die Tuer + Bilder hv_43 · 2027-01-02 · Modelle M01-M07 in den Stufen + Warten im Sessel v2 + 3D-Kunden v2" +
                (UNLOCK_ALL ? " \u00b7 ALLE F\u00c4LLE OFFEN" : "");
 try{ console.log('Pharma-Coach Build: '+PC_BUILD); }catch(e){}
 
@@ -4661,9 +4668,11 @@ var CUS = { on:false, list:[], t:2.0, next:0, exitId:null };
    Herein laeuft man rechts davon, hinaus links davon.
    Die Schlange steht drei Felder vor dem Tresen, nicht an seiner Kante,
    und endet weit genug unterhalb der Tuer zu den anderen Raeumen. */
-var CUS_IN = [[27,48],[27,37],[27,34]];          /* Eingangsspur rechts */
+/* 54.5 = ganz unter dem Kartenrand: niemand taucht auf oder verschwindet im Bild */
+var CUS_DRAUSSEN = 54.5;
+var CUS_IN = [[27,CUS_DRAUSSEN],[27,37],[27,34]];          /* Eingangsspur rechts */
 var CUS_SLOT = [[27,16],[27,24],[7.2,25.8],[5.5,34.0]];   /* Tresen 0 und 1, Sessel 2 und 3 */
-var CUS_OUT = [[21,38],[22,44],[22,49]];  /* Ausgangsspur links */
+var CUS_OUT = [[21,38],[22,44],[22,CUS_DRAUSSEN]];  /* Ausgangsspur links */
 var CUS_MAX  = 3;
 /* WARTEN IM SITZEN (Ammar 01.01.2027)
    Platz 0 = am Tresen, Platz 1 = zweiter Platz am Tresen (nur fuer
@@ -4674,9 +4683,25 @@ var CUS_MAX  = 3;
    Abgehende zuerst, dann der Lieferant, dann der Gerufene, dann der
    Neue an der Tuer. */
 var CUS_SESSEL = [
-  { fuss:[7.2,25.8], vor:[12.5,29.5] },     /* oberer Sessel */
-  { fuss:[5.5,34.0], vor:[11.0,37.0] }      /* unterer Sessel */
+  { fuss:[7.2,25.8], steh:[9.6,27.9], vor:[12.5,29.5] },     /* oberer Sessel */
+  { fuss:[5.5,34.0], steh:[7.9,36.1], vor:[11.0,37.0] }      /* unterer Sessel */
 ];
+/* fuss = Platz im Sessel, steh = Platz davor. Gegangen wird nur bis steh,
+   dort dreht er sich mit dem Ruecken zum Sessel und setzt sich nach hinten.
+   Aufstehen genauso zurueck. So geht niemand durch den Sessel (Ammar 02.01.2027). */
+var CUS_SITZ_MS=900;
+function custSitzOrt(c,jetzt){
+  var S=CUS_SESSEL[c.sitzIdx]; if(!S) return;
+  var k=c.sitzAuf ? 1-(jetzt-c.sitzAuf)/CUS_SITZ_MS : (jetzt-c.sitzAb)/CUS_SITZ_MS;
+  k=Math.max(0,Math.min(1,(k-0.15)/0.7)); k=k*k*(3-2*k);
+  c.pos.x=S.steh[0]+(S.fuss[0]-S.steh[0])*k; c.pos.y=S.steh[1]+(S.fuss[1]-S.steh[1])*k;
+}
+function custAufstehen(c){
+  c.sitzGleich=false;
+  if(!c.sitzt){ c.sitzAuf=0; return; }
+  var n=performance.now(), e=Math.min(CUS_SITZ_MS,n-(c.sitzAb||0));   /* auch mitten im Hinsetzen ohne Sprung */
+  c.sitzAuf=n-(CUS_SITZ_MS-e);
+}
 function custSitzPlatz(c){ return c && c.slot>=2; }
 function custSitzBlatt(c){ var s=PC_CUSTOMER_ATLASES[c.p]; return s&&s.sitzen&&s.sitzen.image?s.sitzen:null; }
 /* Ist die Mitte gerade belegt? (fuer Gerufene, Lieferant, Neue) */
@@ -4978,10 +5003,14 @@ function custRuecken(){
 }
 /* Sitzenden rufen: aufstehen, warten bis die Mitte frei ist, zum Tresen. */
 function custRufen(c){
-  var b=custBelegt(), ziel = !b[0] ? 0 : (!b[1] ? 1 : -1);
+  /* Wer schon geht, gibt seinen Platz frei: der Gerufene wartet ohnehin,
+     bis die Mitte leer ist, und kommt dann gleich ganz nach vorn. */
+  var b={};
+  CUS.list.forEach(function(o){ if(o.state==='in'||o.state==='wait'||o.state==='ruf') b[o.slot]=true; });
+  var ziel = b[1] ? -1 : (b[0] ? 1 : 0);
   if(ziel<0) return false;
   var alt=c.slot; c.slot=ziel; c.state='ruf'; c.rufGeht=false;
-  c.sitzAuf=performance.now(); c.halt=0;
+  custAufstehen(c); c.halt=0;
   var S=CUS_SESSEL[alt-2];
   c.path=[ {x:S.vor[0],y:S.vor[1]}, {x:21,y:22}, {x:CUS_SLOT[ziel][0],y:CUS_SLOT[ziel][1]} ];
   return true;
@@ -5070,22 +5099,24 @@ function pcKlingelTon(){
   }
 }
 /* Eingang unten zwischen den Windfaengen, Anteile der Kartenflaeche. */
+var PC_TUER_Y = 45;      /* Rasterzeile der Bodenschiene */
 var PC_DOOR = { x:0.304, y:0.838, w:0.380, h:0.118 };
 
 /* Neue Offizin-Karte (Ammar 19.12.2026): Regale, Fenster, Uhr, Ausgabe.
    Fahrer spaeter: nimmt einen Kundenslot, Eingang wie Kunde, kein Tresenhalt. */
 var PC_SHELVES=[
- {id:'schmerz',x:.84,y:.008,w:.055,h:.04,pos:'92% 4%',de:'Schmerz — zuerst: Wo tut es weh, seit wann?',en:'Pain — first: where does it hurt, since when?',ar:'الألم — أولًا: أين الألم ومنذ متى؟'},
- {id:'erkaeltung',x:.888,y:.042,w:.055,h:.05,pos:'92% 18%',de:'Erkältung — Nase, Husten, Hals getrennt fragen.',en:'Cold — ask nose, cough and throat separately.',ar:'نزلة البرد — اسأل عن الأنف والسعال والحلق منفصلة.'},
- {id:'magen',x:.942,y:.088,w:.05,h:.05,pos:'92% 34%',de:'Magen — Sodbrennen oder Durchfall? Alarmzeichen prüfen.',en:'Stomach — heartburn or diarrhoea? Check alarm signs.',ar:'المعدة — حرقة أم إسهال؟ افحص علامات الخطر.'},
- {id:'kosmetik',x:.15,y:.35,w:.075,h:.03,pos:'24% 36%',de:'Kosmetik — empfindliche Haut: weniger ist mehr.',en:'Cosmetics — sensitive skin: less is more.',ar:'مستحضرات التجميل — البشرة الحساسة: الأقل أفضل.'}];
+ /* Nur Name und Inhalt des Regals, keine Ratschlaege (Ammar 02.01.2027). */
+ {id:'schmerz',x:.84,y:.008,w:.055,h:.04,zoom:'400%',pos:'99% 2%',n_de:'Schmerz',n_en:'Pain (Schmerz)',n_ar:'قسم الألم (Schmerz)',de:'Schmerzmittel: Tabletten, Säfte, Gele und Pflaster.',en:'Pain relief: tablets, syrups, gels and patches.',ar:'مسكنات الألم: أقراص وشراب وجل ولصقات.'},
+ {id:'erkaeltung',x:.888,y:.042,w:.055,h:.05,zoom:'400%',pos:'100% 6%',n_de:'Erkältung',n_en:'Cold (Erkältung)',n_ar:'قسم نزلات البرد (Erkältung)',de:'Mittel gegen Schnupfen, Husten und Halsschmerzen.',en:'Products for a runny nose, cough and sore throat.',ar:'أدوية الرشح والسعال وألم الحلق.'},
+ {id:'magen',x:.942,y:.088,w:.05,h:.05,zoom:'400%',pos:'100% 10.7%',n_de:'Magen',n_en:'Stomach (Magen)',n_ar:'قسم المعدة (Magen)',de:'Mittel gegen Sodbrennen, Blähungen, Durchfall und Verstopfung.',en:'Products for heartburn, bloating, diarrhoea and constipation.',ar:'أدوية الحرقة والانتفاخ والإسهال والإمساك.'},
+ {id:'kosmetik',x:.15,y:.35,w:.075,h:.03,pos:'5% 35%',n_de:'Kosmetik',n_en:'Cosmetics (Kosmetik)',n_ar:'قسم التجميل (Kosmetik)',de:'Pflegeprodukte für Gesicht, Körper und Haare.',en:'Care products for face, body and hair.',ar:'منتجات العناية بالوجه والجسم والشعر.'}];
 function pcHallFxLayout(){
  var fx=document.getElementById('pcHallFx'); if(!fx||typeof W==='undefined'||!W.dw)return;
  var on=W.room==='offizin'; fx.style.display=on?'block':'none';
  if(!on){document.getElementById('pcShelfCard').style.display='none';return;}
  fx.style.left=W.ox+'px';fx.style.top=W.oy+'px';fx.style.width=W.dw+'px';fx.style.height=W.dh+'px';
  if(!fx.dataset.built){fx.dataset.built=1;
-  PC_SHELVES.forEach(function(sh){var b=document.createElement('button');b.className='shelf';b.setAttribute('aria-label',sh.id);
+  PC_SHELVES.forEach(function(sh){var b=document.createElement('button');b.className='shelf';b.setAttribute('aria-label',sh.n_de);
    b.style.left=sh.x*100+'%';b.style.top=sh.y*100+'%';b.style.width=sh.w*100+'%';b.style.height=sh.h*100+'%';
    b.onclick=function(ev){ev.stopPropagation();var r=document.createElement('span');r.className='ripple';var rect=b.getBoundingClientRect();r.style.left=(ev.clientX-rect.left)+'px';r.style.top=(ev.clientY-rect.top)+'px';b.appendChild(r);setTimeout(function(){r.remove()},750);pcShelfShow(sh);};fx.appendChild(b);});
   
@@ -5097,7 +5128,7 @@ function pcHallFxLayout(){
 }
 
 function pcShelfShow(sh){var c=document.getElementById('pcShelfCard'),lang=(typeof state!=='undefined'&&state.lang)||'de';
- c.innerHTML='<div class="zoom" style="background-position:'+sh.pos+'"></div><b>'+sh.id+'</b><p>'+(sh[lang]||sh.de)+'</p><button onclick="document.getElementById(\'pcShelfCard\').style.display=\'none\'">×</button>';
+ c.innerHTML='<div class="zoom" style="background-position:'+sh.pos+(sh.zoom?';background-size:'+sh.zoom:'')+'"></div><b>'+(sh['n_'+lang]||sh.n_de)+'</b><p>'+(sh[lang]||sh.de)+'</p><button onclick="document.getElementById(\'pcShelfCard\').style.display=\'none\'">×</button>';
  c.style.display='block';}
 function pcDoorLayout(){ pcHallFxLayout(); pcLagerLayout();
   var door=document.getElementById('pcDoor');
@@ -5110,23 +5141,29 @@ function pcDoorLayout(){ pcHallFxLayout(); pcLagerLayout();
     door.style.width=(PC_DOOR.w*W.dw)+'px';
     door.style.height=(PC_DOOR.h*W.dh)+'px';
   }
+  var sw=document.getElementById('pcSchwelle');
+  if(sw){ sw.style.display=istOffizin?'block':'none';
+    sw.style.left=(W.ox+PC_DOOR.x*W.dw)+'px'; sw.style.width=(PC_DOOR.w*W.dw)+'px';
+    sw.style.top=(W.oy+(PC_DOOR.y+PC_DOOR.h)*W.dh-4)+'px'; }
+  /* Wer draussen ist, verschwindet am unteren Kartenrand, nie daneben. */
+  var st=document.getElementById('wStage'), rest=Math.max(0,st.clientHeight-(W.oy+W.dh)).toFixed(1);
+  ['wCustLayer','wFahrerLayer'].forEach(function(id){ var l=document.getElementById(id);
+    if(l) l.style.clipPath='inset(-300px -300px '+rest+'px -300px)'; });
 }
-function pcDoorEntry(){
-  /* Ton zuerst, im selben Moment, in dem der Kunde die Tuer
-     kreuzt (custArrive ruft dies direkt beim Erscheinen). */
-  pcKlingelTon();
+/* Glastuer (neu 02.01.2027): offen, solange jemand in ihrer Naehe geht.
+   Wer draussen ist, steht vor den Fluegeln, wer drinnen ist, dahinter. */
+function pcDoorTick(){
   var door=document.getElementById('pcDoor'); if(!door) return;
-  pcDoorLayout();
-  door.classList.add('offen');
-  clearTimeout(PC_TP.tuerTimer);
-  PC_TP.tuerTimer=setTimeout(function(){ door.classList.remove('offen'); },2100);
-}
-function pcDoorExit(){
-  pcKlingelTon();     /* auch beim Hinausgehen (Ammar 02.01.2027) */
-  var door=document.getElementById('pcDoor'); if(!door) return;
-  door.classList.add('offen');
-  clearTimeout(PC_TP.tuerTimer);
-  PC_TP.tuerTimer=setTimeout(function(){ door.classList.remove('offen'); },1800);
+  var auf=false, draussen=false;
+  function pruef(y,hinaus){
+    if(y>PC_TUER_Y) draussen=true;
+    if(hinaus ? (y>37.5 && y<52.5) : (y>41 && y<51.5)) auf=true;
+  }
+  CUS.list.forEach(function(c){
+    if(c.state==='out') pruef(c.pos.y,true); else if(c.state==='in') pruef(c.pos.y,false); });
+  if(FAHRER.aktiv && FAHRER.pos) pruef(FAHRER.pos.y,false);
+  pcStyle(door,'zIndex',draussen?'8':'10');
+  if(auf!==!!PC_TP.tuerAuf){ PC_TP.tuerAuf=auf; door.classList.toggle('offen',auf); if(auf) pcKlingelTon(); }
 }
 
 function custArrive(){
@@ -5166,13 +5203,12 @@ function custArrive(){
   CUS.pendingLv=null;pcCustomerNotice(false);
   pcFallVorladen(lv.topic);
   var path = slot>=2
-    ? [CUS_IN[0],[27,42],[16,40],CUS_SESSEL[slot-2].vor,CUS_SESSEL[slot-2].fuss].map(function(c){ return {x:c[0],y:c[1]}; })
+    ? [CUS_IN[0],[27,42],[16,40],CUS_SESSEL[slot-2].vor,CUS_SESSEL[slot-2].steh].map(function(c){ return {x:c[0],y:c[1]}; })
     : CUS_IN.concat([CUS_SLOT[slot]]).map(function(c){ return {x:c[0],y:c[1]}; });
   CUS.list.push({ id:'c'+(++CUS.next), p:lv.persona, lv:lv, slot:slot,
     pos:{x:CUS_IN[0][0], y:CUS_IN[0][1]}, path:path.slice(1),
     tempo:0.82+Math.random()*0.42, halt:0, visual:visual, fadeSeit:performance.now(),
     state:'in', dir:'up', geduld:CUS_GEDULD, uebergangen:0, seit:performance.now() });
-  pcDoorEntry();
   custTapHint();
 }
 function custLeave(c, mad){
@@ -5181,8 +5217,8 @@ function custLeave(c, mad){
   if(mad && !c.sitzt) c.geste={name:'ungeduld',t0:performance.now(),ms:120,mal:2};
   if(c.sitzt){
     /* Vom Sessel: erst aufstehen, dann ueber den Vorplatz zur Tuer. */
-    var S=CUS_SESSEL[(c.slot||2)-2]; c.sitzAuf=performance.now(); c.halt=Math.max(c.halt||0,0.9);
-    c.path=[S.vor,[16,41],[22,44],[22,49]].map(function(q){ return {x:q[0],y:q[1]}; });   /* ohne Umweg zurueck nach oben */
+    var S=CUS_SESSEL[(c.slot||2)-2]; custAufstehen(c);
+    c.path=[S.vor,[16,41],[22,44],[22,CUS_DRAUSSEN]].map(function(q){ return {x:q[0],y:q[1]}; });   /* ohne Umweg zurueck nach oben */
     return;
   }
   c.path = [[21,c.pos.y]].concat(CUS_OUT).map(function(q){ return {x:q[0],y:q[1]}; });
@@ -5215,7 +5251,9 @@ function custServe(c){
      und er sagt warum. Ausgefuehrt wird das erst, wenn der Spieler
      zurueck in der Offizin steht, damit er es sieht. */
   CUS.list.forEach(function(o){
-    if(o!==c && o.state==='wait' && o.seit < c.seit){
+    /* Uebergangen ist nur, wer am Tresen VOR ihm steht (02.01.2027). Die
+       Sitzenden warten, bis sie gerufen werden: wer zuerst kam, sieht man nicht. */
+    if(o!==c && o.state==='wait' && o.slot<c.slot && c.slot<2){
       o.uebergangen++;
       o.abgang='mad';
     }
@@ -5260,10 +5298,10 @@ function custUnblockExit(){
     .sort(function(a,b){return b.pos.y-a.pos.y;})[0];
   if(!front)return;
   if(front.slot>=2 && front.pos.x<18){   /* vom Sessel: nicht rueckwaerts, direkt zur Tuer */
-    front.path=[{x:Math.max(front.pos.x,16),y:Math.max(front.pos.y,41)},{x:22,y:44},{x:22,y:49}];
+    front.path=[{x:Math.max(front.pos.x,16),y:Math.max(front.pos.y,41)},{x:22,y:44},{x:22,y:CUS_DRAUSSEN}];
     front.halt=0; CUS.exitId=front.id; CUS.list.forEach(function(c){c.blockedFor=0;}); return; }
   var joinY=Math.min(49,Math.max(38,front.pos.y+6));
-  front.path=[{x:front.pos.x,y:joinY},{x:22,y:Math.max(44,joinY)},{x:22,y:49}];
+  front.path=[{x:front.pos.x,y:joinY},{x:22,y:Math.max(44,joinY)},{x:22,y:CUS_DRAUSSEN}];
   front.halt=0;
   CUS.exitId=front.id;
   CUS.list.forEach(function(c){c.blockedFor=0;});
@@ -5325,9 +5363,12 @@ function custTick(dt){
     CUS.t = 11 + Math.random()*9;
     if(CUS.list.length<CUS_MAX) custArrive();
   }
-  var raus=[], exitBlocked=false;
+  var raus=[], exitBlocked=false, sitzJetzt=performance.now();
   CUS.list.forEach(function(c){
     c.animMoving=false;
+    /* erst umgedreht, dann hinsetzen */
+    if(c.sitzGleich && c.dir==='downright'){ c.sitzGleich=false; c.sitzt=true; c.sitzAb=sitzJetzt; c.sitzAuf=0; }
+    if(c.sitzt) custSitzOrt(c,sitzJetzt);
     if(c.state==='in' && departures) return;
     if(c.state==='out' && c.id!==CUS.exitId) return;
     if(c.state==='ruf' && !c.rufGeht){
@@ -5369,16 +5410,16 @@ function custTick(dt){
         else { c.pos.x+=dx/d*sp; c.pos.y+=dy/d*sp; sp=0;
                c.zielDir = pcKundeZiel(c,dx,dy); }
       }
-      if(c.state==='out' && c.pos.y>42 && !c.tuerOffen){ c.tuerOffen=true; pcDoorExit(); }
       if(!c.path.length){
         if(c.state==='in'){ c.animMoving=false;c.state='wait'; c.zielDir='right'; c.seit=performance.now();
-          if(custSitzPlatz(c)){ c.zielDir='downright'; c.dir='downright'; if(custSitzBlatt(c)){ c.sitzt=true; c.sitzAb=performance.now(); } } }
+          if(custSitzPlatz(c)){ c.zielDir='downright'; c.sitzIdx=c.slot-2; c.sitzGleich=!!custSitzBlatt(c); } }
         else if(c.state==='ruf'){ c.animMoving=false; c.state='wait'; c.rufGeht=false; c.zielDir='right'; }
         else raus.push(c);
       }
     }
   });
   if(exitBlocked)custUnblockExit();
+  pcDoorTick();
   if(raus.length){
     var strafe=0;
     raus.forEach(function(c){ if(c.uebergangen>0 || c.geduld<=0) strafe+=CUS_STRAFE; });
@@ -5457,6 +5498,8 @@ function custDraw(){
     }
     if(el._sitzt!==!!c.sitzt){ el._sitzt=!!c.sitzt; el.classList.toggle('sitzt',!!c.sitzt);
     }
+    var setzt=!!(c.sitzGleich || (c.sitzt && !c.sitzAuf && jetzt-c.sitzAb<CUS_SITZ_MS));
+    if(el._setzt!==setzt){ el._setzt=setzt; el.classList.toggle('setzt',setzt); }
     if(el.dataset.cid!==c.id)el.dataset.cid=c.id;
   });
   Array.prototype.slice.call(layer.children).forEach(function(el){
@@ -5479,7 +5522,7 @@ var PC_LAGER = { x:236/941, y:80/1672, w:63/941, h:152/1672 };      /* Tuerblatt
 /* 26.12.2026 (Ammar): Er biegt gleich hinter der Tuer nach links ab und bleibt
    bis zur Hoehe des ersten Kunden auf x 19.6. Vorher ging er auf x 24.6 hoch
    und streifte den dritten Kunden (Schlange auf x 27, y 16/24/32). */
-var FAHRER_WEG = [[24.6,49.5],[20.2,41],[19.6,27],[17.6,16],[17.6,9.6],[13.7,6.4]];
+var FAHRER_WEG = [[24.6,54.5],[23.8,45],[20.2,38.5],[19.6,27],[17.6,16],[17.6,9.6],[13.7,6.4]];
 var FAHRER = { aktiv:false, t:50+Math.random()*30, pos:null, path:[], phase:0, dir:'up', geht:false, rein:0, el:null };
 function fahrerLaden(){
   if(FAHRER_ATLAS._geladen) return; FAHRER_ATLAS._geladen=true;
@@ -5504,7 +5547,6 @@ function fahrerLos(){
   FAHRER.aktiv=true; FAHRER.rein=0; FAHRER.phase=0; FAHRER.dir='up'; FAHRER.offenSeit=0;
   FAHRER.pos={x:FAHRER_WEG[0][0],y:FAHRER_WEG[0][1]};
   FAHRER.path=FAHRER_WEG.slice(1).map(function(p){ return {x:p[0],y:p[1]}; });
-  try{ pcDoorEntry(); }catch(e){}
 }
 function fahrerEnde(){
   FAHRER.aktiv=false; FAHRER.t=200+Math.random()*120;
@@ -6877,6 +6919,9 @@ function maskAt(m,x,y){
 function pcPharBlocked(x,y){
   if(W.room!=='offizin') return false;
   if(x>=38 && y<12) return true;
+  /* Oben endet sein Weg an der Tuer zu den Raeumen, nicht an der Lagertuer
+     des Lieferanten (Ammar 02.01.2027). */
+  if(x<25) return true;
   /* 29.12.2026: hinter dem Tresen die letzte Zelle vor der Regalwand und vor dem
      Kommissionierer sperren; die 3D-Figur ist breiter als die alte. */
   if(x>=34 && y>=10 && y<=33 && !maskAt(W.mask,x+1,y) && maskAt(W.mask,x-1,y) && !(x-1>=38 && y<12)) return true; /* nur wo links noch ein freies Feld bleibt: sonst ist der Gang zu (Tuer ging nicht, Ammar 30.12.) */
@@ -6886,7 +6931,7 @@ function pcPharBlocked(x,y){
 /* BFS with diagonals */
 function findPath(sx,sy,tx,ty){
   sx=Math.round(sx); sy=Math.round(sy); tx=Math.round(tx); ty=Math.round(ty);
-  if(!maskAt(W.mask,tx,ty)){
+  if(!maskAt(W.mask,tx,ty)||pcPharBlocked(tx,ty)){
     var best=null,bd=1e9;
     for(var r=1;r<=4&&!best;r++)
       for(var dx=-r;dx<=r;dx++) for(var dy=-r;dy<=r;dy++){
@@ -7203,7 +7248,9 @@ function platziereSpruch(){
   if(!el || el.style.display==='none') return;
   var ch=document.getElementById('wChar');
   var h=parseFloat(ch.style.height)||60;
-  el.style.left=(W.ox+(W.pos.x+0.5)*W.cell)+'px';
+  /* am Rand nicht zusammenquetschen: volle Breite, nach innen geschoben */
+  var halb=el.offsetWidth/2+6, bw=document.getElementById('wStage').clientWidth;
+  el.style.left=Math.max(halb,Math.min(bw-halb,W.ox+(W.pos.x+0.5)*W.cell))+'px';
   el.style.top =(W.oy+(W.pos.y+0.9)*W.cellY - h - 8)+'px';
 }
 function kraftPruefen(){
@@ -7364,7 +7411,11 @@ function arrive(){
      ersetzt das Oeffnen des Panels. Wer unterwegs woanders hin tippt,
      kommt nicht am Standpunkt an; der Auftrag prueft das selbst. */
   if(W.nachAnkunft){ var f=W.nachAnkunft; W.nachAnkunft=null; f(); return; }
-  var sp=nearestSpot(); if(sp) openSpot(sp);
+  var sp=nearestSpot(); if(!sp) return;
+  /* Kaffee und Sofa starten sofort: nur wenn er sie wirklich angetippt hat,
+     nicht wenn er bloss in der Naehe stehen bleibt. */
+  if((sp.id==='kaffee'||sp.id==='sofa') && !(W.tipp && Math.hypot(sp.c[0]-W.tipp.x,sp.c[1]-W.tipp.y)<5)) return;
+  openSpot(sp);
 }
 
 function goTo(cx,cy){
@@ -7716,6 +7767,8 @@ function openSpot(sp){
     });
   }});
   /* allgemeiner Punkt: oeffnet einen Link nach draussen */
+  /* Kaffee und Sofa: sofort, kein Zwischenfenster (Ammar 02.01.2027) */
+  if(sp.id==='kaffee'||sp.id==='sofa'){ acts[0].fn(); return; }
   if(sp.url) acts.push({t:locName(sp), cls:'main', fn:function(){ window.open(sp.url,'_blank','noopener'); }});
   if(sp.urls) sp.urls.forEach(function(u,i){
     acts.push({t:locName(u), cls:i===0?'main':'', fn:function(){ window.open(u.url,'_blank','noopener'); }});
@@ -8031,9 +8084,13 @@ document.getElementById('wCustLayer').addEventListener('click', function(e){
   if(!el) return;
   var c=custById(el.dataset.cid);
   if(!c || c.state!=='wait') return;
-  /* Sitzt er, kommt er zuerst an den Tresen (Ammar 01.01.2027). Ist dort
-     kein Platz mehr, wird er gleich vom Sessel aus beraten. */
-  if(custSitzPlatz(c) && custRufen(c)){ e.stopPropagation(); if(e.preventDefault) e.preventDefault(); return; }
+  /* Sitzt er, kommt er zuerst an den Tresen (Ammar 01.01.2027). Stehen dort
+     schon zwei, bleibt er sitzen und der Apotheker sagt es ihm (02.01.2027). */
+  if(custSitzPlatz(c)){
+    e.stopPropagation(); if(e.preventDefault) e.preventDefault();
+    if(!custRufen(c)) apothekerSagt(t('custGleich'), false);
+    return;
+  }
   /* Ohne das hier lief der Klick weiter bis zur Buehne. Deren erste Zeile
      lautet: ist eine Karte offen, schliesse sie. Also ging das Panel im
      selben Klick wieder zu, in dem es aufging. */
@@ -8055,6 +8112,7 @@ document.getElementById('wCustLayer').addEventListener('click', function(e){
     var r=img.getBoundingClientRect();
     var cx=(e.clientX-r.left)/r.width*WORLD_G, cy=(e.clientY-r.top)/r.height*WORLD_G;
     if(cx<0||cy<0||cx>WORLD_G||cy>WORLD_G) return;
+    W.tipp={x:cx,y:cy};
     var hit=null;
     ROOMS[W.room].spots.forEach(function(sp){
       if(Math.hypot(sp.c[0]-cx, sp.c[1]-cy)<2.2) hit=sp; });
@@ -8075,6 +8133,7 @@ document.getElementById('wCustLayer').addEventListener('click', function(e){
            w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key];
     if(!d) return;
     e.preventDefault();
+    W.tipp=null;
     var nx=Math.round(W.pos.x)+d[0]*2, ny=Math.round(W.pos.y)+d[1]*2;
     goTo(nx,ny);
   });
