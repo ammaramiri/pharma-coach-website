@@ -446,3 +446,68 @@ TOPICS.ih_inhalation = {
            {who:"أنا",txt:"بعد 12 شهراً أذكّره بتدريب الإعادة، فقد وقّع على الموافقة على التواصل معه."}]}}
   ]
 };
+
+
+/* =====================================================================
+   Modell-Schritt M01 (eingebaut 02.01.2027, Ammar: «اربط النماذج بالمراحل»):
+   ersetzt Schritt 6 (sequence), gleiche Punktzahl. Motor js/modell_engine.js wird nur fuer diesen Schritt geladen.
+   Texte vorlaeufig aus dem abgenommenen Fall abgeleitet (HV-Tisch kann sie spaeter ersetzen).
+===================================================================== */
+(function(){
+/* ---------- Texte (vorläufig, aus hv_30 Schritt 6 abgeleitet; HV-Tisch schreibt die endgültigen) ---------- */
+var DATA_INHALATOR={
+de:{kicker:"Szene 6 · Er übt mit dem Übungsgerät", title:"Er übt am Übungsgerät. Ich führe seine Hand.", wer:"Kunde", p:30,
+ teile:[
+  {name:"Laden", say:"Tippe auf das Gerät: Dosis laden bis zum Klick.", hello:{k:"Einfach drehen? Beim Spray musste ich schütteln."}},
+  {name:"Ausatmen", say:"Zieh das Gerät von seinem Mund weg. Dann atmet er aus.", hello:{k:"Ausatmen? Ich dachte, ich soll Luft holen."}},
+  {name:"Lippen", say:"Zieh das Gerät an seinen Mund.", hello:{k:"Ganz zu, die Lippen?"}},
+  {name:"Einatmen", say:"Wisch schnell nach oben: Er atmet kräftig ein.", hello:{k:"Schnell? Beim Spray hieß es immer: langsam."}},
+  {name:"Anhalten", say:"Tippe auf den Kreis: Er hält die Luft an.", hello:{k:"Wie lange denn?"}},
+  {name:"Spülen", say:"Tippe auf das Wasserglas: Kappe drauf, Mund ausspülen.", hello:{k:"Mund ausspülen? Wozu das?"}}],
+ klick:"Klick. Die Dosis ist geladen.", reingepustet:{k:"Hoppla, ich habe ins Gerät gepustet.", i:"Erst das Gerät vom Mund wegziehen, dann ausatmen."},
+ ausOk:"Ganz ausgeatmet.", lippenOk:{k:"So, dicht."}, zuSanft:{k:"Da kam kaum etwas.", i:"Zu sanft. Das Pulver bleibt im Gerät. Schneller und kräftiger."},
+ einOk:"Kräftig und tief. Das Pulver ist in der Lunge.", zuFrueh:{k:"Puh, schon wieder Luft geholt.", i:"Noch nicht. Fünf bis zehn Sekunden anhalten."},
+ haltOk:"Gut angehalten. Jetzt vom Gerät weg ausatmen.", spuelOk:{k:"Ah, damit nichts im Mund bleibt."},
+ zeig:"Zeig mir die Bewegung", lang:"langsam", schnell:"kräftig", okH:"Technik sitzt",
+ expl:'<ul class="md-li"><li>Laden: aufrecht halten, drehen bis zum Klick.</li><li>Vom Gerät weg ausatmen. Ins Gerät pusten befeuchtet das Pulver und bläst die Dosis weg.</li><li>Lippen fest um das Mundstück, dann kräftig, schnell und tief einatmen. Ohne kräftigen Atemzug löst sich das Pulver nicht.</li><li>Fünf bis zehn Sekunden anhalten, danach den Mund ausspülen. Das beugt Mundsoor und Heiserkeit vor.</li></ul>',
+ skip:"Diesen Schritt überspringen", skipH:"Übersprungen · 0 Punkte", weiter:"Weiter →", nochmal:"Noch einmal",
+ hinweis:"M01 · hv_30, Schritt 6 (ersetzt die Reihenfolge). Abgenommen. Vorläufige Zeichnung und Texte."},
+en:{kicker:"Scene 6 · He practises with the trainer device", title:"He practises with the trainer. I guide his hand.", wer:"Customer", p:30,
+ teile:[
+  {name:"Load", say:"Tap the device: load the dose until it clicks.", hello:{k:"Just twist? With the spray I had to shake."}},
+  {name:"Breathe out", say:"Pull the device away from his mouth. Then he breathes out.", hello:{k:"Breathe out? I thought I had to breathe in."}},
+  {name:"Lips", say:"Pull the device to his mouth.", hello:{k:"Lips closed all the way round?"}},
+  {name:"Breathe in", say:"Swipe up fast: he breathes in strongly.", hello:{k:"Fast? With the spray it was always: slowly."}},
+  {name:"Hold", say:"Tap the circle: he holds his breath.", hello:{k:"For how long?"}},
+  {name:"Rinse", say:"Tap the glass of water: cap on, rinse the mouth.", hello:{k:"Rinse my mouth? What for?"}}],
+ klick:"Click. The dose is loaded.", reingepustet:{k:"Oops, I blew into the device.", i:"First pull the device away from his mouth, then breathe out."},
+ ausOk:"Fully breathed out.", lippenOk:{k:"There, sealed."}, zuSanft:{k:"Hardly anything came.", i:"Too gentle. The powder stays in the device. Faster and harder."},
+ einOk:"Strong and deep. The powder is in the lungs.", zuFrueh:{k:"Phew, I took a breath again.", i:"Not yet. Hold it for five to ten seconds."},
+ haltOk:"Well held. Now breathe out away from the device.", spuelOk:{k:"Ah, so nothing stays in my mouth."},
+ zeig:"Show me the movement", lang:"slow", schnell:"strong", okH:"The technique works",
+ expl:'<ul class="md-li"><li>Load: hold upright, twist until it clicks.</li><li>Breathe out away from the device. Blowing into it dampens the powder and blows the dose away.</li><li>Lips tight around the mouthpiece, then breathe in strongly, fast and deep. Without a strong breath the powder does not come loose.</li><li>Hold for five to ten seconds, then rinse the mouth. This prevents oral thrush and hoarseness.</li></ul>',
+ skip:"Skip this step", skipH:"Skipped · 0 points", weiter:"Next →", nochmal:"Once more",
+ hinweis:"M01 · hv_30, step 6 (replaces the ordering). Approved. Temporary drawing and texts."},
+ar:{kicker:"المشهد 6 · يتدرّب على جهاز التدريب", title:"يتدرّب على جهاز التدريب، وأنا أوجّه يده.", wer:"الزبون", p:30,
+ teile:[
+  {name:"التعبئة", say:"انقر على الجهاز: تعبئة الجرعة حتى النقرة.", hello:{k:"أديره فقط؟ مع البخاخ كنت أرجّه."}},
+  {name:"الزفير", say:"اسحب الجهاز بعيداً عن فمه، فيزفر.", hello:{k:"أزفر؟ ظننت أن عليّ أن أشهق."}},
+  {name:"الشفتان", say:"اسحب الجهاز إلى فمه.", hello:{k:"أطبق شفتيّ تماماً؟"}},
+  {name:"الشهيق", say:"اسحب إلى الأعلى بسرعة: يشهق بقوة.", hello:{k:"بسرعة؟ مع البخاخ كانوا يقولون دائماً: ببطء."}},
+  {name:"الحبس", say:"انقر على الدائرة: يحبس نفَسه.", hello:{k:"إلى متى؟"}},
+  {name:"المضمضة", say:"انقر على كأس الماء: الغطاء، ثم المضمضة.", hello:{k:"أتمضمض؟ لماذا؟"}}],
+ klick:"نقرة. الجرعة جاهزة.", reingepustet:{k:"أوه، نفختُ في الجهاز.", i:"أبعد الجهاز عن فمه أولاً، ثم الزفير."},
+ ausOk:"زفر حتى النهاية.", lippenOk:{k:"هكذا، محكم."}, zuSanft:{k:"لم يدخل شيء تقريباً.", i:"بلطف زائد. يبقى المسحوق في الجهاز. أسرع وأقوى."},
+ einOk:"شهيق قوي وعميق. المسحوق في الرئتين.", zuFrueh:{k:"أف، تنفّست من جديد.", i:"ليس بعد. احبسه من خمس إلى عشر ثوانٍ."},
+ haltOk:"حبسٌ جيد. الآن يزفر بعيداً عن الجهاز.", spuelOk:{k:"آه، حتى لا يبقى شيء في الفم."},
+ zeig:"أرني الحركة", lang:"ببطء", schnell:"بقوة", okH:"التقنية صحيحة",
+ expl:'<ul class="md-li"><li>التعبئة: الجهاز مستقيم، والإدارة حتى النقرة.</li><li>الزفير بعيداً عن الجهاز. النفخ فيه يبلّل المسحوق ويطيّر الجرعة.</li><li>الشفتان محكمتان حول قطعة الفم، ثم شهيق قوي وسريع وعميق. دون شهيق قوي لا يتفكك المسحوق.</li><li>حبس النفَس من خمس إلى عشر ثوانٍ، ثم المضمضة. هذا يقي من فطريات الفم وبحة الصوت.</li></ul>',
+ skip:"تخطَّ هذه الخطوة", skipH:"تم التخطي · 0 نقاط", weiter:"التالي ←", nochmal:"مرة أخرى",
+ hinweis:"M01 · hv_30، الخطوة 6 (بدل الترتيب). موافق عليه. الرسم والنصوص مؤقتة."}};
+['de','en','ar'].forEach(function(l){DATA_INHALATOR[l].modell='inhalator'});
+['de','en','ar'].forEach(function(l){DATA_INHALATOR[l].bilder={szene:"assets/PCG_MOD_M01_SZENE_RUHE_v001.webp",aus:"assets/PCG_MOD_M01_SZENE_AUS_v001.webp",ein:"assets/PCG_MOD_M01_SZENE_EIN_v001.webp",geraet:"assets/PCG_MOD_M01_GERAET_v001.webp",kappe:"assets/PCG_MOD_M01_GERAET_KAPPE_v001.webp",glas:"assets/PCG_MOD_M01_GLAS_v001.webp"}});
+
+  var T=TOPICS.ih_inhalation, K={de:'steps',en:'steps_en',ar:'steps_ar'};
+  ['de','en','ar'].forEach(function(l){ var S=T[K[l]]; if(!S||!S[5]||S[5].mech!=='sequence') return;
+    var D=DATA_INHALATOR[l]; D.hinweis=''; S[5]={mech:'modell',data:D}; });
+})();

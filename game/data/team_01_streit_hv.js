@@ -285,3 +285,12 @@ window.PC_TEAM["team_01"] = {
     source: "Lapi F. et al. BMJ 2013;346:e8525 · https://www.bmj.com/content/346/bmj.e8525"
   }
 };
+
+
+/* Modell-Schritt M06 (eingebaut 02.01.2027): Teil 1 «explosion» als Karte statt der drei Knoepfe mit Uhr.
+   Optionen, Punkte, Ergebnistexte und timeoutExtra bleiben unveraendert (Team-Motor, wahlSchritt). */
+(function(){
+var KARTE_TXT={"de": {"namen": {"ich": "Ich", "emre": "Emre", "michael": "Michael", "herr": "Der Herr", "kunde": "Mein Kunde", "tuer": "nach hinten"}, "say": "Was tue ich? Zieh mich oder einen Kollegen dorthin, wo er hin soll, oder tippe auf meinen Kunden. Die Uhr läuft.", "kicker": "Küche · Teamgespräch 01 · Teil 1", "besser": "Besser wäre gewesen:", "punkte": "Punkte", "ich": "Ich", "nochmal": "Noch einmal", "skip": "Diesen Schritt überspringen", "hinweis": "M06 · team_01, Teil 1: Karte statt der drei Knöpfe mit Uhr. Optionen, Punkte und Ergebnistexte unverändert. Vorläufige Zeichnung."}, "en": {"namen": {"ich": "Me", "emre": "Emre", "michael": "Michael", "herr": "The man", "kunde": "My customer", "tuer": "to the back"}, "say": "What do I do? Drag me or a colleague to where they should go, or tap my customer. The clock is running.", "kicker": "Kitchen · Team talk 01 · Part 1", "besser": "A better choice would have been:", "punkte": "points", "ich": "Me", "nochmal": "Once more", "skip": "Skip this step", "hinweis": "M06 · team_01, part 1: map instead of the three buttons with a clock. Options, points and result texts unchanged. Temporary drawing."}, "ar": {"namen": {"ich": "أنا", "emre": "Emre", "michael": "Michael", "herr": "الرجل المسنّ", "kunde": "زبوني", "tuer": "إلى الداخل"}, "say": "ماذا أفعل؟ اسحبني أو اسحب زميلاً إلى حيث يجب أن يذهب، أو انقر على زبوني. الوقت يمضي.", "kicker": "المطبخ · حديث الفريق 01 · الجزء 1", "besser": "الأفضل كان:", "punkte": "نقاط", "ich": "أنا", "nochmal": "مرة أخرى", "skip": "تخطَّ هذه الخطوة", "hinweis": "M06 · team_01، الجزء 1: خريطة بدل الأزرار الثلاثة مع المؤقّت. الخيارات والنقاط ونصوص النتيجة كما هي. الرسم مؤقت."}};
+var s=window.PC_TEAM&&PC_TEAM.team_01&&PC_TEAM.team_01.steps[0]; if(!s||s.id!=='explosion') return;
+s.karte={txt:KARTE_TXT, bilder:{karte:"assets/PCG_MOD_M06_KARTE_v001.webp",ich:"assets/PCG_MOD_M06_ICH_v001.webp",emre:"assets/PCG_MOD_M06_EMRE_v001.webp",michael:"assets/PCG_MOD_M06_MICHAEL_v001.webp",kunde:"assets/PCG_MOD_M06_KUNDE_v001.webp",herr:"assets/PCG_MOD_M06_HERR_v001.webp",wartend:"assets/PCG_MOD_M06_WARTEND_v001.webp"}};
+})();

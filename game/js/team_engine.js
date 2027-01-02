@@ -156,7 +156,7 @@ function fortschritt(){
 }
 function textLeeren(){ text.replaceChildren(); try{ root.querySelector('.tm-spalte').scrollTo(0,0); }catch(e){} }
 function raus(){
-  stopUhr();
+  stopUhr(); if(window.__pcMechStop){ try{ window.__pcMechStop(); }catch(e){} }
   try{ enterRoom('kueche'); openWorld(); }catch(e){ try{ showNow('worldScreen'); }catch(e2){} }
 }
 
@@ -180,6 +180,7 @@ function schrittStarten(){
   if(s.type==='cards') return kartenSchritt(s);
   if(s.type==='uebergabe') return uebergabeSchritt(s);
   if(s.type==='folgen') return folgenSchritt(s);
+  if(s.type==='monat') return monatSchritt(s);
   weiterSchritt();
 }
 function weiterSchritt(){
@@ -207,7 +208,7 @@ function introSchritt(s){
    das gemeinsame Fenster #skipFrage. Folge: 0 Punkte, die richtige
    Loesung mit Begruendung, dann weiter.
 ===================================================================== */
-var SKIP_TYPEN={board:1,aufgabentafel:1,evidence:1,urlaubskalender:1,stundenplan:1,timer:1,choice:1,dialog:1,cards:1,uebergabe:1,folgen:1};
+var SKIP_TYPEN={board:1,aufgabentafel:1,evidence:1,urlaubskalender:1,stundenplan:1,timer:1,choice:1,dialog:1,cards:1,uebergabe:1,folgen:1,monat:1};
 var stepSkipObs=null;
 function stepSkipWeg(){
   if(stepSkipObs){ try{ stepSkipObs.disconnect(); }catch(e){} stepSkipObs=null; }
@@ -233,6 +234,7 @@ function stepLoesung(s){
   if(s.cards) s.cards.filter(function(c){ return c.good; }).forEach(function(c){ Z.push([tr(c.text), tr(c.why)]); });
   if(!s.cards && s.items && !s.checks) s.items.filter(function(i){ return (i.points||0)>0; }).forEach(function(i){ Z.push([tr(i.text), tr(i.why)]); });
   if(s.checks) s.checks.forEach(function(c){ Z.push([tr(c.ok), '']); });
+  if(s.type==='monat'){ var MX=s.txt[state.lang]||s.txt.de; Z.push([MX.geschafft||'', MX.expl||'']); }
   return Z;
 }
 function stepSkipZeile(s){
@@ -252,7 +254,7 @@ function stepSkipZeile(s){
   }
   function ausfuehren(){
     if(T.steps[L.idx-1]!==s) return;
-    stepSkipWeg(); stopUhr();
+    stepSkipWeg(); stopUhr(); if(window.__pcMechStop){ try{ window.__pcMechStop(); }catch(e){} }
     L.skip=L.skip||{}; L.skip[s.id]=true;
     L.punkte[s.id]=0; L.wahl[s.id]=null; L.aktuell=null;
     if(s.type==='uebergabe') L.zettel=[];
@@ -324,7 +326,30 @@ function wahlSchritt(s, mitUhr){
       else weiterSchritt();
     },nx,'tm-btn tm-haupt');
   }
-  opts.forEach(function(o){ var b=knopf(tr(o.text),function(){ waehlen(o); },liste,'tm-option'); b._o=o; });
+  /* M06 (02.01.2027): Karte statt Knoepfe. Dieselben Optionen a/b/c, dieselbe Folgekarte.
+     Laedt der Motor nicht, bleiben die Knoepfe mit Uhr wie bisher. */
+  if(mitUhr && s.karte && typeof pcModellMotor==='function'){
+    var kHost=el('div','tm-karte-host',liste), X=s.karte.txt[state.lang]||s.karte.txt.de;
+    liste.style.display='block';
+    if(balken) balken.parentNode.style.display='none';
+    pcModellMotor(function(ok){
+      if(fertig || T.steps[L.idx-1]!==s) return;
+      if(!ok || !window.pcKarte){ kHost.remove(); if(balken) balken.parentNode.style.display=''; knoepfe(); uhrLos(); return; }
+      geladen.then(function(){
+        if(fertig || T.steps[L.idx-1]!==s || (L.skip&&L.skip[s.id])) return;
+        window.pcKarte(kHost,{sek:s.seconds||10, namen:X.namen, say:X.say, ziel:{aus:s.timeoutOption}, bilder:s.karte.bilder},function(id,aus){
+          var o=s.options.filter(function(x){ return x.id===id; })[0]; if(!o) return;
+          kHost.style.display='none'; waehlen(o, aus? s.timeoutExtra : undefined);
+        });
+        try{ kHost.scrollIntoView({block:'end',behavior:'smooth'}); }catch(e){}
+      });
+    });
+    L.aktuell={ waehlen:function(id){ kHost.style.display='none'; if(window.__pcMechStop) window.__pcMechStop(); waehlen(s.options.filter(function(o){ return o.id===id; })[0]); }, opts:opts };
+    return;
+  }
+  function knoepfe(){ opts.forEach(function(o){ var b=knopf(tr(o.text),function(){ waehlen(o); },liste,'tm-option'); b._o=o; }); }
+  knoepfe(); uhrLos();
+  function uhrLos(){
   if(mitUhr){
     /* Die Uhr laeuft erst, wenn Bild und Text vollstaendig da sind. */
     var sek=s.seconds||10;
@@ -343,7 +368,30 @@ function wahlSchritt(s, mitUhr){
       L.uhrLaeuft=true;
     });
   }
+  }
   L.aktuell={ waehlen:function(id){ waehlen(s.options.filter(function(o){ return o.id===id; })[0]); }, opts:opts };
+}
+
+/* ---------- monat: Monatssimulator M07 (team_05, 02.01.2027) ---------- */
+function monatSchritt(s){
+  textLeeren(); bild.classList.remove('flach');
+  var X=s.txt[state.lang]||s.txt.de;
+  if(X.kicker) el('p','tm-kicker',text,X.kicker);
+  if(X.title) absatz(text,X.title,'tm-p tm-rede');
+  var host=el('div','tm-monat',text), zone=el('div',null,text), fertig=false;
+  L.punkte[s.id]=0;
+  function weiter(p){
+    if(fertig) return; fertig=true; L.punkte[s.id]=p||0;
+    host.style.display='none';
+    var k=el('div','tm-folge gruen',zone); if(X.okH) el('p','tm-besser',k,X.okH); absatz(k,X.expl||X.geschafft||''); pktZeile(k,p||0);
+    var nx=el('div','tm-reihe',zone); knopf(w('weiter'),weiterSchritt,nx,'tm-btn tm-haupt');
+  }
+  pcModellMotor(function(ok){
+    if(T.steps[L.idx-1]!==s) return;
+    if(!ok || !window.pcMonat){ host.textContent=t('skipText').replace('{p}', s.points||10); knopf(w('weiter'),weiterSchritt,text,'tm-btn tm-haupt'); return; }
+    window.pcMonat(host,{txt:X, modell:s.modell, p:s.points||10, calm:matchMedia('(prefers-reduced-motion:reduce)').matches},weiter);
+  });
+  L.aktuell={ monatFertig:function(){ if(window.__pcMechStop) window.__pcMechStop(); weiter(s.points||10); } };
 }
 
 /* ---------- dialog: Gesicht reagiert auf jeden Satz ---------- */
@@ -1506,6 +1554,7 @@ var STIL=[
 '.tm-ebene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}',
 '.tm-text{font:500 15px/1.5 Inter,system-ui,sans-serif;padding-top:12px}',
 '.tm-p{margin:0 0 8px}.tm-rede{color:#23272E}',
+'.tm-kicker{margin:0 0 4px;font:800 11px Montserrat,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#E8192B}',
 '.tm-optionen{display:flex;flex-direction:column;gap:8px;margin:12px 0}',
 '.tm-option{text-align:start;font:600 14.5px/1.45 Inter,sans-serif;border:2px solid #E5E0D8;background:#fff;border-radius:12px;padding:12px;cursor:pointer;color:#23272E}',
 '.tm-option.gewaehlt{border-color:#23272E}.tm-option:disabled:not(.gewaehlt){opacity:.5}',

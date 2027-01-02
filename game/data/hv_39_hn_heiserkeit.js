@@ -332,3 +332,85 @@ TOPICS.hn_heiserkeit = {
   visual:{seq:[{img:HV39_IMG.g, ms:5288},{img:HV39_IMG.h, ms:3326},{img:HV39_IMG.i, ms:4448},{img:HV39_IMG.j, ms:1800}]}}}
   ]
 };
+
+
+/* =====================================================================
+   Modell-Schritt M05 (eingebaut 02.01.2027, Ammar: «اربط النماذج بالمراحل»):
+   neuer Schritt nach Szene 6 (30 Punkte); die Schluss-Szene heisst jetzt Szene 8. Motor js/modell_engine.js wird nur fuer diesen Schritt geladen.
+   Texte vorlaeufig aus dem abgenommenen Fall abgeleitet (HV-Tisch kann sie spaeter ersetzen).
+===================================================================== */
+(function(){
+/* M05 · hv_39 · vorläufige Texte (aus Ammars Entscheidung 27.12.2026 und hv_39 Schritt 5/6 abgeleitet; HV-Tisch schreibt die endgültigen).
+   Herr Claasen spricht nicht, er schreibt. Darum „Er schreibt“ statt „Kunde“. */
+var DATA_VERNEBLER={
+de:{modell:"vernebler", kicker:"Szene 7 · Der Vernebler von den Kindern", title:"Heute Abend inhaliert er. Ich zeige es ihm am Gerät.", wer:"Er schreibt", p:30,
+ teile:[
+  {name:"Füllen", say:"Tippe auf die Ampulle, um sie zu öffnen. Dann zieh sie in den Becher.", hello:{k:"„Ich nehme einfach Wasser aus dem Hahn.“"}},
+  {name:"Zusammenbauen", say:"Zieh erst den Deckel, dann das Mundstück auf den Becher. Zum Schluss tippe auf den Schlauch.", hello:{k:"„Bei den Kindern hat das meine Frau gemacht.“"}},
+  {name:"Inhalieren", say:"Gerät einschalten. Dann gedrückt halten: langsam und tief einatmen. Loslassen: ausatmen.", hello:{k:"„Wie lange denn?“", i:"Aufrecht sitzen, das Mundstück an den Lippen, durch den Mund atmen."}},
+  {name:"Reinigen", say:"Gerät ausschalten. Dann den Becher ins Waschbecken ziehen und danach auf das Tuch.", hello:{k:"„Kommt der in die Schublade?“"}}],
+ glasNein:{i:"Leitungswasser gehört nicht in den Vernebler. Es ist nicht keimfrei, und die Keime gelangen tief in die Atemwege."},
+ ampAuf:"Die Ampulle ist offen.", inDenTopf:"Zieh die Ampulle bis über den Becher.",
+ fuellOk:"Eine Ampulle Kochsalzlösung 0,9 %. Mehr braucht es nicht.",
+ erstDeckel:"Erst der Deckel, dann das Mundstück.", deckOk:"Der Deckel sitzt.", mundOk:"Das Mundstück sitzt. Jetzt den Schlauch.",
+ schlauchOk:{k:"„Wie beim Staubsauger.“", i:"Alles fest verbunden. Sonst zischt die Luft daneben."},
+ erstAn:"Erst das Gerät einschalten.", anOk:"Der Nebel kommt. Jetzt einatmen.",
+ atemGut:"Gut. Noch einmal, langsam.", zuKurz:"Zu schnell. Langsam und tief einatmen, dann kommt der Nebel bis an die Stimmbänder.",
+ atemOk:{k:"„Das kitzelt im Hals. Angenehm.“", i:"So weiter, bis kein Nebel mehr kommt. Das dauert etwa zehn Minuten."},
+ erstAus:"Erst das Gerät ausschalten.", ausOk:"Aus. Jetzt den Becher spülen.",
+ erstSpuelen:"Erst ausspülen. Ein nasser, ungespülter Becher ist ein Nest für Keime.", spuelOk:"Mit warmem Wasser ausgespült.",
+ trockenOk:{k:"„Und morgen wieder?“", i:"Ja. Auf dem sauberen Tuch an der Luft trocknen lassen, erst dann wegräumen."},
+ zeig:"Zeig mir die Bewegung", okH:"Richtig inhaliert",
+ expl:'<ul class="md-li"><li>In den Vernebler gehört sterile Kochsalzlösung 0,9 % aus der Ampulle, kein Leitungswasser.</li><li>Teile fest zusammenstecken, dann aufrecht sitzen, das Mundstück an den Lippen, langsam und tief durch den Mund einatmen.</li><li>Inhalieren, bis kein Nebel mehr kommt, meist etwa zehn Minuten.</li><li>Danach Becher und Mundstück mit warmem Wasser spülen und an der Luft trocknen lassen. Wie oft gründlich gereinigt oder desinfiziert wird, steht in der Anleitung des Geräts.</li></ul>',
+ skip:"Diesen Schritt überspringen", skipH:"Übersprungen · 0 Punkte", nochmal:"Noch einmal",
+ hinweis:"M05 · hv_39, Vorschlag: neuer Schritt nach dem Plan (Schritt 6). Vorläufige Zeichnung und Texte."},
+en:{modell:"vernebler", kicker:"Scene 7 · The children's nebuliser", title:"He inhales tonight. I show him on the device.", wer:"He writes", p:30,
+ teile:[
+  {name:"Fill", say:"Tap the ampoule to open it. Then drag it into the cup.", hello:{k:"\"I'll just use tap water.\""}},
+  {name:"Assemble", say:"Drag the lid onto the cup first, then the mouthpiece. Finally tap the tube.", hello:{k:"\"My wife did this for the children.\""}},
+  {name:"Inhale", say:"Switch the device on. Then press and hold: breathe in slowly and deeply. Let go: breathe out.", hello:{k:"\"How long for?\"", i:"Sit upright, mouthpiece at the lips, breathe through the mouth."}},
+  {name:"Clean", say:"Switch the device off. Then drag the cup into the sink and afterwards onto the towel.", hello:{k:"\"Does it go in the drawer?\""}}],
+ glasNein:{i:"Tap water does not belong in a nebuliser. It is not germ-free, and the germs get deep into the airways."},
+ ampAuf:"The ampoule is open.", inDenTopf:"Drag the ampoule over the cup.",
+ fuellOk:"One ampoule of 0.9% saline. That is all it needs.",
+ erstDeckel:"The lid first, then the mouthpiece.", deckOk:"The lid is on.", mundOk:"The mouthpiece is on. Now the tube.",
+ schlauchOk:{k:"\"Like a vacuum cleaner.\"", i:"Everything firmly connected. Otherwise the air hisses out."},
+ erstAn:"Switch the device on first.", anOk:"The mist is coming. Now breathe in.",
+ atemGut:"Good. Once more, slowly.", zuKurz:"Too fast. Breathe in slowly and deeply, then the mist reaches the vocal cords.",
+ atemOk:{k:"\"It tickles in my throat. Nice.\"", i:"Carry on like this until no more mist comes. That takes about ten minutes."},
+ erstAus:"Switch the device off first.", ausOk:"Off. Now rinse the cup.",
+ erstSpuelen:"Rinse it first. A wet, unrinsed cup is a nest for germs.", spuelOk:"Rinsed with warm water.",
+ trockenOk:{k:"\"And again tomorrow?\"", i:"Yes. Let it air-dry on the clean towel, only then put it away."},
+ zeig:"Show me the movement", okH:"Inhaled correctly",
+ expl:'<ul class="md-li"><li>A nebuliser takes sterile 0.9% saline from the ampoule, not tap water.</li><li>Fit the parts firmly, then sit upright, mouthpiece at the lips, and breathe in slowly and deeply through the mouth.</li><li>Inhale until no more mist comes, usually about ten minutes.</li><li>Afterwards rinse the cup and mouthpiece with warm water and let them air-dry. How often to clean thoroughly or disinfect is in the device instructions.</li></ul>',
+ skip:"Skip this step", skipH:"Skipped · 0 points", nochmal:"Once more",
+ hinweis:"M05 · hv_39, proposal: new step after the plan (step 6). Temporary drawing and texts."},
+ar:{modell:"vernebler", kicker:"المشهد 7 · جهاز الرذاذ (Vernebler) الخاص بالأطفال", title:"سيستنشق الليلة. أُريه على الجهاز.", wer:"يكتب", p:30,
+ teile:[
+  {name:"الملء", say:"انقر على الأمبولة لتفتحها. ثم اسحبها إلى الكوب.", hello:{k:"«سأستعمل ماء الحنفية فقط.»"}},
+  {name:"التركيب", say:"اسحب الغطاء إلى الكوب أولاً، ثم قطعة الفم. وفي النهاية انقر على الأنبوب.", hello:{k:"«زوجتي كانت تفعل هذا للأطفال.»"}},
+  {name:"الاستنشاق", say:"شغّل الجهاز. ثم اضغط مطوّلاً: شهيق بطيء وعميق. ارفع إصبعك: زفير.", hello:{k:"«إلى متى؟»", i:"يجلس مستقيماً، وقطعة الفم على شفتيه، ويتنفس من فمه."}},
+  {name:"التنظيف", say:"أطفئ الجهاز. ثم اسحب الكوب إلى المغسلة، وبعدها إلى المنشفة.", hello:{k:"«هل أضعه في الدرج؟»"}}],
+ glasNein:{i:"ماء الحنفية لا يوضع في جهاز الرذاذ. فهو غير معقّم، والجراثيم تصل إلى عمق المجاري التنفسية."},
+ ampAuf:"فُتحت الأمبولة.", inDenTopf:"اسحب الأمبولة حتى فوق الكوب.",
+ fuellOk:"أمبولة واحدة من المحلول الملحي (Kochsalzlösung) ‏0,9 %. لا يحتاج أكثر.",
+ erstDeckel:"الغطاء أولاً، ثم قطعة الفم.", deckOk:"الغطاء في مكانه.", mundOk:"قطعة الفم في مكانها. الآن الأنبوب.",
+ schlauchOk:{k:"«مثل المكنسة الكهربائية.»", i:"كل شيء موصول بإحكام. وإلا تسرّب الهواء."},
+ erstAn:"شغّل الجهاز أولاً.", anOk:"بدأ الرذاذ. الآن شهيق.",
+ atemGut:"جيد. مرة أخرى، ببطء.", zuKurz:"سريع جداً. شهيق بطيء وعميق، فيصل الرذاذ إلى الحبال الصوتية.",
+ atemOk:{k:"«يدغدغ حلقي. شعور لطيف.»", i:"يستمر هكذا حتى يتوقف الرذاذ. يستغرق ذلك نحو عشر دقائق."},
+ erstAus:"أطفئ الجهاز أولاً.", ausOk:"أُطفئ. الآن اشطف الكوب.",
+ erstSpuelen:"اشطفه أولاً. الكوب المبلل غير المشطوف عشّ للجراثيم.", spuelOk:"شُطف بماء دافئ.",
+ trockenOk:{k:"«وغداً مرة أخرى؟»", i:"نعم. يتركه يجف في الهواء على المنشفة النظيفة، ثم يحفظه."},
+ zeig:"أرني الحركة", okH:"الاستنشاق صحيح",
+ expl:'<ul class="md-li"><li>في جهاز الرذاذ يوضع محلول ملحي معقّم 0,9 % من الأمبولة، لا ماء الحنفية.</li><li>تُركّب القطع بإحكام، ثم يجلس مستقيماً، وقطعة الفم على شفتيه، ويأخذ شهيقاً بطيئاً عميقاً من فمه.</li><li>يستنشق حتى يتوقف الرذاذ، غالباً نحو عشر دقائق.</li><li>بعدها يشطف الكوب وقطعة الفم بماء دافئ ويتركهما يجفان في الهواء. أما عدد مرات التنظيف الشامل أو التعقيم فمكتوب في دليل الجهاز.</li></ul>',
+ skip:"تخطَّ هذه الخطوة", skipH:"تم التخطي · 0 نقاط", nochmal:"مرة أخرى",
+ hinweis:"M05 · hv_39، اقتراح: خطوة جديدة بعد الخطة (الخطوة 6). الرسم والنصوص مؤقتة."}};
+
+['de','en','ar'].forEach(function(l){DATA_VERNEBLER[l].bilder={szene:"assets/PCG_MOD_M05_SZENE_v001.webp",komp:"assets/PCG_MOD_M05_KOMPRESSOR_v001.webp",kompAn:"assets/PCG_MOD_M05_KOMPRESSOR_AN_v001.webp",kopf:"assets/PCG_MOD_M05_KOPF_v001.webp",kopfEin:"assets/PCG_MOD_M05_KOPF_EIN_v001.webp",becher:"assets/PCG_MOD_M05_BECHER_v001.webp",deckel:"assets/PCG_MOD_M05_DECKEL_v001.webp",mund:"assets/PCG_MOD_M05_MUNDSTUECK_v001.webp",amp:"assets/PCG_MOD_M05_AMPULLE_v001.webp",ampAuf:"assets/PCG_MOD_M05_AMPULLE_OFFEN_v001.webp",wasch:"assets/PCG_MOD_M05_WASCHBECKEN_v001.webp",tuch:"assets/PCG_MOD_M05_TUCH_v001.webp"};});
+  var T=TOPICS.hn_heiserkeit, K={de:'steps',en:'steps_en',ar:'steps_ar'}, N={de:['Szene 7','Szene 8'],en:['Scene 7','Scene 8'],ar:['المشهد 7','المشهد 8']};
+  ['de','en','ar'].forEach(function(l){ var S=T[K[l]]; if(!S||S.length<7||S[6].mech==='modell') return;
+    var D=DATA_VERNEBLER[l]; D.hinweis=''; D.modell='vernebler';
+    if(S[6].data && S[6].data.kicker) S[6].data.kicker=S[6].data.kicker.replace(N[l][0],N[l][1]);
+    S.splice(6,0,{mech:'modell',data:D}); });
+})();

@@ -521,3 +521,70 @@ TOPICS.ts_trockensaft = {
            {who:"أنا",txt:"حساب لم يستغرق عشر ثوانٍ جنّب Lene قرابة ثلاثة أيام بلا مضاد حيوي."}]}}
   ]
 };
+
+
+/* =====================================================================
+   Modell-Schritt M03 (eingebaut 02.01.2027, Ammar: «اربط النماذج بالمراحل»):
+   ersetzt Schritt 9 (sequence), gleiche Punktzahl. Motor js/modell_engine.js wird nur fuer diesen Schritt geladen.
+   Texte vorlaeufig aus dem abgenommenen Fall abgeleitet (HV-Tisch kann sie spaeter ersetzen).
+===================================================================== */
+(function(){
+/* M03 · hv_29 Schritt 9 · vorläufige Texte aus der abgenommenen Reihenfolge; HV-Tisch schreibt die endgültigen. */
+var DATA_SAFT={
+de:{modell:"saft", kicker:"Szene 9 · Die erste Flasche mische ich jetzt an · Die zweite mischt der Vater am vierten Tag selbst", title:"Ich mische die erste Flasche an. Der Vater schaut zu.", wer:"Vater", p:30,
+ teile:[
+  {name:"Lockern", say:"Schüttle die geschlossene Flasche hin und her, bis sich das Pulver löst.", hello:{k:"Da ist ja nur Pulver drin. Wo ist der Saft?"}},
+  {name:"Zwei Drittel", say:"Halte den Krug: Wasser bis zur gestrichelten Linie, etwa zwei Drittel.", hello:{k:"Warum nicht gleich alles?"}},
+  {name:"Schütteln", say:"Deckel drauf, dann kräftig schütteln, bis kein Pulver mehr am Boden liegt.", hello:{k:"Das schäumt ja wie Bier."}},
+  {name:"Warten", say:"Tippe auf die Sanduhr: warten, bis der Schaum zerfallen ist.", hello:{k:"Gleich auffüllen spart Zeit, oder?"}},
+  {name:"Auffüllen", say:"Halte den Krug: bis zur roten Markierung auffüllen.", hello:{k:"Genau bis zum Strich?"}},
+  {name:"Datum", say:"Tippe auf den Stift: Datum der Zubereitung auf die Flasche.", hello:{k:"Wozu ein Datum? Die ist doch in einer Woche leer."}}],
+ loseOk:"Das Pulver ist locker.", drittelOk:"Zwei Drittel. So schließt sich kein Pulver am Boden ein.",
+ zuOk:{k:"Zu ist zu."}, erstZu:"Erst den Deckel drauf.", schuettOk:"Kein Pulver mehr am Boden.",
+ zuFrueh:{k:"Ich gieß schon mal nach.", i:"Noch nicht. Im Schaum steckt Luft, dann wäre zu wenig Wasser drin und der Saft zu stark."},
+ schaumOk:"Der Schaum ist weg. Jetzt stimmt die Linie.", markeOk:"Bis zur Marke. Noch einmal schütteln, fertig.",
+ datumOk:{k:"Ach so, damit ich weiß, wie lange er hält."},
+ zeig:"Zeig mir die Bewegung", okH:"Richtig angemischt",
+ expl:'<ul class="md-li"><li>Zuerst die geschlossene Flasche schütteln, dann nur etwa zwei Drittel Wasser.</li><li>Wird alles Wasser auf einmal eingefüllt, kann sich trockenes Pulver als Film an Boden und Wand einschließen.</li><li>Wer vor dem Zerfall des Schaums auffüllt, füllt zu wenig Wasser ein, der Saft wird zu stark.</li><li>Datum auf die Flasche: Der Vater braucht es für die Haltbarkeit. Wassermenge und Besonderheiten stehen in der Beilage.</li></ul>',
+ skip:"Diesen Schritt überspringen", skipH:"Übersprungen · 0 Punkte", nochmal:"Noch einmal",
+ hinweis:"M03 · hv_29, Schritt 9 (ersetzt die Reihenfolge). Vorläufige Zeichnung und Texte."},
+en:{modell:"saft", kicker:"Scene 9 · I mix the first bottle now · The father mixes the second one himself on day four", title:"I mix the first bottle. The father watches.", wer:"Father", p:30,
+ teile:[
+  {name:"Loosen", say:"Shake the closed bottle back and forth until the powder comes loose.", hello:{k:"There's only powder in there. Where's the syrup?"}},
+  {name:"Two thirds", say:"Hold the jug: water up to the dashed line, about two thirds.", hello:{k:"Why not all of it at once?"}},
+  {name:"Shake", say:"Cap on, then shake hard until no powder is left at the bottom.", hello:{k:"It foams like beer."}},
+  {name:"Wait", say:"Tap the hourglass: wait until the foam has settled.", hello:{k:"Topping up right away saves time, doesn't it?"}},
+  {name:"Top up", say:"Hold the jug: top up to the red mark.", hello:{k:"Exactly to the line?"}},
+  {name:"Date", say:"Tap the pen: write the date of preparation on the bottle.", hello:{k:"Why a date? It will be empty in a week."}}],
+ loseOk:"The powder is loose.", drittelOk:"Two thirds. No powder gets trapped at the bottom.",
+ zuOk:{k:"Closed is closed."}, erstZu:"Cap on first.", schuettOk:"No powder left at the bottom.",
+ zuFrueh:{k:"I'll just top it up.", i:"Not yet. The foam is full of air, there would be too little water and the syrup too strong."},
+ schaumOk:"The foam has gone. Now the line is right.", markeOk:"Up to the mark. Shake once more, done.",
+ datumOk:{k:"I see, so I know how long it keeps."},
+ zeig:"Show me the movement", okH:"Mixed correctly",
+ expl:'<ul class="md-li"><li>First shake the closed bottle, then add only about two thirds of the water.</li><li>If all the water goes in at once, dry powder can get trapped as a film on the bottom and walls.</li><li>Topping up before the foam settles means too little water, and the syrup is too strong.</li><li>Date on the bottle: the father needs it for the shelf life. The amount of water and special points are in the leaflet.</li></ul>',
+ skip:"Skip this step", skipH:"Skipped · 0 points", nochmal:"Once more",
+ hinweis:"M03 · hv_29, step 9 (replaces the ordering). Temporary drawing and texts."},
+ar:{modell:"saft", kicker:"المشهد 9 · أحضّر الزجاجة الأولى الآن · والثانية يحضّرها الأب بنفسه في اليوم الرابع", title:"أحضّر الزجاجة الأولى، والأب يتفرّج.", wer:"الأب", p:30,
+ teile:[
+  {name:"التفكيك", say:"رجّ الزجاجة المغلقة ذهاباً وإياباً حتى يتفكك المسحوق.", hello:{k:"ليس فيها إلا مسحوق. أين الشراب؟"}},
+  {name:"الثلثان", say:"أمسك الإبريق: الماء حتى الخط المتقطع، نحو الثلثين.", hello:{k:"لماذا ليس كله مرة واحدة؟"}},
+  {name:"الرجّ", say:"أغلق الغطاء، ثم رجّ بقوة حتى لا يبقى مسحوق في القاع.", hello:{k:"إنه يرغو مثل البيرة."}},
+  {name:"الانتظار", say:"انقر على الساعة الرملية: انتظر حتى تزول الرغوة.", hello:{k:"الإكمال فوراً يوفّر الوقت، أليس كذلك؟"}},
+  {name:"الإكمال", say:"أمسك الإبريق: أكمل حتى العلامة الحمراء.", hello:{k:"حتى الخط بالضبط؟"}},
+  {name:"التاريخ", say:"انقر على القلم: تاريخ التحضير على الزجاجة.", hello:{k:"لماذا التاريخ؟ ستفرغ بعد أسبوع."}}],
+ loseOk:"تفكك المسحوق.", drittelOk:"الثلثان. هكذا لا يُحبس مسحوق في القاع.",
+ zuOk:{k:"أُغلقت."}, erstZu:"الغطاء أولاً.", schuettOk:"لم يبقَ مسحوق في القاع.",
+ zuFrueh:{k:"سأكمل الآن.", i:"ليس بعد. في الرغوة هواء، فيصبح الماء أقل من اللازم والشراب أقوى."},
+ schaumOk:"زالت الرغوة. الآن الخط صحيح.", markeOk:"حتى العلامة. رجّة أخيرة، وانتهى.",
+ datumOk:{k:"آه، حتى أعرف إلى متى يصلح."},
+ zeig:"أرني الحركة", okH:"التحضير صحيح",
+ expl:'<ul class="md-li"><li>أولاً رجّ الزجاجة المغلقة، ثم نحو ثلثي الماء فقط.</li><li>إذا وُضع الماء كله مرة واحدة، قد يُحبس مسحوق جاف طبقةً على القاع والجدار.</li><li>من يكمل قبل زوال الرغوة يضع ماءً أقل، فيصبح الشراب أقوى.</li><li>التاريخ على الزجاجة: يحتاجه الأب لمدة الصلاحية. كمية الماء والتفاصيل في النشرة.</li></ul>',
+ skip:"تخطَّ هذه الخطوة", skipH:"تم التخطي · 0 نقاط", nochmal:"مرة أخرى",
+ hinweis:"M03 · hv_29، الخطوة 9 (بدل الترتيب). الرسم والنصوص مؤقتة."}};
+['de','en','ar'].forEach(function(l){DATA_SAFT[l].bilder={szene:"assets/PCG_MOD_M03_SZENE_v001.webp",pulver:"assets/PCG_MOD_M03_FLASCHE_PULVER_v001.webp",wasser:"assets/PCG_MOD_M03_FLASCHE_WASSER_v001.webp",schaum:"assets/PCG_MOD_M03_FLASCHE_SCHAUM_v001.webp",ruhig:"assets/PCG_MOD_M03_FLASCHE_RUHIG_v001.webp",voll:"assets/PCG_MOD_M03_FLASCHE_VOLL_v001.webp",deckel:"assets/PCG_MOD_M03_DECKEL_v001.webp",krug:"assets/PCG_MOD_M03_KRUG_v001.webp",uhr:"assets/PCG_MOD_M03_SANDUHR_v001.webp",stift:"assets/PCG_MOD_M03_STIFT_v001.webp"}});
+
+  var T=TOPICS.ts_trockensaft, K={de:'steps',en:'steps_en',ar:'steps_ar'};
+  ['de','en','ar'].forEach(function(l){ var S=T[K[l]]; if(!S||!S[8]||S[8].mech!=='sequence') return;
+    var D=DATA_SAFT[l]; D.hinweis=''; S[8]={mech:'modell',data:D}; });
+})();

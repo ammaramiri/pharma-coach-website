@@ -332,3 +332,70 @@ TOPICS.hz_zeckenstich = {
   visual:{seq:[{img:HV34_IMG.g, ms:2253},{img:HV34_IMG.kal, ms:1753},{img:HV34_IMG.h, ms:4908},{img:HV34_IMG.i, ms:1800}]}}}
   ]
 };
+
+
+/* =====================================================================
+   Modell-Schritt M02 (eingebaut 02.01.2027, Ammar: «اربط النماذج بالمراحل»):
+   ersetzt Schritt 4 (sequence), gleiche Punktzahl. Motor js/modell_engine.js wird nur fuer diesen Schritt geladen.
+   Texte vorlaeufig aus dem abgenommenen Fall abgeleitet (HV-Tisch kann sie spaeter ersetzen).
+===================================================================== */
+(function(){
+/* M02 · hv_34 Schritt 4 · vorläufige Texte aus der abgenommenen Reihenfolge abgeleitet; HV-Tisch schreibt die endgültigen. */
+var DATA_ZECKE={
+de:{modell:"zecke", kicker:"Szene 4 · Beratungsraum · Herr Kaltenbach hält die Pinzette", title:"Er entfernt die Zecke selbst. Ich führe seine Hand.", wer:"Kunde", p:30,
+ teile:[
+  {name:"Licht", say:"Tippe auf die Lampe: Bein hochlegen, Licht auf die Stelle.", hello:{k:"Jetzt? Hier? Mir ist ganz schlecht."}},
+  {name:"Öl weg", say:"Wisch mit dem Tuch über die Stelle, bis das Öl weg ist.", hello:{k:"Ich habe extra Öl draufgetan, damit sie erstickt."}},
+  {name:"Fassen", say:"Zieh die Pinzette an den Kopf der Zecke, dicht über der Haut.", hello:{k:"Wo genau soll ich packen?"}},
+  {name:"Ziehen", say:"Zieh langsam und gerade nach oben.", hello:{k:"Und jetzt drehen, oder? Das sagt doch jeder."}},
+  {name:"Spray", say:"Tippe auf das Spray: Einstichstelle desinfizieren.", hello:{k:"Ist sie raus? Ganz raus?"}},
+  {name:"Kalender", say:"Tippe auf den Kalender: Hände waschen, Datum notieren.", hello:{k:"Wozu brauche ich das Datum?"}}],
+ lichtOk:"Bein hoch, Licht an. Jetzt sieht man sie gut.", oelOk:"Das Öl ist weg. Die Pinzette rutscht nicht mehr.",
+ fassOk:{k:"Hab sie."}, gequetscht:{k:"Oh, sie ist ganz dick geworden!", i:"Nicht den Körper drücken. Dicht über der Haut fassen, am Kopf."},
+ schief:{k:"Au, das hat gezogen.", i:"Gerade nach oben ziehen, nicht zur Seite und nicht drehen."},
+ ziehOk:"Draußen. Ein kleiner schwarzer Punkt bleibt in der Haut.", desiOk:"Stelle desinfiziert.",
+ kalOk:{k:"Samstag. Sechs Wochen lang schaue ich jeden Tag hin."},
+ zeig:"Zeig mir die Bewegung", okH:"Zecke ist draußen",
+ expl:'<ul class="md-li"><li>Licht und Ruhe zuerst, Öl vorher abtupfen.</li><li>Dicht an der Haut fassen heißt: den Kopf greifen, nicht den vollen Körper. Wer den Körper quetscht, drückt Speichel in die Wunde.</li><li>Langsam und gerade herausziehen, ohne zu drehen.</li><li>Desinfizieren, Hände waschen, Datum notieren: Die nächsten sechs Wochen zählen.</li></ul>',
+ skip:"Diesen Schritt überspringen", skipH:"Übersprungen · 0 Punkte", nochmal:"Noch einmal",
+ hinweis:"M02 · hv_34, Schritt 4 (ersetzt die Reihenfolge). Vorläufige Zeichnung und Texte."},
+en:{modell:"zecke", kicker:"Scene 4 · Consultation room · Mr Kaltenbach holds the tweezers", title:"He removes the tick himself. I guide his hand.", wer:"Customer", p:30,
+ teile:[
+  {name:"Light", say:"Tap the lamp: leg up, light on the spot.", hello:{k:"Now? Here? I feel sick."}},
+  {name:"Oil off", say:"Wipe the spot with the tissue until the oil is gone.", hello:{k:"I put oil on it so it suffocates."}},
+  {name:"Grip", say:"Move the tweezers to the tick's head, close to the skin.", hello:{k:"Where exactly do I grab it?"}},
+  {name:"Pull", say:"Pull slowly and straight up.", hello:{k:"And now twist, right? Everyone says so."}},
+  {name:"Disinfect", say:"Tap the spray: disinfect the bite site.", hello:{k:"Is it out? Completely?"}},
+  {name:"Calendar", say:"Tap the calendar: wash hands, note the date.", hello:{k:"Why do I need the date?"}}],
+ lichtOk:"Leg up, light on. Now you can see it clearly.", oelOk:"The oil is gone. The tweezers no longer slip.",
+ fassOk:{k:"Got it."}, gequetscht:{k:"Oh, it has swollen up!", i:"Do not squeeze the body. Grip close to the skin, at the head."},
+ schief:{k:"Ouch, that pulled.", i:"Pull straight up, not sideways and without twisting."},
+ ziehOk:"Out. A small black dot stays in the skin.", desiOk:"Site disinfected.",
+ kalOk:{k:"Saturday. For six weeks I will check it every day."},
+ zeig:"Show me the movement", okH:"The tick is out",
+ expl:'<ul class="md-li"><li>Light and calm first, dab off the oil beforehand.</li><li>Gripping close to the skin means taking the head, not the full body. Squeezing the body pushes saliva into the wound.</li><li>Pull out slowly and straight, without twisting.</li><li>Disinfect, wash hands, note the date: the next six weeks count.</li></ul>',
+ skip:"Skip this step", skipH:"Skipped · 0 points", nochmal:"Once more",
+ hinweis:"M02 · hv_34, step 4 (replaces the ordering). Temporary drawing and texts."},
+ar:{modell:"zecke", kicker:"المشهد 4 · غرفة الاستشارة · السيد كالتنباخ يمسك الملقط", title:"يزيل القرادة بنفسه، وأنا أوجّه يده.", wer:"الزبون", p:30,
+ teile:[
+  {name:"الضوء", say:"انقر على المصباح: الساق مرفوعة والضوء على المكان.", hello:{k:"الآن؟ هنا؟ أشعر بالغثيان."}},
+  {name:"إزالة الزيت", say:"امسح المكان بالمنديل حتى يزول الزيت.", hello:{k:"وضعت عليها زيتاً لتختنق."}},
+  {name:"الإمساك", say:"اسحب الملقط إلى رأس القرادة، قريباً من الجلد.", hello:{k:"من أين أمسكها بالضبط؟"}},
+  {name:"السحب", say:"اسحب ببطء وباستقامة إلى الأعلى.", hello:{k:"والآن أُديرها، صح؟ الكل يقول ذلك."}},
+  {name:"التطهير", say:"انقر على البخاخ: تطهير مكان اللدغة.", hello:{k:"هل خرجت؟ خرجت كلها؟"}},
+  {name:"التقويم", say:"انقر على التقويم: غسل اليدين وتسجيل التاريخ.", hello:{k:"لماذا أحتاج التاريخ؟"}}],
+ lichtOk:"الساق مرفوعة والضوء مضاء. الآن تُرى بوضوح.", oelOk:"زال الزيت. الملقط لم يعد ينزلق.",
+ fassOk:{k:"أمسكتها."}, gequetscht:{k:"أوه، انتفخت!", i:"لا تضغط على الجسم. أمسكها قريباً من الجلد، من الرأس."},
+ schief:{k:"آه، شدّت."}, ziehOk:"خرجت. تبقى نقطة سوداء صغيرة في الجلد.", desiOk:"تم تطهير المكان.",
+ kalOk:{k:"السبت. ستة أسابيع سأنظر إليها كل يوم."},
+ zeig:"أرني الحركة", okH:"القرادة خرجت",
+ expl:'<ul class="md-li"><li>الضوء والهدوء أولاً، وإزالة الزيت قبل البدء.</li><li>الإمساك قريباً من الجلد يعني الإمساك بالرأس لا بالجسم الممتلئ. الضغط على الجسم يدفع اللعاب إلى الجرح.</li><li>السحب ببطء وباستقامة دون إدارة.</li><li>التطهير وغسل اليدين وتسجيل التاريخ: الأسابيع الستة القادمة هي المهمة.</li></ul>',
+ skip:"تخطَّ هذه الخطوة", skipH:"تم التخطي · 0 نقاط", nochmal:"مرة أخرى",
+ hinweis:"M02 · hv_34، الخطوة 4 (بدل الترتيب). الرسم والنصوص مؤقتة."}};
+DATA_ZECKE.ar.schief.i="اسحب مستقيماً إلى الأعلى، لا إلى الجانب ودون إدارة.";
+['de','en','ar'].forEach(function(l){DATA_ZECKE[l].bilder={szene:"assets/PCG_MOD_M02_SZENE_v001.webp",licht:"assets/PCG_MOD_M02_SZENE_LICHT_v001.webp",zecke:"assets/PCG_MOD_M02_ZECKE_v001.webp",oel:"assets/PCG_MOD_M02_OEL_v001.webp",stich:"assets/PCG_MOD_M02_STICH_v001.webp",pinzette:"assets/PCG_MOD_M02_PINZETTE_v001.webp",tuch:"assets/PCG_MOD_M02_TUCH_v001.webp",spray:"assets/PCG_MOD_M02_SPRAY_v001.webp",kalender:"assets/PCG_MOD_M02_KALENDER_v001.webp"}});
+
+  var T=TOPICS.hz_zeckenstich, K={de:'steps',en:'steps_en',ar:'steps_ar'};
+  ['de','en','ar'].forEach(function(l){ var S=T[K[l]]; if(!S||!S[3]||S[3].mech!=='sequence') return;
+    var D=DATA_ZECKE[l]; D.hinweis=''; S[3]={mech:'modell',data:D}; });
+})();

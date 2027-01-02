@@ -506,3 +506,77 @@ TOPICS.ma_polymedikation = {
   expl:"منذ 2022 صارت الاستشارة الدوائية الموسّعة عند تعدّد الأدوية خدمة صيدلانية تدفعها شركات التأمين. وطريقة التحليل منهجية: الكيس البني، والفحص بحثاً عن المشكلات الدوائية، والتقرير إلى الطبيب، والحديث الختامي مع خطة جديدة.<br><br><i>«شكراً. لم ينظر أحد في أدويتي بهذه الدقة من قبل.»</i>"}}
   ]
 };
+
+
+/* =====================================================================
+   Modell-Schritt M04 (eingebaut 02.01.2027, Ammar: «اربط النماذج بالمراحل»):
+   ersetzt Schritt 9 (truefalse), gleiche Punktzahl. Motor js/modell_engine.js wird nur fuer diesen Schritt geladen.
+   Texte vorlaeufig aus dem abgenommenen Fall abgeleitet (HV-Tisch kann sie spaeter ersetzen).
+===================================================================== */
+(function(){
+/* M04 · hv_24 · Wochendosierer · vorläufige Texte aus dem abgenommenen Fall (neuer Plan, Szene 7 und 9); HV-Tisch schreibt die endgültigen. */
+(function(){
+var P1=[{n:"Ramipril",mg:"5 mg",s:"1-0-0",col:"#2f6fb3",rows:[0]},
+        {n:"Amlodipin",mg:"5 mg",s:"1-0-0",col:"#7e57c2",rows:[0]},
+        {n:"Metformin",mg:"1000 mg",s:"1-0-1",col:"#16B8A6",rows:[0,2]},
+        {n:"Simvastatin",mg:"40 mg",s:"0-0-1",col:"#E8192B",rows:[2]},
+        {n:"ASS",mg:"100 mg",s:"1-0-0",col:"#8d6e63",rows:[0]},
+        {n:"Pantoprazol",mg:"40 mg",s:"1-0-0",col:"#f2b705",rows:[0]},
+        {n:"Magnesium",mg:"300 mg",s:"0-1-0",col:"#5b6470",rows:[1]}];
+function p2(t){ return [
+  {n:"Alendronsäure",mg:"70 mg",s:t.woche,col:"#0F7F72",ok:t.alOk,x:t.alX},
+  {n:"Pantoprazol",mg:"40 mg",s:t.weiss,col:"#9aa4ad",ok:t.paOk,x:t.paX},
+  {n:"Diphenhydramin",mg:"50 mg",s:"0-0-0-1",col:"#3949ab",ok:t.diOk,x:t.diX}]; }
+var DE={woche:"1× pro Woche",weiss:"weiße Packung",
+ alOk:{k:"Die nehme ich also extra, am festen Tag, vor allem anderen."},alX:{k:"Zu den Morgentabletten?",i:"Nein. Alendronsäure nur am festen Wochentag, nüchtern mit Leitungswasser, 30 Minuten vor allem anderen. Im Dosierer landet sie beim Kaffee."},
+ paOk:{k:"Die weiße kommt weg. Eine Packung reicht."},paX:{k:"Die weiße auch noch?",i:"Doppelt. Gleicher Wirkstoff wie die gelbe. Die weiße kommt zur Entsorgung zurück."},
+ diOk:{k:"Die setze ich nach dem Plan ab, nicht jeden Abend einplanen."},diX:{k:"Für die Nacht, wie immer?",i:"Nicht einplanen. Diphenhydramin setzt er nach dem vereinbarten Plan ab, wegen der Sturzgefahr."}};
+var EN={woche:"once a week",weiss:"white pack",
+ alOk:{k:"So I take that one separately, on the fixed day, before everything else."},alX:{k:"With the morning tablets?",i:"No. Alendronic acid only on the fixed weekday, on an empty stomach with tap water, 30 minutes before anything else. In the box it ends up with the coffee."},
+ paOk:{k:"The white one goes. One pack is enough."},paX:{k:"The white one as well?",i:"That's double. Same active ingredient as the yellow one. The white pack goes back for disposal."},
+ diOk:{k:"I'll come off it according to the plan, not every night."},diX:{k:"For the night, as always?",i:"Don't plan it in. He comes off diphenhydramine according to the agreed plan, because of the risk of falling."}};
+var AR={woche:"مرة في الأسبوع",weiss:"العلبة البيضاء",
+ alOk:{k:"إذن آخذها وحدها، في اليوم الثابت، قبل كل شيء."},alX:{k:"مع أدوية الصباح؟",i:"لا. Alendronsäure فقط في اليوم الثابت من الأسبوع، على الريق مع ماء الصنبور، قبل كل شيء بثلاثين دقيقة. في العلبة ستنتهي مع القهوة."},
+ paOk:{k:"البيضاء تذهب. علبة واحدة تكفي."},paX:{k:"والبيضاء أيضاً؟",i:"هذا تكرار. نفس المادة الفعالة في الصفراء. العلبة البيضاء تعود للإتلاف."},
+ diOk:{k:"سأوقفها حسب الخطة، لا أضعها كل ليلة."},diX:{k:"لليل، كالعادة؟",i:"لا تُوضع في العلبة. يوقف Diphenhydramin حسب الخطة المتفق عليها، بسبب خطر السقوط."}};
+window.DATA_DOSIERER={
+de:{modell:"dosierer", kicker:"Szene 9 · Der neue Plan · Ich fülle mit ihm den Wochendosierer", title:"Wir füllen den Dosierer nach dem neuen Plan. Er schaut zu.", wer:"Kunde", p:25,
+ tage:["Mo","Di","Mi","Do","Fr","Sa","So"], zeilen:["Morgens","Mittags","Abends","Nachts"], zone:"Nicht in den Dosierer", plan:"Medikationsplan",
+ teile:[{name:"Einsortieren", say:"Zieh jede Packung auf ihre Zeile. Eine Zeile füllt alle sieben Tage.", hello:{k:"Sieben Tage auf einmal? Das spart mir das Gefummel."}},
+        {name:"Nicht hinein", say:"Diese drei gehören nicht in den Dosierer. Zieh sie in das rote Feld.", hello:{k:"Und die hier? Die nehme ich doch auch."}},
+        {name:"Kontrolle", say:"Tippe auf den Plan: jede Zeile noch einmal mit dem Plan vergleichen.", hello:{k:"Noch mal nachschauen? Das sitzt doch."}}],
+ packs1:P1, packs2:p2(DE), falsch:"Nicht hier. Laut Plan: {n} {s}.", nochZeile:"{n} kommt noch in eine zweite Zeile.",
+ sortOk:"Alles einsortiert, eine Pantoprazol, Magnesium erst mittags.", neinOk:{k:"Drei Dinge weniger im Kasten. Das kann ich mir merken."}, kontrolleOk:"Jede Zeile stimmt mit dem Plan. Deckel zu.",
+ zeig:"Zeig mir die Bewegung", okH:"Der Dosierer stimmt",
+ expl:'<ul class="md-li"><li>Der Dosierer wird nach dem aktuellen Medikationsplan gefüllt, Zeile für Zeile.</li><li>Alendronsäure 70 mg kommt nicht hinein: nur am festen Wochentag, nüchtern, mit Leitungswasser, 30 Minuten vor allem anderen.</li><li>Ein Wirkstoff, eine Packung: Die weiße Pantoprazol-Packung geht zur Entsorgung zurück.</li><li>Diphenhydramin wird nach Plan abgesetzt und nicht eingeplant. Magnesium erst mittags.</li><li>Eine neue Statindosis kommt erst nach der Entscheidung des Arztes.</li></ul>',
+ skip:"Diesen Schritt überspringen", skipH:"Übersprungen · 0 Punkte", nochmal:"Noch einmal",
+ hinweis:"M04 · hv_24, Vorschlag: ersetzt Schritt 9 (Richtig/Falsch zum Plan). Vorläufige Zeichnung und Texte."},
+en:{modell:"dosierer", kicker:"Scene 9 · The new plan · I fill the weekly pill organiser with him", title:"We fill the organiser according to the new plan. He watches.", wer:"Customer", p:25,
+ tage:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], zeilen:["Morning","Midday","Evening","Night"], zone:"Not in the organiser", plan:"Medication plan",
+ teile:[{name:"Sort in", say:"Drag each pack onto its row. One row fills all seven days.", hello:{k:"Seven days at once? That saves me the fiddling."}},
+        {name:"Not in", say:"These three do not go in the organiser. Drag them into the red field.", hello:{k:"And these? I take them too."}},
+        {name:"Check", say:"Tap the plan: compare every row with the plan once more.", hello:{k:"Check again? It's right."}}],
+ packs1:P1, packs2:p2(EN), falsch:"Not here. The plan says: {n} {s}.", nochZeile:"{n} also goes into a second row.",
+ sortOk:"All sorted, one pantoprazole, magnesium only at midday.", neinOk:{k:"Three things fewer in the box. I can remember that."}, kontrolleOk:"Every row matches the plan. Lid shut.",
+ zeig:"Show me the movement", okH:"The organiser is right",
+ expl:'<ul class="md-li"><li>The organiser is filled from the current medication plan, row by row.</li><li>Alendronic acid 70 mg does not go in: only on the fixed weekday, on an empty stomach, with tap water, 30 minutes before anything else.</li><li>One active ingredient, one pack: the white pantoprazole pack goes back for disposal.</li><li>Diphenhydramine is stopped according to plan and not planned in. Magnesium only at midday.</li><li>A new statin dose only comes after the doctor has decided.</li></ul>',
+ skip:"Skip this step", skipH:"Skipped · 0 points", nochmal:"Once more",
+ hinweis:"M04 · hv_24, proposal: replaces step 9 (true/false on the plan). Temporary drawing and texts."},
+ar:{modell:"dosierer", kicker:"المشهد 9 · الخطة الجديدة · أملأ معه علبة الأدوية الأسبوعية", title:"نملأ العلبة حسب الخطة الجديدة، وهو يتفرّج.", wer:"الزبون", p:25,
+ tage:["إثن","ثلا","أرب","خمي","جمع","سبت","أحد"], zeilen:["صباحاً","ظهراً","مساءً","ليلاً"], zone:"لا تدخل العلبة", plan:"خطة الأدوية",
+ teile:[{name:"الترتيب", say:"اسحب كل علبة إلى صفّها. الصف الواحد يملأ الأيام السبعة.", hello:{k:"سبعة أيام دفعة واحدة؟ هذا يريحني من العناء."}},
+        {name:"لا تدخل", say:"هذه الثلاث لا تدخل العلبة. اسحبها إلى الحقل الأحمر.", hello:{k:"وهذه؟ أنا آخذها أيضاً."}},
+        {name:"المراجعة", say:"انقر على الخطة: قارن كل صف بالخطة مرة أخرى.", hello:{k:"مراجعة من جديد؟ كل شيء صحيح."}}],
+ packs1:P1, packs2:p2(AR), falsch:"ليس هنا. حسب الخطة: {n} {s}.", nochZeile:"{n} يدخل صفاً ثانياً أيضاً.",
+ sortOk:"كل شيء في مكانه، علبة Pantoprazol واحدة، والمغنيزيوم ظهراً فقط.", neinOk:{k:"ثلاثة أشياء أقل في العلبة. هذا أستطيع تذكّره."}, kontrolleOk:"كل صف يطابق الخطة. أُغلق الغطاء.",
+ zeig:"أرني الحركة", okH:"العلبة صحيحة",
+ expl:'<ul class="md-li"><li>تُملأ العلبة من خطة الأدوية الحالية، صفاً بعد صف.</li><li>Alendronsäure 70 mg لا تدخلها: فقط في اليوم الثابت من الأسبوع، على الريق، مع ماء الصنبور، قبل كل شيء بثلاثين دقيقة.</li><li>مادة فعالة واحدة، علبة واحدة: علبة Pantoprazol البيضاء تعود للإتلاف.</li><li>Diphenhydramin يوقَف حسب الخطة ولا يُوضع في العلبة. المغنيزيوم ظهراً فقط.</li><li>جرعة الستاتين الجديدة تأتي فقط بعد قرار الطبيب.</li></ul>',
+ skip:"تخطَّ هذه الخطوة", skipH:"تم التخطي · 0 نقاط", nochmal:"مرة أخرى",
+ hinweis:"M04 · hv_24، اقتراح: بدل الخطوة 9 (صح أو خطأ عن الخطة). الرسم والنصوص مؤقتة."}};
+})();
+
+['de','en','ar'].forEach(function(l){window.DATA_DOSIERER[l].bilder={szene:"assets/PCG_MOD_M04_SZENE_v001.webp",dosierer:"assets/PCG_MOD_M04_DOSIERER_v001.webp",plan:"assets/PCG_MOD_M04_PLAN_v001.webp"};});
+  var T=TOPICS.ma_polymedikation, K={de:'steps',en:'steps_en',ar:'steps_ar'};
+  ['de','en','ar'].forEach(function(l){ var S=T[K[l]]; if(!S||!S[8]||S[8].mech!=='truefalse') return;
+    var D=window.DATA_DOSIERER[l]; D.hinweis=''; S[8]={mech:'modell',data:D}; });
+})();
