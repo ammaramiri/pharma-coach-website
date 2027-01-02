@@ -69,7 +69,7 @@ var PCG46_BILDER = {
   handschuh:"assets/PCG_STRUMPF_CUS046_HANDSCHUH_v001.webp", band:"assets/PCG_STRUMPF_CUS046_BAND_v001.webp",
   bg:"assets/PCG_STRUMPF_CUS046_BG_v001.webp"
 };
-var PCG46_SET = {"kasse": "Nordwaldt Kasse", "kassen_nr": "104871206", "vnr": "R471826350", "status": "1000000", "bsnr": "371206400", "lanr": "518340203", "datum": "12.03.27", "vname": "Ziegler", "vvorname": "Rainer", "vstrasse": "Rheinuferweg 9", "vort": "40213 Düsseldorf", "geb": "02.05.71", "rx1": "2 Paar Kompressionsstrümpfe A–G, Haftband", "rx2": "Kompressionsklasse:", "rx3": "Diagnose: I83.9 Varikose bds.", "rx4": "", "st1": "371206400", "st2": "Dr. med. Henrik Albers", "st3": "Facharzt für Allgemeinmedizin", "st4": "40213 Düsseldorf", "st5": "Tel. 0211 000000", "sig": "H. Albers"};
+var PCG46_SET = {"kasse": "Nordwaldt Kasse", "kassen_nr": "104871206", "vnr": "R000000110", "status": "1000000", "bsnr": "371206400", "lanr": "518340203", "datum": "12.03.27", "vname": "Ziegler", "vvorname": "Rainer", "vstrasse": "Rheinuferweg 9", "vort": "40213 Düsseldorf", "geb": "02.05.71", "rx1": "2 Paar Kompressionsstrümpfe A–G, Haftband", "rx2": "Kompressionsklasse:", "rx3": "Diagnose: I83.9 Varikose bds.", "rx4": "", "st1": "371206400", "st2": "Dr. med. Henrik Albers", "st3": "Facharzt für Allgemeinmedizin", "st4": "40213 Düsseldorf", "st5": "Tel. 0211 000000", "sig": "H. Albers"};
 var PCG46_RX2 = "Kompressionsklasse: 2 · 16.03.27 H. Albers";
 var PCG46_RUECK = {"kopf": "Empfangsbestätigung", "text": "2 Paar BELSANA Kompressionsstrümpfe<br>A–G, Klasse 2, mit Haftband", "datum": "Datum", "unt": "Unterschrift", "wert": "23.03.27"};
 

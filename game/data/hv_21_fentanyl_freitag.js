@@ -13,7 +13,7 @@ window.PC_STAND=window.PC_STAND||{};window.PC_STAND["hv_21_fentanyl_freitag"]={r
 
 var ANGEH_REZ = { logo:'retax_logo_nordwaldt_kasse.webp', kasse:'Nordwaldt Kasse',
   ktk:'103411401', name:'Krämer, Walter', geb:'03.04.44',
-  adresse:'Lindenweg 12, 53111 Bonn', vers:'K204518833', status:'5',
+  adresse:'Lindenweg 12, 53111 Bonn', vers:'K000000105', status:'5',
   bsnr:'123456700', lanr:'987654321', datum:'13.10.26',
   rezeptnr:'MUSTER 0000 0001', teil:'I',
   verordnung:'Fentanyl Matrixpflaster 25 µg/h', menge:'10 St. (zehn)',

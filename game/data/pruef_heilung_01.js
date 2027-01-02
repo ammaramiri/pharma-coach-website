@@ -24,7 +24,7 @@ var A="assets/Rezeptpruefung/";
 /* Muster 16 des Tutorial-Rezepts (Schritt 2 und 7). Konstruiert.
    Im Arztstempel fehlen Vorname (st2) und Telefonnummer (st5): als Luecke sichtbar. */
 var REZ={
-  kasse:"NORDWALDT KASSE", kassen_nr:"103411401", vnr:"N520318847", status:"5",
+  kasse:"NORDWALDT KASSE", kassen_nr:"103411401", vnr:"N000000116", status:"5",
   bsnr:"559012300", lanr:"559012311", datum:"18.12.26",
   vname:"Lohmann", vvorname:"Ilse", vstrasse:"Am Mühlbach 3", vort:"50667 Köln", geb:"14.03.49",
   rx1:"Amlodipin 5 mg 100 Tbl. N3", rx2:"1-0-0",

@@ -66,7 +66,7 @@ html,body{overflow-x:clip;}
   <!-- ===== DE ===== -->
   <div class="de-content">
     <h1 style="font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(28px,5vw,42px);color:#23272E;margin-bottom:8px;">Datenschutzerklärung</h1>
-    <p style="color:#9AA0AA;font-size:14px;margin-bottom:48px;">Stand: Juli 2026</p>
+    <p style="color:#9AA0AA;font-size:14px;margin-bottom:48px;">Stand: Januar 2027</p>
 
     <h2>1. Verantwortlicher</h2>
     <p>
@@ -121,20 +121,30 @@ html,body{overflow-x:clip;}
     <p>Unter <strong>/game/</strong> stellen wir ein kostenloses Lernspiel bereit. Es ist ohne Anmeldung vollständig nutzbar; Ihr Spielstand wird dann ausschließlich lokal in Ihrem Browser gespeichert und nicht an uns übertragen.</p>
     <p>Beim Laden des Spiels werden Programmbibliotheken von Servern der Google Ireland Limited (gstatic.com) abgerufen; dabei wird Ihre IP-Adresse an Google übermittelt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.</p>
     <p><strong>Optionales Spielerkonto:</strong> Sie können ein kostenloses Konto anlegen, um Ihren Fortschritt geräteübergreifend zu speichern und ein Zertifikat zu erhalten. Die Anmeldung erfolgt per E-Mail-Link oder über Ihr Google-Konto. Dienstleister: Google Firebase (Firebase Authentication, Cloud Firestore) der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.</p>
-    <p><strong>Verarbeitete Daten:</strong> E-Mail-Adresse; bei Google-Anmeldung die von Google übermittelten Kontodaten (Name, E-Mail-Adresse, ggf. Profilbild); eine technische Nutzerkennung; der im Spiel angegebene Name, gewählte Sprache, Punktestand, Rang, Bestleistungen je Fall und der Zeitpunkt der letzten Speicherung.<br>
+    <p><strong>Verarbeitete Daten:</strong> E-Mail-Adresse; bei Google-Anmeldung die von Google übermittelten Kontodaten (Name, E-Mail-Adresse, ggf. Profilbild); eine technische Nutzerkennung; der im Spiel angegebene Name, gewählte Sprache, Punktestand, Rang, Energiestand der Spielfigur, Ergebnisse je Fall (Punkte, Sterne, Zahl der Versuche, Zeitpunkt), Ihr Bearbeitungsstand und Ihre Ergebnisse in den Bereichen Revision und QMS sowie der Zeitpunkt der letzten Speicherung; falls Sie E-Mails zugestimmt oder diese Zustimmung widerrufen haben: der aktuelle Stand, Datum und Uhrzeit sowie Version und Sprache des Einwilligungstextes.<br>
     <strong>Speicherort:</strong> Spielstände werden in Cloud Firestore im Rechenzentrum Frankfurt am Main gespeichert. Firebase Authentication kann Daten auch außerhalb der EU verarbeiten, insbesondere in den USA. Grundlage sind die Datenverarbeitungsbedingungen von Firebase mit den EU-Standardvertragsklauseln.<br>
     <strong>Zweck und Rechtsgrundlage:</strong> Bereitstellung des Kontos und Synchronisierung Ihres Fortschritts (Art. 6 Abs. 1 lit. b DSGVO); Ausstellung des Zertifikats auf Grundlage Ihrer Einwilligung per Kontrollkästchen (Art. 6 Abs. 1 lit. a DSGVO).<br>
-    <strong>Speicherdauer und Löschung:</strong> Die Daten werden gespeichert, bis Sie Ihr Konto löschen. Die Löschung ist jederzeit im Spiel möglich und entfernt Konto und Spielstand; alternativ genügt eine E-Mail an <a href="mailto:pharma.coach.ammar@gmail.com">pharma.coach.ammar@gmail.com</a>. Ihre Einwilligung zum Zertifikat können Sie jederzeit widerrufen.</p>
-    <p>Eine Verwendung Ihrer E-Mail-Adresse für Werbung oder Newsletter erfolgt nicht.</p>
+    <strong>Speicherdauer und Löschung:</strong> Die Daten werden gespeichert, bis Sie Ihr Konto löschen. Die Löschung ist jederzeit im Spiel möglich und entfernt das Konto, den dort gespeicherten Spielstand, eine E-Mail-Einwilligung und den Spielstand auf dem Gerät, auf dem Sie löschen; aus Sicherheitsgründen kann dafür eine erneute Anmeldung nötig sein. Alternativ genügt eine E-Mail an <a href="mailto:pharma.coach.ammar@gmail.com">pharma.coach.ammar@gmail.com</a>. Ihre Einwilligung zum Zertifikat können Sie jederzeit widerrufen.</p>
+    <p><strong>E-Mails nur mit Ihrer Einwilligung:</strong> Im Spielerkonto können Sie freiwillig ankreuzen, dass wir Sie per E-Mail informieren, wenn neue Fälle erscheinen oder der OTC-Kurs von Pharma-Coach startet. Das Feld ist nicht vorausgewählt, und Spiel und Konto sind ohne diese Zustimmung vollständig nutzbar. Ohne Ihre Einwilligung verwenden wir Ihre E-Mail-Adresse nicht für solche Nachrichten. Gespeichert werden der Stand der Einwilligung, Datum und Uhrzeit sowie die Version des Textes (v1: nur auf Deutsch; v2, seit Januar 2027: in der gewählten Spielsprache) und dessen Sprache. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO, § 7 Abs. 2 Nr. 2 UWG.<br>
+    <strong>Widerruf:</strong> Sie können die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie das Häkchen im Spielerkonto entfernen oder eine E-Mail an <a href="mailto:pharma.coach.ammar@gmail.com">pharma.coach.ammar@gmail.com</a> senden. Die Rechtmäßigkeit der Verarbeitung bis zum Widerruf bleibt unberührt.</p>
+    <p><strong>Speicher in Ihrem Browser (localStorage):</strong> Das Spiel legt folgende Einträge auf Ihrem Gerät ab:</p>
+    <ul>
+      <li><code>pc_sim_v1</code>: Ihr Spielstand mit Einstellungen (Sprache, Ton) und, falls angegeben, Ihrem Namen</li>
+      <li><code>pc_konto_uid</code>: technische Nutzerkennung des Kontos, zu dem der Spielstand gehört; wird beim Abmelden und beim Löschen des Kontos entfernt</li>
+      <li><code>pc_sim_v1@</code> mit Nutzerkennung: Spielstand eines Kontos, der beim Abmelden oder Kontowechsel noch nicht gesichert werden konnte oder vorsorglich getrennt abgelegt wurde; wird bei der nächsten erfolgreichen Anmeldung dieses Kontos übernommen und entfernt</li>
+      <li><code>pc_mail_pending</code>: die E-Mail-Adresse, an die Sie einen Anmeldelink angefordert haben; wird nach der Anmeldung über den Link entfernt</li>
+      <li><code>pc_cust_tap_hint_seen_v1</code>: Vermerk, dass ein Bedienhinweis bereits gezeigt wurde</li>
+    </ul>
+    <p>Bei angemeldeten Spielern speichert Firebase Authentication zusätzlich die Anmeldung im Browser. Alle Einträge können Sie jederzeit über die Einstellungen Ihres Browsers löschen.</p>
 
     <h2>13. Aktualität</h2>
-    <p>Diese Datenschutzerklärung kann bei Änderungen der Website oder der Rechtslage angepasst werden. Die aktuelle Version ist stets auf dieser Seite abrufbar.<br>Stand: September 2026.</p>
+    <p>Diese Datenschutzerklärung kann bei Änderungen der Website oder der Rechtslage angepasst werden. Die aktuelle Version ist stets auf dieser Seite abrufbar.<br>Stand: Januar 2027.</p>
 </div>
 
   <!-- ===== EN ===== -->
   <div class="en-content">
     <h1 style="font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(28px,5vw,42px);color:#23272E;margin-bottom:8px;">Privacy Policy</h1>
-    <p style="color:#9AA0AA;font-size:14px;margin-bottom:48px;">Last updated: July 2026</p>
+    <p style="color:#9AA0AA;font-size:14px;margin-bottom:48px;">Last updated: January 2027</p>
 
     <h2>1. Controller</h2>
     <p>
@@ -189,14 +199,24 @@ html,body{overflow-x:clip;}
     <p>At <strong>/game/</strong> we provide a free learning game. It is fully usable without signing in; your progress is then stored exclusively in your browser and is not transmitted to us.</p>
     <p>When the game loads, program libraries are retrieved from servers of Google Ireland Limited (gstatic.com); your IP address is transmitted to Google in the process. Legal basis: Art. 6(1)(f) GDPR.</p>
     <p><strong>Optional player account:</strong> you may create a free account to save your progress across devices and receive a certificate. Sign-in works via an e-mail link or your Google account. Processor: Google Firebase (Firebase Authentication, Cloud Firestore), Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland.</p>
-    <p><strong>Data processed:</strong> e-mail address; when signing in with Google, the account data transmitted by Google (name, e-mail address, profile picture where applicable); a technical user ID; the name you entered in the game, selected language, score, rank, best results per case and the time of the last save.<br>
+    <p><strong>Data processed:</strong> e-mail address; when signing in with Google, the account data transmitted by Google (name, e-mail address, profile picture where applicable); a technical user ID; the name you entered in the game, selected language, score, rank, energy level of the game character, results per case (points, stars, number of attempts, time), your progress and results in the Revision (inspection) and QMS sections, and the time of the last save; if you have agreed to e-mails or withdrawn that consent: its current status, the date and time, and the version and language of the consent text.<br>
     <strong>Storage location:</strong> game progress is stored in Cloud Firestore in the Frankfurt am Main data centre. Firebase Authentication may also process data outside the EU, in particular in the USA, on the basis of the Firebase data processing terms including the EU Standard Contractual Clauses.<br>
     <strong>Purpose and legal basis:</strong> providing the account and synchronising your progress (Art. 6(1)(b) GDPR); issuing the certificate on the basis of your consent given via checkbox (Art. 6(1)(a) GDPR).<br>
-    <strong>Retention and deletion:</strong> data is stored until you delete your account. Deletion is possible at any time inside the game and removes both account and progress; alternatively an e-mail to <a href="mailto:pharma.coach.ammar@gmail.com">pharma.coach.ammar@gmail.com</a> is sufficient. You may withdraw your consent for the certificate at any time.</p>
-    <p>Your e-mail address will not be used for advertising or newsletters.</p>
+    <strong>Retention and deletion:</strong> data is stored until you delete your account. Deletion is possible at any time inside the game and removes the account, the progress stored there, any e-mail consent and the progress on the device on which you delete; for security reasons, you may need to sign in again first. Alternatively, an e-mail to <a href="mailto:pharma.coach.ammar@gmail.com">pharma.coach.ammar@gmail.com</a> is sufficient. You may withdraw your consent for the certificate at any time.</p>
+    <p><strong>E-mails only with your consent:</strong> in your player account you can voluntarily tick a box so that we inform you by e-mail when new cases appear or when the Pharma-Coach OTC course starts. The box is not pre-selected, and the game and the account are fully usable without this consent. Without your consent we do not use your e-mail address for such messages. We store the status of your consent, the date and time, the version of the text (v1: German only; v2, since January 2027: in the selected game language) and its language. Legal basis: Art. 6(1)(a) GDPR, Section 7(2)(2) UWG.<br>
+    <strong>Withdrawal:</strong> you may withdraw your consent at any time with effect for the future by unticking the box in your player account or by sending an e-mail to <a href="mailto:pharma.coach.ammar@gmail.com">pharma.coach.ammar@gmail.com</a>. This does not affect the lawfulness of processing before the withdrawal.</p>
+    <p><strong>Storage in your browser (localStorage):</strong> the game stores the following entries on your device:</p>
+    <ul>
+      <li><code>pc_sim_v1</code>: your progress with settings (language, sound) and, if given, your name</li>
+      <li><code>pc_konto_uid</code>: technical user ID of the account the progress belongs to; removed when you sign out or delete the account</li>
+      <li><code>pc_sim_v1@</code> plus user ID: progress of an account that could not yet be saved when signing out or switching accounts, or was set aside as a precaution; taken over and removed at the next successful sign-in to that account</li>
+      <li><code>pc_mail_pending</code>: the e-mail address for which you requested a sign-in link; removed after you sign in via the link</li>
+      <li><code>pc_cust_tap_hint_seen_v1</code>: note that a usage hint has already been shown</li>
+    </ul>
+    <p>For signed-in players, Firebase Authentication also stores the sign-in in the browser. You can delete all entries at any time in your browser settings.</p>
 
     <h2>13. Updates</h2>
-    <p>This privacy policy may be adapted if the website or the legal situation changes. The current version is always available on this page.<br>Last updated: September 2026.</p>
+    <p>This privacy policy may be adapted if the website or the legal situation changes. The current version is always available on this page.<br>Last updated: January 2027.</p>
 </div>
 
 </main>

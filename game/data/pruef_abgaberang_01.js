@@ -22,7 +22,7 @@ window.PC_STAND=window.PC_STAND||{};window.PC_STAND["pruef_abgaberang_01"]={rech
 var A="assets/Rezeptpruefung/";
 
 var REZ={
-  kasse:"NORDWALDT KASSE", kassen_nr:"103411401", vnr:"N602814937", status:"5",
+  kasse:"NORDWALDT KASSE", kassen_nr:"103411401", vnr:"N000000111", status:"5",
   bsnr:"556677100", lanr:"556677123", datum:"04.12.26",
   vname:"Köhler", vvorname:"Wilhelm", vstrasse:"Ahornweg 5", vort:"50667 Köln", geb:"14.03.49",
   rx1:"Ramipril 5 mg 100 St. N3 >>1-0-0<<",

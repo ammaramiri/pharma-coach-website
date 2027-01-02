@@ -125,7 +125,7 @@ function q(){
   if(!state.qms.ev) state.qms.ev={};
   return state.qms;
 }
-function sichern(){ try{ save(); }catch(e){} }
+function sichern(){ try{ save(); }catch(e){} try{ pcSync(); }catch(e){} }   /* QMS wandert seit Paket 03 mit in die Cloud */
 
 /* ---------- Daten laden ---------- */
 function script(src){

@@ -632,7 +632,7 @@ assets/Retax/      1.34 MB   42 ملفاً · متوسط 32 KB للصورة
 
 ### مجلدا المصادر الرئيسيان
 
-**Praxis العام** · `1P665epjtKA-QdHE3HeaAvnRdVf3noX8Y`
+**Praxis العام** · `[Drive]`
 مجلدات فرعية: `Recht & Wirtschaft` · `Pharmakologie` · `Praxis` ·
 `Rezeptur` · `Technologie` · `Darreichungsform`
 ملفات مفتاحية:
@@ -645,7 +645,7 @@ assets/Retax/      1.34 MB   42 ملفاً · متوسط 32 KB للصورة
 - `Zusammenfassung 3. Staatsexamen-1.pdf` (33 MB)
 - `Wann sind Arzneimittel apothekenpflichtig und wann freiverkäuflich.pdf`
 
-**التداخلات الدوائية و ATHINA** · `1drAcUvtuDshcrFRzGAzmpdTwIs5c_dSO`
+**التداخلات الدوائية و ATHINA** · `[Drive]`
 - `ATHINA_3_Interaktionen_Skript_Richling.pdf` — الأساس النظري
 - `ATHINA_3_Interaktionsmanagement_Richling.pdf` (5.4 MB)
 - `ATHINA_3_Interaktionsmanagement_Fallbeispiele.pdf` — حالات جاهزة
@@ -675,11 +675,11 @@ assets/Retax/      1.34 MB   42 ملفاً · متوسط 32 KB للصورة
 ### مجلدات العمل في Drive (أنشأها Claude · 18.08.2026)
 
 ```
-Pharma-Coach Game            1bzWz1yVAWe1umRRKUTYz-RZCGYR8mm1g
-├── 00_STATUS                1dwe8tu8JFNTkgcrBm5-9A-J9a4N_VXuI
-├── 01_Quellen               1ZGSUCVM9DFzXgs8XYFJw85gNJSwddA-J
-├── 02_Fallsammlungen        1nDJEX704ElfuIZvMcWI3Dd2VYYQ5AyvT
-└── 03_Assets                1GnjIYxwIGIdfl52zdNak3j8qvp9E73fl
+Pharma-Coach Game            [Drive]
+├── 00_STATUS                [Drive]
+├── 01_Quellen               [Drive]
+├── 02_Fallsammlungen        [Drive]
+└── 03_Assets                [Drive]
 ```
 
 **`03_Assets`** — النسخة الرسمية من كل أصول اللعبة: الخرائط الخمس ·
@@ -691,10 +691,10 @@ Pharma-Coach Game            1bzWz1yVAWe1umRRKUTYz-RZCGYR8mm1g
 
 **كل مجلد `Pharma-Coach` بفروعه**، وليس المجلدين المذكورين فقط.
 ومنه تحديداً:
-- `Praxis` وفروعه الستة · `1P665epjtKA-QdHE3HeaAvnRdVf3noX8Y`
-- التداخلات و ATHINA · `1drAcUvtuDshcrFRzGAzmpdTwIs5c_dSO`
-- مكتبة كتب · `1TFroGJmBpB3iRV5zzEVfkAtJrHiyqYm0`
-- مكتبة كتب · `1vCs59JsR3yQrmq0V29AadOQTYtsQyYhh`
+- `Praxis` وفروعه الستة · `[Drive]`
+- التداخلات و ATHINA · `[Drive]`
+- مكتبة كتب · `[Drive]`
+- مكتبة كتب · `[Drive]`
 
 كتب الإدارة وشؤون الموظفين في المكتبتين الأخيرتين هي مصدر مراحل الفريق
 وتنظيم الدوام.

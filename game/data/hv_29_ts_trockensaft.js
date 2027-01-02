@@ -18,7 +18,7 @@ window.PC_STAND=window.PC_STAND||{};window.PC_STAND["hv_29_ts_trockensaft"]={rec
 ===================================================================== */
 
 var TS29_REZ = {
-  kasse:"Nordwaldt Kasse", kassen_nr:"104427116", vnr:"N512093874",
+  kasse:"Nordwaldt Kasse", kassen_nr:"104427116", vnr:"N000000108",
   status:"3000000", bsnr:"379518300", lanr:"884210511", datum:"18.12.26",
   vname:"Hartwig", vvorname:"Lene", vstrasse:"Brockhäger Straße 7", vort:"50667 Köln",
   geb:"14.03.21",

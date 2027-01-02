@@ -89,7 +89,7 @@ function r5Stapel(){ return {img:"assets/Retax/retax5_scene_12_zehn_blaetter_ein
 
 /* Rotes Muster 16: Hilfsmittelverordnung, Ziffer 7 (Feld "hilfsmittel") nicht markiert */
 var R5_REZ = {
-  kasse:"Bruncker Classic", kassen_nr:"104212505", vnr:"B418206733",
+  kasse:"Bruncker Classic", kassen_nr:"104212505", vnr:"B000000104",
   status:"1000000", bsnr:"371845200", lanr:"684120301", datum:"05.02.26",
   vname:"Hoffmann", vvorname:"Dieter", vstrasse:"Brockhäger Str. 7", vort:"50667 Köln",
   geb:"19.03.54",

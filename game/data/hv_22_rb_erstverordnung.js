@@ -13,7 +13,7 @@ window.PC_STAND=window.PC_STAND||{};window.PC_STAND["hv_22_rb_erstverordnung"]={
 ===================================================================== */
 
 var RB22_REZ = {
-  kasse:"Nordwaldt Kasse", kassen_nr:"101574223", vnr:"N482117309",
+  kasse:"Nordwaldt Kasse", kassen_nr:"101574223", vnr:"N000000106",
   status:"1000000", bsnr:"379114800", lanr:"884102301", datum:"12.11.26",
   vname:"Asante", vvorname:"Joseph", vstrasse:"Lindenkamp 9", vort:"50667 Köln",
   geb:"14.03.68",

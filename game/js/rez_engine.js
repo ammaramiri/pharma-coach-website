@@ -21,7 +21,7 @@
 var META=null, F=null;           /* Kategorie und Fall */
 var root=null, buehne=null, kopf=null, debugEl=null, tippZeile=null, obenDock=null, untenDock=null, wrapEl=null;
 var R=null;                       /* Lauf */
-var DEBUG=/[?&]debug=1/.test(location.search);
+var DEBUG=pcTestErlaubt('debug') && /[?&]debug=1/.test(location.search);
 var LADEN={};
 
 /* ---------- Woerter der Oberflaeche (de · en · ar) ---------- */

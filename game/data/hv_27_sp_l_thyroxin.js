@@ -17,7 +17,7 @@ window.PC_STAND=window.PC_STAND||{};window.PC_STAND["hv_27_sp_l_thyroxin"]={rech
 ===================================================================== */
 
 var SP27_REZ = {
-  kasse:"Betriebskasse Nordstern", kassen_nr:"103118452", vnr:"K730514286",
+  kasse:"Betriebskasse Nordstern", kassen_nr:"103118452", vnr:"K000000107",
   status:"1000000", bsnr:"379226100", lanr:"771305201", datum:"07.12.26",
   vname:"Kowalczyk", vvorname:"Tomasz", vstrasse:"Am Mühlenbach 12", vort:"50667 Köln",
   geb:"07.05.81",

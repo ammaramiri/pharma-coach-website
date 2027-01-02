@@ -16,7 +16,7 @@ window.PC_STAND=window.PC_STAND||{};window.PC_STAND["pruef_faelschung_01"]={rech
 var A="assets/Rezeptpruefung/";
 
 var REZ1={
-  kasse:"SPEKTRION", kassen_nr:"104212505", vnr:"S445120933", status:"1",
+  kasse:"SPEKTRION", kassen_nr:"104212505", vnr:"S000000114", status:"1",
   bsnr:"987654300", lanr:"987654321", datum:"20.11.26",
   vname:"Vogt", vvorname:"Rainer", vstrasse:"Lindenweg 12", vort:"51373 Leverkusen", geb:"03.07.88",
   rx1:"Tilidin retard 200/16 mg", rx2:"100 St.   N3",
@@ -25,7 +25,7 @@ var REZ1={
   barcode:"123456700"
 };
 var REZ2={
-  kasse:"NORDWALDT KASSE", kassen_nr:"103411401", vnr:"N771204558", status:"5",
+  kasse:"NORDWALDT KASSE", kassen_nr:"103411401", vnr:"N000000115", status:"5",
   bsnr:"456789100", lanr:"456789123", datum:"20.11.26",
   vname:"Krüger", vvorname:"Werner", vstrasse:"Amselweg 9", vort:"50667 Köln", geb:"14.02.51",
   rx1:"Pregabalin 300 mg", rx2:"100 St.   N3", rx3:">>1-0-1<<",

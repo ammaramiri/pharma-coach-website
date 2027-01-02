@@ -19,7 +19,7 @@ window.PC_STAND=window.PC_STAND||{};window.PC_STAND["buero_b2_formfehler_01"]={r
    (leer = fehlt), checks = Kreuze. Alles, was nicht Teil der Falle ist, ist
    vollstaendig ausgefuellt, damit kein leeres Feld als Fehler gelesen wird.
 ===================================================================== */
-var REZ_A = { set:{ kasse:"NORDWALDT KASSE", kassen_nr:"103411401", vnr:"A123456789", status:"5",
+var REZ_A = { set:{ kasse:"NORDWALDT KASSE", kassen_nr:"103411401", vnr:"A000000101", status:"5",
     bsnr:"123456700", lanr:"123456789", datum:"12.08.26",
     vname:"Mustermann", vvorname:"Johanna", vstrasse:"Musterweg 6", vort:"53111 Bonn", geb:"20.10.45",
     rx1:"1 × Madopar LT 100 St. N3", rx2:">>Dj<<",
@@ -27,7 +27,7 @@ var REZ_A = { set:{ kasse:"NORDWALDT KASSE", kassen_nr:"103411401", vnr:"A123456
     barcode:"123456700" },
   checks:["gebuehr_pflicht"], sig:"" };
 
-var REZ_B = { set:{ kasse:"BRUNCKER CLASSIC", kassen_nr:"103480007", vnr:"H012345678", status:"5",
+var REZ_B = { set:{ kasse:"BRUNCKER CLASSIC", kassen_nr:"103480007", vnr:"H000000102", status:"5",
     bsnr:"593214500", lanr:"593214511", datum:"",
     vname:"Kleinschmidt", vvorname:"Heinz", vstrasse:"Am Mühlenbach 14", vort:"53111 Bonn", geb:"29.12.38",
     rx1:"1 × Ramipril 5 mg 100 St. N3", rx2:"",
@@ -35,7 +35,7 @@ var REZ_B = { set:{ kasse:"BRUNCKER CLASSIC", kassen_nr:"103480007", vnr:"H01234
     barcode:"593214500" },
   checks:["gebuehr_pflicht"], sig:"i. V. Reuter" };
 
-var REZ_C = { set:{ kasse:"SPEKTRION", kassen_nr:"104212505", vnr:"K334455667", status:"1",
+var REZ_C = { set:{ kasse:"SPEKTRION", kassen_nr:"104212505", vnr:"K000000103", status:"1",
     bsnr:"593214500", lanr:"593214511", datum:"17.08.26",
     vname:"Kellermann", vvorname:"Peter", vstrasse:"Kirchstraße 8", vort:"53111 Bonn", geb:"24.12.91",
     rx1:"1 × Ibuprofen 600 mg 50 St. N2", rx2:">>1-1-1<<",

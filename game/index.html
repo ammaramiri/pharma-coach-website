@@ -1551,15 +1551,44 @@ const cfg = {
 
 let auth=null, db=null, bereit=false;
 /* E-Mail-Einwilligung (Auftrag 22.12.2026): eigenes Feld optin im Spielerdokument,
-   getrennt vom Fortschritt. {an, datum, text:'v1'}. Nie voreingestellt. */
+   getrennt vom Fortschritt. {an, datum, text, sprache}. Nie voreingestellt.
+   v1 = nur deutscher Text. v2 (02.01.2027) = derselbe Inhalt in der Sprache der Oberflaeche. */
 let optinStand=null;
-const OPTIN_TEXT_VERSION='v1';
+const OPTIN_TEXT_VERSION='v2';
 try{
   const app=initializeApp(cfg);
   auth=getAuth(app); db=getFirestore(app); bereit=true;
 }catch(e){ bereit=false; }
 
 const MAIL_KEY='pc_mail_pending';
+
+/* =====================================================================
+   WEM GEHOERT DER SPIELSTAND (Paket 03, U-121, 02.01.2027)
+   pc_konto_uid merkt, zu welchem Konto der Stand auf diesem Geraet gehoert.
+   Kein Eintrag = Gast. Meldet sich ein anderes Konto an, wird der alte Stand
+   unter pc_sim_v1@<uid> beiseite gelegt und nie mit dem neuen vermischt.
+   geladen = Konto, dessen Cloud-Stand wirklich gelesen wurde. Ohne das wird
+   nichts hochgeladen: sonst ueberschreibt das Geraet einen Stand, den es
+   nicht kennt.
+===================================================================== */
+const LOKAL_KEY='pc_sim_v1', BESITZER_KEY='pc_konto_uid';
+let geladen=null, letzte=null, extraOk=true, loescht=false;
+const ls={
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+function parken(uid){ const roh=ls.get(LOKAL_KEY); return !uid || !roh || ls.set(LOKAL_KEY+'@'+uid, roh); }
+/* Frischer Stand. Direkt geschrieben, auch im Probelauf: fremder Stand darf nicht liegen bleiben. */
+function leeren(){
+  window.state=window.pcStandNeu(window.state);
+  ls.set(LOKAL_KEY, JSON.stringify(window.state));
+}
+function zeigen(){ try{ window.applyLang(); window.renderRankBar&&window.renderRankBar(); window.updateReturning&&window.updateReturning(); }catch(e){} }
+/* Ohne Netz antwortet Firestore gar nicht. Dann gilt es nach ms als gescheitert. */
+function mitFrist(p, ms){
+  return Promise.race([p, new Promise((_,nein)=>setTimeout(()=>nein(new Error('timeout')),ms))]);
+}
 
 /* Auf dem Telefon gibt es keine Konsole. Was schiefgeht, muss auf dem
    Bildschirm stehen, sonst raet man. Ein Tipp schliesst den Balken. */
@@ -1602,6 +1631,19 @@ function fortschritt(st){
     stand:  Date.now()
   };
 }
+/* QMS und die Bestwerte der Revision (Paket 03): eigener Schreibvorgang. Lehnen
+   die Regeln der Datenbank diese Felder ab, bleibt der uebrige Stand trotzdem
+   gesichert, und der Kontokasten sagt ehrlich, was nur auf dem Geraet liegt. */
+function zusatz(st){ return { qms: st.qms||null, revBest: st.revBest||{} }; }
+function qmsVereinen(a,b){
+  if(!a || !a.ev) return b||a||null;
+  if(!b || !b.ev || (a.v||1)!==(b.v||1)) return a;
+  const ev=Object.assign({}, a.ev);
+  Object.keys(b.ev).forEach(id=>{ if(!ev[id] || (b.ev[id].punkte||0)>(ev[id].punkte||0)) ev[id]=b.ev[id]; });
+  return Object.assign({}, b, a, { ev:ev, review:a.review||b.review||null,
+    introGesehen:!!(a.introGesehen||b.introGesehen), fertig:!!(a.fertig||b.fertig),
+    gesamt:Math.max(a.gesamt||0,b.gesamt||0) });
+}
 /* Beim Zusammenfuehren gewinnt immer die bessere Leistung, nie das
    juengere Geraet. Sonst loescht ein frischer Browser echten Fortschritt. */
 function vereinen(lokal, fern){
@@ -1618,6 +1660,14 @@ function vereinen(lokal, fern){
     }
   });
   if(fern.revision && (!lokal.revision || (fern.revision.at||0)>(lokal.revision.at||0))) lokal.revision=fern.revision;
+  if(fern.qms) lokal.qms=qmsVereinen(lokal.qms, fern.qms);
+  if(fern.revBest){
+    const rb=Object.assign({}, lokal.revBest||{});
+    Object.keys(fern.revBest).forEach(id=>{ rb[id]=Math.max(rb[id]||0, fern.revBest[id]||0); });
+    lokal.revBest=rb;
+  }
+  /* Kraft: nur auf einem Geraet ohne eigenen Stand uebernehmen */
+  if(!(lokal.totalPts>0) && typeof fern.kraft==='number') lokal.kraft=fern.kraft;
   lokal.levelBest = best;
   lokal.totalPts  = Math.max(lokal.totalPts||0, fern.total||0);
   lokal.rankIdx   = Math.max(lokal.rankIdx||0, fern.rank||0);
@@ -1625,15 +1675,51 @@ function vereinen(lokal, fern){
   return lokal;
 }
 
+/* Nach der Anmeldung: Besitzer klaeren, Cloud lesen, zusammenfuehren.
+   true nur, wenn der Cloud-Stand wirklich gelesen wurde. */
+async function abgleichen(user){
+  const uid=user.uid, besitzer=ls.get(BESITZER_KEY);
+  if(besitzer && besitzer!==uid){ parken(besitzer); leeren(); }
+  ls.set(BESITZER_KEY, uid);
+  letzte=uid;
+  const geparkt=ls.get(LOKAL_KEY+'@'+uid);
+  if(geparkt){
+    try{ const g=JSON.parse(geparkt); window.state=vereinen(window.state, Object.assign(fortschritt(g), zusatz(g))); window.save(); }catch(e){}
+  }
+  let snap;
+  try{ snap=await mitFrist(getDoc(doc(db,'spieler',uid)), 15000); }
+  catch(e){ geladen=null; pcFehler('Cloud: '+fehlerCode(e), 'cloud'); return false; }
+  if(!auth.currentUser || auth.currentUser.uid!==uid) return false;
+  optinStand = snap.exists() ? (snap.data().optin||null) : null;
+  /* Erstes Spielerdokument = neues Konto (Messpunkt ohne Kennung) */
+  if(!snap.exists()){ try{ window.pcTrack && window.pcTrack('signup-done'); }catch(_){} }
+  window.state = vereinen(window.state, snap.exists()? snap.data() : null);
+  window.save();
+  if(geparkt && !window.PC_PROBE) ls.del(LOKAL_KEY+'@'+uid);
+  geladen=uid;
+  zeigen();
+  return true;
+}
+
+/* true nur, wenn alles in der Cloud angekommen ist. */
 async function hochladen(){
-  if(!bereit || !auth.currentUser) return;
+  if(!bereit || !auth.currentUser || loescht || window.PC_PROBE) return false;
+  const uid=auth.currentUser.uid;
+  if(geladen!==uid && !(await abgleichen(auth.currentUser))) return false;
+  const ref=doc(db,'spieler',uid);
   try{
-    await setDoc(doc(db,'spieler',auth.currentUser.uid), fortschritt(window.state), {merge:true});
+    await setDoc(ref, fortschritt(window.state), {merge:true});
   }catch(e){
     /* Ein stiller Schreibfehler ist schlimmer als ein lauter: man haelt
        die Synchronisierung fuer gesund, waehrend nichts ankommt. */
     pcFehler('Cloud: '+fehlerCode(e), 'cloud');
+    return false;
   }
+  const vorher=extraOk;
+  try{ await setDoc(ref, zusatz(window.state), {mergeFields:['qms','revBest']}); extraOk=true; }
+  catch(e){ extraOk=false; try{ console.error('Cloud, Zusatzfelder:', e); }catch(_){} }
+  if(vorher!==extraOk){ try{ window.kontoZeichnen && window.kontoZeichnen(); }catch(_){} }
+  return extraOk;
 }
 
 window.PCKonto = {
@@ -1654,13 +1740,29 @@ window.PCKonto = {
     await signInWithPopup(auth, p);
   },
 
-  async abmelden(){ if(bereit){ try{ await signOut(auth); }catch(e){} } },
+  /* false = QMS und Revision-Bestwerte liegen nur auf diesem Geraet */
+  allesGesichert(){ return extraOk; },
+
+  /* Abmelden: erst sichern, dann das Geraet leeren. Kam die Sicherung nicht an,
+     wird der Stand unter dem Konto beiseite gelegt und bei der naechsten
+     Anmeldung desselben Kontos wieder eingelesen. */
+  async abmelden(){
+    if(!bereit || !auth.currentUser) return true;
+    const uid=auth.currentUser.uid;
+    let ok=false;
+    try{ ok=await mitFrist(hochladen(), 8000); }catch(e){}
+    if(!ok && !parken(uid)) return false;
+    try{ await signOut(auth); }catch(e){ return false; }
+    ls.del(BESITZER_KEY); geladen=null; letzte=null; optinStand=null;
+    leeren(); zeigen();
+    return true;
+  },
 
   /* Einwilligung: an = true/false. Speichert Zustand, Datum, Textversion. */
   optin(){ return !!(optinStand && optinStand.an); },
   async einwilligung(an){
     if(!bereit || !auth.currentUser) throw new Error('offline');
-    const neu={ an:!!an, datum:new Date().toISOString(), text:OPTIN_TEXT_VERSION };
+    const neu={ an:!!an, datum:new Date().toISOString(), text:OPTIN_TEXT_VERSION, sprache:(window.state&&window.state.lang)||'de' };
     await setDoc(doc(db,'spieler',auth.currentUser.uid), { optin:neu }, {merge:true});
     optinStand=neu;
     return true;
@@ -1669,18 +1771,29 @@ window.PCKonto = {
   /* Loeschen heisst loeschen: erst der Fortschritt, dann das Konto. */
   async loeschen(){
     if(!bereit || !auth.currentUser) return false;
-    const uid=auth.currentUser.uid, mail=auth.currentUser.email;
-    try{ await deleteDoc(doc(db,'spieler',uid)); }catch(e){ pcFehler('Cloud: '+fehlerCode(e)); }
-    try{ await deleteUser(auth.currentUser); }
+    const user=auth.currentUser, uid=user.uid, mail=user.email;
+    /* Firebase verlangt fuer das Loeschen eine frische Anmeldung (5 Minuten).
+       Vorher pruefen, damit nicht der Spielstand weg ist und das Konto bleibt. */
+    const seit=Date.parse((user.metadata&&user.metadata.lastSignInTime)||'')||0;
+    if(mail && Date.now()-seit>4*60*1000){
+      try{ await linkSenden(mail); return 'neu'; }catch(e){ pcFehler('Konto: '+fehlerCode(e)); return false; }
+    }
+    /* Ab hier nichts mehr hochladen, sonst legt das Geraet das Dokument neu an. */
+    loescht=true; geladen=null;
+    try{ await mitFrist(deleteDoc(doc(db,'spieler',uid)), 12000); }
+    catch(e){ loescht=false; pcFehler('Cloud: '+fehlerCode(e)); return false; }
+    try{ await deleteUser(user); }
     catch(e){
-      /* Firebase verlangt fuer das Loeschen eine frische Anmeldung.
-         Loeschen ist eine Pflicht, kein Extra: also sofort neuer Link. */
+      loescht=false;
       if(e && e.code==='auth/requires-recent-login' && mail){
         try{ await linkSenden(mail); return 'neu'; }catch(_){}
       }
       pcFehler('Konto: '+fehlerCode(e));
       return false;
     }
+    ls.del(BESITZER_KEY); ls.del(LOKAL_KEY+'@'+uid); ls.del(MAIL_KEY);
+    loescht=false; letzte=null; optinStand=null;
+    leeren(); zeigen();
     return true;
   },
 
@@ -1718,17 +1831,12 @@ window.PCKonto = {
 
   onAuthStateChanged(auth, async (user)=>{
     if(user){
-      try{
-        const snap=await getDoc(doc(db,'spieler',user.uid));
-        optinStand = snap.exists() ? (snap.data().optin||null) : null;
-        /* Erstes Spielerdokument = neues Konto (Messpunkt ohne Kennung) */
-        if(!snap.exists()){ try{ window.pcTrack && window.pcTrack('signup-done'); }catch(_){} }
-        window.state = vereinen(window.state, snap.exists()? snap.data() : null);
-        window.save();
-        try{ window.applyLang(); window.renderRankBar&&window.renderRankBar(); }catch(e){}
-      }catch(e){ pcFehler('Cloud: '+fehlerCode(e), 'cloud'); }
-      hochladen();
-    } else optinStand=null;
+      if(await abgleichen(user)) hochladen();
+    } else {
+      optinStand=null; geladen=null;
+      /* In einem anderen Tab abgemeldet: dort wurde das Geraet geleert, also auch hier. */
+      if(letzte && !ls.get(BESITZER_KEY)){ letzte=null; leeren(); zeigen(); }
+    }
     try{ window.kontoZeichnen && window.kontoZeichnen(); }catch(e){}
   });
 })();
@@ -1927,9 +2035,12 @@ var I18N = {
     accAskMail:"Mit welcher E-Mail hast du den Link angefordert?",
     accOnH:"Angemeldet", accOnP:"Dein Stand wird auf {m} gesichert.", accOptOk:"Gespeichert.",
     accOut:"Abmelden", accDel:"Konto löschen",
-    accDelAsk:"Konto und Spielstand endgültig löschen? Das lässt sich nicht rückgängig machen.",
-    accDelDone:"Gelöscht. Auf diesem Gerät kannst du weiterspielen.",
-    accDelFail:"Zum Löschen bitte neu anmelden und es direkt danach noch einmal versuchen.",
+    accOutAsk:"Abmelden? Dein Spielstand bleibt in deinem Konto. Auf diesem Gerät beginnt das Spiel danach leer.",
+    accOutFail:"Das Abmelden hat nicht geklappt. Bitte versuche es noch einmal.",
+    accNurHier:"QMS und die Bestwerte der Revision sind nur auf diesem Gerät gespeichert.",
+    accDelAsk:"Konto und gesamten Spielstand endgültig löschen, auch auf diesem Gerät? Das lässt sich nicht rückgängig machen.",
+    accDelDone:"Konto und Spielstand sind gelöscht, auch auf diesem Gerät.",
+    accDelFail:"Das Löschen wurde nicht abgeschlossen, dein Konto besteht noch. Bitte versuche es noch einmal.",
     accDelNeu:"Aus Sicherheitsgründen ist eine neue Anmeldung nötig. Wir haben dir gerade einen Link geschickt: öffne ihn und lösche danach erneut.",
     skipLink:"Diesen Schritt überspringen",
     skipTitel:"Schritt überspringen?",
@@ -2000,9 +2111,12 @@ var I18N = {
     accAskMail:"Which e-mail did you request the link with?",
     accOnH:"Signed in", accOnP:"Your progress is saved to {m}.", accOptOk:"Saved.",
     accOut:"Sign out", accDel:"Delete account",
-    accDelAsk:"Permanently delete your account and progress? This cannot be undone.",
-    accDelDone:"Deleted. You can keep playing on this device.",
-    accDelFail:"To delete your account, please sign in again and then try again straight away.",
+    accOutAsk:"Sign out? Your progress stays in your account. On this device, the game then starts empty.",
+    accOutFail:"Signing out did not work. Please try again.",
+    accNurHier:"QMS and your best inspection (Revision) results are stored on this device only.",
+    accDelAsk:"Permanently delete your account and all progress, including on this device? This cannot be undone.",
+    accDelDone:"Your account and progress have been deleted, including on this device.",
+    accDelFail:"The deletion was not completed and your account still exists. Please try again.",
     accDelNeu:"For security reasons, you need to sign in again. We have just sent you a link: open it, then delete again.",
     skipLink:"Skip this step",
     skipTitel:"Skip this step?",
@@ -2073,9 +2187,12 @@ var I18N = {
     accAskMail:"ما البريد الذي طلبت إليه الرابط؟",
     accOnH:"أنت مسجل", accOnP:"تقدمك محفوظ على {m}.", accOptOk:"تم الحفظ.",
     accOut:"تسجيل الخروج", accDel:"حذف الحساب",
-    accDelAsk:"هل تريد حذف الحساب وكل تقدمك نهائياً؟ لا يمكن التراجع عن ذلك.",
-    accDelDone:"حُذف الحساب. يمكنك متابعة اللعب على هذا الجهاز.",
-    accDelFail:"لحذف الحساب سجّل الدخول من جديد، ثم احذفه فوراً.",
+    accOutAsk:"هل تريد تسجيل الخروج؟ يبقى تقدمك محفوظاً في حسابك، وتبدأ اللعبة على هذا الجهاز من الصفر.",
+    accOutFail:"لم ينجح تسجيل الخروج. حاول مرة أخرى.",
+    accNurHier:"تقدمك في QMS وأفضل نتائج التفتيش (Revision) محفوظة على هذا الجهاز فقط.",
+    accDelAsk:"هل تريد حذف الحساب وكل تقدمك نهائياً، وعلى هذا الجهاز أيضاً؟ لا يمكن التراجع عن ذلك.",
+    accDelDone:"حُذف الحساب وكل تقدمك، وعلى هذا الجهاز أيضاً.",
+    accDelFail:"لم يكتمل الحذف، وحسابك ما زال موجوداً. حاول مرة أخرى.",
     accDelNeu:"لأسباب أمنية يجب أن تسجل الدخول من جديد. أرسلنا إليك رابطاً الآن: افتحه، ثم احذف الحساب مرة أخرى.",
     skipLink:"تخطَّ هذه الخطوة",
     skipTitel:"هل تريد تخطي هذه الخطوة؟",
@@ -2111,8 +2228,22 @@ var I18N = {
    Zum Durchsehen einmal die Seite mit ?unlock=1 aufrufen, dann bleibt es
    auf diesem Geraet an, bis ?unlock=0 aufgerufen wird. Solange es an ist,
    steht es unten in der Spielanleitung, damit es niemandem entgeht. */
+/* Testschalter (Paket 03, U-110, 02.01.2027). Auf dem eigenen Rechner gelten alle.
+   Auf der veroeffentlichten Seite gibt es nur kunde, rez und fahrer, und die nur
+   als Probelauf: es wird nichts gespeichert und nichts hochgeladen. */
+var PC_LOKAL=/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
+var PC_PROBE=!PC_LOKAL && /[?&](kunde|rez|fahrer)=/.test(location.search||'');   /* pcTestErlaubt */
+function pcTestErlaubt(name){ return PC_LOKAL || (PC_PROBE && /^(kunde|rez|fahrer)$/.test(name)); }
+function pcProbeBand(){
+  if(!PC_PROBE || document.getElementById('pcProbe')) return;
+  var d=document.createElement('div'); d.id='pcProbe';
+  d.style.cssText='position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:9000;background:rgba(35,39,46,.86);color:#fff;font:600 11px Inter,sans-serif;padding:4px 10px;border-radius:10px;pointer-events:none;white-space:nowrap';
+  d.textContent=state.lang==='ar'?'تجربة: النقاط لا تُحفظ':state.lang==='en'?'Test run: points are not saved':'Probelauf: Punkte werden nicht gespeichert';
+  document.body.appendChild(d);
+}
 var UNLOCK_ALL = (function(){
   var KEY='pc_unlock_all';
+  if(!pcTestErlaubt('unlock')) return false;
   try{
     var q=(location.search||'').match(/[?&]unlock=([01])/);
     if(q){ localStorage.setItem(KEY, q[1]); }
@@ -2120,7 +2251,7 @@ var UNLOCK_ALL = (function(){
   }catch(e){ return false; }
 })();
 
-var PC_BUILD = "2027-01-02c · Sessel, Glastuer, Rufen, Pause ohne Fenster · 2027-01-02b · Durch die Tuer + Bilder hv_43 · 2027-01-02 · Modelle M01-M07 in den Stufen + Warten im Sessel v2 + 3D-Kunden v2" +
+var PC_BUILD = "2027-01-02d · Paket 03 Konto und Daten · 2027-01-02c · Sessel, Glastuer, Rufen, Pause ohne Fenster · 2027-01-02b · Durch die Tuer + Bilder hv_43 · 2027-01-02 · Modelle M01-M07 in den Stufen + Warten im Sessel v2 + 3D-Kunden v2" +
                (UNLOCK_ALL ? " \u00b7 ALLE F\u00c4LLE OFFEN" : "");
 try{ console.log('Pharma-Coach Build: '+PC_BUILD); }catch(e){}
 
@@ -4438,8 +4569,22 @@ bad:function(){tone(196,.22,'sawtooth',.09)},
 rank:function(){[523,659,784,1046].forEach(function(f,i){tone(f,.2,'sine',.12,i*.12)})}};})();
 
 var SAVE_KEY="pc_sim_v1";
-var state = load() || { lang:"de", totalPts:0, rankIdx:0, levelBest:{}, user:null, emailAsked:false, guideSeen:false };
-if(typeof state.kraft !== 'number') state.kraft = 100;
+/* U-313: Gespeichertes liegt ueber den Standardwerten. Fehlt ein Feld oder ist
+   es kaputt, gilt der Standard: kein NaN, und jede Stufe startet. */
+function pcStandard(){ return { lang:"de", totalPts:0, rankIdx:0, levelBest:{}, user:null, player:null, emailAsked:false, guideSeen:false, kraft:100 }; }
+function pcStandPruefen(roh){
+  var d=pcStandard(), s=Object.assign({}, d, (roh && typeof roh==='object' && !Array.isArray(roh)) ? roh : {});
+  ['totalPts','rankIdx','kraft'].forEach(function(k){ if(typeof s[k]!=='number' || !isFinite(s[k])) s[k]=d[k]; });
+  s.rankIdx=Math.max(0, Math.floor(s.rankIdx));
+  if(!s.levelBest || typeof s.levelBest!=='object' || Array.isArray(s.levelBest)) s.levelBest={};
+  Object.keys(s.levelBest).forEach(function(k){ if(!s.levelBest[k] || typeof s.levelBest[k]!=='object') delete s.levelBest[k]; });
+  if(['de','en','ar'].indexOf(s.lang)<0) s.lang=d.lang;
+  return s;
+}
+/* Leerer Stand nach Abmelden oder Loeschen: nur Sprache, Ton und Anleitung bleiben. */
+function pcStandNeu(alt){ var s=pcStandard(); if(alt){ s.lang=alt.lang||s.lang; s.muted=alt.muted; s.guideSeen=!!alt.guideSeen; } return s; }
+window.pcStandNeu=pcStandNeu;
+var state = pcStandPruefen(load());
 
 /* =====================================================================
    KRAFT
@@ -4471,6 +4616,7 @@ function pcQmsGesamt(){
 }
 function save(){
   window.state=state;
+  if(PC_PROBE){ pcProbeBand(); return; }
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){
     if(typeof pcSaveWarning==='function') pcSaveWarning();
   }
@@ -4893,7 +5039,7 @@ function custStart(){
    die Tuer kommt statt erst auf das Laden zu warten (Ammar 19.12.2026).
    Reihenfolge und Tempo aller Kunden bleiben unveraendert. */
 function custErstenBereit(){
-  if(/[?&](kunde|rez)=/.test(location.search||'')) return;
+  if(pcTestErlaubt('kunde') && /[?&](kunde|rez)=/.test(location.search||'')) return;
   if(CUS.pendingLv || CUS.list.length) return;
   var lv=custPickLevel(); if(!lv) return;
   CUS.pendingLv=lv; custPreload(lv.persona);
@@ -5562,7 +5708,7 @@ function fahrerTick(dt){
   if(!FAHRER.aktiv){
     fahrerLaden();
     FAHRER.t-=dt;
-    if(/[?&]fahrer=1/.test(location.search||'') && !FAHRER.erstGesehen){ FAHRER.erstGesehen=true; FAHRER.t=Math.min(FAHRER.t,1.5); }
+    if(pcTestErlaubt('fahrer') && /[?&]fahrer=1/.test(location.search||'') && !FAHRER.erstGesehen){ FAHRER.erstGesehen=true; FAHRER.t=Math.min(FAHRER.t,1.5); }
     var tuerFrei=!CUS.list.some(function(c){ return c.state==='in'||c.state==='out'||c.state==='mad'||c.state==='ruf'; });
     if(FAHRER.t<=0){ if(tuerFrei) fahrerLos(); else FAHRER.t=4; }
     return;
@@ -7122,10 +7268,11 @@ function kontoHTML(){
   if(!K || !K.bereit()) return '';
   if(K.aktiv()){
     return '<div class="acc-box"><div class="acc-h">'+t('accOnH')+'</div>'+
-      '<div class="acc-p">'+t('accOnP').replace('{m}', K.mail())+'</div>'+
+      '<div class="acc-p">'+t('accOnP').replace('{m}', '<bdi dir="ltr">'+pcEscape(K.mail()||'')+'</bdi>')+'</div>'+
+      (K.allesGesichert && !K.allesGesichert() ? '<div class="acc-p">'+t('accNurHier')+'</div>' : '')+
       /* E-Mail-Einwilligung · Text v1 wörtlich (Auftrag 22.12.2026), nicht voreingestellt */
-      (K.einwilligung ? '<label class="acc-optin" lang="de" dir="ltr"><input type="checkbox" id="accOptin"'+(K.optin()?' checked':'')+'>'+
-        '<span>'+PC_OPTIN_TEXT+'</span></label><div class="acc-status" id="accOptSt"></div>' : '')+
+      (K.einwilligung ? '<label class="acc-optin" style="text-align:start"><input type="checkbox" id="accOptin"'+(K.optin()?' checked':'')+'>'+
+        '<span>'+(PC_OPTIN_TEXT[state.lang]||PC_OPTIN_TEXT.de)+'</span></label><div class="acc-status" id="accOptSt"></div>' : '')+
       '<div class="acc-zeile"><span></span>'+
         '<span><button id="accOut">'+t('accOut')+'</button>'+
         '<button id="accDel">'+t('accDel')+'</button></span></div></div>';
@@ -7146,8 +7293,12 @@ function kontoHTML(){
     '<div class="acc-status" id="accStatus"></div></div>';
 }
 
-/* Wortlaut v1, nicht übersetzen ohne neue Version */
-var PC_OPTIN_TEXT='Ich möchte per E-Mail erfahren, wenn neue Fälle erscheinen oder der OTC-Kurs von Pharma-Coach startet. Abmeldung jederzeit möglich.';
+/* Wortlaut v2: derselbe Inhalt in der Sprache der Oberflaeche. Aendert sich ein
+   Wort, dann auch OPTIN_TEXT_VERSION und datenschutz.html. */
+var PC_OPTIN_TEXT={
+  de:'Ich möchte per E-Mail erfahren, wenn neue Fälle erscheinen oder der OTC-Kurs von Pharma-Coach startet. Abmeldung jederzeit möglich.',
+  en:'I would like to be told by e-mail when new cases appear or when the Pharma-Coach OTC course starts. I can unsubscribe at any time.',
+  ar:'أريد أن يصلني بريد إلكتروني عند نشر حالات جديدة أو عند بدء دورة OTC من Pharma-Coach. يمكنني إلغاء ذلك في أي وقت.' };
 function kontoBinden(host){
   var K=window.PCKonto; if(!K||!K.bereit()||!host) return;
   var oc=host.querySelector('#accOptin');
@@ -7210,7 +7361,10 @@ function kontoBinden(host){
   });
   var out=host.querySelector('#accOut');
   if(out) out.addEventListener('click', async function(){
-    await K.abmelden(); kontoZeichnen();
+    if(!window.confirm(t('accOutAsk'))) return;
+    out.disabled=true;
+    var ok=await K.abmelden(); kontoZeichnen();
+    if(!ok) window.alert(t('accOutFail'));
   });
   var del=host.querySelector('#accDel');
   if(del) del.addEventListener('click', function(){
@@ -8818,7 +8972,7 @@ if(reportReady())button(w('writeReport'),function(){if(r().bericht){r().phase=3;
 /* Der Bericht, der Besuch und das Schreiben sind das Ende des ganzen
    Projekts, nicht das Ende eines Kapitels: erst wenn ch01 bis ch10
    fertig sind. ?revtest=1 oeffnet den Knopf schon vorher zum Testen. */
-var REVTEST=/[?&]revtest=1/.test(location.search);
+var REVTEST=pcTestErlaubt('revtest') && /[?&]revtest=1/.test(location.search);
 var REV_START={};/* Messpunkt je Kapitel einmal pro Sitzung (Auftrag 22.12.2026) */
 function chapterDone(ch){var aa=all(ch);return aa.length>0&&aa.every(function(i){return r().items[i.id].checked;});}
 function allChaptersDone(){return Object.keys(meta.chapters).every(chapterDone);}
@@ -8864,15 +9018,16 @@ applyLang();
 updateReturning();
 custErstenBereit();
 /* Testzugang: ?rez=01 oeffnet den Fall direkt, ohne den Weg durch die Raeume. */
-(function(){ var m=(location.search||'').match(/[?&]rez=(\d+)/); if(m) rezStarten(m[1]); })();
+(function(){ var m=pcTestErlaubt('rez') && (location.search||'').match(/[?&]rez=(\d+)/); if(m) rezStarten(m[1]); })();
 /* Testzugang Kunden (Ammar 18.11.2026): ?kunde=22 oeffnet den Fall von
    CUS022 sofort, ohne auf ihn in der Offizin zu warten. Auch moeglich:
    ?kunde=lagerist (Persona) oder ?kunde=L20 (Stufe). Die Kundenrunde
    (state.custRunde) wird dabei nicht beruehrt: der Fall startet direkt,
    nicht ueber custPickLevel, die Reihenfolge der Offizin bleibt gleich.
-   Punkte eines Testlaufs zaehlen wie ein normaler Lauf. */
+   Auf der veroeffentlichten Seite ist das ein Probelauf: Punkte werden nicht gespeichert. */
 (function(){
-  var m=(location.search||'').match(/[?&]kunde=([A-Za-z0-9_]+)/); if(!m) return;
+  var m=pcTestErlaubt('kunde') && (location.search||'').match(/[?&]kunde=([A-Za-z0-9_]+)/); if(!m) return;
+  pcProbeBand();
   var k=m[1], nr=/^\d+$/.test(k) ? 'CUS'+('000'+k).slice(-3) : null;
   var lv=LEVELS.filter(function(x){
     var b=String((TOPICS[x.topic]||{}).banner||'');
