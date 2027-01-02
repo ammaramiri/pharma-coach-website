@@ -2113,7 +2113,7 @@ var UNLOCK_ALL = (function(){
   }catch(e){ return false; }
 })();
 
-var PC_BUILD = "2027-01-02 · Modelle M01-M07 in den Stufen + Warten im Sessel v2 + 3D-Kunden v2" +
+var PC_BUILD = "2027-01-02b · Durch die Tuer + Bilder hv_43 · 2027-01-02 · Modelle M01-M07 in den Stufen + Warten im Sessel v2 + 3D-Kunden v2" +
                (UNLOCK_ALL ? " \u00b7 ALLE F\u00c4LLE OFFEN" : "");
 try{ console.log('Pharma-Coach Build: '+PC_BUILD); }catch(e){}
 
@@ -6620,7 +6620,7 @@ var ROOMS = {
     spots:[
       {id:"door_buero", c:[26, 5], approach:[26, 6], ico:"door", key:true, de:"Andere Räume", en:"Other rooms", ar:"بقية الغرف"}
     ]},
-  buero:{ img:"assets/maps/map_buero_v008.webp", stuhl:"assets/maps/stuhl_buero_v001.webp", sitz:[18.3,32.4], seite:[15.0,33.0], mask:"buero",
+  buero:{ img:"assets/maps/map_buero_v009.webp", stuhl:"assets/maps/stuhl_buero_v001.webp", sitz:[18.3,32.4], seite:[15.0,33.0], mask:"buero",
     de:"Büro", en:"Office", ar:"المكتب",
     start:[25, 17],
     spots:[
@@ -7329,7 +7329,7 @@ function tick(t){
     W.tempo=Math.min(1,(W.tempo||0)+dt/0.2);
     var rest=d; for(var ri=1;ri<W.path.length&&rest<1.5;ri++) rest+=Math.hypot(W.path[ri].x-W.path[ri-1].x,W.path[ri].y-W.path[ri-1].y);
     var f=W.drehtImStand?0:W.tempo*Math.max(0.45,Math.min(1,rest/1.2));
-    var sp=9.5*dt*f;
+    var sp=9.5*dt*f*(W.eile||1);
     W.walkPhase=((W.walkPhase||0)+Math.min(d,sp)*8/9.6)%8;
     if(d<=sp){ W.pos.x=n.x; W.pos.y=n.y; W.path.shift(); }
     else { W.pos.x+=dx/d*sp; W.pos.y+=dy/d*sp; }
@@ -7379,7 +7379,7 @@ function goTo(cx,cy){
     if((b.x-a.x)*(c.y-a.y)!==(b.y-a.y)*(c.x-a.x)) s.push(b);
   }
   if(p.length>1) s.push(p[p.length-1]);
-  W.path=s; pcWalkHint(true); SND.click(); return true;
+  W.path=s; W.eile=1; pcWalkHint(true); SND.click(); return true;
 }
 /* Innerhalb von openSpot verdeckt ein lokales goTo(room) dieses hier.
    Wer dort laufen lassen will, ruft pcGeheZu. */
@@ -7400,6 +7400,7 @@ function pcPreloadMaps(){
       im.onload=function(){ if(im.decode) im.decode().catch(function(){}); };
       im.src=src; PC_MAP_CACHE.push(im);
     });
+    if(window.pcTuerLaden) pcTuerLaden();
   };
   if(window.requestIdleCallback) requestIdleCallback(los,{timeout:2500}); else setTimeout(los,1200);
 }
@@ -7449,6 +7450,11 @@ function enterRoom(id, at){
    Tuer des neuen Raums und geht von selbst zur Raummitte (start). Am Ziel oeffnet
    sich kein Panel; tippt der Spieler unterwegs woanders hin, gilt sein Ziel. */
 function pcRaumDurchTuer(id){
+  /* 02.01.2027: sichtbar durch die Tuer und den Flur (js/tuer_gang.js). Fehlt dort etwas, sofort. */
+  if(ROOMS[id] && window.pcTuerGang && pcTuerGang(id)) return;
+  pcRaumSofort(id);
+}
+function pcRaumSofort(id){
   var r=ROOMS[id]; if(!r){ enterRoom(id); return; }
   var tuer=(r.spots||[]).filter(function(sp){ return /^door_/.test(sp.id); })[0];
   if(!tuer){ enterRoom(id); return; }
@@ -8821,5 +8827,6 @@ custErstenBereit();
   startLevel(lv);
 })();
 </script>
+<script src="js/tuer_gang.js"></script>
 </body>
 </html>

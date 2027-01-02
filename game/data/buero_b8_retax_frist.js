@@ -43,7 +43,7 @@ var R4_L_BESCHEID = [
   {tx:"Bescheiddatum",           l:5,  t:20,  w:40, fs:4.2},
   {tx:"08.05.2026",              l:50, t:20,  w:45, fs:4.2, cls:"rx-b"},
   {tx:"Zeichen",                 l:5,  t:29,  w:40, fs:4.2},
-  {tx:"600-446468",              l:50, t:29,  w:45, fs:4.2},
+  {tx:"700-318052",              l:50, t:29,  w:45, fs:4.2},
   {tx:"Prüfzeitraum",            l:5,  t:38,  w:40, fs:4.2},
   {tx:"RP-25/08",                l:50, t:38,  w:45, fs:4.2},
   {tx:"Nettobetrag",             l:5,  t:47,  w:40, fs:4.2},
@@ -74,7 +74,7 @@ var R4_L_EINSPRUCH = [
   {tx:"Einspruch",               l:6,  t:8,  w:50, fs:6.0, cls:"rx-b"},
   {tx:"Zu Bescheid",             l:6,  t:17, w:40, fs:4.0},
   /* zweizeilig: einzeilig schneidet .rx-l bei 390 px mit drei Punkten ab */
-  {tx:"600-446468",              l:46, t:15.5, w:50, fs:4.0, cls:"rx-b"},
+  {tx:"700-318052",              l:46, t:15.5, w:50, fs:4.0, cls:"rx-b"},
   {tx:"vom 08.05.2026",          l:46, t:20.5, w:50, fs:4.0, cls:"rx-b"},
   {tx:"Empfänger",               l:6,  t:30, w:40, fs:4.2},
   {tx:"Prüfstelle · Postfach",   l:46, t:30, w:50, fs:4.2},

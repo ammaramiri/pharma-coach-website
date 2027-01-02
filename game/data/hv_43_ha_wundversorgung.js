@@ -53,7 +53,7 @@ var PCG43_GEO = {"w":{"x":430,"y":400,"a":172,"b":108},"armTop":205,"armBot":595
   "sz":[{"w":250,"h":150,"x":150},{"w":470,"h":310,"x":470},{"w":690,"h":500,"x":815}],"ts":0.42,"ty":845};
 var PCG43_BILDER = {
   armClean:"assets/PCG_VERB_CUS043_ARM_CLEAN_v001.webp", armSand:"assets/PCG_VERB_CUS043_ARM_SAND_v001.webp",
-  armWet:"assets/PCG_VERB_CUS043_ARM_WET_v001.webp", armDone:"assets/PCG_VERB_CUS043_ARM_DONE_v001.webp",
+  armWet:"assets/PCG_VERB_CUS043_ARM_WET_v001.webp",
   bottle:"assets/PCG_VERB_CUS043_BOTTLE_v001.webp", gauze:"assets/PCG_VERB_CUS043_GAUZE_v001.webp",
   plasterS:"assets/PCG_VERB_CUS043_PLASTER_S_v001.webp", plasterM:"assets/PCG_VERB_CUS043_PLASTER_M_v001.webp",
   plasterL:"assets/PCG_VERB_CUS043_PLASTER_L_v001.webp", paper:"assets/PCG_VERB_CUS043_PAPER_v001.webp"
