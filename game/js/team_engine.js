@@ -45,7 +45,7 @@ var WT={
               'التعبئة: اضغط خانة أو اسحب على الصف. والمحو فقط بزر المحو. الخطة حتى 18:30 – استخدم الأسهم أو اسحب على شريط الساعات لرؤية الكل.'],
   fuellen:['Füllen','Fill','تعبئة'],
   radieren:['Radieren','Erase','محو'],
-  planLeer:['Der Plan ist noch leer. Fülle zuerst Felder aus.','The plan is still empty. Fill some slots first.','الخطة ما زالت فارغة. املأ بعض الخانات أولًا.'],
+  planLeer:['Der Plan ist noch leer. Fülle zuerst Felder aus.','The plan is still empty. Fill some slots first.','الخطة ما زالت فارغة. املأ بعض الخانات أولاً.'],
   pauseHilfe:['Pause in die Zeile von {n} ziehen, oder antippen und dann ein Feld wählen.',
               'Drag the break into {n}\'s row, or tap it and then pick a slot.',
               'اسحب الاستراحة إلى صف {n}، أو اضغط عليها ثم اختر خانة.'],
